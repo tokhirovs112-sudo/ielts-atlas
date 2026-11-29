@@ -541,6 +541,16 @@
     '<button class="sb-theme" type="button"></button></div>';
   document.body.insertBefore(aside, document.body.firstChild);
   document.body.classList.add("has-sb");
+  // While a test is running (the mode gate has gone), hide the sidebar: the exam gets the whole screen, nothing to click away to.
+  const gate = document.querySelector(".mode-gate, #modeGate, #modeScreen");
+  if (gate) {
+    const sync = () => {
+      const cs = getComputedStyle(gate);
+      const running = gate.hidden || cs.display === "none" || cs.visibility === "hidden" || !gate.isConnected || !!document.fullscreenElement;
+      document.body.classList.toggle("sb-test", running);
+    };
+    sync(); setInterval(sync, 400); document.addEventListener("fullscreenchange", sync);
+  }
   const themeBtn = aside.querySelector(".sb-theme");
   const label = () => { themeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "☀ Light mode" : "☾ Dark mode"; };
   label();

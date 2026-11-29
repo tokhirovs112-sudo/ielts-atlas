@@ -3048,3 +3048,6 @@ html[data-theme="dark"]:not(#_):not(#_) body .writing-editor .ai-check .ai-check
 /* MINT BUTTONS END */
 html[data-theme="dark"] body:not(#_) a.mock-next-pill,html[data-theme="dark"] body:not(#_) a.mock-next-pill b,html[data-theme="dark"] body:not(#_) a.mock-next-pill small{color:#03140d!important;opacity:1}
 body:not(#_) a.mock-next-pill small{opacity:.9}
+/* A test is running: no sidebar, the exam uses the whole screen */
+body.has-sb.sb-test{padding-left:0!important}
+body.has-sb.sb-test .sb{display:none!important}

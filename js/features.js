@@ -521,7 +521,8 @@
   aside.className = "sb";
   aside.setAttribute("aria-label", "Main menu");
   aside.innerHTML =
-    '<a class="sb-brand" href="' + prefix + 'index.html"><img src="' + prefix + 'assets/englisity-mark.svg?v=20261117-logo" alt=""><span>Englisity<small>LEARN WITH PURPOSE</small></span></a>' +
+    '<div class="sb-top"><a class="sb-brand" href="' + prefix + 'index.html"><img src="' + prefix + 'assets/englisity-mark.svg?v=20261117-logo" alt=""><span>Englisity<small>LEARN WITH PURPOSE</small></span></a>' +
+    '<button class="sb-collapse" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>' +
     '<nav class="sb-nav">' +
     linkFor("Home", prefix + "index.html", "home") +
     linkFor("Full mock tests", P("mock-tests"), "mock") +
@@ -538,9 +539,16 @@
     linkFor("My progress", prefix + "pages/progress.html", "progress") +
     "</nav>" +
     '<div class="sb-foot"><div class="sb-streak"><b>' + (streak > 0 ? "🔥 " + streak + "-day streak" : "🔥 Start a streak today") + "</b><small>" + (streak > 0 ? "Practise today to keep it going" : "Finish any test to begin") + '</small></div>' +
-    '<button class="sb-theme" type="button"></button></div>';
+    '<button class="sb-theme" type="button" role="switch" aria-checked="false"></button></div>';
   document.body.insertBefore(aside, document.body.firstChild);
   document.body.classList.add("has-sb");
+  // "Hide menu" button: the sidebar shrinks to an icon rail; remembered on this device.
+  try { if (localStorage.getItem("englisity-sb-mini") === "1") document.body.classList.add("sb-mini"); } catch (e) {}
+  const colBtn = aside.querySelector(".sb-collapse");
+  const colSync = () => { const mini = document.body.classList.contains("sb-mini"); colBtn.setAttribute("aria-label", mini ? "Show menu" : "Hide menu"); colBtn.title = mini ? "Show menu" : "Hide menu"; colBtn.setAttribute("aria-expanded", mini ? "false" : "true"); };
+  colSync();
+  colBtn.addEventListener("click", () => { const mini = document.body.classList.toggle("sb-mini"); try { localStorage.setItem("englisity-sb-mini", mini ? "1" : "0"); } catch (e) {} colSync(); });
+  aside.querySelectorAll(".sb-nav a").forEach(a => a.title = a.textContent.trim());
   // While a test is running (the mode gate has gone), hide the sidebar: the exam gets the whole screen, nothing to click away to.
   const gate = document.querySelector(".mode-gate, #modeGate, #modeScreen");
   if (gate) {
@@ -552,7 +560,8 @@
     sync(); setInterval(sync, 400); document.addEventListener("fullscreenchange", sync);
   }
   const themeBtn = aside.querySelector(".sb-theme");
-  const label = () => { themeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "☀ Light mode" : "☾ Dark mode"; };
+  // Dark mode is a switch row like the demo: icon, "Dark mode" + On/Off, and a toggle.
+  const label = () => { const on = document.documentElement.dataset.theme === "dark"; themeBtn.setAttribute("aria-checked", on ? "true" : "false"); themeBtn.innerHTML = '<span class="sw-ic" aria-hidden="true">' + (on ? "☾" : "☀") + '</span><span class="sw-tx"><b>Dark mode</b><small>' + (on ? "On" : "Off") + '</small></span><i class="sw-tg" aria-hidden="true"></i>'; };
   label();
   themeBtn.addEventListener("click", () => { const t = document.querySelector(".topbar .theme-toggle"); if (t) t.click(); setTimeout(label, 30); });
   new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -572,5 +581,49 @@
     const a = document.createElement("a");
     a.href = P("mock-tests"); a.textContent = "Mock tests"; a.className = "nav-mock";
     home.insertAdjacentElement("afterend", a);
+  }
+})();
+
+// ---------- Section banners (dashboard look): every hub page's .page-hero becomes a green banner with one action,
+// followed by stat cards with real counts. Numbers are checked by tests/test-site.py (data-count keys). ----------
+(() => {
+  const hero = document.querySelector("main .page-hero");
+  if (!hero || hero.dataset.banner) return;
+  const page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
+  const C = (key, n) => '<b data-count="' + key + '">' + n + "</b>";
+  const B = {
+    reading: { pill: "Reading", cta: ["Start a full Reading test", "full-tests.html"], note: "60 minutes · 40 questions",
+      stats: [[C("reading-passages", 10), "Practice passages", "About 20 minutes each. Every answer is shown in the text."], [C("reading-full", 2), "Full Reading tests", "Three passages and 40 questions, with an estimated band."], [C("mock-tests", 2), "Full mock tests", "Reading as part of a complete exam day."]] },
+    listening: { pill: "Listening", cta: ["Start Listening Mock 01", "listening-test-01.html"], note: "About 30 minutes",
+      stats: [[C("listening-tests", 4), "Full listening tests", "40 questions in 4 parts, marked out of 40."], ["<b>4</b>", "Parts in every test", "From everyday conversations to academic lectures."], [C("mock-tests", 2), "Full mock tests", "Listening as part of a complete exam day."]] },
+    writing: { pill: "Writing", cta: ["Choose a writing task", "#taskChooser"], note: "AI gives an estimated band",
+      stats: [[C("writing-task1", 14), "Task 1 questions", "Charts, tables, maps and processes from recent exams."], [C("writing-task2", 34), "Task 2 questions", "Recent essay questions, newest first."], ["<b>4</b>", "Marking criteria", "Task response, coherence, vocabulary and grammar."]] },
+    speaking: { pill: "Speaking", cta: ["Start a speaking mock test", "#mockSection"], note: "With an examiner voice",
+      stats: [[C("speaking-cue", 62), "Part 2 cue cards", "Recent topics with their “You should say” points."], [C("speaking-mocks", 16), "Speaking mock tests", "Parts 1, 2 and 3 in one go, timed like the real exam."], ["<b>3</b>", "Parts to practise", "Record your answers and get AI feedback."]] },
+    vocabulary: { pill: "Vocabulary", cta: ["Take the daily quiz", "#quiz"], note: "About 2 minutes",
+      stats: [[C("vocab-words", 209), "IELTS words", "With examples, common combinations and typical mistakes."], [C("vocab-topics", 13), "Topics", "Education, environment, technology, health and more."], ["<b>5</b>", "Ways to practise", "Today, topics, flashcards, quiz and your own word list."]] },
+    articles: { pill: "Articles", cta: ["Browse articles", "#libraryResources"], note: "Three English levels",
+      stats: [[C("articles", 9), "Articles", "Interesting topics to practise reading."], ["<b>3</b>", "English levels", "A1–A2, B1–B2 and C1–C2."], ["<b>5</b>", "Quiz questions each", "Plus flashcards for the new words."]] },
+    podcasts: { pill: "Podcasts", cta: ["Browse podcasts", "#libraryResources"], note: "Three English levels",
+      stats: [[C("podcasts", 14), "Podcasts and videos", "Real English to practise listening."], ["<b>3</b>", "English levels", "A1–A2, B1–B2 and C1–C2."]] },
+    "full-tests": { pill: "Full Reading tests", cta: ["Start Full Reading Test 2", "full-test-02.html"], note: "60 minutes · 40 questions" },
+    "mock-tests": { pill: "Full mock tests", cta: ["Start Full Mock Test 2", "mock-02-listening.html"], note: "About 2 h 45 min" },
+    progress: { pill: "My progress" }, about: { pill: "About Englisity" }, share: { pill: "Share your questions" }
+  }[page];
+  if (!B) return;
+  hero.dataset.banner = "1";
+  hero.classList.add("sec-banner");
+  hero.insertAdjacentHTML("afterbegin", '<span class="sec-circ sec-circ1" aria-hidden="true"></span><span class="sec-circ sec-circ2" aria-hidden="true"></span><span class="sec-pill">' + B.pill + "</span>");
+  if (B.cta) {
+    hero.insertAdjacentHTML("beforeend", '<div class="sec-actions"><a class="sec-cta" href="' + B.cta[1] + '">' + B.cta[0] + ' <span aria-hidden="true">→</span></a>' + (B.note ? '<span class="sec-note">' + B.note + "</span>" : "") + "</div>");
+    const cta = hero.querySelector(".sec-cta");
+    if (page === "vocabulary") cta.addEventListener("click", e => { const t = document.querySelector('.vocab-tabs a[data-tab="quiz"]'); if (t) { e.preventDefault(); t.click(); t.scrollIntoView({ behavior: "smooth", block: "start" }); } });
+    if (page === "speaking") cta.addEventListener("click", e => { const m = [...document.querySelectorAll("#mockSection a, #mockSection button, a, button")].find(x => /start a mock/i.test(x.textContent)); if (m) { e.preventDefault(); m.click(); } });
+  }
+  if (B.stats) {
+    const row = document.createElement("section");
+    row.className = "sec-stats"; row.setAttribute("aria-label", "In this section");
+    row.innerHTML = B.stats.map(s => '<div class="sec-stat">' + s[0] + "<strong>" + s[1] + "</strong><span>" + s[2] + "</span></div>").join("");
+    hero.after(row);
   }
 })();

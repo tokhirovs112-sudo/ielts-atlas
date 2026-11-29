@@ -1393,6 +1393,13 @@ def test_full_mock_test(browser, pw):
     page.click("#exam")
     page.wait_for_timeout(900)
     check(not page.is_visible(".sb"), "the sidebar still shows while the Listening exam is running")
+    # Computer-delivered IELTS Listening screen: part bar, Review box, arrows move across parts, white even in dark mode
+    check(page.is_visible(".ie-lpart") and "Part 1" in page.inner_text(".ie-lpart") and page.is_visible("#ieLReview"), "Listening test: the IELTS part bar or Review box is missing")
+    for _ in range(10):
+        page.click(".ie-next")
+    page.wait_for_timeout(400)
+    check("Part 2" in page.inner_text(".ie-lpart") and "11–20" in page.inner_text(".ie-lpart"), "Listening test: › does not move on to Part 2")
+    check(page.evaluate("getComputedStyle(document.querySelector('.audio-panel')).position") == "fixed", "Listening test: the top bar is not fixed")
     page.goto(BASE + "pages/mock-02-speaking.html")
     page.wait_for_timeout(400)
     t = page.inner_text("#mockSection")

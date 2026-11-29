@@ -3263,3 +3263,85 @@ body:not(#_) .dash .hm-more a{border-radius:20px!important;background:var(--d-ca
 body:not(#_) .evidence-chip{z-index:1200!important;bottom:76px!important}
 body:not(#_) #selectionToolbar,body:not(#_) .vocab-popup{z-index:1200!important}
 body:not(#_) .eng-exit-overlay,body:not(#_) [class*="exit-overlay"]{z-index:1300!important}
+
+/* =====================================================================
+   IELTS SCREEN FOR SINGLE PASSAGES (js/ielts-screen.js), same look as #fullTest
+   ===================================================================== */
+main.ie-screen>.ie-top,main.ie-screen>.ie-part,main.ie-screen>.ie-nav{display:none}
+@media (min-width:900px){
+  html body:not(#_):not(#_):is(.practice-mode,.exam-mode) main.ie-screen{--ie-ink:#121a16;--ie-mut:#55615c;--ie-line:#dcdfe1;--ie-soft:#f2f4f5;--ie-g:#0f7a55;--ie-bg:#fff;
+    position:fixed!important;inset:0!important;z-index:1000!important;display:flex!important;flex-direction:column!important;margin:0!important;padding:0!important;max-width:none!important;width:auto!important;background:var(--ie-bg)!important;border-radius:0!important;box-shadow:none!important;color:var(--ie-ink)}
+  html[data-theme="dark"] body:not(#_):not(#_):is(.practice-mode,.exam-mode) main.ie-screen{--ie-ink:#ececec;--ie-mut:#b4b4b4;--ie-line:#2c2c2c;--ie-soft:#151515;--ie-g:#6ee7b7;--ie-bg:#0b0b0b}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) main.ie-screen>.ie-top{display:flex;align-items:center;gap:18px;height:58px;min-height:58px;padding:0 22px;border-bottom:1px solid var(--ie-line);background:var(--ie-bg)}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-name{display:flex;align-items:center;gap:10px;flex:1;min-width:0;font-weight:700;font-size:15px;color:var(--ie-ink)}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-time .reading-timer{position:static!important;display:flex!important;align-items:baseline!important;gap:6px!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--ie-ink)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-time .reading-timer *{background:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-time .reading-timer>span:first-child{display:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-time strong{font-size:19px!important;color:var(--ie-ink)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-time .timer-note{font-size:14px!important;color:var(--ie-mut)!important;text-transform:none!important;letter-spacing:0!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-tools{display:flex;gap:8px;flex:1;justify-content:flex-end}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-tools button{height:36px!important;min-height:36px!important;padding:0 14px!important;border-radius:8px!important;border:1px solid var(--ie-line)!important;background:var(--ie-bg)!important;color:var(--ie-ink)!important;font:600 14px/1 Inter,"DM Sans",sans-serif!important;box-shadow:none!important;cursor:pointer}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-size[aria-pressed="true"]{border-color:var(--ie-g)!important;color:var(--ie-g)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) main.ie-screen>.ie-part{display:block;padding:11px 22px;background:var(--ie-soft);border-bottom:1px solid var(--ie-line);color:var(--ie-ink)}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-part b{font-size:16.5px}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-part span{display:block;margin-top:2px;font-size:14.5px;color:var(--ie-mut)}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .test-layout{flex:1!important;min-height:0!important;height:auto!important;max-height:none!important;margin:0!important;gap:0!important;padding:0!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .test-column{min-height:0!important;height:100%!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .panel{height:100%!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--ie-bg)!important;padding:20px 30px 40px!important;overflow:auto!important;color:var(--ie-ink)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .resize-divider{background:var(--ie-soft)!important;border-left:1px solid var(--ie-line)!important;border-right:1px solid var(--ie-line)!important;margin:0!important;width:8px!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .passage-tools{display:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .test-column:first-child .panel>h2{text-align:center;font-size:22px!important;margin:6px 0 4px!important;color:var(--ie-ink)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .passage-subtitle{text-align:center;font-style:italic;color:var(--ie-mut)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen #passageText p{font-size:16.5px!important;line-height:1.7!important;color:var(--ie-ink)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen.ie-big #passageText p,body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen.ie-big #questionList{font-size:19px!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .test-column:last-child .panel>h2{font-size:17px!important;margin:0 0 4px!important;color:var(--ie-ink)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .notice{border:1px solid var(--ie-line)!important;border-radius:0!important;background:var(--ie-bg)!important;color:var(--ie-ink)!important;box-shadow:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .question-card{margin:0!important;padding:12px 10px 14px!important;border:0!important;border-top:1px solid var(--ie-line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ie-ink)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .question-card .question-number{margin:0 0 4px!important;padding:0!important;background:none!important;border:0!important;color:var(--ie-ink)!important;font-size:15px!important;font-weight:800!important;letter-spacing:0!important;text-transform:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .answer-options label{display:flex!important;align-items:flex-start!important;gap:10px!important;min-height:0!important;padding:5px 8px!important;border:0!important;border-radius:6px!important;background:none!important;box-shadow:none!important;color:var(--ie-ink)!important;font-size:16px!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .answer-options label *{color:var(--ie-ink)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .answer-options label:hover{background:var(--ie-soft)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .answer-options label:has(input:checked){background:var(--ie-soft)!important;outline:1.5px solid var(--ie-g)}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .answer-options input[type=radio]{position:static!important;opacity:1!important;width:18px!important;height:18px!important;margin:2px 0 0!important;accent-color:var(--ie-g);flex:none;appearance:auto!important;-webkit-appearance:radio!important;clip:auto!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .answer-input,body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .question-card input[type=text]{height:34px!important;min-height:34px!important;border:1px solid #8c9692!important;border-radius:4px!important;background:var(--ie-bg)!important;color:var(--ie-ink)!important;box-shadow:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen select{min-height:34px!important;border:1px solid #8c9692!important;border-radius:4px!important;background-color:var(--ie-bg)!important;color:var(--ie-ink)!important;box-shadow:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) main.ie-screen>.ie-nav{display:flex;align-items:stretch;height:62px;min-height:62px;border-top:1px solid var(--ie-line);background:var(--ie-bg)}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-review{display:flex;align-items:center;gap:8px;padding:0 16px;border-right:1px solid var(--ie-line);font-size:14px;color:var(--ie-ink);cursor:pointer}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-review input{width:16px;height:16px;accent-color:#e09a2b}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-nums{display:flex;align-items:center;gap:2px;flex:1;padding:0 14px;background:var(--ie-soft);color:var(--ie-ink);overflow-x:auto}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-nums b{margin-right:12px;font-size:15px}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-q{position:relative;width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important;padding:0!important;border:0!important;border-radius:4px!important;background:none!important;color:var(--ie-ink)!important;font-size:14px!important;box-shadow:none!important;cursor:pointer}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-q.done:after{content:"";position:absolute;left:6px;right:6px;bottom:2px;height:3px;border-radius:2px;background:var(--ie-g)}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-q.review{outline:1.5px dashed #e09a2b;outline-offset:-2px}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-q.current{background:var(--ie-g)!important;color:var(--ie-bg)!important;font-weight:800!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-q.right{background:#dcf3e6!important;color:#14532d!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-q.wrong{background:#fde2e1!important;color:#9b1c1c!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-arrows{display:flex;align-items:center;gap:8px;padding:0 12px}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-arrows button{width:44px;height:44px;min-height:44px;border-radius:6px;border:0;background:#1d2a24!important;color:#fff!important;font-size:22px;cursor:pointer}
+  html[data-theme="dark"] body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-arrows button{background:#2a2a2a!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-arrows .ie-finish{width:auto;padding:0 18px;background:var(--ie-g)!important;color:var(--ie-bg)!important;font-size:15px;font-weight:700}
+  html[data-theme="dark"] body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-arrows .ie-finish{background:#6ee7b7!important;color:#03140d!important}
+  /* dark full-screen start screen, same as full tests */
+  html body:not(#_):has(main.ie-screen) .mode-gate:not([hidden]){position:fixed!important;inset:0!important;z-index:1100!important;display:grid!important;place-items:center!important;background:#1c1d1d!important;backdrop-filter:none!important;padding:24px!important}
+  html body:not(#_):has(main.ie-screen) .mode-gate .mode-card{width:min(560px,100%)!important;max-width:none!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;text-align:center!important;color:#fff!important}
+  html body:not(#_):has(main.ie-screen) .mode-gate .mode-card *{text-align:center}
+  html body:not(#_):has(main.ie-screen) .mode-gate h1,html body:not(#_):has(main.ie-screen) .mode-gate h2{color:#fff!important}
+  html body:not(#_):has(main.ie-screen) .mode-gate p{color:#c8cdcb!important}
+  html body:not(#_):has(main.ie-screen) .mode-gate [class*="kicker"]{color:#a7f3d0!important;justify-content:center}
+  html body:not(#_):has(main.ie-screen) .mode-gate .mode-choices,html body:not(#_):has(main.ie-screen) .mode-gate [class*="mode-options"]{display:flex!important;flex-direction:column!important;gap:12px!important;width:400px;max-width:100%;margin:26px auto 0!important}
+  html body:not(#_):has(main.ie-screen) .mode-gate #examModeButton,html body:not(#_):has(main.ie-screen) .mode-gate #practiceModeButton{display:block!important;width:100%!important;padding:16px 20px!important;border-radius:16px!important;box-shadow:none!important;min-height:0!important}
+  html body:not(#_):has(main.ie-screen) .mode-gate #examModeButton{order:-1;background:#2fbf86!important;border:0!important}
+  html body:not(#_):has(main.ie-screen) .mode-gate #examModeButton *{color:#03140d!important}
+  html body:not(#_):has(main.ie-screen) .mode-gate #practiceModeButton{background:transparent!important;border:1px solid #444!important}
+  html body:not(#_):has(main.ie-screen) .mode-gate #practiceModeButton *{color:#d4d8d6!important}
+  html body:not(#_):has(main.ie-screen) .mode-gate [class*="mode-icon"],html body:not(#_):has(main.ie-screen) .mode-gate [class*="mode-feature"],html body:not(#_):has(main.ie-screen) .mode-gate [class*="arrow"]{display:none!important}
+}
+@media (min-width:900px){
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen #questionList section:not(.question-card),body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen #questionList .question-section,body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen #questionList [class*="group"]:not(.question-card){margin:0 0 26px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen #questionList h3{font-size:17px!important;color:var(--ie-ink)!important;margin:6px 0 4px!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen #questionList p,body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .test-instructions{color:var(--ie-ink)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen [class*="kicker"]{display:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen #questionList [class*="instructions"],body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen #questionList .group-head{background:none!important;border:0!important;border-left:0!important;padding:0!important;color:var(--ie-ink)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen #questionList [class*="instructions"] *{color:var(--ie-ink)!important}
+}

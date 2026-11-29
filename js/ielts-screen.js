@@ -3,15 +3,31 @@
 // numbers, previous/next arrows and Finish. It only adds chrome around the page's own test; marking stays in the page.
 (() => {
   "use strict";
-  const main = document.querySelector("main.test-main[id$='Test']:not(#fullTest)");
-  const list = document.getElementById("questionList");
-  if (!main || !list) return;
+  const init = () => {
+  const main = document.querySelector("main.test-main:not(#fullTest)");
+  if (!main) return true;
+  if (main.classList.contains("ie-screen")) return true;
+  const list = document.getElementById("questionList") || main.querySelector(".test-column:last-child .panel") || main;
   const layout = main.querySelector(".test-layout");
   const title = (main.querySelector(".test-column .panel h2") || {}).textContent || document.title.split(" — ")[0];
-  const timer = document.getElementById("readingTimer"), exit = document.getElementById("exitTest");
-  const cards = () => [...list.querySelectorAll(".question-card[id^='q']")].filter(c => /^q\d+$/.test(c.id));
-  const nums = cards().map(c => +c.id.slice(1));
-  if (!nums.length) return;
+  const timer = document.getElementById("readingTimer") || main.querySelector(".timer"), exit = document.getElementById("exitTest");
+  // Questions: question cards with id="qN" or data-q="N", or (older pages) inputs/selects id="qN"
+  // plus heading drop boxes in the passage, numbered before the first input.
+  const map = new Map();
+  list.querySelectorAll(".question-card[id^='q']").forEach(c => { if (/^q\d+$/.test(c.id)) map.set(+c.id.slice(1), c); });
+  if (!map.size) list.querySelectorAll(".question-card[data-q]").forEach(c => map.set(+c.dataset.q, c));
+  if (!map.size) {
+    const fields = [...main.querySelectorAll("input[id^='q'],select[id^='q']")].filter(i => /^q\d+$/.test(i.id));
+    const slots = [...main.querySelectorAll(".drop-slot")];
+    const firstField = fields.length ? +fields[0].id.slice(1) : 1;
+    slots.forEach((sl, i) => map.set(firstField - slots.length + i, sl));
+    fields.forEach(i => map.set(+i.id.slice(1), i.closest(".match-question,.completion-question,.question-card,p,li,div") || i));
+  }
+  const nums = [...map.keys()].sort((a, b) => a - b);
+  if (!nums.length) return false;
+  const el = n => map.get(n);
+  const cards = () => nums.map(el);
+  const numOf = c => { for (const [n, e] of map) if (e === c) return n; return null; };
   const first = nums[0], last = nums[nums.length - 1];
   const part = first <= 13 ? 1 : first <= 26 ? 2 : 3;
   main.classList.add("ie-screen");
@@ -22,6 +38,8 @@
   top.querySelector(".ie-name span").textContent = title + " · Reading Part " + part;
   if (timer) top.querySelector(".ie-time").append(timer);
   if (exit) top.querySelector(".ie-tools").append(exit);
+  else top.querySelector(".ie-tools").insertAdjacentHTML("beforeend", '<button type="button" class="ie-exit">Exit</button>');
+  top.querySelector(".ie-exit")?.addEventListener("click", () => { if (history.length > 1) history.back(); else location.href = "reading.html"; });
   const bar = document.createElement("div");
   bar.className = "ie-part";
   bar.innerHTML = "<b>Part " + part + "</b><span>Read the text and answer questions " + first + "–" + last + ".</span>";
@@ -37,9 +55,10 @@
   let cur = first;
   const btn = n => nav.querySelector('.ie-q[data-n="' + n + '"]');
   const setCur = n => { cur = n; nav.querySelectorAll(".ie-q").forEach(b => b.classList.toggle("current", +b.dataset.n === n)); nav.querySelector(".ie-review input").checked = btn(n)?.classList.contains("review") || false; };
-  const answered = c => [...c.querySelectorAll("input,select,textarea")].some(i => (i.type === "radio" || i.type === "checkbox") ? i.checked : !!String(i.value).trim());
+  const answered = c => c.classList.contains("drop-slot") ? !/No heading selected/i.test(c.textContent) :
+    [...(c.matches("input,select,textarea") ? [c] : c.querySelectorAll("input,select,textarea"))].some(i => (i.type === "radio" || i.type === "checkbox") ? i.checked : !!String(i.value).trim());
   const sync = () => cards().forEach(c => {
-    const b = btn(+c.id.slice(1)); if (!b) return;
+    const b = btn(numOf(c)); if (!b || !c) return;
     b.classList.toggle("done", answered(c));
     const fb = c.querySelector(".question-feedback:not([hidden]), .feedback:not([hidden])");
     b.classList.toggle("right", !!fb && /\bcorrect\b/.test(fb.className) && !/incorrect/.test(fb.className));
@@ -47,9 +66,9 @@
   });
   const goTo = n => {
     const i = Math.max(0, Math.min(nums.length - 1, nums.indexOf(n)));
-    n = nums[i]; const c = document.getElementById("q" + n); setCur(n);
+    n = nums[i]; const c = el(n); setCur(n);
     c?.scrollIntoView({ behavior: "smooth", block: "center" });
-    c?.querySelector("input:not([disabled]),select:not([disabled])")?.focus({ preventScroll: true });
+    (c?.matches("input,select,.drop-slot") ? c : c?.querySelector("input:not([disabled]),select:not([disabled])"))?.focus({ preventScroll: true });
   };
   nav.addEventListener("click", e => {
     const q = e.target.closest(".ie-q"); if (q) return goTo(+q.dataset.n);
@@ -59,8 +78,26 @@
   });
   nav.querySelector(".ie-review input").addEventListener("change", e => btn(cur)?.classList.toggle("review", e.target.checked));
   top.querySelector(".ie-size").addEventListener("click", e => { const on = main.classList.toggle("ie-big"); e.currentTarget.setAttribute("aria-pressed", on ? "true" : "false"); });
-  list.addEventListener("focusin", e => { const c = e.target.closest(".question-card"); if (c && /^q\d+$/.test(c.id)) setCur(+c.id.slice(1)); });
-  list.addEventListener("change", sync); list.addEventListener("input", sync);
-  new MutationObserver(sync).observe(list, { subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+  main.addEventListener("focusin", e => { for (const [n, c] of map) if (c.contains(e.target)) return setCur(n); });
+  main.addEventListener("change", sync); main.addEventListener("input", sync);
+  new MutationObserver(sync).observe(layout || main, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["hidden", "class"] });
   setCur(first); sync();
+  // The test screen is always white: switch a dark page to light while a test runs (computers only), then restore.
+  const wide = matchMedia("(min-width:900px)"), root = document.documentElement;
+  let swapped = false;
+  const theme = () => {
+    const on = wide.matches && /\b(practice|exam)-mode\b/.test(document.body.className);
+    if (on && root.dataset.theme === "dark") { swapped = true; root.dataset.theme = "light"; }
+    else if (!on && swapped) { swapped = false; root.dataset.theme = "dark"; }
+  };
+  new MutationObserver(theme).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(() => { if (wide.matches && /\b(practice|exam)-mode\b/.test(document.body.className) && root.dataset.theme === "dark") { swapped = true; root.dataset.theme = "light"; } }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  wide.addEventListener?.("change", theme);
+  theme();
+  return true;
+  };
+  if (!init()) {
+    const mo = new MutationObserver(() => { if (init()) mo.disconnect(); });
+    mo.observe(document.querySelector("main.test-main") || document.body, { childList: true, subtree: true });
+  }
 })();

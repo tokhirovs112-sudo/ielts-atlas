@@ -303,7 +303,7 @@ function updateStats(){
  $("dueCount").textContent=state.saved.filter(isDue).length;
  document.querySelectorAll("[data-status-count]").forEach(el=>{const k=el.dataset.statusCount;el.textContent=k==="all"?WORDS.length:counts[k]});
 }
-function refresh(){saveState();renderWords();updateDailySave()}
+function refresh(){saveState();renderWords();updateDailySave();renderLibrary()}
 function afterChange(){renderTopicGrid();if(currentTopic)renderTopicDetail(currentTopic);updatePlan();fillStudyDeck()}
 function saveWord(id){
  if(!state.saved.includes(id))state.saved.push(id);
@@ -395,6 +395,43 @@ function makeCard(w){
 }
 $("wordSearch").addEventListener("input",renderWords);
 renderWords();updateStats();
+
+// Library: every word as a tile coloured by your status (known / learning / new), filtered by topic, skill and status.
+var LIB_LABEL={memorized:"Known",learning:"Learning",new:"New"};
+(function buildLibrary(){
+ const sel=$("libTopic");if(!sel)return;
+ sel.insertAdjacentHTML("beforeend",TOPICS.map(t=>'<option>'+escapeHTML(t)+'</option>').join(""));
+ [$("libTopic"),$("libSkill")].forEach(x=>x.addEventListener("change",renderLibrary));
+ document.querySelectorAll(".vlib-keys input").forEach(x=>x.addEventListener("change",renderLibrary));
+ $("libGrid").addEventListener("click",e=>{const b=e.target.closest(".vlib-tile");if(b)openLib(b.dataset.id)});
+ $("libPopClose").addEventListener("click",closeLib);
+ $("libPop").addEventListener("click",e=>{if(e.target.id==="libPop")closeLib()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("libPop").hidden)closeLib()});
+ $("libStart").addEventListener("click",()=>{const key=deckWords("due").length?"due":deckWords("learning").length?"learning":"all";setTimeout(()=>{$("studyDeck").value=key;startDeck(key,true)},0)});
+})();
+var libOpener=null;
+function renderLibrary(){
+ const g=$("libGrid");if(!g)return;
+ const topic=$("libTopic").value,skill=$("libSkill").value;
+ const show=new Set([...document.querySelectorAll(".vlib-keys input:checked")].map(x=>x.value));
+ const list=WORDS.filter(w=>(topic==="all"||w.topic===topic)&&(skill==="all"||w.skill===skill||w.skill==="Both")&&show.has(statusOf(w.id)));
+ g.innerHTML=list.map(w=>{const st=statusOf(w.id);return '<button type="button" class="vlib-tile st-'+st+'" data-id="'+escapeHTML(w.id)+'" aria-label="'+escapeHTML(w.word)+', '+LIB_LABEL[st]+'">'+escapeHTML(w.word)+'</button>'}).join("")||'<p class="vlib-none">No words match these filters.</p>';
+ $("libCount").textContent=list.length+" of "+WORDS.length+" words";
+}
+function openLib(id){
+ const w=WORDS.find(x=>x.id===id);if(!w)return;libOpener=document.activeElement;
+ const st=statusOf(id);
+ $("libPopPos").textContent=w.pos+" · "+w.topic+" · "+LIB_LABEL[st];
+ $("libPopWord").textContent=w.word;$("libPopMean").textContent=w.meaning;$("libPopDet").innerHTML=wordDetails(w);
+ const acts=$("libPopActs");acts.innerHTML="";
+ const add=(t,fn,cls)=>{const b=document.createElement("button");b.type="button";b.textContent=t;if(cls)b.className=cls;b.addEventListener("click",()=>{fn(id);openLib(id)});acts.append(b)};
+ if(canSpeak)acts.append(speakButton(w.word,"Listen to "+w.word));
+ if(st==="new"){add("Start learning",saveWord,"pri");add("I already know it",markKnown)}
+ else if(st==="learning"){add("I know it now",markKnown,"pri");add("Remove from my words",unsaveWord)}
+ else{add("Practise it again",backToLearning)}
+ $("libPop").hidden=false;$("libPopClose").focus();
+}
+function closeLib(){$("libPop").hidden=true;if(libOpener&&libOpener.focus)libOpener.focus()}
 function shuffle(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
 // Flashcards use a small spaced-review schedule. “Got it” moves the next review further away.
 let studyQueue=[],studyIndex=0,currentStudy=null,revealed=false,sessionKnown=0,sessionAgain=new Set(),sessionTotal=0;
@@ -577,7 +614,7 @@ function route(){
  let h=decodeURIComponent(location.hash.slice(1))||"today";h=OLD_LINKS[h]||h;
  let view=h,topic=null;
  if(h.startsWith("topic/")){topic=TOPICS.find(t=>topicSlug(t)===h.slice(6));view="topics";if(!topic)h="topics"}
- if(!["today","topics","flashcards","quiz","words"].includes(view))view="today";
+ if(!["today","library","topics","flashcards","quiz","words"].includes(view))view="today";
  document.querySelectorAll(".vocab-view").forEach(v=>v.hidden=v.dataset.view!==view);
  document.querySelectorAll("#vocabTabs a").forEach(a=>{const on=a.dataset.tab===view;a.classList.toggle("active",on);a.setAttribute("aria-selected",String(on))});
  const act=document.querySelector("#vocabTabs a.active");if(act){const t=$("vocabTabs");if(act.offsetLeft<t.scrollLeft||act.offsetLeft+act.offsetWidth>t.scrollLeft+t.clientWidth)t.scrollLeft=act.offsetLeft-12;fadeTabs()}
@@ -592,5 +629,5 @@ function placeTabs(){const h=document.querySelector(".topbar");const pos=h?getCo
 function fadeTabs(){const t=$("vocabTabs");t.classList.toggle("can-scroll",t.scrollWidth>t.clientWidth+2&&t.scrollLeft+t.clientWidth<t.scrollWidth-2)}
 $("vocabTabs").addEventListener("scroll",fadeTabs,{passive:true});
 addEventListener("resize",placeTabs);placeTabs();
-afterChange();route();
+afterChange();renderLibrary();route();
 })();

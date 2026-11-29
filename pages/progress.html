@@ -14,7 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/englisity-mark.svg?v=20261117-logo">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/englisity-app-icon.png?v=20261117-logo">
-  <link rel="stylesheet" href="../css/design.css?v=20261129-look5">
+  <link rel="stylesheet" href="../css/design.css?v=20261129-look6">
   <style>
     .pg-wrap{max-width:980px;margin:0 auto;padding:26px 0 44px}
     .pg-hero{margin-bottom:20px}.pg-hero h1{margin:4px 0 6px}.pg-hero p{margin:0;color:var(--ink-5d7166,#62756b)}
@@ -58,6 +58,42 @@
     html[data-theme="dark"] .pg-trend.up{color:#8fe0ad}html[data-theme="dark"] .pg-trend.down{color:#ffb39a}
     html[data-theme="dark"] .pg-clear{color:#ffb39a}
   </style>
+<style id="pgLook">
+.pg-overview,.pg-recent{padding:30px!important;border-radius:24px!important}
+.pg-ov-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pg-ov-head h2,.pg-kick{margin:0!important}
+.pg-kick{font-size:12px!important;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-5f7369,#5f7369)!important;margin-bottom:18px!important}
+.pg-pdf{height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--r-line,#dfe7e1);background:var(--r-card,#fff);color:inherit;font:600 14px/1 inherit;cursor:pointer}
+.pg-est{margin:18px 0 10px;font-size:18px}.pg-est b{font-size:36px;margin-left:8px;vertical-align:-4px}.pg-est b.none{color:#9aa5a0}
+.pg-ov-grid{display:grid;grid-template-columns:minmax(240px,300px) 1fr;gap:34px;align-items:start;margin-top:8px}
+#pgSkills.pg-skills{display:flex!important;flex-direction:column;gap:14px;margin:0!important}
+.pg-skill{display:flex!important;align-items:center;gap:16px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;text-decoration:none;color:inherit}
+.pg-skill:hover{transform:none!important}
+.pg-ring{width:78px;height:78px;flex:none;transform:rotate(-90deg)}
+.pg-ring circle{fill:none;stroke-width:8;stroke-linecap:round}.pg-ring-bg{stroke:#e9eeeb}
+.pg-skill small{display:block;font-size:12px!important;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.pg-skill b{display:block;font-size:34px!important;line-height:1.05;margin:2px 0}.pg-skill b.none{color:#9aa5a0}
+.pg-skill span{font-size:13px;color:var(--ink-5f7369,#5f7369)}
+.pg-bars{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px;align-content:start}
+.pg-bar-t{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:8px}.pg-bar-t b{white-space:nowrap}.pg-bar-t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-bar i{display:block;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--c) var(--w),#e9eeeb var(--w))}
+.pg-bar-empty{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border:1px dashed var(--r-line,#d5dfd9);border-radius:14px;font-size:14px}
+.pg-empty{padding:22px;border:1px dashed var(--r-line,#d5dfd9);border-radius:18px;text-align:left}.pg-empty h3{margin:0 0 6px}
+.pg-cards{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:0!important;margin:0!important;list-style:none}
+.pg-cards li{display:flex!important;flex-direction:column;gap:6px;padding:22px!important;border:1px solid var(--r-line,#e2e8e4)!important;border-radius:20px;background:var(--r-card,#fff)}
+.pg-cards h3{margin:0;font-size:20px}.pg-cards time{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-5f7369,#5f7369)}
+.pg-cards .pg-sc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 10px;font-size:15px;text-align:left}
+.pg-band{padding:2px 8px;border-radius:99px;background:#e7f5ee;color:#0f6b4a;font-size:13px;font-weight:700}
+.pg-open{margin-top:auto;display:block;padding:12px;border-radius:12px;background:#11704f;color:#fff!important;text-align:center;font-weight:700;text-decoration:none}
+html[data-theme="dark"] .pg-ring-bg{stroke:#2a2a2a}html[data-theme="dark"] .pg-bar i{background:linear-gradient(90deg,var(--c) var(--w),#2a2a2a var(--w))}
+html[data-theme="dark"] .pg-band{background:#123326;color:#a7f3d0}html[data-theme="dark"] .pg-open{background:#6ee7b7;color:#03140d!important}
+html[data-theme="dark"] .pg-cards li{background:#111!important;border-color:#2a2a2a!important}
+@media (max-width:900px){.pg-ov-grid{grid-template-columns:1fr}.pg-bars{grid-template-columns:1fr}#pgSkills.pg-skills{display:grid!important;grid-template-columns:1fr 1fr}.pg-ring{width:58px;height:58px}.pg-skill b{font-size:26px!important}.pg-overview,.pg-recent{padding:20px!important}}
+.pg-k-listening{color:#1d4ed8}.pg-k-reading{color:#0b6b47}.pg-k-writing{color:#8a4b06}.pg-k-speaking{color:#6d28d9}
+html[data-theme="dark"] .pg-k-listening{color:#93b4fb}html[data-theme="dark"] .pg-k-reading{color:#6ee7b7}html[data-theme="dark"] .pg-k-writing{color:#f5c26b}html[data-theme="dark"] .pg-k-speaking{color:#c4b5fd}
+@media (max-width:560px){#pgSkills.pg-skills{grid-template-columns:1fr!important}}
+@media print{.sb,.topbar,.footer,.pg-pdf,.pg-open,.pg-clear{display:none!important}}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -120,29 +156,42 @@ document.addEventListener("DOMContentLoaded",function(){
   const saved=read("englisity-bookmarks-v1",[]);
   const date=t=>new Date(t).toLocaleDateString(undefined,{day:"numeric",month:"short"});
   let html="";
+  const COL={listening:"#3b82f6",reading:"#10a36b",writing:"#e39b2d",speaking:"#8b5cf6"};
+  const TXT={listening:"#1d4ed8",reading:"#0b6b47",writing:"#8a4b06",speaking:"#6d28d9"};
+  const est={},bands={};
+  Object.keys(SK).forEach(s=>{const b=rows.filter(r=>r.skill===s&&typeof r.band==="number");bands[s]=b;if(b.length){const l=b.slice(0,3);est[s]=M.roundBand(l.reduce((x,r)=>x+r.band,0)/l.length)}});
+  const ks=Object.keys(est),overall=ks.length===4?M.roundBand(ks.reduce((x,k)=>x+est[k],0)/4):null;
+  const C=2*Math.PI*34;
+  const ring=(s,v)=>'<svg class="pg-ring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="pg-ring-bg"/>'+(v!=null?'<circle cx="40" cy="40" r="34" stroke="'+COL[s]+'" stroke-dasharray="'+(v/9*C).toFixed(1)+' '+C.toFixed(1)+'" class="pg-ring-fg"/>':'<circle cx="40" cy="6" r="4" fill="'+COL[s]+'"/>')+'</svg>';
   const scored=rows.filter(r=>["listening","reading","writing","speaking"].includes(r.skill));
-  if(!scored.length){
-    html+='<section class="pg-card pg-empty" id="pgEmpty"><h2>No results yet</h2><p>Finish a test or get an answer marked by AI, and your scores and estimated bands will show here, so you can see how you improve.</p><div class="pg-btns"><a class="pg-btn pri" href="mock-tests.html">Take a full mock test</a><a class="pg-btn" href="listening.html">Listening test</a><a class="pg-btn" href="reading.html">Reading test</a></div></section>';
-  }else{
-    const est={};
-    html+='<div class="pg-skills" id="pgSkills">'+Object.keys(SK).map(s=>{
-      const b=rows.filter(r=>r.skill===s&&typeof r.band==="number");
-      const n=rows.filter(r=>r.skill===s).length;
-      if(!b.length)return '<a class="pg-skill" href="'+SK[s].href+'"><small>'+SK[s].name+'</small><b class="none">'+SK[s].go+' →</b><span>'+(n?n+" practised, no band yet (full tests give a band)":"No band yet")+'</span></a>';
-      const last3=b.slice(0,3),avg=M.roundBand(last3.reduce((a,r)=>a+r.band,0)/last3.length);est[s]=avg;
-      let trend="";if(b.length>=2){const d=b[0].band-b[1].band;trend=d>0?'<span class="pg-trend up">▲ +'+d.toFixed(1)+'</span> since last':d<0?'<span class="pg-trend down">▼ '+d.toFixed(1)+'</span> since last':"Same as last time";}
-      return '<a class="pg-skill" href="'+SK[s].href+'" data-skill="'+s+'"><small>'+SK[s].name+'</small><b>'+avg.toFixed(1)+'</b><span>'+(last3.length>1?"Average of your last "+last3.length:"From 1 result")+(trend?" · "+trend:"")+'</span></a>';
-    }).join("")+'</div>';
-    const ks=Object.keys(est);
-    if(ks.length===4){const o=M.roundBand(ks.reduce((a,k)=>a+est[k],0)/4);html+='<section class="pg-overall" id="pgOverall"><b>'+o.toFixed(1)+'</b><p>Estimated overall band from your recent results in all four skills. Writing and Speaking come from AI marking, so treat this as a guide, not an official score.</p></section>';}
-    else{const miss=Object.keys(SK).filter(k=>!(k in est)).map(k=>SK[k].name);html+='<p class="pg-note" id="pgMissing">For an estimated overall band, you still need a band in: '+miss.join(", ")+'. A <a href="mock-tests.html">full mock test</a> gives all four.</p>';}
-  }
+  const skillsHtml='<div class="pg-skills" id="pgSkills">'+Object.keys(SK).map(s=>{
+    const b=bands[s],n=rows.filter(r=>r.skill===s).length;
+    if(!b.length)return '<a class="pg-skill" href="'+SK[s].href+'">'+ring(s,null)+'<div><small class="pg-k-'+s+'">'+SK[s].name+'</small><b class="none">—</b><span>'+(n?n+" practised · full tests give a band":SK[s].go+" →")+'</span></div></a>';
+    const l=b.slice(0,3);let trend="";
+    if(b.length>=2){const d=b[0].band-b[1].band;trend=d>0?' · <span class="pg-trend up">▲ +'+d.toFixed(1)+'</span>':d<0?' · <span class="pg-trend down">▼ '+d.toFixed(1)+'</span>':" · same as last time"}
+    return '<a class="pg-skill" href="'+SK[s].href+'" data-skill="'+s+'">'+ring(s,est[s])+'<div><small class="pg-k-'+s+'">'+SK[s].name+'</small><b>'+est[s].toFixed(1)+'</b><span>'+(l.length>1?"Average of last "+l.length:"From 1 result")+trend+'</span></div></a>';
+  }).join("")+'</div>';
+  // Latest results per skill as bars (real results only; nothing is estimated here)
+  const bars='<div class="pg-bars">'+Object.keys(SK).map(s=>{
+    const r=rows.filter(x=>x.skill===s).slice(0,2);
+    if(!r.length)return '<div class="pg-bar-empty"><b>'+SK[s].name+'</b><a href="'+SK[s].href+'">'+SK[s].go+' →</a></div>';
+    return r.map(x=>{const pct=typeof x.band==="number"?x.band/9:(x.total?x.score/x.total:0);
+      const val=(x.skill==="writing"||x.skill==="speaking")?(typeof x.band==="number"?"Band "+x.band.toFixed(1):""):(x.total?x.score+"/"+x.total:"")+(typeof x.band==="number"&&x.total?" · "+x.band.toFixed(1):"");
+      return '<div class="pg-bar"><div class="pg-bar-t"><span>'+esc(String(x.item||SK[s].name).replace(/^AI (writing|speaking) check: /i,"AI-marked $1: "))+'</span><b>'+val+'</b></div><i style="--w:'+Math.round(pct*100)+'%;--c:'+COL[s]+'"></i></div>'}).join("");
+  }).join("")+'</div>';
+  let head;
+  if(overall!=null)head='<p class="pg-est" id="pgOverall">Estimated overall band: <b>'+overall.toFixed(1)+'</b></p>';
+  else if(scored.length)head='<p class="pg-est">Estimated overall band: <b class="none">—</b></p><p class="pg-note" id="pgMissing">For an overall band you still need a band in: '+Object.keys(SK).filter(k=>!(k in est)).map(k=>SK[k].name).join(", ")+'. A <a href="mock-tests.html">full mock test</a> gives all four.</p>';
+  else head='<p class="pg-est">Estimated overall band: <b class="none">—</b></p>';
+  html+='<section class="pg-card pg-overview"><div class="pg-ov-head"><h2>Band overview</h2>'+(scored.length?'<button class="pg-pdf" type="button" onclick="window.print()">Save as PDF</button>':'')+'</div>'+head+'<div class="pg-ov-grid">'+skillsHtml+(scored.length?bars:'<div class="pg-empty" id="pgEmpty"><h3>No results yet</h3><p>Finish a test or get an answer marked by AI, and your scores and estimated bands will show here, so you can see how you improve.</p><div class="pg-btns"><a class="pg-btn pri" href="mock-tests.html">Take a full mock test</a><a class="pg-btn" href="listening.html">Listening test</a><a class="pg-btn" href="reading.html">Reading test</a></div></div>')+'</div>'+(overall!=null?'<p class="pg-note">Writing and Speaking come from AI marking, so treat the overall band as a guide, not an official score.</p>':'')+'</section>';
   if(rows.length){
-    html+='<section class="pg-card"><h2>Recent results</h2><ul class="pg-list" id="pgRecent">'+rows.slice(0,15).map(r=>{
+    const ago=t=>{const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5);return d<=0?"today":d===1?"yesterday":d+" days ago"};
+    html+='<section class="pg-card pg-recent"><h2 class="pg-kick">Recent tests</h2><ul class="pg-list pg-cards" id="pgRecent">'+rows.slice(0,12).map(r=>{
       const name=esc(String(r.item||"Test").replace(/^AI (writing|speaking) check: /i,"AI-marked $1: "));
-      const link=r.path&&/^\/[\w\/.-]+$/.test(r.path)?'<a href="'+esc(r.path)+'">'+name+'</a>':'<span class="nm">'+name+'</span>';
-      const sc=(r.skill==="writing"||r.skill==="speaking")?(typeof r.band==="number"?"Band "+r.band.toFixed(1):""):(r.total?r.score+" / "+r.total:"")+(typeof r.band==="number"&&r.skill!=="writing"&&r.skill!=="speaking"?"<small>Band "+r.band.toFixed(1)+"</small>":"");
-      return '<li><time>'+date(r.at)+'</time><div>'+link+(r.exam?'<span class="tag">Exam mode</span>':'')+'</div><div class="pg-sc">'+sc+'</div></li>';
+      const ok=r.path&&/^\/[\w\/.-]+$/.test(r.path);
+      const sk=(SK[r.skill]||{name:r.skill.charAt(0).toUpperCase()+r.skill.slice(1)}).name;
+      const sc=(r.skill==="writing"||r.skill==="speaking")?(typeof r.band==="number"?"Band "+r.band.toFixed(1):""):(r.total?r.score+" / "+r.total:"")+(typeof r.band==="number"?' <span class="pg-band">Band '+r.band.toFixed(1)+'</span>':"");
+      return '<li><h3>'+name+'</h3><time datetime="'+new Date(r.at).toISOString()+'">Completed: '+ago(r.at)+' · '+date(r.at)+'</time><p class="pg-sc"><span>'+esc(sk)+(sc?" · "+sc:"")+'</span>'+(r.exam?'<span class="tag">Exam mode</span>':'')+'</p>'+(ok?'<a class="pg-open" href="'+esc(r.path)+'">Open this test again</a>':'')+'</li>';
     }).join("")+'</ul></section>';
   }
   const known=(words.known||[]).length,learning=(words.saved||[]).length;

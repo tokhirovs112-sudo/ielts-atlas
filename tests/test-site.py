@@ -1505,6 +1505,35 @@ def test_full_mock_test(browser, pw):
 
 
 # ------------------------------------------------------------------- main ---
+
+def test_demo_look_pages(browser, pw):
+    """Pages moved to the demo look on 29 Nov: the vocabulary library (word tiles coloured by status), My progress
+    band rings, and the IELTS exam screen on the two older reading passages (redwoods, keeping-healthy-at-work)."""
+    ctx = browser.new_context(**DESKTOP, service_workers="block")
+    page, problems = open_page(ctx, "pages/vocabulary.html#library", 500)
+    tiles = page.locator(".vlib-tile").count()
+    check(page.is_visible("#libGrid") and tiles == page.evaluate("document.querySelectorAll('.vlib-tile').length") and tiles >= 200, f"vocabulary library shows {tiles} words")
+    page.locator(".vlib-tile").first.click()
+    page.locator("#libPopActs button.pri").click()
+    page.click("#libPopClose")
+    check("st-learning" in page.locator(".vlib-tile").first.get_attribute("class"), "Start learning in the library does not mark the word as learning")
+    page.locator(".k-new input").uncheck()
+    check(page.locator(".vlib-tile").count() == 1, "the New filter does not hide new words")
+    page.goto(BASE + "pages/progress.html")
+    page.wait_for_timeout(400)
+    check(page.locator(".pg-ring").count() == 4 and page.is_visible("#pgEmpty"), "My progress: band rings or the empty state are missing")
+    for slug, first in (("redwoods", 14), ("keeping-healthy-at-work", 1)):
+        page.goto(BASE + f"pages/{slug}.html")
+        page.wait_for_timeout(500)
+        page.click("#examModeButton")
+        page.wait_for_timeout(500)
+        nums = page.evaluate("[...document.querySelectorAll('.ie-q')].map(b => +b.textContent)")
+        check(page.is_visible(".ie-top") and page.is_visible(".ie-nav") and nums[:1] == [first] and len(nums) == 13, f"{slug}: IELTS screen numbers {nums}")
+        page.click(".ie-next")
+        page.wait_for_timeout(300)
+        check(page.inner_text(".ie-q.current") == str(first + 1), f"{slug}: › does not move to the next question")
+    ctx.close()
+
 def main():
     global BASE
     server, BASE = start_server()

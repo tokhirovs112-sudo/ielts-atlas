@@ -1458,6 +1458,8 @@ def test_full_mock_test(browser, pw):
     check("Writing starts in" in page.inner_text("#mockAutoNext"), "no countdown to Writing after Reading")
     page.click("#mockAutoNext .stay")
     check(page.query_selector("#mockAutoNext") is None and page.is_visible(".ft-next-section"), "'Stay and review' does not stop the countdown")
+    check(page.is_visible("#mockNextPill") and page.get_attribute("#mockNextPill", "href").startswith("mock-01-writing.html") and "Next: Writing" in page.inner_text("#mockNextPill"),
+          "after 'Stay and review' there is no Next button to move on to Writing")
     page.goto(BASE + "pages/mock-01-writing.html")
     page.wait_for_timeout(300)
     page.evaluate("const k='englisity-mock-01-writing'; const s=JSON.parse(localStorage.getItem(k)); s.started=Date.now()-3601000; s.finished=false; localStorage.setItem(k, JSON.stringify(s))")

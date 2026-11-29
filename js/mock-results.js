@@ -41,7 +41,15 @@
       const show = () => { b.textContent = label + " starts in " + left + " s"; };
       show();
       const t = setInterval(() => { left--; if (left <= 0) { clearInterval(t); location.href = url; } else show(); }, 1000);
-      const stop = () => { clearInterval(t); box.remove(); document.removeEventListener("click", review, true); };
+      // Staying to review: the countdown stops, but a small "Next" button stays in the corner so the student can move on when ready.
+      const stop = () => {
+        clearInterval(t); box.remove(); document.removeEventListener("click", review, true);
+        if (document.getElementById("mockNextPill")) return;
+        const pill = document.createElement("a");
+        pill.id = "mockNextPill"; pill.className = "mock-next-pill"; pill.href = url;
+        pill.innerHTML = '<small>When you are ready</small><b>Next: ' + label + ' →</b>';
+        document.body.append(pill); document.body.classList.add("has-next-pill");
+      };
       // Reviewing answers ("Show in passage", "View in test", question numbers) means the student wants to stay.
       const review = e => { if (!box.contains(e.target) && e.target.closest && e.target.closest(".view-in-test, .review-transcript, .ft-review, .qnav-btn, [data-view-question], [data-go]")) stop(); };
       document.addEventListener("click", review, true);

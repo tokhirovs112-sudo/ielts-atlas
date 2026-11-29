@@ -492,7 +492,7 @@
   const nav = document.getElementById("navigation");
   const topbar = document.querySelector(".topbar");
   if (!nav || !topbar) return;
-  if (document.querySelector(".mode-gate, #fullTest, #testArea, #modeGate")) return;
+  // The sidebar now shows on test pages too (consistent menu everywhere); full-screen test views cover it themselves.
   const home = nav.querySelector('a[href$="index.html"]');
   const prefix = home ? home.getAttribute("href").replace(/index\.html$/, "") : "";
   const ICONS = {

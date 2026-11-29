@@ -49,6 +49,19 @@
         pill.id = "mockNextPill"; pill.className = "mock-next-pill"; pill.href = url;
         pill.innerHTML = '<small>When you are ready</small><b>Next: ' + label + ' →</b>';
         document.body.append(pill); document.body.classList.add("has-next-pill");
+        // Sit above any bar fixed to the bottom of the screen (e.g. question numbers + Submit); re-checked as the page changes.
+        const place = () => {
+          let lift = 0;
+          document.querySelectorAll("nav, footer, div, section, aside").forEach(el => {
+            if (el === pill || pill.contains(el)) return;
+            const cs = getComputedStyle(el);
+            if ((cs.position !== "fixed" && cs.position !== "sticky") || cs.display === "none" || cs.visibility === "hidden") return;
+            const r = el.getBoundingClientRect();
+            if (r.height > 0 && r.height < 160 && r.width > innerWidth * 0.4 && innerHeight - r.bottom < 4) lift = Math.max(lift, r.height);
+          });
+          pill.style.bottom = lift ? (lift + 12) + "px" : "";
+        };
+        place(); setInterval(place, 700); addEventListener("resize", place);
       };
       // Reviewing answers ("Show in passage", "View in test", question numbers) means the student wants to stay.
       const review = e => { if (!box.contains(e.target) && e.target.closest && e.target.closest(".view-in-test, .review-transcript, .ft-review, .qnav-btn, [data-view-question], [data-go]")) stop(); };

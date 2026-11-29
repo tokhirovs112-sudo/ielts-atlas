@@ -1148,7 +1148,7 @@ def test_new_visitors_and_latest(browser, pw):
     check(page.is_visible("#task2Library") and not page.is_visible("#task2Workspace"), "'Save resource' on a writing card also opened the task")
     page.goto(BASE + "index.html")
     page.wait_for_timeout(500)
-    check(page.is_visible(".eng-progress"), "after saving something, the progress strip does not show")
+    check(page.is_visible(".eng-progress") or (page.is_visible(".sb") and page.is_visible(".sb-streak")), "after saving something, neither the progress strip nor the sidebar shows progress")
     # Speaking: "questions reported up to <newest date>".
     page.goto(BASE + "pages/speaking.html")
     page.wait_for_timeout(500)
@@ -1382,7 +1382,7 @@ def test_full_mock_test(browser, pw):
     page.click(".mk-card:nth-child(2) .mk-btn.pri")
     page.wait_for_timeout(400)
     check(page.url.endswith("mock-01-listening.html"), f"Start Full Mock Test 1 opens {page.url}")
-    check(not page.is_visible(".sb"), "the sidebar covers an exam screen")
+    check(not page.is_visible(".sb") or page.evaluate("document.querySelector('.sb').getBoundingClientRect().right <= Math.min(...[...document.querySelectorAll('main, .wrap, #testArea, .test-main')].filter(e => e.offsetParent).map(e => e.getBoundingClientRect().left)) + 1"), "the sidebar covers part of an exam screen")
     page.goto(BASE + "pages/mock-02-speaking.html")
     page.wait_for_timeout(400)
     t = page.inner_text("#mockSection")

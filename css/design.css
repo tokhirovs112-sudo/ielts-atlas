@@ -3051,3 +3051,215 @@ body:not(#_) a.mock-next-pill small{opacity:.9}
 /* A test is running: no sidebar, the exam uses the whole screen */
 body.has-sb.sb-test{padding-left:0!important}
 body.has-sb.sb-test .sb{display:none!important}
+
+/* =====================================================================
+   COMPUTER-DELIVERED IELTS TEST SCREEN (full Reading tests and mock Reading)
+   Laptops/computers while a test is running: the test fills the whole window.
+   ===================================================================== */
+#fullTest .ie-name,#fullTest .ie-tools,#fullTest .ie-part,#fullTest .ie-review,#fullTest .ie-arrows{display:none}
+@media (min-width:900px){
+  html body:not(#_):not(#_):is(.practice-mode,.exam-mode) main#fullTest{--ie-ink:#121a16;--ie-mut:#55615c;--ie-line:#dcdfe1;--ie-soft:#f2f4f5;--ie-g:#0f7a55;--ie-bg:#fff;
+    position:fixed!important;inset:0!important;z-index:1000!important;display:flex!important;flex-direction:column!important;margin:0!important;padding:0!important;max-width:none!important;width:auto!important;background:var(--ie-bg)!important;border-radius:0!important;box-shadow:none!important;color:var(--ie-ink)}
+  html[data-theme="dark"] body:not(#_):not(#_):is(.practice-mode,.exam-mode) main#fullTest{--ie-ink:#ececec;--ie-mut:#b4b4b4;--ie-line:#2c2c2c;--ie-soft:#151515;--ie-g:#6ee7b7;--ie-bg:#0b0b0b}
+  /* top bar */
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ft-bar{position:static!important;display:flex!important;align-items:center!important;gap:18px!important;height:58px!important;min-height:58px!important;padding:0 22px!important;margin:0!important;border:0!important;border-bottom:1px solid var(--ie-line)!important;border-radius:0!important;background:var(--ie-bg)!important;box-shadow:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ie-name{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--ie-ink);min-width:0;flex:1}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ie-name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .part-tabs#partTabs{display:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ft-meta{display:flex!important;align-items:center!important;gap:16px!important;margin:0!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest #answeredCount{display:none}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .reading-timer{display:flex!important;align-items:baseline!important;gap:6px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--ie-ink)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .reading-timer>span:first-child{display:none}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .reading-timer strong{font-size:19px!important;color:var(--ie-ink)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .reading-timer .timer-note{font-size:14px!important;color:var(--ie-mut)!important;text-transform:none!important;letter-spacing:0!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .reading-timer.warning strong{color:#c2410c!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ie-tools{display:flex;gap:8px;flex:1;justify-content:flex-end}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ie-tools button{height:36px!important;min-height:36px!important;padding:0 14px!important;border-radius:8px!important;border:1px solid var(--ie-line)!important;background:var(--ie-bg)!important;color:var(--ie-ink)!important;font:600 14px/1 Inter,"DM Sans",sans-serif!important;box-shadow:none!important;cursor:pointer}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ie-size[aria-pressed="true"]{border-color:var(--ie-g)!important;color:var(--ie-g)!important}
+  /* part bar */
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ie-part{display:block;padding:11px 22px;background:var(--ie-soft);border-bottom:1px solid var(--ie-line);color:var(--ie-ink)}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ie-part b{font-size:16.5px}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ie-part span{display:block;margin-top:2px;font-size:14.5px;color:var(--ie-mut)}
+  /* the two panes */
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .test-layout{flex:1!important;min-height:0!important;height:auto!important;max-height:none!important;margin:0!important;gap:0!important;padding:0!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .test-column{min-height:0!important;height:100%!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .panel{height:100%!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--ie-bg)!important;padding:20px 30px 40px!important;overflow:auto!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .resize-divider{background:var(--ie-soft)!important;border-left:1px solid var(--ie-line)!important;border-right:1px solid var(--ie-line)!important;margin:0!important;width:8px!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .passage-tools{display:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ft-passage-label{display:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ft-passage h2{text-align:center;font-size:22px!important;margin:6px 0 4px!important;color:var(--ie-ink)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .passage-subtitle{text-align:center;font-style:italic;color:var(--ie-mut)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest #passageText p{font-size:16.5px!important;line-height:1.7!important;color:var(--ie-ink)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest.ie-big #passageText p,body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest.ie-big #questionList{font-size:19px!important}
+  /* questions: plain, like the real test */
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest #timerHint,body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ft-questions>h2,body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ft-questions>.test-instructions,body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .section-kicker{display:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest #questionList{font-size:16.5px;color:var(--ie-ink)}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .question-section{margin:0 0 30px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .question-section>h3{margin:0 0 4px!important;font-size:17px!important;color:var(--ie-ink)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .question-section>.test-instructions{margin:0 0 14px!important;color:var(--ie-ink)!important;font-size:16px!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ft-box,body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .question-section>.notice{border:1px solid var(--ie-line)!important;border-radius:0!important;background:var(--ie-bg)!important;padding:12px 16px!important;margin:0 0 14px!important;color:var(--ie-ink)!important;box-shadow:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .question-card{margin:0!important;padding:12px 10px 14px!important;border:0!important;border-top:1px solid var(--ie-line)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .question-card .question-number{display:inline!important;margin:0 8px 0 0!important;padding:0!important;background:none!important;border:0!important;color:var(--ie-ink)!important;font-size:0!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .question-card .question-number:before{content:attr(data-n);font-size:16.5px;font-weight:800}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .question-card>p{display:inline;margin:0!important;font-size:inherit!important;line-height:1.65!important;color:var(--ie-ink)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .question-card .answer-options{display:flex!important;flex-direction:column!important;gap:4px!important;margin:10px 0 0 26px!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .answer-options label{display:flex!important;align-items:flex-start!important;gap:10px!important;min-height:0!important;padding:5px 8px!important;border:0!important;border-radius:6px!important;background:none!important;box-shadow:none!important;color:var(--ie-ink)!important;font-size:16px!important;cursor:pointer}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .answer-options label:hover{background:var(--ie-soft)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .answer-options input[type=radio]{position:static!important;opacity:1!important;width:18px!important;height:18px!important;margin:2px 0 0!important;accent-color:var(--ie-g);flex:none;appearance:auto!important;-webkit-appearance:radio!important;clip:auto!important;pointer-events:auto!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .answer-options label b{min-width:16px;font-weight:700}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .answer-options label:has(input:checked){background:var(--ie-soft)!important;outline:1.5px solid var(--ie-g)}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .answer-input{width:170px!important;height:32px!important;min-height:32px!important;padding:0 8px!important;border:1px solid #8c9692!important;border-radius:4px!important;background:var(--ie-bg)!important;color:var(--ie-ink)!important;font-size:15.5px!important;text-align:center;box-shadow:none!important;vertical-align:middle}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .answer-select{min-height:34px!important;height:34px!important;padding:0 30px 0 10px!important;border:1px solid #8c9692!important;border-radius:4px!important;margin:8px 0 0 26px!important;font-size:15.5px!important;background-color:var(--ie-bg)!important;color:var(--ie-ink)!important;box-shadow:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .question-card.flash{background:var(--ie-soft)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ft-next{display:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .test-actions{margin-top:26px!important}
+  /* bottom bar */
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav{position:static!important;display:flex!important;align-items:stretch!important;gap:0!important;height:62px!important;min-height:62px!important;padding:0!important;margin:0!important;border:0!important;border-top:1px solid var(--ie-line)!important;border-radius:0!important;background:var(--ie-bg)!important;box-shadow:none!important;overflow:hidden!important;flex-wrap:nowrap!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ie-review{display:flex;align-items:center;gap:8px;padding:0 16px;border-right:1px solid var(--ie-line);font-size:14px;color:var(--ie-ink);cursor:pointer;white-space:nowrap}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ie-review input{width:16px;height:16px;accent-color:#e09a2b}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-part{display:flex!important;align-items:center!important;gap:2px!important;padding:0 12px!important;margin:0!important;border:0!important;border-right:1px solid var(--ie-line)!important;border-radius:0!important;background:none!important;flex:none!important;flex-wrap:nowrap!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-part.active{flex:1!important;background:var(--ie-soft)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-part:not(.active) .qnav-btn{display:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-part .part-tab{display:flex!important;align-items:center!important;gap:8px!important;height:auto!important;min-height:40px!important;padding:0 10px!important;margin:0 6px 0 0!important;border:0!important;border-radius:6px!important;background:none!important;box-shadow:none!important;color:var(--ie-ink)!important;font-size:15px!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-part .part-tab strong{font-weight:800!important;color:var(--ie-ink)!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-part .part-tab>span{display:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-part .part-tab em{font-style:normal!important;background:none!important;color:var(--ie-mut)!important;padding:0!important;font-size:14px!important;border:0!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-part.active .part-tab em{display:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-btn{position:relative;width:30px!important;min-width:30px!important;height:32px!important;min-height:32px!important;padding:0!important;margin:0!important;border:0!important;border-radius:4px!important;background:none!important;color:var(--ie-ink)!important;font-size:14px!important;font-weight:500!important;box-shadow:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-btn.done:after{content:"";position:absolute;left:6px;right:6px;bottom:2px;height:3px;border-radius:2px;background:var(--ie-g)}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-btn.review{outline:1.5px dashed #e09a2b!important;outline-offset:-2px}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-btn.current{background:var(--ie-g)!important;color:var(--ie-bg)!important;font-weight:800!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-btn.right{background:#dcf3e6!important;color:#14532d!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-btn.wrong{background:#fde2e1!important;color:#9b1c1c!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ie-arrows{display:flex;align-items:center;gap:8px;margin-left:auto;padding:0 12px}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ie-arrows button{width:44px;height:44px;min-height:44px;border-radius:6px;border:0;background:#1d2a24;color:#fff;font-size:22px;cursor:pointer}
+  html[data-theme="dark"] body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ie-arrows button{background:#2a2a2a}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ie-arrows .ie-finish{width:auto;padding:0 18px;background:var(--ie-g);color:var(--ie-bg);font-size:15px;font-weight:700}
+  html[data-theme="dark"] body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ie-arrows .ie-finish{background:#6ee7b7;color:#03140d}
+  body:not(#_):not(#_).ft-submitted #fullTest .ie-finish{display:none}
+}
+@media (min-width:900px){body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .answer-options label b{color:var(--ie-ink)!important;font-weight:600!important}body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .answer-options label span{color:var(--ie-ink)!important}}
+@media (min-width:900px){
+ html[data-theme="dark"] body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-part .part-tab,html[data-theme="dark"] body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-part .part-tab *{background:none!important;color:var(--ie-ink)!important}
+ html[data-theme="dark"] body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-btn:not(.current):not(.right):not(.wrong){background:none!important;color:var(--ie-ink)!important}
+ html[data-theme="dark"] body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .reading-timer *{background:none!important}
+ html[data-theme="dark"] body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ie-arrows .ie-finish{background:#6ee7b7!important;color:#03140d!important}
+ html[data-theme="dark"] body:not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .ie-arrows button:not(.ie-finish){background:#2a2a2a!important;color:#fff!important}
+}
+/* Start screen for full Reading tests and mock Reading: dark full-screen gate like the computer-delivered test */
+@media (min-width:900px){
+ html body:not(#_):has(#fullTest) .mode-gate:not([hidden]){position:fixed!important;inset:0!important;z-index:1100!important;display:grid!important;place-items:center!important;background:#1c1d1d!important;backdrop-filter:none!important;padding:24px!important}
+ html body:not(#_):has(#fullTest) .mode-gate .mode-card{width:min(560px,100%)!important;max-width:none!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;text-align:center!important;color:#fff!important}
+ html body:not(#_):has(#fullTest) .mode-gate .mode-card:before{content:"";display:block;width:80px;height:80px;margin:0 auto 24px;border-radius:20px;background:#333 url("../assets/englisity-mark.svg") center/44px no-repeat}
+ html body:not(#_):has(#fullTest) .mode-gate .mode-kicker{color:#a7f3d0!important;font-size:12px!important;letter-spacing:.14em!important}
+ html body:not(#_):has(#fullTest) .mode-gate h1{margin:10px 0 0!important;color:#fff!important;font:700 31px/1.2 Inter,"DM Sans",sans-serif!important;letter-spacing:-.01em!important}
+ html body:not(#_):has(#fullTest) .mode-gate .mode-card>p{margin:14px auto 0!important;max-width:460px;color:#c8cdcb!important;font-size:16px!important;line-height:1.6!important}
+ html body:not(#_):has(#fullTest) .mode-gate .mode-choices{display:flex!important;flex-direction:column!important;gap:12px!important;margin:28px auto 0!important;width:400px;max-width:100%}
+ html body:not(#_):has(#fullTest) .mode-gate .mode-choice{display:block!important;width:100%!important;min-height:0!important;padding:16px 20px!important;border-radius:16px!important;text-align:center!important;box-shadow:none!important;cursor:pointer}
+ html body:not(#_):has(#fullTest) .mode-gate .mode-choice .mode-icon,html body:not(#_):has(#fullTest) .mode-gate .mode-choice .mode-feature{display:none!important}
+ html body:not(#_):has(#fullTest) .mode-gate .mode-choice strong{display:block!important;font:700 17px/1.3 Inter,"DM Sans",sans-serif!important}
+ html body:not(#_):has(#fullTest) .mode-gate .mode-choice span span{display:block!important;margin-top:4px!important;font-size:13.5px!important;line-height:1.45!important}
+ html body:not(#_):has(#fullTest) .mode-gate #examModeButton{order:-1;background:#2fbf86!important;border:0!important;color:#03140d!important}
+ html body:not(#_):has(#fullTest) .mode-gate #examModeButton *{color:#03140d!important}
+ html body:not(#_):has(#fullTest) .mode-gate #practiceModeButton{background:transparent!important;border:1px solid #444!important;color:#e6e9e8!important}
+ html body:not(#_):has(#fullTest) .mode-gate #practiceModeButton *{color:#d4d8d6!important}
+ html body:not(#_):has(#fullTest) .mode-gate #practiceModeButton:hover{border-color:#777!important}
+}
+.ie-gate-back{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;margin-top:14px;font-size:14.5px;font-weight:600;color:var(--r-accent,#1f6b55);text-decoration:underline}
+@media (min-width:900px){html body:not(#_):has(#fullTest) .mode-gate .ie-gate-back{color:#e6e9e8!important}}
+
+/* =====================================================================
+   DASHBOARD LOOK (Nov 29): grey page, light sidebar with pill items,
+   big green banner, large white rounded cards.
+   ===================================================================== */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+:root{--d-bg:#f2f4f3;--d-card:#fff;--d-line:#e5e9e7;--d-ink:#111a16;--d-ink2:#3b4742;--d-mut:#6b7772;--d-g:#0f7a55;--d-gsoft:#e3f2eb;--d-pill:#e4eae7;--d-side:#f7f8f8;--d-chip:#f1f3f2}
+html[data-theme="dark"]{--d-bg:#000;--d-card:#101010;--d-line:#232323;--d-ink:#ececec;--d-ink2:#cfcfcf;--d-mut:#a3a3a3;--d-g:#6ee7b7;--d-gsoft:#12261d;--d-pill:#1c1c1c;--d-side:#0a0a0a;--d-chip:#1a1a1a}
+html:not([data-theme="dark"]) body:not(#_){background:var(--d-bg)!important;background-image:none!important}
+/* Sidebar */
+body.has-sb:not(#_) .sb{background:var(--d-side)!important;border-right:1px solid var(--d-line)!important;padding:22px 12px 16px!important;width:264px!important}
+@media (min-width:1024px){body.has-sb:not(#_){padding-left:264px!important}}
+body.has-sb.sb-test:not(#_){padding-left:0!important}
+body.has-sb:not(#_) .sb-brand{font-size:20px!important;padding:2px 10px 20px!important;color:var(--d-ink)!important}
+body.has-sb:not(#_) .sb-brand img{width:38px!important;height:38px!important}
+body.has-sb:not(#_) .sb-brand small{display:none!important}
+body.has-sb:not(#_) .sb-label{margin:14px 16px 4px!important;font-size:11px!important;letter-spacing:.14em!important;color:var(--d-mut)!important}
+body.has-sb:not(#_) .sb-nav a{height:46px!important;min-height:46px!important;padding:0 16px!important;gap:14px!important;border-radius:999px!important;color:var(--d-ink)!important;font-size:15.5px!important;font-weight:500!important;background:none!important}
+body.has-sb:not(#_) .sb-nav a svg{width:21px!important;height:21px!important;color:var(--d-ink2)!important}
+body.has-sb:not(#_) .sb-nav a:hover{background:var(--d-chip)!important}
+body.has-sb:not(#_) .sb-nav a.on,body.has-sb:not(#_) .sb-nav a[aria-current="page"]{background:var(--d-pill)!important;font-weight:700!important;color:var(--d-ink)!important}
+html:not([data-theme="dark"]) body.has-sb:not(#_) .sb-streak{background:var(--d-g)!important;background-image:none!important;border:0!important;border-radius:16px!important;box-shadow:none!important}
+body.has-sb:not(#_) .sb-theme,body.has-sb:not(#_) .sb-install{border-radius:14px!important;border:1px solid var(--d-line)!important;background:var(--d-card)!important;color:var(--d-ink)!important;box-shadow:none!important}
+/* Home dashboard */
+body:not(#_) .hm.dash{max-width:1500px!important;padding:28px 28px 40px!important}
+.dash-banner{position:relative;overflow:hidden;border-radius:26px;padding:50px 48px;background:#0f7a55;color:#fff}
+html[data-theme="dark"] .dash-banner{background:#0f2a1f;border:1px solid #1f5c43}
+.dash-circ{position:absolute;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.dash-circ1{width:420px;height:420px;right:-90px;top:-170px}.dash-circ2{width:280px;height:280px;right:250px;bottom:-190px}
+.dash-date{position:relative;margin:0;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#d4f1e3}
+body:not(#_) .dash-banner h1{position:relative;margin:10px 0 0;color:#fff!important;font:700 clamp(2rem,3.4vw,2.9rem)/1.1 Inter,"Manrope",sans-serif!important;letter-spacing:-.025em!important}
+.dash-lead{position:relative;margin:12px 0 0;max-width:680px;font-size:17px;line-height:1.55;color:#dff5ea}
+.dash-card{background:var(--d-card);border-radius:24px;padding:28px 30px;border:1px solid var(--d-line)}
+.dash-eyebrow{display:flex;align-items:center;gap:8px;margin:0;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--d-mut)}
+.dash-eyebrow-g{color:var(--d-g)}
+.dash-next{display:flex;align-items:center;gap:30px;margin-top:24px}
+.dash-next-text{flex:1;min-width:0}
+body:not(#_) .dash-next h2{margin:10px 0 0;color:var(--d-ink)!important;font:700 24px/1.25 Inter,"Manrope",sans-serif!important;letter-spacing:-.02em!important}
+.dash-next p{margin:10px 0 0;font-size:16.5px;line-height:1.6;color:var(--d-ink2);max-width:780px}
+.dash-dots{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--d-ink2)}
+.dash-dots li:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:#0f7a55}
+.dash-dots li:nth-child(2):before{background:#3b82f6}.dash-dots li:nth-child(3):before{background:#e9a23b}
+.dash-next-btn{flex:none}
+.dash-row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);min-width:0;gap:24px;margin-top:24px}
+.dash-qod-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:18px}
+.dash-qod-text{padding-right:28px;border-right:1px solid var(--d-line);font-size:15.5px;line-height:1.7;color:var(--d-ink2)}
+.dash-qod-text b{color:var(--d-ink)}.dash-qod-text p{margin:4px 0 0}
+.dash-qod-ins{margin:0;font-size:15.5px;line-height:1.55;color:var(--d-ink2)}
+.dash-qod-q{margin:12px 0 0;font-size:16.5px;font-weight:600;line-height:1.5;color:var(--d-ink)}
+.dash-opts{display:grid;gap:10px;margin-top:14px}
+body:not(#_) .dash-opts button{display:flex!important;align-items:center;gap:14px;min-height:52px;padding:0 16px!important;border:1.5px solid #cfd6d3!important;border-radius:12px!important;background:var(--d-card)!important;color:var(--d-ink)!important;font:500 16px/1.2 Inter,sans-serif!important;text-align:left;cursor:pointer;box-shadow:none!important}
+html[data-theme="dark"] body:not(#_) .dash-opts button{border-color:#3a3a3a!important}
+body:not(#_) .dash-opts button:hover:not(:disabled){border-color:var(--d-g)!important}
+.dash-opts i{width:28px;height:28px;flex:none;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
+body:not(#_) .dash-opts button.right{border-color:#16a36b!important;background:#e7f7ef!important;color:#0d4a33!important}
+body:not(#_) .dash-opts button.wrong{border-color:#d64545!important;background:#fdeaea!important;color:#7f1d1d!important}
+.dash-qod-why{margin:14px 0 0;font-size:15px;line-height:1.55;color:var(--d-ink2)}
+.dash-qod-why a{color:var(--d-g);font-weight:600}
+.dash-stats{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin-bottom:20px}
+.dash-stats b{display:block;font-size:36px;font-weight:700;letter-spacing:-.02em;color:var(--d-ink)}
+.dash-stats small{display:block;margin-top:4px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--d-mut)}
+.dash-calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px 4px;text-align:center}
+.dash-calgrid span{width:40px;height:40px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:15px;background:var(--d-chip);color:var(--d-ink2)}
+.dash-calgrid span.dow{width:auto;height:auto;background:none;font-size:12.5px;color:var(--d-mut)}
+.dash-calgrid span.pad{background:none}
+.dash-calgrid span.done{background:#0f7a55;color:#fff;font-weight:700}
+html[data-theme="dark"] .dash-calgrid span.done{background:#6ee7b7;color:#03140d}
+.dash-calgrid span.today{outline:2px solid var(--d-ink);outline-offset:1px;font-weight:700;color:var(--d-ink)}
+.dash-calgrid span.today.done{color:#fff}
+html[data-theme="dark"] .dash-calgrid span.today.done{color:#03140d}
+.dash-skills{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body:not(#_) .dash-skills .hm-skill{border-radius:24px!important;padding:24px!important;background:var(--d-card)!important;border-color:var(--d-line)!important}
+.dash-band{display:block;margin-top:12px;font-style:normal;font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--d-g)}
+.dash-band small{margin-left:6px;font-size:14px;font-weight:500;color:var(--d-mut)}
+body:not(#_) .dash .hm-more a{border-radius:20px!important;background:var(--d-card)!important;border-color:var(--d-line)!important}
+@media (max-width:1100px){.dash-row{grid-template-columns:minmax(0,1fr)}.dash-cal{max-width:520px}}
+@media (max-width:980px){.dash-skills{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:760px){
+  body:not(#_) .hm.dash{padding:14px 14px 28px!important}
+  .dash-banner{padding:26px 22px;border-radius:22px}.dash-circ2{display:none}.dash-circ1{width:260px;height:260px;right:-90px;top:-120px}
+  .dash-lead{font-size:15px}
+  .dash-card{padding:20px;border-radius:20px}
+  .dash-next{flex-direction:column;align-items:stretch;gap:16px;margin-top:14px}
+  .dash-next p{font-size:15px}.dash-dots{display:none}
+  body:not(#_) .dash-next h2{font-size:20px!important}
+  .dash-row{margin-top:14px;gap:14px}
+  .dash-qod-grid{grid-template-columns:1fr;gap:16px}
+  .dash-qod-text{padding:0 0 14px;border-right:0;border-bottom:1px solid var(--d-line);font-size:14.5px}
+  .dash-calgrid span{width:36px;height:36px;font-size:14px}
+  body:not(#_) .dash-skills .hm-skill{padding:16px!important;border-radius:20px!important}
+  .dash-band{font-size:24px}
+}
+/* Bars that must stay above the full-screen test: evidence "Back to question", selection toolbar, word popup, exit dialog, next-section */
+body:not(#_) .evidence-chip{z-index:1200!important;bottom:76px!important}
+body:not(#_) #selectionToolbar,body:not(#_) .vocab-popup{z-index:1200!important}
+body:not(#_) .eng-exit-overlay,body:not(#_) [class*="exit-overlay"]{z-index:1300!important}

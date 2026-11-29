@@ -474,6 +474,9 @@ def test_full_reading_test(browser, pw):
         check(visible() == ["Indoor Pollution"], f"Part 1 should show first, got {visible()}")
         page.click('.part-tab[data-go="2"]')
         check(visible() == ["Left or right?"], f"Part 3 tab shows {visible()}")
+        if not page.is_visible('.qnav-btn[data-n="16"]'):
+            page.click('.part-tab[data-go="1"]')  # computer-test layout: open Part 2 in the bottom bar first, like the real test
+            page.wait_for_timeout(200)
         page.click('.qnav-btn[data-n="16"]')
         page.wait_for_timeout(300)
         check(visible() == ["Saving bugs to find new drugs"], f"navigator button 16 shows {visible()}")
@@ -504,10 +507,10 @@ def test_full_reading_test(browser, pw):
     choose_practice_mode(page)
     page.check('input[name="a1"][value="D"]')
     page.wait_for_timeout(600)
-    info = page.evaluate("""() => { const st = s => getComputedStyle(document.querySelector(s));
-      return {active: st('.part-tab.active').backgroundColor, other: st('.part-tab:not(.active)').backgroundColor,
+    info = page.evaluate("""() => { const st = (s, p) => getComputedStyle(document.querySelector(s), p || null);
+      return {active: st('.qnav-part.active').backgroundColor, other: st('.qnav-part:not(.active)').backgroundColor,
               badgeBg: st('.part-tab:not(.active) em').backgroundColor, badgeFg: st('.part-tab:not(.active) em').color,
-              done: st('.qnav-btn.done').backgroundColor, plain: st('.qnav-btn:not(.done)').backgroundColor}; }""")
+              done: st('.qnav-btn.done').backgroundColor + st('.qnav-btn.done', '::after').backgroundColor, plain: st('.qnav-btn:not(.done)').backgroundColor + st('.qnav-btn:not(.done)', '::after').backgroundColor}; }""")
     check(info["active"] != info["other"], f"dark mode: the active part tab looks the same as the others ({info})")
     check(info["badgeBg"] != info["badgeFg"] and "237, 245, 239" not in info["badgeBg"], f"dark mode: part counters are unreadable ({info})")
     check(info["done"] != info["plain"], f"dark mode: answered questions are not marked in the navigator ({info})")
@@ -1275,10 +1278,14 @@ def test_home_first_screen(browser, pw):
     ctx = browser.new_context(**phone, service_workers="block")
     page, problems = open_page(ctx, "index.html", 500)
     vh = page.evaluate("innerHeight")
-    box = page.locator(".hm-btn-pri").first.bounding_box()
+    box = page.locator("#dashNextBtn").bounding_box()
     check(box and box["y"] + box["height"] <= vh, f"phone: the main button is below the first screen ({box}, screen {vh})")
-    check("IELTS" in page.inner_text("h1") and "band" in page.inner_text("h1"), "the home headline does not say what the site gives")
+    check("IELTS" in page.inner_text(".dash-banner") and "band" in page.inner_text(".dash-banner"), "the home banner does not say what the site gives")
+    page.click("#qodOpts button[data-v='NOT GIVEN']")
+    page.wait_for_timeout(200)
+    check(page.is_visible("#qodWhy") and page.locator("#qodOpts button.right").count() == 1, "question of the day does not show the answer")
     links = page.evaluate("[...document.querySelectorAll('.hm-skills a')].map(a => a.getAttribute('href'))")
+    links += [page.get_attribute("#dashNextBtn", "href")]
     for want in ("pages/mock-tests.html", "pages/listening.html", "pages/reading.html", "pages/writing.html", "pages/speaking.html"):
         check(want in links, f"home skill tiles miss {want}")
     shown = page.evaluate("Object.fromEntries([...document.querySelectorAll('[data-count]')].map(b => [b.dataset.count, +b.textContent]))")
@@ -1311,8 +1318,8 @@ def test_home_first_screen(browser, pw):
     ctx = browser.new_context(**DESKTOP, service_workers="block")
     ctx.add_init_script("try { localStorage.setItem('englisity-mock-results-v1', JSON.stringify({'mock-02': {listening: {at: Date.now(), score: 30, total: 40, band: 7}}})); } catch (e) {}")
     page, problems = open_page(ctx, "index.html", 500)
-    check(page.is_visible("#hmResume") and "Reading is next" in page.inner_text("#hmResume"), "returning student: no 'Continue Full Mock Test' card on the home page")
-    check(page.get_attribute("#hmResume a", "href") == "pages/mock-02-reading.html", "the Continue button does not open the next section")
+    check("Continue Full Mock Test 2" in page.inner_text("#dashNext") and "Reading is next" in page.inner_text("#dashNext"), "returning student: no 'Continue Full Mock Test' card on the home page")
+    check(page.get_attribute("#dashNextBtn", "href") == "pages/mock-02-reading.html", "the Continue button does not open the next section")
     no_problems(problems, "home resume")
     ctx.close()
 

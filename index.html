@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/design.css?v=20261129-exam">
+  <link rel="stylesheet" href="css/design.css?v=20261129-dash2">
 </head>
 <body class="home-page">
   <header class="topbar">
@@ -48,41 +48,43 @@
     </div>
   </header>
 
-  <main class="home-main hm">
-    <section class="hm-hero" aria-labelledby="home-title">
-      <div class="hm-hero-copy">
-        <p class="hm-kicker"><span class="hm-dot" aria-hidden="true"></span>For IELTS Academic · No sign-up</p>
-        <h1 id="home-title">Free IELTS practice tests with instant band scores</h1>
-        <p class="hm-lead">Take a full mock test or practise one skill. Marked as soon as you finish, with AI feedback on your Writing and Speaking.</p>
-        <div class="hm-actions">
-          <a class="hm-btn hm-btn-pri" href="pages/mock-tests.html">Take a free mock test <span aria-hidden="true">→</span></a>
-          <a class="hm-link" href="#skills">or practise one skill <span aria-hidden="true">↓</span></a>
-        </div>
-        <ul class="hm-trust">
-          <li>Questions from recent exams</li>
-          <li>Instant marking</li>
-          <li>Progress saved on your device</li>
-        </ul>
-      </div>
-      <figure class="hm-sample" aria-label="Example of a full mock test result">
-        <figcaption>Example result</figcaption>
-        <div class="hm-sample-head"><div><span>Full mock test</span><small>Estimated band</small></div><b>6.5</b></div>
-        <ul class="hm-sample-bands">
-          <li><span>Listening</span><i style="--w:78%"></i><b>7.0</b></li>
-          <li><span>Reading</span><i style="--w:72%"></i><b>6.5</b></li>
-          <li><span>Writing</span><i style="--w:67%"></i><b>6.0</b></li>
-          <li><span>Speaking</span><i style="--w:72%"></i><b>6.5</b></li>
-        </ul>
-        <p class="hm-sample-note"><b>AI feedback · Writing Task 2</b>A clear position throughout. Try “essential” or “vital” instead of repeating “important”.</p>
-      </figure>
+  <main class="home-main hm dash">
+    <section class="dash-banner" aria-labelledby="home-title">
+      <span class="dash-circ dash-circ1" aria-hidden="true"></span><span class="dash-circ dash-circ2" aria-hidden="true"></span>
+      <p class="dash-date" id="dashDate">Free IELTS practice</p>
+      <h1 id="home-title"><span id="dashHello">Welcome</span></h1>
+      <p class="dash-lead">Free IELTS practice tests with instant band scores. Reading and Listening are marked as soon as you finish, and AI marks your Writing and Speaking. No sign-up.</p>
     </section>
 
-    <section class="hm-resume" id="hmResume" aria-live="polite" hidden></section>
+    <section class="dash-card dash-next" id="dashNext" aria-labelledby="dashNextTitle">
+      <div class="dash-next-text"><p class="dash-eyebrow dash-eyebrow-g"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Full mock test</p>
+        <h2 id="dashNextTitle">Take a full IELTS mock test</h2>
+        <p id="dashNextText">Listening, Reading, Writing and Speaking like exam day, with an estimated overall band. <b data-count="mock-tests">2</b> tests, about 2 h 45 min each.</p>
+        <ul class="dash-dots"><li>Marked as soon as you finish</li><li>AI marks Writing and Speaking</li><li>10-minute break before Speaking</li></ul></div>
+      <a class="hm-btn hm-btn-pri dash-next-btn" id="dashNextBtn" href="pages/mock-tests.html">Start a mock test <span aria-hidden="true">→</span></a>
+    </section>
+
+    <div class="dash-row">
+      <section class="dash-card dash-qod" aria-labelledby="qodTitle">
+        <p class="dash-eyebrow" id="qodTitle">Question of the day · Reading</p>
+        <div class="dash-qod-grid">
+          <div class="dash-qod-text"><b id="qodPassage"></b><p id="qodExcerpt"></p></div>
+          <div><p class="dash-qod-ins">Does the statement agree with the information in the text? Choose <b>TRUE</b>, <b>FALSE</b> or <b>NOT GIVEN</b>.</p>
+            <p class="dash-qod-q" id="qodQ"></p>
+            <div class="dash-opts" id="qodOpts"><button type="button" data-v="TRUE"><i>A</i>TRUE</button><button type="button" data-v="FALSE"><i>B</i>FALSE</button><button type="button" data-v="NOT GIVEN"><i>C</i>NOT GIVEN</button></div>
+            <p class="dash-qod-why" id="qodWhy" hidden></p></div>
+        </div>
+      </section>
+      <section class="dash-card dash-cal" aria-labelledby="calTitle">
+        <h2 class="sr-only" id="calTitle">Your practice this month</h2>
+        <div class="dash-stats"><div><b id="calStreak">0</b><small>Day streak</small></div><div><b id="calDays">0</b><small>Days practised</small></div></div>
+        <div class="dash-calgrid" id="calGrid" aria-label="Days you practised this month"></div>
+      </section>
+    </div>
 
     <section class="hm-section" id="skills" aria-labelledby="skills-title">
       <div class="hm-head"><h2 id="skills-title">Practise one skill</h2><p>Every test is marked as soon as you finish.</p></div>
-      <div class="hm-skills">
-        <a class="hm-skill hm-skill-mock" href="pages/mock-tests.html"><span class="hm-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="hm-skill-text"><strong>Full mock test</strong><span>All four sections like exam day, with an estimated overall band</span><small><b data-count="mock-tests">2</b> tests · about 2 h 45 min</small></span><span class="hm-go" aria-hidden="true">→</span></a>
+      <div class="hm-skills dash-skills">
         <a class="hm-skill" href="pages/listening.html"><span class="hm-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></span><span class="hm-skill-text"><strong>Listening</strong><span><b data-count="listening-tests">4</b> full tests with audio</span><small>Marked out of 40, with the transcript</small></span></a>
         <a class="hm-skill" href="pages/reading.html"><span class="hm-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a2 2 0 0 1 2-2h5v17H5a2 2 0 0 0-2 2zM21 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/></svg></span><span class="hm-skill-text"><strong>Reading</strong><span><b data-count="reading-passages">10</b> passages, <b data-count="reading-full">2</b> full tests</span><small>Every answer shown in the text</small></span></a>
         <a class="hm-skill" href="pages/writing.html"><span class="hm-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></span><span class="hm-skill-text"><strong>Writing</strong><span><b data-count="writing-tasks">48</b> recent questions</span><small>Estimated band from AI</small></span></a>
@@ -112,33 +114,57 @@
     </section>
   </main>
   <script>
-  // Returning students: continue an unfinished mock test, or see the last result.
-  (function(){
-    var box=document.getElementById("hmResume");if(!box)return;
+  document.addEventListener("DOMContentLoaded",function(){
     function read(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
     function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+    function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+    var now=new Date(),h=now.getHours();
+    document.getElementById("dashHello").textContent=h<5?"Good evening":h<12?"Good morning":h<18?"Good afternoon":"Good evening";
+    document.getElementById("dashDate").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+    // Continue an unfinished mock test, if there is one.
     var order=["listening","reading","writing","speaking"],label={listening:"Listening",reading:"Reading",writing:"Writing",speaking:"Speaking"};
-    var mocks=read("englisity-mock-results-v1")||{},best=null;
-    Object.keys(mocks).forEach(function(t){var r=mocks[t]||{};var done=order.filter(function(x){return r[x]&&r[x].at});if(!done.length)return;var last=Math.max.apply(null,done.map(function(x){return r[x].at}));if(!best||last>best.last)best={t:t,r:r,done:done,last:last}});
-    var html="";
+    var mocks=read("englisity-mock-results-v1")||{},best=null,practised={};
+    Object.keys(mocks).forEach(function(t){var r=mocks[t]||{};var done=order.filter(function(x){return r[x]&&r[x].at});done.forEach(function(x){practised[key(new Date(r[x].at))]=1});if(!done.length)return;var last=Math.max.apply(null,done.map(function(x){return r[x].at}));if(!best||last>best.last)best={t:t,r:r,done:done,last:last}});
     if(best&&best.done.length<4&&/^mock-\d+$/.test(best.t)){
-      var next=order.filter(function(x){return !(best.r[x]&&best.r[x].at)})[0];
-      html='<div class="hm-resume-text"><b>Continue Full Mock Test '+parseInt(best.t.slice(5),10)+'</b><span>'+best.done.length+' of 4 sections done · '+label[next]+' is next</span></div><a class="hm-btn hm-btn-pri" href="pages/'+best.t+'-'+next+'.html">Continue <span aria-hidden="true">→</span></a>';
-    }else{
-      var h=read("englisity-history-v1");
-      if(Array.isArray(h)&&h.length){
-        var l=h[h.length-1],ai=/^AI /i.test(l.item||"")&&l.total===18;
-        html='<div class="hm-resume-text"><b>Welcome back</b><span>Last time: '+esc(String(l.item||"a test").replace(/^AI (writing|speaking) check: /i,"AI-marked $1: ").slice(0,80))+(ai?" · band "+(l.score/2).toFixed(1):(l.total?" · "+l.score+"/"+l.total:""))+'</span></div><a class="hm-btn hm-btn-sec" href="pages/progress.html">See my progress <span aria-hidden="true">→</span></a>';
-      }else if(best){
-        html='<div class="hm-resume-text"><b>Welcome back</b><span>You finished Full Mock Test '+parseInt(best.t.slice(5),10)+'</span></div><a class="hm-btn hm-btn-sec" href="pages/progress.html">See my progress <span aria-hidden="true">→</span></a>';
-      }
+      var next=order.filter(function(x){return !(best.r[x]&&best.r[x].at)})[0],n=parseInt(best.t.slice(5),10),lastDone=best.done[best.done.length-1],b=best.r[lastDone].band;
+      document.getElementById("dashNextTitle").textContent="Continue Full Mock Test "+n;
+      document.getElementById("dashNextText").textContent=best.done.map(function(x){return label[x]}).join(", ")+" done"+(typeof b==="number"?" (band "+b.toFixed(1)+")":"")+". "+label[next]+" is next.";
+      var btn=document.getElementById("dashNextBtn");btn.href="pages/"+best.t+"-"+next+".html";btn.innerHTML="Continue with "+label[next]+' <span aria-hidden="true">→</span>';
+      document.getElementById("dashNext").classList.add("is-resume");
     }
-    if(html){box.innerHTML=html;box.hidden=false;}
-  })();
+    // Practice calendar: days with a finished test or quiz, this month.
+    var hist=read("englisity-history-v1");if(Array.isArray(hist))hist.forEach(function(x){if(x&&x.at)practised[key(new Date(x.at))]=1});
+    var st=read("englisity-quiz-streak-v1")||{};if(st.lastActive)practised[st.lastActive]=1;
+    var streak=(window.EnglisityProgress&&EnglisityProgress.getStreak)?(EnglisityProgress.getStreak().current||0):(st.current||0);
+    var y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1),start=(first.getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),cells=[],count=0;
+    ["Mo","Tu","We","Th","Fr","Sa","Su"].forEach(function(d){cells.push('<span class="dow">'+d+'</span>')});
+    for(var i=0;i<start;i++)cells.push('<span class="pad"></span>');
+    for(var d=1;d<=dim;d++){var k=key(new Date(y,m,d)),on=!!practised[k];if(on)count++;cells.push('<span class="'+(d===now.getDate()?"today ":"")+(on?"done":"")+'"'+(on?' title="You practised"':'')+'>'+d+'</span>')}
+    document.getElementById("calGrid").innerHTML=cells.join("");
+    document.getElementById("calStreak").textContent=(streak>0?"🔥 ":"")+streak;
+    document.getElementById("calDays").textContent=count;
+    // Question of the day: real TRUE / FALSE / NOT GIVEN questions from the site's Reading tests.
+    var Q=[["The unsung sense", "One vital factor is that our noses just aren't equipped to locate the source of an odour. This makes the sense of smell fundamentally different to vision or hearing, which are built to identify sights and sounds with precision. Apparently, we become aware of something when the brain focuses on a single location, after which it picks out the details, like a familiar face, from the scene.", "Human vision and hearing are designed to locate exactly where stimuli are coming from.", "TRUE", "Vision and hearing ‘identify sights and sounds with precision’.", "mock-02-reading.html"], ["The unsung sense", "With smell, though, the brain does not focus in the same way, and so is not able to make us aware of the details relating to one particular area. It's for this reason that we can only ever pick out around four smells from a complex mixture.", "Even when complex multiple smells are present, most humans can identify only a few individual odours.", "TRUE", "‘We can only ever pick out around four smells from a complex mixture’.", "mock-02-reading.html"], ["The unsung sense", "Nevertheless, we all have the capacity to train our sense of smell, but it needs to be worked at. Master perfumers, for instance, learn to recognise, name and imagine an extraordinary range of smells through years of practice. This is accompanied by a significant reorganisation of the olfactory areas in the brain that helps them to process the scents more efficiently.", "Professional help is needed when a person is developing their sense of smell.", "NOT GIVEN", "Perfumers train through practice, but nothing says professional help is needed.", "mock-02-reading.html"], ["The unsung sense", "Smells are also especially good memory evokers, but it's actually a myth that odours trigger more complete memories than other stimuli. These memories are neither more accurate nor more detailed, but they are unique in that they are more emotional. This isn't surprising when you consider that both emotion and smell are processed by the same areas of the brain, and there is a strong link between emotion and memory.", "Smells stimulate more precise memories than sights or sounds do.", "FALSE", "Smell memories are ‘neither more accurate nor more detailed’.", "mock-02-reading.html"], ["The unsung sense", "That said, not all smell memories are equal. The link between a memory and a smell is stronger if the smell is an unpleasant rather than a pleasant one, which makes sense from an evolutionary perspective. In addition, the very first time we associate a smell with an object, it evokes a much greater response in our brains than for any encounter with the smell or object in later life, laying down stronger foundations for the memory.", "A pleasant smell creates the strongest memories.", "FALSE", "Unpleasant smells create stronger links than pleasant ones.", "mock-02-reading.html"], ["The unsung sense", "The link between a memory and a smell is stronger if the smell is an unpleasant rather than a pleasant one, which makes sense from an evolutionary perspective. In addition, the very first time we associate a smell with an object, it evokes a much greater response in our brains than for any encounter with the smell or object in later life, laying down stronger foundations for the memory. That doesn't happen with any other sense.", "Sensitivity to new smells declines in adulthood.", "NOT GIVEN", "First encounters create the strongest response, but adult sensitivity to new smells is not discussed.", "mock-02-reading.html"], ["The unsung sense", "That doesn't happen with any other sense. Since most first encounters with a smell happen at a young age, this might explain why smells often carry us back to our childhood.", "Smell-related memories can frequently evoke childhood experiences.", "TRUE", "Smells ‘often carry us back to our childhood’.", "mock-02-reading.html"], ["Sydney Opera House", "In 1956 the Premier of New South Wales, Australia, announced an international competition for the design of an opera house for Sydney. It attracted more than 200 entries from around the world and was won by Jørn Utzon, a relatively little-known architect from Denmark. The story goes that during the judging of the competition, one judge, American architect Eero Saarinen, arrived in Sydney after the other three judges had started assessing the entries.", "Utzon was famous for his work before he designed the Opera House.", "FALSE", "He was ‘relatively little-known’, not famous.", "mock-01-reading.html"], ["Sydney Opera House", "The story goes that during the judging of the competition, one judge, American architect Eero Saarinen, arrived in Sydney after the other three judges had started assessing the entries. He looked through their rejected entries and stopped at the Utzon design, declaring it to be outstanding.", "Utzon’s design was favoured by the four judges of the competition from the beginning.", "FALSE", "The other judges had rejected it; only Saarinen picked it out later.", "mock-01-reading.html"], ["Sydney Opera House", "Though he had never visited the site, he used his maritime background to study naval charts of Sydney Harbour. His early exposure to shipbuilding provided the inspiration for the design of the roof of the Sydney Opera House, which is a series of curved 'shells' that look like the sails of a sailing ship billowing on the wind. From his travels to Mexico, he had the idea of placing his building on a wide horizontal platform.", "Utzon’s knowledge of boats gave him the idea for parts of the Opera House.", "TRUE", "His shipbuilding background inspired the roof.", "mock-01-reading.html"], ["Sydney Opera House", "His early exposure to shipbuilding provided the inspiration for the design of the roof of the Sydney Opera House, which is a series of curved 'shells' that look like the sails of a sailing ship billowing on the wind. From his travels to Mexico, he had the idea of placing his building on a wide horizontal platform.", "Utzon was impressed by the opera houses he had seen in Mexico.", "NOT GIVEN", "Mexico gave him the platform idea; opera houses in Mexico are not mentioned.", "mock-01-reading.html"], ["Sydney Opera House", "Construction of the platform began in 1959, and throughout the early 1960s Utzon amended his original designs in order to develop a way to build the large 'shells' that cover the two main halls. The construction of the roof brought together some of the world's best engineers and craftsmen, devising innovative techniques to create a major visual impact in accordance with Utzon's vision.", "Utzon changed his designs in the 1960s after construction began.", "TRUE", "Construction began in 1959 and he amended the designs in the early 1960s.", "mock-01-reading.html"], ["Sydney Opera House", "Payments to Utzon were stopped and he was forced to withdraw as chief architect in 1966. Following his resignation, there were protests through the streets led by prominent architect Harry Seidler and others, demanding Utzon be reinstated as architect. However, Utzon was not reinstated and left Australia in 1966.", "Seidler defended Utzon’s role as architect.", "TRUE", "Seidler led protests demanding Utzon be reinstated.", "mock-01-reading.html"], ["Sydney Opera House", "However, Utzon was not reinstated and left Australia in 1966. He never returned and new architects were appointed to complete the building in his absence. The original cost estimate for the Opera House was $7 million, with the completion date set at 26 January 1963.", "Utzon went back to Australia in 1973 for the opening of the Opera House.", "FALSE", "Utzon left in 1966 and never returned.", "mock-01-reading.html"]];
+    var day=Math.floor((Date.UTC(y,m,now.getDate()))/864e5),q=Q[day%Q.length];
+    document.getElementById("qodPassage").textContent=q[0];
+    document.getElementById("qodExcerpt").textContent=q[1];
+    document.getElementById("qodQ").textContent=q[2];
+    var opts=document.getElementById("qodOpts"),why=document.getElementById("qodWhy");
+    opts.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||opts.dataset.done)return;opts.dataset.done="1";
+      [].forEach.call(opts.children,function(x){x.disabled=true;if(x.dataset.v===q[3])x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+      why.hidden=false;why.innerHTML="<b>"+(b.dataset.v===q[3]?"Correct!":"The answer is "+esc(q[3])+".")+"</b> "+esc(q[4])+' <a href="pages/'+esc(q[5])+'">Try the full test →</a>';
+      window.EnglisityProgress&&EnglisityProgress.recordActivity&&EnglisityProgress.recordActivity();
+    });
+    // Skill tiles: show the last band when there is one.
+    if(Array.isArray(hist)){var last={};hist.forEach(function(x){var n=String(x.item||""),p=String(x.path||""),sk=/^AI writing/i.test(n)?"writing":/^AI speaking/i.test(n)?"speaking":/listening/i.test(p)?"listening":/^Reading/i.test(n)||/passage|full-test|reading/i.test(p)?"reading":null;if(!sk)return;
+      var band=(sk==="writing"||sk==="speaking")?(x.total===18?x.score/2:null):(x.total===40&&window.EnglisityMock?(sk==="listening"?EnglisityMock.listeningBand(x.score):EnglisityMock.readingBand(x.score)):null);if(band!==null)last[sk]=band});
+      document.querySelectorAll(".dash-skills a").forEach(function(a){var sk=(a.getAttribute("href").match(/pages\/(\w+)\.html/)||[])[1];if(sk&&typeof last[sk]==="number")a.querySelector(".hm-skill-text").insertAdjacentHTML("beforeend",'<em class="dash-band">'+last[sk].toFixed(1)+'<small>last band</small></em>')});
+    }
+  });
   </script>
   <footer class="home-footer"><p><strong>Englisity</strong> <span>·</span> Learn English with purpose, at your own pace.</p></footer>
   <script src="js/resources.js?v=20261111-review-fixes-1"></script>
-  <script src="js/app.js?v=20261128-refresh"></script>
+  <script src="js/mock-results.js?v=20261129-pill"></script><script src="js/app.js?v=20261128-refresh"></script>
   <script src="js/features.js?v=20261129-exam"></script>
 <!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ac91466da98a415b93a1320d7a491246"}'></script>
 </body>

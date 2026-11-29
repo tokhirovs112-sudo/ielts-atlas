@@ -35,12 +35,12 @@ function renderControl(q) {
 function renderQuestion(q) {
   const control = renderControl(q);
   const prompt = q.type === "text" ? esc(q.p).replace("______", control) : esc(q.p);
-  return '<section class="question-card" id="q' + q.n + '" data-q="' + q.n + '"><div class="question-number">Question ' + q.n + '</div><p>' + prompt + '</p>' +
+  return '<section class="question-card" id="q' + q.n + '" data-q="' + q.n + '"><div class="question-number" data-n="' + q.n + '">Question ' + q.n + '</div><p>' + prompt + '</p>' +
     (q.type !== "text" ? control : "") + '<div class="question-feedback" id="f' + q.n + '" hidden></div></section>';
 }
 function renderPick(g) {
   const nums = g.questions.map(q => q.n);
-  return '<section class="question-card pick-card" id="q' + nums[0] + '" data-q="' + nums.join(" ") + '"><div class="question-number">Questions ' + nums.join(" and ") + '</div><p><strong>' + esc(g.pickQ) + '</strong></p><div class="pick-options">' +
+  return '<section class="question-card pick-card" id="q' + nums[0] + '" data-q="' + nums.join(" ") + '"><div class="question-number" data-n="' + nums.join("–") + '">Questions ' + nums.join(" and ") + '</div><p><strong>' + esc(g.pickQ) + '</strong></p><div class="pick-options">' +
     g.pickOpts.map(([l, t]) => '<label class="pick-option"><input type="checkbox" class="pick-input" data-group="' + g.pick + '" data-q="' + nums.join(" ") + '" value="' + l + '"><span><b>' + l + '</b> ' + esc(t) + '</span></label>').join("") +
     '</div><p class="pick-status" id="pickStatus' + g.pick + '">0 of 2 selected</p>' + nums.map(n => '<div class="question-feedback" id="f' + n + '" hidden></div>').join("") + '<span id="q' + nums[1] + '" class="pick-anchor"></span></section>';
 }
@@ -64,9 +64,44 @@ document.getElementById("questionNav").innerHTML = T.parts.map((part, pi) =>
   '<div class="qnav-part" data-part="' + pi + '"><span class="qnav-label">' + esc(part.label.replace("Passage", "Part")) + '</span>' +
   allQuestions.filter(q => q.part === pi).map(q => '<button type="button" class="qnav-btn" data-n="' + q.n + '" aria-label="Go to question ' + q.n + '">' + q.n + '</button>').join("") + '</div>').join("");
 
+// ---------- Computer-delivered IELTS layout ----------
+// Top bar (test name · time left · text size · exit), a part bar ("Part 1 · Read the text and answer questions 1–13"),
+// and a bottom bar like the real test: Review box, each part with its question numbers, previous/next arrows and Finish.
+const bar = root.querySelector(".ft-bar"), qnav = document.getElementById("questionNav");
+bar.insertAdjacentHTML("afterbegin", '<div class="ie-name"><img src="../assets/englisity-mark.svg" alt="" width="28" height="28"><span>' + esc(T.title || "Reading test") + '</span></div>');
+bar.insertAdjacentHTML("beforeend", '<div class="ie-tools"><button type="button" class="ie-size" id="ieSize" aria-pressed="false">Aa Text size</button></div>');
+const exitBtn = document.getElementById("exitTest");
+if (exitBtn) bar.querySelector(".ie-tools").append(exitBtn);
+bar.insertAdjacentHTML("afterend", '<div class="ie-part" id="iePart"></div>');
+qnav.querySelectorAll(".qnav-part").forEach((el, pi) => {
+  const tab = document.querySelector('.part-tab[data-go="' + pi + '"]');
+  const label = el.querySelector(".qnav-label");
+  if (tab && label) label.replaceWith(tab);
+});
+qnav.insertAdjacentHTML("afterbegin", '<label class="ie-review"><input type="checkbox" id="ieReview"> Review</label>');
+qnav.insertAdjacentHTML("beforeend", '<div class="ie-arrows"><button type="button" class="ie-prev" id="iePrev" aria-label="Previous question">‹</button><button type="button" class="ie-next" id="ieNext" aria-label="Next question">›</button><button type="button" class="ie-finish" id="ieFinish">✓ Finish</button></div>');
+let curN = 1;
+const setPartBar = pi => { const qs = allQuestions.filter(q => q.part === pi); document.getElementById("iePart").innerHTML = '<b>' + esc(T.parts[pi].label.replace("Passage", "Part")) + '</b><span>Read the text and answer questions ' + qs[0].n + '–' + qs[qs.length - 1].n + '.</span>'; };
+const setCurrent = n => {
+  curN = n;
+  root.querySelectorAll(".qnav-btn").forEach(b => b.classList.toggle("current", +b.dataset.n === n));
+  document.getElementById("ieReview").checked = !!root.querySelector('.qnav-btn[data-n="' + n + '"].review');
+};
+root.addEventListener("focusin", e => { const c = e.target.closest(".question-card"); if (c) setCurrent(+String(c.dataset.q).split(" ")[0]); });
+root.addEventListener("click", e => { const c = e.target.closest(".question-card"); if (c && !e.target.closest(".view-in-test")) setCurrent(+String(c.dataset.q).split(" ")[0]); });
+const goTo = n => { n = Math.max(1, Math.min(TOTAL, n)); showPart(partOf(n), n); setCurrent(n); const card = document.getElementById("q" + n); card?.querySelector("input:not([disabled]),select:not([disabled])")?.focus({ preventScroll: true }); };
+document.getElementById("iePrev").addEventListener("click", () => goTo(curN - 1));
+document.getElementById("ieNext").addEventListener("click", () => goTo(curN + 1));
+document.getElementById("ieFinish").addEventListener("click", () => document.getElementById("checkAnswers").click());
+document.getElementById("ieReview").addEventListener("change", e => root.querySelector('.qnav-btn[data-n="' + curN + '"]')?.classList.toggle("review", e.target.checked));
+document.getElementById("ieSize").addEventListener("click", e => { const on = root.classList.toggle("ie-big"); e.currentTarget.setAttribute("aria-pressed", on ? "true" : "false"); });
+{ const card = document.querySelector("#modeGate .mode-card"); if (card) card.insertAdjacentHTML("beforeend", '<a class="ie-gate-back" href="' + (T.mock ? "mock-tests.html" : "full-tests.html") + '">← Back to ' + (T.mock ? "full mock tests" : "Reading tests") + '</a>'); }
+setPartBar(0); setCurrent(1); qnav.querySelectorAll(".qnav-part").forEach(el => el.classList.toggle("active", el.dataset.part === "0"));
+
 // ---------- Navigation ----------
 function showPart(pi, focusN) {
   current = pi;
+  if (typeof setPartBar === "function") setPartBar(pi);
   root.querySelectorAll(".ft-passage, .ft-questions").forEach(el => { el.hidden = +el.dataset.part !== pi; });
   root.querySelectorAll(".part-tab").forEach(b => { const on = +b.dataset.go === pi; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
   root.querySelectorAll(".qnav-part").forEach(el => el.classList.toggle("active", +el.dataset.part === pi));
@@ -85,7 +120,7 @@ root.addEventListener("click", e => {
   const go = e.target.closest("[data-go]");
   if (go) { showPart(+go.dataset.go); return; }
   const nav = e.target.closest(".qnav-btn");
-  if (nav) { const n = +nav.dataset.n; showPart(partOf(n), n); }
+  if (nav) { const n = +nav.dataset.n; showPart(partOf(n), n); setCurrent(n); }
 });
 
 // ---------- Answers ----------

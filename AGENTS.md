@@ -91,3 +91,8 @@ When editing existing article pages or the shared learning script, preserve this
 
 ## Black mode buttons
 - Filled green buttons are mint (#6ee7b7) with dark text in black mode. `/home/claude/gen/mintify.py` scans all CSS for green-filled buttons and writes the MINT BUTTONS block at the end of `css/design.css`; rerun it after adding button styles.
+
+## Dashboard look and IELTS test screen (29 Nov, owner approved after a demo modelled on TopTierPrep's layout)
+- Home (`index.html`) is a dashboard: green banner with greeting + date, "Continue / Take a full mock test" card (`#dashNext`, resumes an unfinished mock), Question of the day (real TRUE/FALSE/NOT GIVEN items from the site's reading tests, rotates daily, inline in the page script), practice calendar (days with any finished test, streak), skill tiles with last band, Latest, More ways to learn. Styles: "DASHBOARD LOOK" block in `css/design.css` (`--d-*` tokens).
+- Full Reading tests and mock Reading (`js/full-test.js`) use a computer-delivered IELTS screen on ≥900px while a test runs: top bar (test name · time left · Text size · Exit), part bar ("Part 1 · Read the text and answer questions 1–13"), plain question groups with radio buttons and inline boxes, bottom bar with Review checkbox, Part 1/2/3 (current part shows its numbers), ‹ › and Finish. NOT the SAT layout (no one-question-per-screen, no "Question X of 40" pill). Start screen is a dark full-screen gate with exam mode first.
+- Still to convert to this screen: single passages (`pages/<passage>.html`), Listening tests, My progress and Vocabulary pages.

@@ -230,7 +230,7 @@
 
     timerConfigs.forEach(({ selector, label, minutes }) => {
       const editor = document.querySelector(selector);
-      if (!editor || editor.parentElement.querySelector(".eng-timer")) return;
+      if (!editor || document.querySelector(".mw-bar") || editor.parentElement.querySelector(".eng-timer")) return;
 
       const panel = document.createElement("div");
       panel.className = "eng-timer";
@@ -607,6 +607,7 @@
     podcasts: { pill: "Podcasts", cta: ["Browse podcasts", "#libraryResources"], note: "Three English levels",
       stats: [[C("podcasts", 14), "Podcasts and videos", "Real English to practise listening."], ["<b>3</b>", "English levels", "A1–A2, B1–B2 and C1–C2."]] },
     "full-tests": { pill: "Full Reading tests", cta: ["Start Full Reading Test 2", "full-test-02.html"], note: "60 minutes · 40 questions" },
+    "passage-1": { pill: "Reading · Passage 1" }, "passage-2": { pill: "Reading · Passage 2" }, "passage-3": { pill: "Reading · Passage 3" },
     "mock-tests": { pill: "Full mock tests", cta: ["Start Full Mock Test 2", "mock-02-listening.html"], note: "About 2 h 45 min" },
     progress: { pill: "My progress" }, about: { pill: "About Englisity" }, share: { pill: "Share your questions" }
   }[page];

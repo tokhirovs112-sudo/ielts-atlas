@@ -1407,6 +1407,8 @@ def test_full_mock_test(browser, pw):
     page.goto(BASE + "pages/mock-02-writing.html")
     page.wait_for_timeout(300)
     check("mobile phones" in page.inner_text("#mwTask1") and page.evaluate("document.querySelector('.mw-chart').naturalWidth") > 0, "Full Mock Test 2 Writing Task 1 or its chart is missing")
+    check(page.is_visible(".ie-wtop") and page.is_visible(".ie-wpart") and not page.is_visible(".sb") and not page.is_visible(".eng-timer")
+          and page.evaluate("document.querySelector('#task1Draft').getBoundingClientRect().left > innerWidth/2 - 5"), "Writing mock: the IELTS screen (top bar, task left, answer right, no practice timer) is missing")
     # Writing: answers are kept, finishing saves the section.
     page.goto(BASE + "pages/mock-01-writing.html")
     page.wait_for_timeout(400)

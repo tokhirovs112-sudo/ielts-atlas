@@ -110,3 +110,9 @@ When editing existing article pages or the shared learning script, preserve this
 - The sidebar, section banners and exam screens are built by scripts at the end of the page, so the plain HTML used to show for a moment first. Every page's `<head>` now has a small script (right after the theme script) that adds `html.pre-paint` (body hidden) and removes it on DOMContentLoaded, with a 1.5 s fail-safe. New pages copied from an existing page keep it; `test_demo_look_pages` checks every HTML file has it.
 - The Cloudflare analytics beacon is `async` so it does not hold the page hidden.
 - The passage start screen's CSS uses `main.test-main:not(#fullTest)` (not the script-added `.ie-screen`), so it is styled from the first paint.
+
+## Exam screen buttons and passage cards (30 Nov)
+- On computers the old "Submit answers / Try again" row is hidden inside exam screens: Finish in the bottom bar submits, and after marking it turns into "↻ Try again" (`.ie-retry`, clicks the page's own `#resetTest`). Tests use `submit_answers(page)` / `try_again(page)` helpers, which click what a student sees.
+- `ielts-screen.js` gives a "Choose TWO letters" card both of its numbers (Seeing in the Sea 19–20, 21–22).
+- Every passage card on passage-1/2/3 has a `.tag` ("13 QUESTIONS · 20 MIN"); `test_demo_look_pages` checks it.
+- The mock "Next: Writing" pill sits above the exam bottom bar on computers.

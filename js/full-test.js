@@ -79,7 +79,7 @@ qnav.querySelectorAll(".qnav-part").forEach((el, pi) => {
   if (tab && label) label.replaceWith(tab);
 });
 qnav.insertAdjacentHTML("afterbegin", '<label class="ie-review"><input type="checkbox" id="ieReview"> Review</label>');
-qnav.insertAdjacentHTML("beforeend", '<div class="ie-arrows"><button type="button" class="ie-prev" id="iePrev" aria-label="Previous question">‹</button><button type="button" class="ie-next" id="ieNext" aria-label="Next question">›</button><button type="button" class="ie-finish" id="ieFinish">✓ Finish</button></div>');
+qnav.insertAdjacentHTML("beforeend", '<div class="ie-arrows"><button type="button" class="ie-prev" id="iePrev" aria-label="Previous question">‹</button><button type="button" class="ie-next" id="ieNext" aria-label="Next question">›</button><button type="button" class="ie-finish" id="ieFinish">✓ Finish</button><button type="button" class="ie-retry" id="ieRetry">↻ Try again</button></div>');
 let curN = 1;
 const setPartBar = pi => { const qs = allQuestions.filter(q => q.part === pi); document.getElementById("iePart").innerHTML = '<b>' + esc(T.parts[pi].label.replace("Passage", "Part")) + '</b><span>Read the text and answer questions ' + qs[0].n + '–' + qs[qs.length - 1].n + '.</span>'; };
 const setCurrent = n => {
@@ -93,6 +93,7 @@ const goTo = n => { n = Math.max(1, Math.min(TOTAL, n)); showPart(partOf(n), n);
 document.getElementById("iePrev").addEventListener("click", () => goTo(curN - 1));
 document.getElementById("ieNext").addEventListener("click", () => goTo(curN + 1));
 document.getElementById("ieFinish").addEventListener("click", () => document.getElementById("checkAnswers").click());
+document.getElementById("ieRetry").addEventListener("click", () => document.getElementById("resetTest").click());
 document.getElementById("ieReview").addEventListener("change", e => root.querySelector('.qnav-btn[data-n="' + curN + '"]')?.classList.toggle("review", e.target.checked));
 document.getElementById("ieSize").addEventListener("click", e => { const on = root.classList.toggle("ie-big"); e.currentTarget.setAttribute("aria-pressed", on ? "true" : "false"); });
 { const card = document.querySelector("#modeGate .mode-card"); if (card) card.insertAdjacentHTML("beforeend", '<a class="ie-gate-back" href="' + (T.mock ? "mock-tests.html" : "full-tests.html") + '">← Back to ' + (T.mock ? "full mock tests" : "Reading tests") + '</a>'); }

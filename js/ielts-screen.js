@@ -23,11 +23,16 @@
     slots.forEach((sl, i) => map.set(firstField - slots.length + i, sl));
     fields.forEach(i => map.set(+i.id.slice(1), i.closest(".match-question,.completion-question,.question-card,p,li,div") || i));
   }
+  if (!map.size) return false;
+  { // a "Choose TWO letters" card covers two question numbers: give the missing number the same card
+    const ks = [...map.keys()].sort((a, b) => a - b);
+    for (let n = ks[0] + 1; n < ks[ks.length - 1]; n++) if (!map.has(n)) map.set(n, map.get(n - 1));
+  }
   const nums = [...map.keys()].sort((a, b) => a - b);
-  if (!nums.length) return false;
   const el = n => map.get(n);
   const cards = () => nums.map(el);
   const numOf = c => { for (const [n, e] of map) if (e === c) return n; return null; };
+  const numsOf = c => [...map].filter(([, e]) => e === c).map(([n]) => n);
   const first = nums[0], last = nums[nums.length - 1];
   const part = first <= 13 ? 1 : first <= 26 ? 2 : 3;
   main.classList.add("ie-screen");
@@ -49,7 +54,7 @@
   nav.className = "ie-nav"; nav.setAttribute("aria-label", "Questions");
   nav.innerHTML = '<label class="ie-review"><input type="checkbox"> Review</label><div class="ie-nums"><b>Part ' + part + "</b>" +
     nums.map(n => '<button type="button" class="ie-q" data-n="' + n + '" aria-label="Go to question ' + n + '">' + n + "</button>").join("") +
-    '</div><div class="ie-arrows"><button type="button" class="ie-prev" aria-label="Previous question">‹</button><button type="button" class="ie-next" aria-label="Next question">›</button><button type="button" class="ie-finish">✓ Finish</button></div>';
+    '</div><div class="ie-arrows"><button type="button" class="ie-prev" aria-label="Previous question">‹</button><button type="button" class="ie-next" aria-label="Next question">›</button><button type="button" class="ie-finish">✓ Finish</button><button type="button" class="ie-retry">↻ Try again</button></div>';
   main.append(nav);
 
   let cur = first;
@@ -57,8 +62,8 @@
   const setCur = n => { cur = n; nav.querySelectorAll(".ie-q").forEach(b => b.classList.toggle("current", +b.dataset.n === n)); nav.querySelector(".ie-review input").checked = btn(n)?.classList.contains("review") || false; };
   const answered = c => c.classList.contains("drop-slot") ? !/No heading selected/i.test(c.textContent) :
     [...(c.matches("input,select,textarea") ? [c] : c.querySelectorAll("input,select,textarea"))].some(i => (i.type === "radio" || i.type === "checkbox") ? i.checked : !!String(i.value).trim());
-  const sync = () => cards().forEach(c => {
-    const b = btn(numOf(c)); if (!b || !c) return;
+  const sync = () => nums.forEach(n => {
+    const c = el(n), b = btn(n); if (!b || !c) return;
     b.classList.toggle("done", answered(c));
     const fb = c.querySelector(".question-feedback:not([hidden]), .feedback:not([hidden])");
     b.classList.toggle("right", !!fb && /\bcorrect\b/.test(fb.className) && !/incorrect/.test(fb.className));
@@ -75,10 +80,11 @@
     if (e.target.closest(".ie-prev")) return goTo(nums[Math.max(0, nums.indexOf(cur) - 1)]);
     if (e.target.closest(".ie-next")) return goTo(nums[Math.min(nums.length - 1, nums.indexOf(cur) + 1)]);
     if (e.target.closest(".ie-finish")) document.getElementById("checkAnswers")?.click();
+    if (e.target.closest(".ie-retry")) document.getElementById("resetTest")?.click();
   });
   nav.querySelector(".ie-review input").addEventListener("change", e => btn(cur)?.classList.toggle("review", e.target.checked));
   top.querySelector(".ie-size").addEventListener("click", e => { const on = main.classList.toggle("ie-big"); e.currentTarget.setAttribute("aria-pressed", on ? "true" : "false"); });
-  main.addEventListener("focusin", e => { for (const [n, c] of map) if (c.contains(e.target)) return setCur(n); });
+  main.addEventListener("focusin", e => { if (el(cur)?.contains(e.target)) return; for (const [n, c] of map) if (c.contains(e.target)) return setCur(n); });
   main.addEventListener("change", sync); main.addEventListener("input", sync);
   new MutationObserver(sync).observe(layout || main, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["hidden", "class"] });
   setCur(first); sync();

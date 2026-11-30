@@ -3675,3 +3675,13 @@ html[data-theme="dark"] body:not(#_):not(#_) .fb-chip:not([aria-pressed="true"])
 html[data-theme="dark"] body:not(#_):not(#_) .fb-face.on{background:#0f2a1f!important;border-color:#6ee7b7!important}
 html[data-theme="dark"] body:not(#_):not(#_) .fb-skip{background:none!important;color:#bdbdbd!important}
 body:not(#_):not(#_) .fb-chip{transition:none!important}
+/* Exam screens: Finish in the bottom bar replaces the old Submit / Try again row; after marking, Finish becomes Try again */
+.ie-retry{display:none}
+@media (min-width:900px){
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) :is(#fullTest,.ie-screen) :is(.test-actions,.actions):has(#checkAnswers){display:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) :is(#fullTest,.ie-screen):has(#testResult:not([hidden])) .ie-finish{display:none!important}
+  body:not(#_):not(#_):is(.practice-mode,.exam-mode) :is(#fullTest,.ie-screen):has(#testResult:not([hidden])) .ie-arrows .ie-retry{display:block!important;width:auto!important;padding:0 18px!important;background:var(--ie-g)!important;color:#fff!important;font-size:15px!important;font-weight:700!important}
+}
+@media (max-width:899px){.ie-arrows .ie-retry{display:none!important}}
+/* The "Next: Writing" pill sits above the exam screen's bottom bar, so it never covers Try again / Finish */
+@media (min-width:900px){body:is(.practice-mode,.exam-mode,.ie-listen,.ie-write,.ft-submitted) .mock-next-pill{bottom:80px!important}}

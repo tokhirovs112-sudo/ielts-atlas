@@ -108,6 +108,18 @@ def choose_practice_mode(page):
 
 
 # ------------------------------------------------------------------ tests ---
+
+def submit_answers(page):
+    """Click what a student clicks: Finish in the exam screen's bottom bar (computers), else the page's own Submit button."""
+    fin = page.locator(".ie-finish:visible")
+    (fin.first if fin.count() else page.locator("#checkAnswers")).click()
+
+
+def try_again(page):
+    """Try again: in the exam screen's bottom bar after marking (computers), else the page's own button."""
+    r = page.locator(".ie-retry:visible")
+    (r.first if r.count() else page.locator("#resetTest")).click()
+
 def test_every_page_laptop_and_phone(browser, pw):
     """Every page loads without errors, broken images or sideways scrolling."""
     phone = {k: v for k, v in pw.devices["iPhone 13"].items() if k != "default_browser_type"}
@@ -359,7 +371,7 @@ def test_reading_tests_full_marks(browser, pw):
         R.current = "reading " + slug
         page, problems = open_page(ctx, f"pages/{slug}.html")
         choose_practice_mode(page)
-        page.click("#checkAnswers")
+        submit_answers(page)
         page.wait_for_timeout(400)
         if page.query_selector("#submitWarning") and page.is_visible("#submitWarning"):
             check("blank" in page.inner_text("#submitWarning"), "the blank-answers warning does not say how many are blank")
@@ -373,7 +385,7 @@ def test_reading_tests_full_marks(browser, pw):
             keys = {name: json.loads(re.sub(r"(\w+):", r'"\1":', re.search(r"const %s=(\{[^}]*\});" % name, source).group(1))) for name in ("key", "peopleKey", "textKey")}
         if page.is_visible("#mockAutoNext"):
             page.click("#mockAutoNext .stay")  # full mock test: stay on the page instead of moving to Writing
-        page.click("#resetTest")
+        try_again(page)
         page.wait_for_timeout(400)
         choose_practice_mode(page)
         missing = page.evaluate(FILL, answers)
@@ -391,14 +403,14 @@ def test_reading_tests_full_marks(browser, pw):
                 page.select_option(f"#{qid}", val)
             for qid, val in keys["textKey"].items():
                 page.fill(f"#{qid}", val)
-        page.click("#checkAnswers")
+        submit_answers(page)
         page.wait_for_timeout(400)
         got, total = score_of(page)
         check(got == total, f"entering the correct answers scores only {got}/{total}")
         # "Try again" clears everything.
         if page.is_visible("#mockAutoNext"):
             page.click("#mockAutoNext .stay")
-        page.click("#resetTest")
+        try_again(page)
         page.wait_for_timeout(400)
         left = page.evaluate("[...document.querySelectorAll('input[type=text]')].filter(i => i.value).length + [...document.querySelectorAll('input[type=radio]:checked,input[type=checkbox]:checked')].length")
         check(left == 0, f"'Try again' leaves {left} answers filled in")
@@ -443,7 +455,7 @@ def test_show_in_passage(browser, pw):
         R.current = "show in passage " + slug
         page, problems = open_page(ctx, f"pages/{slug}.html")
         choose_practice_mode(page)
-        page.click("#checkAnswers")
+        submit_answers(page)
         page.wait_for_timeout(300)
         if page.query_selector("#submitAnyway") and page.is_visible("#submitAnyway"):
             page.click("#submitAnyway")
@@ -490,7 +502,7 @@ def test_full_reading_test(browser, pw):
         check(page.evaluate("document.getElementById('a16').value") == "A" and page.evaluate("document.getElementById('a23').value") == "ecology", "answers are not restored after reloading")
         check(page.is_visible("#restoreNote"), "no 'answers restored' note after reloading")
         choose_practice_mode(page)
-        page.click("#checkAnswers")
+        submit_answers(page)
         page.wait_for_timeout(300)
         check(page.is_visible("#submitWarning") and "38" in page.inner_text("#submitWarning"), "no warning about the 38 blank answers")
         page.click("#submitAnyway")
@@ -876,7 +888,7 @@ def test_report_and_share_forms(browser, pw):
     page.goto(BASE + "pages/beatrix-potter.html")
     page.wait_for_timeout(500)
     choose_practice_mode(page)
-    page.click("#checkAnswers")
+    submit_answers(page)
     page.wait_for_timeout(600)
     link = page.evaluate("[...document.querySelectorAll('a[href*=\"share.html\"]')].map(a => a.getAttribute('href')).find(h => /report/.test(h)) || ''")
     check(bool(link), "test results have no 'Spot a mistake? Report it' link")
@@ -902,7 +914,7 @@ def test_progress_and_bookmarks(browser, pw):
     page.goto(BASE + "pages/beatrix-potter.html")
     page.wait_for_timeout(500)
     choose_practice_mode(page)
-    page.click("#checkAnswers")
+    submit_answers(page)
     page.wait_for_timeout(400)
     page.goto(BASE + "index.html")
     page.wait_for_timeout(500)
@@ -1092,7 +1104,7 @@ def test_readable_text_light_and_dark(browser, pw):
             page.goto(BASE + f"pages/{slug}.html", wait_until="load")
             page.wait_for_timeout(300)
             choose_practice_mode(page)
-            page.click("#checkAnswers")
+            submit_answers(page)
             page.wait_for_timeout(300)
             if page.query_selector("#submitAnyway") and page.is_visible("#submitAnyway"):
                 page.click("#submitAnyway")
@@ -1469,7 +1481,7 @@ def test_full_mock_test(browser, pw):
     page.click("#mockAutoNext .go")
     page.wait_for_timeout(700)
     check("mock-01-reading.html?start=exam" in page.url and page.is_hidden("#modeGate") and page.evaluate("document.body.classList.contains('exam-mode')"), "Reading does not start in exam mode after Listening")
-    page.click("#checkAnswers")
+    submit_answers(page)
     page.wait_for_timeout(300)
     if page.is_visible("#submitAnyway"):
         page.click("#submitAnyway")
@@ -1530,6 +1542,27 @@ def test_demo_look_pages(browser, pw):
     page.goto(BASE + "pages/progress.html")
     page.wait_for_timeout(400)
     check(page.locator(".pg-ring").count() == 4 and page.is_visible("#pgEmpty"), "My progress: band rings or the empty state are missing")
+    page.goto(BASE + "pages/seeing-in-the-sea.html")
+    page.wait_for_timeout(400)
+    page.click("#practiceModeButton")
+    page.wait_for_timeout(400)
+    nums = page.evaluate("[...document.querySelectorAll('.ie-q')].map(b => +b.textContent)")
+    check(nums == list(range(14, 27)), f"Seeing in the Sea: bottom bar should show 14–26, shows {nums}")
+    for _ in range(12):
+        page.click(".ie-next")
+    page.wait_for_timeout(300)
+    check(page.inner_text(".ie-q.current") == "26", "Seeing in the Sea: › gets stuck on a Choose TWO question")
+    check(not page.is_visible("#checkAnswers") and not page.is_visible("#resetTest") and page.is_visible(".ie-finish") and not page.is_visible(".ie-retry"), "exam screen still shows Submit / Try again next to Finish")
+    page.click(".ie-finish")
+    page.wait_for_timeout(400)
+    check(page.is_visible(".ie-retry") and not page.is_visible(".ie-finish"), "after Finish the bottom bar should offer Try again")
+    page.click(".ie-retry")
+    page.wait_for_timeout(400)
+    check(not page.is_visible("#testResult") and (page.is_visible(".ie-finish") or page.is_visible("#modeGate")), "Try again does not reset the test")
+    for f in ("passage-1", "passage-2", "passage-3"):
+        page.goto(BASE + f"pages/{f}.html")
+        tags = page.evaluate("[...document.querySelectorAll('.library-card')].map(c => !!c.querySelector('.tag'))")
+        check(tags and all(tags), f"{f}: every passage card needs its 'QUESTIONS · MIN' label")
     for slug, first in (("redwoods", 14), ("keeping-healthy-at-work", 1)):
         page.goto(BASE + f"pages/{slug}.html")
         page.wait_for_timeout(500)

@@ -1,5 +1,15 @@
 window.ATLAS_RESOURCES = [
   {
+    id: 27,
+    type: "article",
+    title: "Why the World Can’t Replace the US Dollar",
+    level: "C1",
+    topic: "Economics",
+    date: "2026-11-30",
+    description: "Why do businesses and governments keep using the dollar, even when neither side of a deal is American? Learn useful vocabulary for discussing money, trade and the global economy.",
+    url: "articles/us-dollar.html"
+  },
+  {
     id: 1,
     type: "article",
     title: "Why Can AI Be So Confident and Still Be Wrong?",

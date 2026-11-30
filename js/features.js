@@ -618,7 +618,7 @@
     vocabulary: { pill: "Vocabulary", cta: ["Take the daily quiz", "#quiz"], note: "About 2 minutes",
       stats: [[C("vocab-words", 209), "IELTS words", "With examples, common combinations and typical mistakes."], [C("vocab-topics", 13), "Topics", "Education, environment, technology, health and more."], ["<b>5</b>", "Ways to practise", "Today, topics, flashcards, quiz and your own word list."]] },
     articles: { pill: "Articles", cta: ["Browse articles", "#libraryResources"], note: "Three English levels",
-      stats: [[C("articles", 9), "Articles", "Interesting topics to practise reading."], ["<b>3</b>", "English levels", "A1–A2, B1–B2 and C1–C2."], ["<b>5</b>", "Quiz questions each", "Plus flashcards for the new words."]] },
+      stats: [[C("articles", 10), "Articles", "Interesting topics to practise reading."], ["<b>3</b>", "English levels", "A1–A2, B1–B2 and C1–C2."], ["<b>5</b>", "Quiz questions each", "Plus flashcards for the new words."]] },
     podcasts: { pill: "Podcasts", cta: ["Browse podcasts", "#libraryResources"], note: "Three English levels",
       stats: [[C("podcasts", 14), "Podcasts and videos", "Real English to practise listening."], ["<b>3</b>", "English levels", "A1–A2, B1–B2 and C1–C2."]] },
     "full-tests": { pill: "Full Reading tests", cta: ["Start Full Reading Test 2", "full-test-02.html"], note: "60 minutes · 40 questions" },

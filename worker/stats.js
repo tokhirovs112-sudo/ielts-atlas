@@ -112,13 +112,19 @@ export async function handleStats(request, env) {
     return json({ error: "wrong-password" }, 401);
   }
   const url = new URL(request.url);
-  const days = int(url.searchParams.get("days"), 1, 365) || 30;
+  const all = url.searchParams.get("days") === "all"; // "All time": from the first recorded day
+  let days = all ? 0 : int(url.searchParams.get("days"), 1, 365) || 30;
   // The owner's own device can be left out, so testing the site does not hide what students do.
   const exclude = ID.test(url.searchParams.get("exclude") || "") ? url.searchParams.get("exclude") : "";
   const now = Date.now(), today = dayOf(now);
-  const from = dayOf(now - (days - 1) * 86400 * 1000);
   const db = env.STATS;
   await ensureSchema(db);
+  let from = dayOf(now - (days - 1) * 86400 * 1000);
+  if (all) {
+    const first = await db.prepare("SELECT MIN(day) AS d FROM events").first("d");
+    from = first && first < today ? first : today;
+    days = Math.round((Date.parse(today + "T00:00:00Z") - Date.parse(from + "T00:00:00Z")) / 86400000) + 1;
+  }
   const q = (sql, ...args) => db.prepare(sql).bind(...args);
   const range = "day >= ?1 AND vid IS NOT ?2";
   const [totals, todayRow, weekRow, returning, perDay, sections, starts, finishes, opens, pages, devices, countries, referrers, newVisitors, liveNow, details, flow] = await db.batch([
@@ -182,7 +188,7 @@ export async function handleStats(request, env) {
   try { feedback = await feedbackSummary(db, from, exclude); } catch (e) { feedback = { error: String(e.message || e).slice(0, 120) }; }
   const exits = Object.values(exitMap).filter(e => e.left).sort((a, b) => b.quick - a.quick || b.left - a.left).slice(0, 25);
   return json({
-    days, from, today, excluded: !!exclude, live_now: one(liveNow).n || 0,
+    days, all, from, today, excluded: !!exclude, live_now: one(liveNow).n || 0,
     exits, visits, quick_bounces: quickBounces, hardest: hardest.filter(h => h.finishes >= 3).slice(0, 25),
     totals: one(totals), today_: one(todayRow), last7: one(weekRow),
     returning: one(returning).n || 0, new_visitors: one(newVisitors).n || 0,

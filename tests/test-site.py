@@ -1580,6 +1580,11 @@ def test_feedback_card(browser, pw):
     page.wait_for_timeout(800)
     txt = page.inner_text("#fbPanel") if page.locator("#fbPanel").count() else ""
     check("Answer key was wrong" in txt and "Question 7 <b>" in txt and "Clear audio" in txt, "stats page: feedback section missing: " + txt[:150])
+    asked = []
+    ctx.route("**/api/stats*", lambda r: (asked.append(r.request.url), r.fulfill(status=200, body=json.dumps({**fake, "all": True, "days": 40}), content_type="application/json")))
+    page.click('[data-days="all"]')
+    page.wait_for_timeout(600)
+    check(any("days=all" in u for u in asked) and "All time" in page.inner_text("#rangeText"), f"stats page: All time button does not ask for all time {asked}")
     ctx.close()
 
 def main():

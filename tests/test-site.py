@@ -1534,6 +1534,54 @@ def test_demo_look_pages(browser, pw):
         check(page.inner_text(".ie-q.current") == str(first + 1), f"{slug}: › does not move to the next question")
     ctx.close()
 
+
+def test_feedback_card(browser, pw):
+    """"How was this test?" card after a result: Bad asks what was bad, Amazing asks what was especially good,
+    the answer is posted to /api/feedback, each test is asked once; the stats page shows the feedback."""
+    for dev in (DESKTOP, {k: v for k, v in pw.devices["iPhone 13"].items() if k != "default_browser_type"}):
+        ctx = browser.new_context(**dev, service_workers="block")
+        ctx.add_init_script("try{localStorage.setItem('englisity-feedback-force','1')}catch(e){}")
+        posted = []
+        ctx.route("**/api/feedback", lambda r: (posted.append(json.loads(r.request.post_data)), r.fulfill(status=200, body='{"ok":true}', content_type="application/json")))
+        page, problems = open_page(ctx, "pages/dolls.html", 400)
+        page.evaluate("EnglisityTrack.finish(9, 13)")
+        page.wait_for_selector(".fb-card.in", timeout=6000)
+        check(page.locator(".fb-face img").count() == 3 and page.evaluate("[...document.querySelectorAll('.fb-face img')].every(i => i.complete && i.naturalWidth > 0)"), "feedback card: emoji images missing")
+        page.click('.fb-face[data-v="bad"]')
+        check("What exactly was bad?" in page.inner_text(".fb-card") and page.locator(".fb-chip").count() >= 4, "feedback card: Bad does not ask what was bad")
+        page.locator(".fb-chip", has_text="Answer key was wrong").click()
+        page.fill(".fb-text", "Question 7")
+        page.click(".fb-send")
+        page.wait_for_timeout(500)
+        check(len(posted) == 1 and posted[0]["rating"] == "bad" and posted[0]["reasons"] == ["Answer key was wrong"] and posted[0]["comment"] == "Question 7" and posted[0]["total"] == 13, f"feedback card: wrong data sent {posted}")
+        check("Thank you" in page.inner_text(".fb-card"), "feedback card: no thank-you message")
+        page.wait_for_timeout(3200)
+        page.evaluate("EnglisityTrack.finish(10, 13)")
+        page.wait_for_timeout(2200)
+        check(page.locator(".fb-card").count() == 0, "feedback card: asked twice for the same test")
+        page.goto(BASE + "pages/listening-test-02.html")
+        page.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('englisity-feedback-v1'));s.last=0;localStorage.setItem('englisity-feedback-v1',JSON.stringify(s))})()")
+        page.evaluate("EnglisityTrack.finish(35, 40)")
+        page.wait_for_selector(".fb-card.in", timeout=6000)
+        page.click('.fb-face[data-v="great"]')
+        check("What was especially good?" in page.inner_text(".fb-card") and page.locator(".fb-chip", has_text="Clear audio").count() == 1, "feedback card: Amazing does not ask what was especially good")
+        page.click(".fb-x")
+        page.wait_for_timeout(500)
+        check(len(posted) == 2 and posted[1]["rating"] == "great", "feedback card: closing after a rating does not keep the rating")
+        ctx.close()
+    ctx = browser.new_context(**DESKTOP, service_workers="block")
+    fake = {"days": 30, "from": "2026-11-01", "today": "2026-11-30", "totals": {}, "feedback": {"totals": {"n": 2, "bad": 1, "ok": 0, "great": 1},
+            "per_test": [{"item": "Reading: Dolls", "n": 2, "bad": 1, "ok": 0, "great": 1}], "bad_reasons": [{"reason": "Answer key was wrong", "n": 1}],
+            "good_reasons": [{"reason": "Clear audio", "n": 1}], "latest": [{"ts": 1764500000000, "item": "Reading: Dolls", "rating": "bad", "reasons": "Answer key was wrong", "comment": "Question 7 <b>", "score": 9, "total": 13, "device": "phone"}]}}
+    ctx.route("**/api/stats*", lambda r: r.fulfill(status=200, body=json.dumps(fake), content_type="application/json"))
+    page, problems = open_page(ctx, "pages/stats.html", 300)
+    page.evaluate("sessionStorage.setItem('englisity-stats-pw','x');localStorage.setItem('englisity-track-ignore','1')")
+    page.reload()
+    page.wait_for_timeout(800)
+    txt = page.inner_text("#fbPanel") if page.locator("#fbPanel").count() else ""
+    check("Answer key was wrong" in txt and "Question 7 <b>" in txt and "Clear audio" in txt, "stats page: feedback section missing: " + txt[:150])
+    ctx.close()
+
 def main():
     global BASE
     server, BASE = start_server()

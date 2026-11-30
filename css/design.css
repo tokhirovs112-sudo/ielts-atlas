@@ -3625,3 +3625,53 @@ html[data-theme="dark"] body .vlib-tile.st-memorized{border-color:#2f8f68!import
 html[data-theme="dark"] body:not(#_):not(#_):not(#_) .vlib-tile{border:1.5px solid #2a2a2a!important;background:#111!important}
 html[data-theme="dark"] body:not(#_):not(#_):not(#_) .vlib-tile.st-memorized{border-color:#2f8f68!important}
 html[data-theme="dark"] body:not(#_):not(#_):not(#_) .vlib-tile.st-learning{border-color:#a8841f!important}
+
+/* =====================================================================
+   FEEDBACK CARD after a test (js/feedback.js)
+   ===================================================================== */
+.fb-card{position:fixed;right:24px;bottom:24px;z-index:1300;width:380px;max-width:calc(100vw - 24px);max-height:calc(100vh - 48px);overflow:auto;padding:22px 22px 18px;border:1px solid #e2e8e4;border-radius:24px;background:#fff;color:#14201b;box-shadow:0 24px 60px rgba(16,40,30,.18),0 2px 6px rgba(16,40,30,.06);font-family:Inter,"DM Sans",system-ui,sans-serif;opacity:0;transform:translateY(24px) scale(.98);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.fb-card.in{opacity:1;transform:none}
+body:is(.ie-listen,.ie-write,.practice-mode,.exam-mode) .fb-card{bottom:84px}
+.fb-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:#f1f4f2;color:#3d4a44;font-size:20px;line-height:1;cursor:pointer}
+.fb-h{margin:0 40px 2px 0;font-size:19px;font-weight:800;letter-spacing:-.01em;color:inherit}
+.fb-sub{margin:0;font-size:13.5px;color:#5f6b66;line-height:1.4}
+.fb-faces{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.fb-face{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border:1.5px solid #e6ebe8;border-radius:18px;background:#fff;color:#2d3a34;font:600 14px/1.2 inherit;cursor:pointer;transition:transform .15s,border-color .15s,background .15s,opacity .2s,filter .2s}
+.fb-face img{width:56px;height:56px;transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
+.fb-face:hover{border-color:#bfe3d1;transform:translateY(-2px)}
+.fb-face:hover img{transform:scale(1.12) rotate(-6deg)}
+.fb-face:focus-visible{outline:3px solid #0f7a55;outline-offset:2px}
+.fb-face.on{border-color:#0f7a55;background:#effaf4}
+.fb-face.on img{animation:fbPop .45s cubic-bezier(.2,.9,.3,1.4)}
+.picked .fb-face:not(.on){opacity:.45;filter:grayscale(.6)}
+@keyframes fbPop{0%{transform:scale(.8)}60%{transform:scale(1.22)}100%{transform:scale(1.08)}}
+.fb-step2{margin-top:16px;animation:fbIn .25s ease}
+@keyframes fbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fb-q{margin:0 0 10px;font-size:15.5px;font-weight:700}.fb-q small{font-weight:500;color:#5f6b66;font-size:12.5px;margin-left:4px}
+.fb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fb-chip{min-height:36px;padding:7px 13px;border:1px solid #dbe3df;border-radius:999px;background:#fff;color:#22302a;font:500 14px/1.25 inherit;text-align:left;cursor:pointer}
+.fb-chip[aria-pressed="true"]{background:#0f7a55;border-color:#0f7a55;color:#fff}
+.fb-text{display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cfd8d3;border-radius:14px;background:#fff;color:inherit;font:16px/1.45 inherit;resize:vertical}
+.fb-sr,.fb-hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fb-acts{display:flex;align-items:center;gap:10px;margin-top:12px}
+.fb-send{flex:1;height:46px;border:0;border-radius:14px;background:#0f7a55;color:#fff;font:700 15px/1 inherit;cursor:pointer}
+.fb-skip{height:46px;padding:0 16px;border:0;background:none;color:#4a5751;font:600 14px/1 inherit;cursor:pointer}
+.fb-err{margin:8px 0 0;color:#b42318;font-size:13.5px}
+.fb-thanks{text-align:center;padding:8px 0 4px}.fb-thanks img{animation:fbPop .5s cubic-bezier(.2,.9,.3,1.4)}.fb-thanks .fb-h{margin:8px 0 4px}
+html[data-theme="dark"] .fb-card{background:#111;border-color:#2a2a2a;color:#ececec;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+html[data-theme="dark"] .fb-x{background:#1f1f1f;color:#d4d4d4}
+html[data-theme="dark"] .fb-sub,html[data-theme="dark"] .fb-q small{color:#a3a3a3}
+html[data-theme="dark"] .fb-face,html[data-theme="dark"] .fb-chip,html[data-theme="dark"] .fb-text{background:#161616;border-color:#2e2e2e;color:#ececec}
+html[data-theme="dark"] .fb-face.on{background:#0f2a1f;border-color:#6ee7b7}
+html[data-theme="dark"] .fb-chip[aria-pressed="true"],html[data-theme="dark"] .fb-send{background:#6ee7b7;border-color:#6ee7b7;color:#03140d}
+html[data-theme="dark"] .fb-skip{color:#bdbdbd}
+@media (max-width:600px){.fb-card{left:10px;right:10px;bottom:10px;width:auto;max-width:none;border-radius:22px;padding:18px 16px 14px}.fb-face img{width:48px;height:48px}}
+@media (prefers-reduced-motion:reduce){.fb-card,.fb-face,.fb-face img,.fb-step2{transition:none!important;animation:none!important}}
+body:not(#_):not(#_) .fb-text{height:88px!important;min-height:88px!important;max-height:200px}
+body:not(#_):not(#_) .fb-chip[aria-pressed="true"],body:not(#_):not(#_) .fb-chip[aria-pressed="true"]:hover{background:#0f7a55!important;border-color:#0f7a55!important;color:#fff!important;opacity:1!important}
+body:not(#_):not(#_) .fb-send,body:not(#_):not(#_) .fb-send:hover{background:#0f7a55!important;color:#fff!important;border:0!important}
+html[data-theme="dark"] body:not(#_):not(#_) .fb-chip[aria-pressed="true"],html[data-theme="dark"] body:not(#_):not(#_) .fb-chip[aria-pressed="true"]:hover,html[data-theme="dark"] body:not(#_):not(#_) .fb-send,html[data-theme="dark"] body:not(#_):not(#_) .fb-send:hover{background:#6ee7b7!important;border-color:#6ee7b7!important;color:#03140d!important}
+html[data-theme="dark"] body:not(#_):not(#_) .fb-chip:not([aria-pressed="true"]),html[data-theme="dark"] body:not(#_):not(#_) .fb-face{background:#161616!important;border-color:#2e2e2e!important;color:#ececec!important}
+html[data-theme="dark"] body:not(#_):not(#_) .fb-face.on{background:#0f2a1f!important;border-color:#6ee7b7!important}
+html[data-theme="dark"] body:not(#_):not(#_) .fb-skip{background:none!important;color:#bdbdbd!important}
+body:not(#_):not(#_) .fb-chip{transition:none!important}

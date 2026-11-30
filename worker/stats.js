@@ -2,6 +2,7 @@
 // POST /api/track  ← small batches of anonymous events from the site (no names, no IP addresses stored).
 // GET  /api/stats  → totals for the owner's stats page; needs the STATS_PASSWORD secret.
 // Data lives in the D1 database bound as STATS.
+import { feedbackSummary } from "./feedback.js";
 
 const TYPES = new Set(["view", "active", "start", "finish", "open"]);
 const ID = /^[a-z0-9]{8,40}$/;
@@ -177,6 +178,8 @@ export async function handleStats(request, env) {
     } else if (r.type === "active" && r.path === cur.last) cur.lastSecs += r.seconds || 0;
   }
   closeVisit(cur);
+  let feedback = null;
+  try { feedback = await feedbackSummary(db, from, exclude); } catch (e) { feedback = { error: String(e.message || e).slice(0, 120) }; }
   const exits = Object.values(exitMap).filter(e => e.left).sort((a, b) => b.quick - a.quick || b.left - a.left).slice(0, 25);
   return json({
     days, from, today, excluded: !!exclude, live_now: one(liveNow).n || 0,
@@ -185,6 +188,6 @@ export async function handleStats(request, env) {
     returning: one(returning).n || 0, new_visitors: one(newVisitors).n || 0,
     per_day: perDay.results || [], sections: sections.results || [], tests,
     opens: opens.results || [], pages: pages.results || [], devices: devices.results || [],
-    countries: countries.results || [], referrers: referrers.results || []
+    countries: countries.results || [], referrers: referrers.results || [], feedback
   });
 }

@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const FEATURES_SRC = (document.currentScript && document.currentScript.src) || "";
   const KEY = "englisity-progress-v1";
   const BOOKMARKS = "englisity-bookmarks-v1";
   const STREAK_KEY = "englisity-quiz-streak-v1";
@@ -440,8 +441,22 @@
         save("englisity-history-v1",list.slice(-300));
       }
     }catch(e){}
+    askFeedback(name,score,total);
     return sendFinish.apply(this,arguments);
   };
+  // "How was this test?" card (js/feedback.js, loaded only when needed), shortly after a result shows.
+  function askFeedback(name,score,total){
+    try{
+      const item=String(name||((/listening/.test(page)?"Listening: ":"Reading: ")+(document.title||"").replace(/\s*[—|-]\s*(IELTS Reading|IELTS Listening)?\s*\|?\s*Englisity.*$/i,"").trim())).slice(0,140);
+      const exam=document.body.classList.contains("exam-mode")||((document.getElementById("modeTitle")||{}).textContent||"").trim()==="Exam mode";
+      const go=()=>window.EnglisityFeedback&&window.EnglisityFeedback.ask({item,score,total,exam});
+      setTimeout(()=>{
+        if(window.EnglisityFeedback)return go();
+        if(!FEATURES_SRC)return;
+        const s=document.createElement("script");s.src=new URL("feedback.js?v=20261130-1",FEATURES_SRC).href;s.onload=go;document.head.appendChild(s);
+      },1500);
+    }catch(e){}
+  }
   window.EnglisityTrack=Track;
   function initTracking(){
     Track.view();

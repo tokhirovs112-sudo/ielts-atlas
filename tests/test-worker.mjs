@@ -222,5 +222,28 @@ globalThis.fetch = realFetch;
   check("A speaking check without audio is refused", r.status === 400);
 }
 
-console.log(failures ? `Worker tests: ${failures} failed, ${passed} passed.` : `Worker tests passed (${passed} checks): form delivery, spam protection, error messages, audio ranges, AI writing and speaking checks.`);
+// --- Feedback after a test (worker/feedback.js) ---
+{
+  const inserted = []; let countToday = 0;
+  const fdb = { batch: async () => [], prepare(sql) { const st = { args: [], bind(...a) { st.args = a; return st; },
+    async run() { if (/^INSERT INTO feedback/.test(sql)) { inserted.push(st.args); countToday++; } return {}; },
+    async first() { return /COUNT\(\*\)/.test(sql) ? countToday : null; } }; return st; } };
+  const fb = (body, origin = SITE) => worker.fetch(new Request(SITE + "/api/feedback", { method: "POST", headers: { "Content-Type": "application/json", Origin: origin }, body: JSON.stringify(body) }), { ...env, STATS: fdb });
+  telegramCalls = [];
+  let r = await fb({ vid: "fbvid0001", item: "Reading: Dolls", path: "/pages/dolls.html", rating: "bad", reasons: ["Answer key was wrong", "Too hard"], comment: "Question 5 <b>key</b> says B", score: 20, total: 13, exam: true });
+  const msg = telegramCalls[0]?.body?.text || "";
+  check("Feedback is saved and sent to Telegram", r.status === 200 && inserted.length === 1 && /Feedback: 😞 Bad/.test(msg) && /What was bad:<\/b> Answer key was wrong, Too hard/.test(msg), msg.slice(0, 200));
+  check("Feedback comments are escaped for Telegram", /Question 5 &lt;b&gt;key&lt;\/b&gt; says B/.test(msg));
+  r = await fb({ vid: "fbvid0001", item: "Listening", rating: "great", reasons: ["Felt like the real exam"] });
+  check("Amazing feedback says what was especially good", r.status === 200 && /Especially good:<\/b> Felt like the real exam/.test(telegramCalls[1]?.body?.text || ""));
+  r = await fb({ vid: "fbvid0001", item: "x", rating: "terrible" });
+  check("An unknown rating is refused", r.status === 400);
+  r = await fb({ vid: "fbvid0001", item: "x", rating: "ok" }, "https://evil.example.com");
+  check("Feedback from other websites is refused", r.status === 403);
+  countToday = 30;
+  r = await fb({ vid: "fbvid0001", item: "x", rating: "ok" });
+  check("Feedback has a daily limit per device", r.status === 429);
+}
+
+console.log(failures ? `Worker tests: ${failures} failed, ${passed} passed.` : `Worker tests passed (${passed} checks): form delivery, spam protection, error messages, audio ranges, AI writing and speaking checks, feedback.`);
 process.exit(failures ? 1 : 0);

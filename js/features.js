@@ -532,6 +532,14 @@
   const P = name => (inPages ? "" : prefix + "pages/") + name + ".html";
   let streak = 0;
   try { streak = Math.max(0, Math.floor(Number((JSON.parse(localStorage.getItem("englisity-quiz-streak-v1") || "{}") || {}).current) || 0)); } catch (e) {}
+  // Also count days in a row with any finished test (saved history), like the home page calendar.
+  try {
+    const k = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const days = new Set((JSON.parse(localStorage.getItem("englisity-history-v1") || "[]") || []).filter(x => x && x.at).map(x => k(new Date(x.at))));
+    const d = new Date(); if (!days.has(k(d))) d.setDate(d.getDate() - 1);
+    let run = 0; while (days.has(k(d))) { run++; d.setDate(d.getDate() - 1); }
+    streak = Math.max(streak, run);
+  } catch (e) {}
   const aside = document.createElement("aside");
   aside.className = "sb";
   aside.setAttribute("aria-label", "Main menu");

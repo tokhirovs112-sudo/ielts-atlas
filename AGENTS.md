@@ -105,3 +105,8 @@ When editing existing article pages or the shared learning script, preserve this
 - After every `EnglisityTrack.finish` (tests, AI checks, quizzes) `js/features.js` loads `js/feedback.js`, which shows the "How was this test?" card: Bad / OK / Amazing (Microsoft Fluent 3D emoji, MIT, `assets/emoji/` with LICENSE.txt). Bad → "What exactly was bad?" chips (set per kind: reading, listening, writing, speaking, quiz) + comment; Amazing → "What was especially good?"; OK → "What would make it better?". Closing after a rating still sends the rating.
 - Asked once per test (localStorage `englisity-feedback-v1`), at most once an hour; two closed cards in a row → pause a week. Hidden from automated browsers unless `localStorage.englisity-feedback-force` is set (so other tests are not covered by it).
 - `/api/feedback` (`worker/feedback.js`): table `feedback` in the STATS database, 30 per device a day, message to the owner's Telegram. The stats page shows a "Student feedback" panel (totals, reasons, per test, latest comments) from `feedbackSummary` in `/api/stats`.
+
+## No flash of the old design (30 Nov)
+- The sidebar, section banners and exam screens are built by scripts at the end of the page, so the plain HTML used to show for a moment first. Every page's `<head>` now has a small script (right after the theme script) that adds `html.pre-paint` (body hidden) and removes it on DOMContentLoaded, with a 1.5 s fail-safe. New pages copied from an existing page keep it; `test_demo_look_pages` checks every HTML file has it.
+- The Cloudflare analytics beacon is `async` so it does not hold the page hidden.
+- The passage start screen's CSS uses `main.test-main:not(#fullTest)` (not the script-added `.ie-screen`), so it is styled from the first paint.

@@ -3323,19 +3323,19 @@ main.ie-screen>.ie-top,main.ie-screen>.ie-part,main.ie-screen>.ie-nav{display:no
   body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-arrows .ie-finish{width:auto;padding:0 18px;background:var(--ie-g)!important;color:var(--ie-bg)!important;font-size:15px;font-weight:700}
   html[data-theme="dark"] body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-arrows .ie-finish{background:#6ee7b7!important;color:#03140d!important}
   /* dark full-screen start screen, same as full tests */
-  html body:not(#_):has(main.ie-screen) .mode-gate:not([hidden]){position:fixed!important;inset:0!important;z-index:1100!important;display:grid!important;place-items:center!important;background:#1c1d1d!important;backdrop-filter:none!important;padding:24px!important}
-  html body:not(#_):has(main.ie-screen) .mode-gate .mode-card{width:min(560px,100%)!important;max-width:none!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;text-align:center!important;color:#fff!important}
-  html body:not(#_):has(main.ie-screen) .mode-gate .mode-card *{text-align:center}
-  html body:not(#_):has(main.ie-screen) .mode-gate h1,html body:not(#_):has(main.ie-screen) .mode-gate h2{color:#fff!important}
-  html body:not(#_):has(main.ie-screen) .mode-gate p{color:#c8cdcb!important}
-  html body:not(#_):has(main.ie-screen) .mode-gate [class*="kicker"]{color:#a7f3d0!important;justify-content:center}
-  html body:not(#_):has(main.ie-screen) .mode-gate .mode-choices,html body:not(#_):has(main.ie-screen) .mode-gate [class*="mode-options"]{display:flex!important;flex-direction:column!important;gap:12px!important;width:400px;max-width:100%;margin:26px auto 0!important}
-  html body:not(#_):has(main.ie-screen) .mode-gate #examModeButton,html body:not(#_):has(main.ie-screen) .mode-gate #practiceModeButton{display:block!important;width:100%!important;padding:16px 20px!important;border-radius:16px!important;box-shadow:none!important;min-height:0!important}
-  html body:not(#_):has(main.ie-screen) .mode-gate #examModeButton{order:-1;background:#2fbf86!important;border:0!important}
-  html body:not(#_):has(main.ie-screen) .mode-gate #examModeButton *{color:#03140d!important}
-  html body:not(#_):has(main.ie-screen) .mode-gate #practiceModeButton{background:transparent!important;border:1px solid #444!important}
-  html body:not(#_):has(main.ie-screen) .mode-gate #practiceModeButton *{color:#d4d8d6!important}
-  html body:not(#_):has(main.ie-screen) .mode-gate [class*="mode-icon"],html body:not(#_):has(main.ie-screen) .mode-gate [class*="mode-feature"],html body:not(#_):has(main.ie-screen) .mode-gate [class*="arrow"]{display:none!important}
+  html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate:not([hidden]){position:fixed!important;inset:0!important;z-index:1100!important;display:grid!important;place-items:center!important;background:#1c1d1d!important;backdrop-filter:none!important;padding:24px!important}
+  html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate .mode-card{width:min(560px,100%)!important;max-width:none!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;text-align:center!important;color:#fff!important}
+  html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate .mode-card *{text-align:center}
+  html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate h1,html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate h2{color:#fff!important}
+  html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate p{color:#c8cdcb!important}
+  html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate [class*="kicker"]{color:#a7f3d0!important;justify-content:center}
+  html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate .mode-choices,html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate [class*="mode-options"]{display:flex!important;flex-direction:column!important;gap:12px!important;width:400px;max-width:100%;margin:26px auto 0!important}
+  html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate #examModeButton,html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate #practiceModeButton{display:block!important;width:100%!important;padding:16px 20px!important;border-radius:16px!important;box-shadow:none!important;min-height:0!important}
+  html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate #examModeButton{order:-1;background:#2fbf86!important;border:0!important}
+  html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate #examModeButton *{color:#03140d!important}
+  html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate #practiceModeButton{background:transparent!important;border:1px solid #444!important}
+  html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate #practiceModeButton *{color:#d4d8d6!important}
+  html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate [class*="mode-icon"],html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate [class*="mode-feature"],html body:not(#_):has(main.test-main:not(#fullTest)) .mode-gate [class*="arrow"]{display:none!important}
 }
 @media (min-width:900px){
   body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen #questionList section:not(.question-card),body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen #questionList .question-section,body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen #questionList [class*="group"]:not(.question-card){margin:0 0 26px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}

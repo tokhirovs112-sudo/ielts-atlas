@@ -1510,7 +1510,15 @@ def test_demo_look_pages(browser, pw):
     """Pages moved to the demo look on 29 Nov: the vocabulary library (word tiles coloured by status), My progress
     band rings, and the IELTS exam screen on the two older reading passages (redwoods, keeping-healthy-at-work)."""
     ctx = browser.new_context(**DESKTOP, service_workers="block")
-    page, problems = open_page(ctx, "pages/vocabulary.html#library", 500)
+    # No flash of the old design: pages stay hidden until the scripts have built the new look, then show.
+    for f in sorted(glob.glob(os.path.join(ROOT, "*.html")) + glob.glob(os.path.join(ROOT, "pages", "*.html")) + glob.glob(os.path.join(ROOT, "articles", "*.html"))):
+        src = open(f, encoding="utf-8").read()
+        check('classList.add("pre-paint")' in src and "setTimeout(done,1500)" in src, f"{os.path.relpath(f, ROOT)}: the no-flash script is missing from <head>")
+    page, problems = open_page(ctx, "pages/dolls.html", 400)
+    check(page.evaluate("!document.documentElement.classList.contains('pre-paint') && getComputedStyle(document.body).visibility === 'visible'"), "the page is still hidden after loading")
+    check(page.evaluate("getComputedStyle(document.querySelector('.mode-gate')).position") == "fixed", "passage start screen is not the full-screen gate straight away")
+    page.goto(BASE + "pages/vocabulary.html#library")
+    page.wait_for_timeout(500)
     tiles = page.locator(".vlib-tile").count()
     check(page.is_visible("#libGrid") and tiles == page.evaluate("document.querySelectorAll('.vlib-tile').length") and tiles >= 200, f"vocabulary library shows {tiles} words")
     page.locator(".vlib-tile").first.click()

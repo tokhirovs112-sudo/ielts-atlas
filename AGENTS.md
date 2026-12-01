@@ -1,3 +1,17 @@
+# Working with the owner (read first in a new chat)
+
+- Owner: Tokhirov Saidalokhon, runs Englisity (free IELTS practice). Site: https://englisity.tokhirovs112.workers.dev (Cloudflare Workers, deploys automatically on push to `main`).
+- Standing instructions: improve and fix things directly, commit and push, then tell him plainly what changed (short, no jargon, with screenshots for visual changes). Priority: students and ease of use. Check every page/feature you touch on laptop and phone, light and dark mode.
+- Content: no duplicate questions; fix grammar and say what you changed; if material is missing (e.g. a cut-off text, an answer key) ask for it, never invent it. Keep the site "halal": no copyrighted Cambridge material; check that articles are his own. Don't mention where materials come from (e.g. Telegram channels).
+- Facts that can change (figures, prices, limits) are checked on the web before they go on the site.
+- Before big layout changes, show him a picture/demo first.
+- Secrets (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, STATS_PASSWORD, ANTHROPIC_API_KEY) are Cloudflare secrets only: never ask for them in chat, never commit them. His email is private.
+- Commits: `git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit`, push with `git fetch -q origin main && git merge-base --is-ancestor origin/main HEAD && git push -q origin HEAD:main`, then watch the `deploy` and `browser-tests` check runs (`gh api repos/tokhirovs112-sudo/ielts-atlas/commits/<sha>/check-runs`).
+- The full browser suite takes ~13 min (over the 10-min tool limit): run it in the background, or run `python3 tests/test-site.py <filters>` in two halves.
+- Analytics/feedback database: D1 `584a0d1d-5cef-40f1-8fb9-99ed2f8d0128` (Cloudflare tool). AI self-test results: table `ai_selftest`.
+- Generators and audit scripts are in `scripts/gen/` and `scripts/audit/` (not served). They were written with absolute paths `/home/claude/gen/…`, `/home/claude/audit/…` and `/home/claude/work/ielts-atlas`: copy them back there (or edit the paths) before running.
+- Open items on 1 Dec: Speaking AI self-test with the official descriptors runs ~23:37 UTC; check `speaking-selftest` (old: 7/7/7/7 for a fairly simple answer, fair ≈ 6) and tighten like Writing if still high. Writing self-test v3: 5 / 7.5 / 8 against fair 5 / 7 / 8 (middle essay half a band generous on TR/CC). Ideas offered but not started: Question of the day pulling TRUE/FALSE/NOT GIVEN from all reading tests; saving question types/wrong answers for the progress page.
+
 # Permanent project features
 
 ## Article learning system — DO NOT REMOVE
@@ -73,7 +87,7 @@ When editing existing article pages or the shared learning script, preserve this
 - The old home "dashboard" (page visits) is gone; `index.html#myDashboard` redirects here.
 
 ## Full Mock Test 2 and the mock generators
-- Writing, Speaking and the hub for every mock come from `/home/claude/gen/mock_pages.py` (content per mock in `MOCKS`; shared code in `mock_body.py`, `mock_pages_pre.py`, `mock_pages_hub.py`). Reading: `mock02_reading.py`; Listening: `mock02_listening.py` (built from listening-test-03, the owner asked to reuse a site listening test, audio `listening-mock-03.mp3`).
+- Writing, Speaking and the hub for every mock come from `/home/claude/gen/mock_pages.py` (now kept in `scripts/gen/`; content per mock in `MOCKS`; shared code in `mock_body.py`, `mock_pages_pre.py`, `mock_pages_hub.py`). Reading: `mock02_reading.py`; Listening: `mock02_listening.py` (built from listening-test-03, the owner asked to reuse a site listening test, audio `listening-mock-03.mp3`).
 - The hub lists the newest mock first. `ENGLISITY_CUSTOM_MOCK.n` sets the mock number shown on the Speaking page.
 - Source texts are in `content-staging/mock-02/` (not deployed).
 

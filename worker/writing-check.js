@@ -167,15 +167,15 @@ async function selfTest(request, env, maxAgeHours = 6) {
       if (row && now - row.ts < maxAgeHours * 3600 * 1000) return json({ cached: true, level: sample.level, ...JSON.parse(row.result) });
     } catch (e) {}
   }
-  const words = countWords(sample.essay);
-  const prompt = buildPrompt({ task: 2, question: SAMPLE_QUESTION, data: "", essay: sample.essay, words });
+  const words = countWords(sample.essay), task = sample.task || 2;
+  const prompt = buildPrompt({ task, question: sample.question || SAMPLE_QUESTION, data: sample.data || "", essay: sample.essay, words });
   const started = Date.now();
   let raw = "", feedback = null, error = "";
   try {
     raw = useClaude ? await askClaude(env, prompt) : await askWorkersAI(env, prompt);
-    feedback = parseFeedback(raw, 2);
+    feedback = parseFeedback(raw, task);
   } catch (e) { error = String(e && e.message || e).slice(0, 300); }
-  const result = { provider: useClaude ? "claude" : "workers-ai", ms: Date.now() - started, words, feedback, error, raw: feedback ? undefined : String(raw).slice(0, 800) };
+  const result = { task, provider: useClaude ? "claude" : "workers-ai", ms: Date.now() - started, words, feedback, error, raw: feedback ? undefined : String(raw).slice(0, 800) };
   if (env.STATS) {
     try { await env.STATS.prepare("INSERT OR REPLACE INTO ai_selftest (k, ts, result) VALUES (?1, ?2, ?3)").bind(key, now, JSON.stringify(result)).run(); } catch (e) {}
   }

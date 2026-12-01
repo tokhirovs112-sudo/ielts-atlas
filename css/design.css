@@ -3582,6 +3582,59 @@ body:not(#_):not(#_) .ft-grid .library-card{padding:24px!important;border-radius
   body:not(#_):not(#_).ie-write .mw-task:not([hidden]){grid-row:3}body:not(#_):not(#_).ie-write .mw-bar{grid-row:4}
   body:not(#_):not(#_).ie-write .mw-task .eng-timer{display:none!important}
 }
+/* =====================================================================
+   IELTS SCREEN FOR WRITING PRACTICE (js/ielts-practice-write.js): ≥900px while a task is open (body.ie-pwrite)
+   Phones: the wrappers vanish (display:contents) and the page looks as before.
+   ===================================================================== */
+.ie-ptop,.ie-ppart,.ie-pbar,.ie-pcount{display:none}
+.ie-pbody,.ie-pleft,.ie-ptask,.ie-pright,.ie-pq{display:contents}
+@media (min-width:900px){
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]){--ie-ink:#121a16;--ie-mut:#55615c;--ie-line:#dcdfe1;--ie-soft:#f2f4f5;--ie-g:#0f7a55;position:fixed!important;inset:0!important;z-index:1000!important;display:grid!important;grid-template-rows:58px auto minmax(0,1fr) 64px!important;max-width:none!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;color:var(--ie-ink);box-shadow:none!important;overflow:hidden}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-ptop{grid-row:1;display:flex;align-items:center;gap:18px;padding:0 22px;border-bottom:1px solid var(--ie-line);background:#fff}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-wname{flex:1;display:flex;align-items:center;gap:10px;font-size:15px;min-width:0}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-wname i{width:26px;height:26px;flex:none;background:url(../assets/englisity-mark.svg) center/contain no-repeat}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-wtime{display:flex;align-items:baseline;gap:6px}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-wtime b{font-size:19px;font-variant-numeric:tabular-nums}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-wtime b.low{color:#b42318}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-wtime span{font-size:14px;color:var(--ie-mut)}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-wtools{flex:1;display:flex;justify-content:flex-end}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pexit{height:36px;padding:0 14px;border:1px solid var(--ie-line);border-radius:8px;background:#fff;color:var(--ie-ink);font:600 14px/1 Inter,"DM Sans",sans-serif;cursor:pointer}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-ppart{grid-row:2;display:block;padding:11px 22px;background:var(--ie-soft);border-bottom:1px solid var(--ie-line)}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-ppart b{display:block;font-size:16px;color:var(--ie-ink)}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-ppart span{display:block;margin-top:2px;font-size:14.5px;color:var(--ie-mut)}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-ppart.over span::after{content:" Time is up: finish your last sentence, then check your writing.";color:#b42318;font-weight:600}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pbody{grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pleft{display:block;overflow:auto;padding:24px 30px;border-right:1px solid var(--ie-line)}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-ptask{display:block}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]).ie-pshow-ai .ie-ptask{display:none}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-ptask>:not(.ie-pq):not(.task-image){display:none!important}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pq{display:block;margin:0 0 18px;padding:16px 18px;border:1px solid var(--ie-line);background:#fff}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pq>*{margin:0 0 12px!important;padding:0!important;border:0!important;background:none!important;color:var(--ie-ink)!important;font-size:16.5px!important;line-height:1.65!important;font-style:normal!important;font-weight:400!important}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pq>:last-child{margin-bottom:0!important}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pq>[id$="ReportedDate"],body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pq>.task-also-reported{font-size:14px!important;color:var(--ie-mut)!important}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pq>.task-also-reported strong{color:var(--ie-ink)}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .task-image{display:block;width:100%;max-width:none;height:auto;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pleft>.ai-check{display:none;margin:0!important;padding:0!important;border:0!important}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]).ie-pshow-ai .ie-pleft>.ai-check{display:block}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pleft>.ai-check .ai-check-btn{display:none!important}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pleft>.ai-check .ai-check-note{margin:0 0 4px!important;color:var(--ie-mut)!important}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pright{display:flex;flex-direction:column;min-height:0;padding:20px 26px 12px}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .writing-editor{display:flex;flex-direction:column;flex:1;min-height:0;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .writing-editor>:not(textarea):not(.ie-pcount){display:none!important}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .writing-editor textarea{flex:1;min-height:0!important;height:auto!important;width:100%;margin:0!important;resize:none;padding:14px 16px!important;border:1px solid #8c9692!important;border-radius:4px!important;background:#fff!important;color:var(--ie-ink)!important;font:16px/1.7 Inter,"DM Sans",sans-serif!important;box-shadow:none!important}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pcount{display:block;margin:8px 0 0!important;text-align:right;font-size:14px;color:var(--ie-mut)!important}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pcount b{color:var(--ie-ink)}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pcount .ok{color:var(--ie-g);font-weight:600}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pbar{grid-row:4;display:flex;align-items:stretch;border-top:1px solid var(--ie-line);background:#fff}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-ptabs{display:flex}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-ptab{display:flex;align-items:center;padding:0 26px;border:0;border-right:1px solid var(--ie-line);border-radius:0;background:#fff;color:var(--ie-ink);font:700 15px/1 Inter,"DM Sans",sans-serif;cursor:pointer}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-ptab[hidden]{display:none}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-ptab.on{background:var(--ie-soft);box-shadow:inset 0 -3px 0 var(--ie-g)}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pcheck{align-self:center;height:44px;margin:0 14px 0 auto;padding:0 20px;border:0;border-radius:6px;background:var(--ie-g);color:#fff;font:700 15px/1 Inter,"DM Sans",sans-serif;cursor:pointer}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pcheck:hover{background:#0b6646}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pcheck:disabled{opacity:.8;cursor:wait}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pcheck[hidden]{display:none}
+}
 @media (min-width:900px){body:not(#_):not(#_):is(.practice-mode,.exam-mode) :is(#fullTest,.ie-screen) .test-actions{position:static!important;box-shadow:none!important;background:none!important;border:0!important;padding:0!important;justify-content:flex-start}}
 @media (min-width:900px){
   body:not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .question-card .question-number{margin-right:6px!important}
@@ -3631,7 +3684,7 @@ html[data-theme="dark"] body:not(#_):not(#_):not(#_) .vlib-tile.st-learning{bord
    ===================================================================== */
 .fb-card{position:fixed;right:24px;bottom:24px;z-index:1300;width:380px;max-width:calc(100vw - 24px);max-height:calc(100vh - 48px);overflow:auto;padding:22px 22px 18px;border:1px solid #e2e8e4;border-radius:24px;background:#fff;color:#14201b;box-shadow:0 24px 60px rgba(16,40,30,.18),0 2px 6px rgba(16,40,30,.06);font-family:Inter,"DM Sans",system-ui,sans-serif;opacity:0;transform:translateY(24px) scale(.98);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.9,.3,1.2)}
 .fb-card.in{opacity:1;transform:none}
-body:is(.ie-listen,.ie-write,.practice-mode,.exam-mode) .fb-card{bottom:84px}
+body:is(.ie-listen,.ie-write,.ie-pwrite,.practice-mode,.exam-mode) .fb-card{bottom:84px}
 .fb-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:#f1f4f2;color:#3d4a44;font-size:20px;line-height:1;cursor:pointer}
 .fb-h{margin:0 40px 2px 0;font-size:19px;font-weight:800;letter-spacing:-.01em;color:inherit}
 .fb-sub{margin:0;font-size:13.5px;color:#5f6b66;line-height:1.4}

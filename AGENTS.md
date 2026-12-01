@@ -45,7 +45,7 @@ When editing existing article pages or the shared learning script, preserve this
 
 # AI writing check
 
-- Writing page: "Check my writing with AI" (`js/writing-ai.js`) posts to `/api/writing-check` (`worker/writing-check.js`), which marks against summaries of the public IELTS band descriptors and returns JSON (bands, overall, strengths, improvements, corrections). The overall band is calculated in the Worker, not by the AI.
+- Writing page: "Check my writing with AI" (`js/writing-ai.js`) posts to `/api/writing-check` (`worker/writing-check.js`), which marks against the official IELTS Writing band descriptors (full text in `worker/band-descriptors.js`, from the PDFs the owner supplied on 1 Dec) and returns JSON (bands, overall, strengths, improvements, corrections). The overall band is calculated in the Worker, not by the AI.
 - Provider: Cloudflare Workers AI (`ai` binding, model `@cf/openai/gpt-oss-120b`, free daily allowance) unless the secret `ANTHROPIC_API_KEY` is set, then Claude Haiku 5.5. Limits per day in table `ai_usage`: 5 per device, 12 per network, 40 in total on Workers AI (400 with Claude).
 - Every Task 1 task in `pages/writing.html` needs a `data:` line with the chart/table/map figures, so the AI can check the numbers. Add it whenever a Task 1 task is added.
 - Live self-test: `GET /api/writing-check?selftest=0|1|2` marks built-in essays at about band 5, 6.5 and 8 (`worker/writing-samples.js`); results are cached for 6 hours.
@@ -54,7 +54,7 @@ When editing existing article pages or the shared learning script, preserve this
 # AI speaking check
 
 - Speaking page: "Check my answer with AI" under the practice recorder, and "Get my estimated band with AI" at the end of a mock test (only when recording was on). Client: `js/speaking-ai.js`; the mock keeps a second, low-bitrate recording per part (Part 2 only while talking) in `js/speaking-mock.js`.
-- `/api/speaking-check` (`worker/speaking-check.js`): multipart form (`meta` JSON + `audio0..2`), Whisper `@cf/openai/whisper-large-v3-turbo` for the transcript, then the same AI as the writing check, marked on FC, LR, GRA and P using a summary of the official Speaking band descriptors. Pronunciation is labelled a rough estimate (the AI only sees text). Recordings are never stored.
+- `/api/speaking-check` (`worker/speaking-check.js`): multipart form (`meta` JSON + `audio0..2`), Whisper `@cf/openai/whisper-large-v3-turbo` for the transcript, then the same AI as the writing check, marked on FC, LR, GRA and P using the official Speaking band descriptors (full text in `worker/band-descriptors.js`). Pronunciation is labelled a rough estimate (the AI only sees text). Recordings are never stored.
 - Limits share the "all" daily pool with writing (an answer costs 1, a full mock 4); 8 speaking points per device and 16 per network a day.
 - Daily self-test (cron): transcribes `assets/audio/selftest/answer.webm` and `.m4a` and marks the WebM one; result in `ai_selftest` (key `speaking-selftest`).
 
@@ -119,3 +119,6 @@ When editing existing article pages or the shared learning script, preserve this
 
 ## Vocabulary daily quiz (1 Dec)
 - The daily quiz is really daily: `dailySet(todayIndex())` in `js/vocabulary.js` gives ten questions that are the same for everyone on the same date and change at midnight: 3 hand-written questions from `QUESTIONS` (fixed rotation, repeat after 15 days) + 7 made from the word list (fixed rotation of all 209 words, about a month before a word comes back; distractors from the same topic and part of speech). Adding words or questions automatically extends the rotation. `test_daily_vocab_quiz` checks same day = same set, next day = no overlap.
+
+## AI marking follows the official descriptors (1 Dec)
+- The owner said the AI bands were wrong and supplied the official Writing (May 2023) and Speaking band descriptors. `worker/band-descriptors.js` holds them band by band (Task 1 TA, Task 2 TR, CC with the Task 2-only paragraphing notes, LR, GRA; Speaking FC, LR, GRA, P) plus the examiners' rules (must fully fit the positive features of a band; criteria marked independently; ≤20 words = Band 1; copied rubric not counted). The AI first writes a "reasons" line per criterion (which band fits and what is missing for the next band), then the bands. Self-test cache key is now `selftest:v2:…`.

@@ -9,7 +9,7 @@
 import { SAMPLES, SAMPLE_QUESTION } from "./writing-samples.js";
 import { WRITING, criterionText, HOW_TO_MARK } from "./band-descriptors.js";
 
-export const DAILY = { device: 5, ip: 12, totalFree: 40, totalClaude: 400 };
+export const DAILY = { device: 5, ip: 12, totalFree: 30, totalClaude: 400 }; // 30: the official-descriptor prompt costs about 300 Workers AI neurons a check (free: 10,000 a day)
 export const ID = /^[a-z0-9]{8,40}$/;
 const WORKERS_MODEL = "@cf/openai/gpt-oss-120b";
 const CLAUDE_MODEL = "claude-haiku-5-5";

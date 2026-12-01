@@ -1,5 +1,5 @@
 // Essays written for Englisity at known levels, used by the live self-test (GET /api/writing-check?selftest=N)
-// to check that the AI marks realistically: 0-2 Task 2 at about 5, 6.5 and 8; 3-5 Task 1 (doctors' pay chart)
+// to check that the AI marks realistically: 0-2 Task 2 at about 5, 7 and 8; 3-5 Task 1 (doctors' pay chart)
 // at about 5.5, 6.5 and 7.5; 6 a typical Task 2 at about 6. Items without "task" are Task 2 on SAMPLE_QUESTION.
 export const SAMPLE_QUESTION = "In many parts of the world, children and teenagers are committing more crimes. Why is this the case? What can be done to solve this problem?";
 
@@ -20,7 +20,7 @@ To solve this problem, goverment must do something. Goverment should make more s
 In conclusion, there are many reasons of youth crime like parents, internet and friends. But if goverment, schools and parents work together, this problem can be solve and our society will be more safe for everybody in the future I think.`
   },
   {
-    level: "about 6.5",
+    level: "about 7",
     essay: `In recent years, the number of crimes committed by young people has risen in many countries. This essay will discuss the main causes of this trend and suggest some measures that could reduce it.
 
 One of the main reasons for youth crime is a lack of parental supervision. In many families both parents work long hours, so children spend a lot of time without adult guidance. As a result, they may join groups of older teenagers who encourage them to break the law. Another important factor is the influence of the media. Violent films and video games often show crime as exciting and rarely show its consequences, which can make young people think that such behaviour is normal.

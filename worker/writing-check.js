@@ -153,7 +153,7 @@ export async function bump(db, day, k, by) {
 
 // Live self-test: marks one of three built-in sample essays (band ~5, ~6.5, ~8). Each result is kept
 // for 6 hours, so the test costs at most a few AI calls a day.
-export const PROMPT_VERSION = "v5"; // v4 (1 Dec): calibration examples, Task 1 overview/approximate figures; v5: lower band at 7+ when in doubt, signposting = CC 7 // change when the marking prompt changes, so self-tests run again
+export const PROMPT_VERSION = "v6"; // v6 (1 Dec): v3 + band 9 rare, signposting = CC 7, Task 1 overview/approximate figures (v4/v5 calibration examples made marks generous)
 async function selfTest(request, env, maxAgeHours = 6, ctx = null) {
   const params = new URL(request.url).searchParams;
   // ?bg=1: answer at once and finish the marking in the background (result in table ai_selftest).

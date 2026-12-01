@@ -34,7 +34,7 @@ export function buildPrompt({ task, question, data, essay, words }) {
     HOW_TO_MARK,
     `- Length: the task asks for at least ${min} words. An answer well under ${min} words cannot fully cover the task requirements, so ${firstKey} is limited (and very short answers give little evidence for the other criteria). Responses of 20 words or fewer are Band 1 for every criterion. Copied words from the question (rubric) are not counted as the candidate's language.`,
     task === 1
-      ? "- Task 1: check the figures the candidate reports against the chart data given. An overview of the main trends/differences is needed for band 7 (\"It presents a clear overview\"); band 6 needs at least \"a relevant overview is attempted\"; mechanical recounting of detail with no overview points to band 5."
+      ? "- Task 1: check the figures the candidate reports against the chart data given (the figures are approximate readings of a chart, so small differences are fine). An overview of the main trends/differences is needed for band 7 (\"It presents a clear overview\"); band 6 needs at least \"a relevant overview is attempted\"; mechanical recounting of detail with no overview points to band 5."
       : "- Task 2: statistics or real data are NOT needed; ideas must be relevant, extended and supported with explanation or examples. Check every part of the question is answered and the position is clear throughout.",
     "",
     "First decide the bands: for each criterion, write in \"reasons\" which band descriptor fits and, if it is below 9, the main feature of the next band up that the answer does not show. Then give the bands.",
@@ -153,7 +153,7 @@ export async function bump(db, day, k, by) {
 
 // Live self-test: marks one of three built-in sample essays (band ~5, ~6.5, ~8). Each result is kept
 // for 6 hours, so the test costs at most a few AI calls a day.
-export const PROMPT_VERSION = "v3"; // change when the marking prompt changes, so self-tests run again
+export const PROMPT_VERSION = "v4"; // v4 (1 Dec): calibration examples per band, Task 1 overview/approximate figures, band 9 rare // change when the marking prompt changes, so self-tests run again
 async function selfTest(request, env, maxAgeHours = 6, ctx = null) {
   const params = new URL(request.url).searchParams;
   // ?bg=1: answer at once and finish the marking in the background (result in table ai_selftest).

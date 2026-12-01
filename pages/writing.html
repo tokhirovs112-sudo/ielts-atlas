@@ -656,6 +656,15 @@ html[data-theme="dark"] .task-also-reported{color:#bfbfbf;border-color:#3c3c3c}
       </div>
 
       <div class="task-library-grid" id="task1TaskGrid">
+        <button class="task-library-card" type="button" data-task1-category="line-graph" data-open-task-detail="phone-contract-costs" data-sort-date="2026-12-01">
+          <img src="../images/task1/phone-contract-costs.png" alt="Line graph showing the average monthly contract cost in euros of four mobile phones, Domo, Lex, Sim TX and Alpha, from January to September 2002" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Monthly contract costs of four mobile phones (2002)</strong>
+            <span class="task-category-tag">Line graph</span>
+            <span>January–September 2002 · Last reported: December 1</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
         <button class="task-library-card" type="button" data-task1-category="pie-chart" data-open-task-detail="uk-university-reasons" data-sort-date="2026-11-23">
           <img src="../images/task1/uk-university-reasons.png" alt="Two pie charts showing the main reasons students chose a particular UK university in 1987 and 2007" loading="lazy" decoding="async">
           <span class="task-library-card-content">
@@ -1016,6 +1025,14 @@ html[data-theme="dark"] .task-also-reported{color:#bfbfbf;border-color:#3c3c3c}
     }
 
     const task1Tasks = {
+      "phone-contract-costs": {
+        data: "Line graph, average cost of a monthly contract in euros (values read from the lines). Jan / Feb / Mar / Apr / May / Jun / Jul / Aug / Sept 2002: Domo 15 / 16 / 17 / 15.5 / 20 / 20 / 25 / 24 / 23; Lex 13 / 10 / 13 / 13 / 14.5 / 13 / 15.5 / 15.5 / 19; Sim TX 9 / 8 / 9.5 / 11 / 11 / 14.5 / 10 / 9 / 8; Alpha 5 / 5 / 6 / 7 / 6 / 5 / 10 / 13 / 25. Domo is the most expensive until August; Alpha overtakes all the others in September.",
+        title: "Monthly contract costs of four mobile phones (2002)",
+        instruction: "The graph below shows the average cost of a monthly contract for four different mobile phones in a European country from January to September 2002.",
+        image: "../images/task1/phone-contract-costs.png",
+        alt: "Line graph showing the average monthly contract cost in euros of four mobile phones, Domo, Lex, Sim TX and Alpha, from January to September 2002",
+        reported: "December 1"
+      },
       "uk-university-reasons": {
         data: "Two pie charts, main reasons students chose a particular UK university (percentages as given). 1987: quality of resources 21%, suitable degree courses 35%, close to parents' home 10%, quality of teaching 15%, good sports and social activities 19%. 2007: quality of resources 17%, suitable degree courses 37%, close to parents' home 22%, quality of teaching 8%, good sports and social activities 6% (the 2007 figures shown add up to 90%).",
         title: "Why students chose a UK university (1987 and 2007)",
@@ -1484,7 +1501,7 @@ html[data-theme="dark"] .task-also-reported{color:#bfbfbf;border-color:#3c3c3c}
     })();
   </script>
 
-<script src="../js/features.js?v=20261130-4"></script>
+<script src="../js/features.js?v=20261201-1"></script>
 <script src="../js/writing-exit.js?v=20261105-exit-warning-1"></script>
 <script src="../js/writing-ai.js?v=20261127-mock"></script>
 <!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ac91466da98a415b93a1320d7a491246"}'></script>

@@ -1628,6 +1628,33 @@ def test_feedback_card(browser, pw):
     check(any("days=all" in u for u in asked) and "All time" in page.inner_text("#rangeText"), f"stats page: All time button does not ask for all time {asked}")
     ctx.close()
 
+
+def test_daily_vocab_quiz(browser, pw):
+    """The vocabulary daily quiz is really daily: the same ten questions all day, a different set the next day."""
+    import datetime
+    def questions(day):
+        ctx = browser.new_context(**DESKTOP, service_workers="block")
+        page = ctx.new_page()
+        page.clock.set_fixed_time(datetime.datetime(2026, 12, day, 10, 0, 0))
+        page.goto(BASE + "pages/vocabulary.html#quiz")
+        page.wait_for_timeout(500)
+        out = []
+        for _ in range(10):
+            out.append(page.inner_text(".quiz-question"))
+            page.locator(".vocab-option").first.click()
+            page.locator("#quizArea .vocab-btn.primary").click()
+            page.locator("#quizArea .vocab-btn.primary").click()
+        note = page.inner_text("#quizNote")
+        ctx.close()
+        return out, note
+    a, note = questions(1)
+    a2, _ = questions(1)
+    b, _ = questions(2)
+    check(len(set(a)) == 10, f"daily quiz repeats a question: {a}")
+    check(a == a2, "daily quiz changes when opened again on the same day")
+    check(not set(a) & set(b), "daily quiz repeats questions from yesterday")
+    check("Today’s quiz" in note and "every day" in note, "daily quiz does not say it is today's quiz")
+
 def main():
     global BASE
     server, BASE = start_server()

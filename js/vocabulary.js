@@ -515,6 +515,28 @@ function wordForQuestion(q){
  const why=q.why.toLowerCase();
  return WORDS.filter(w=>new RegExp("\\b"+w.word.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b").test(why)).sort((a,b)=>b.word.length-a.word.length)[0]||null;
 }
+
+// ---- Daily quiz: a new set of ten questions every day (same for everyone on the same date) ----
+// 3 hand-written questions + 7 made from the word list, taken in a fixed rotation, so words do not repeat for about a month.
+function seeded(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function seededShuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function localKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function todayIndex(){const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
+function dailySet(day){
+ const cOrder=seededShuffle(QUESTIONS.map((_,i)=>i),seeded(20261201)),wOrder=seededShuffle(WORDS.map((_,i)=>i),seeded(1201));
+ const r=seeded(day*7919+13),out=[],used=new Set();
+ for(let k=0;k<3;k++){const q=QUESTIONS[cOrder[(day*3+k)%cOrder.length]];out.push(q);used.add(String(q.o[q.a]).toLowerCase())}
+ for(let n=0;out.length<10&&n<40;n++){
+  const w=WORDS[wOrder[(day*7+n)%wOrder.length]];if(used.has(w.word.toLowerCase()))continue;used.add(w.word.toLowerCase());
+  const same=WORDS.filter(x=>x.id!==w.id&&x.word.toLowerCase()!==w.word.toLowerCase()&&x.topic===w.topic&&x.pos===w.pos);
+  const rest=WORDS.filter(x=>x.id!==w.id&&x.word.toLowerCase()!==w.word.toLowerCase()&&!same.includes(x));
+  const others=[...seededShuffle(same,r),...seededShuffle(rest,r)].map(x=>x.word).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3);
+  const re=new RegExp("\\b"+w.word.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i");
+  const gap=out.length%2===0&&re.test(w.example);
+  out.push({q:gap?"Complete the sentence: “"+w.example.replace(re,"______")+"”":"Which word or phrase means: “"+w.meaning+"”",o:[w.word,...others],a:0,why:w.word+": "+w.meaning,wordId:w.id});
+ }
+ return seededShuffle(out,r).map(q=>{const order=seededShuffle(q.o.map((_,i)=>i),r);return {...q,o:order.map(i=>q.o[i]),a:order.indexOf(q.a)}});
+}
 let quizMode="daily";
 // Questions made from the word list: "which word means…" and gap-fills from the example sentence.
 function makeQuestions(words){
@@ -531,8 +553,9 @@ function makeQuestions(words){
 function startQuiz(){
  quizMode=$("quizDeck")?.value||"daily";
  if(quizMode==="daily"){
-  const priority=QUESTIONS.filter(q=>q.recent);const regular=QUESTIONS.filter(q=>!q.recent);quizSet=shuffle([...shuffle(priority).slice(0,5),...shuffle(regular).slice(0,5)]).map(q=>{const order=shuffle(q.o.map((_,i)=>i));return {...q,o:order.map(i=>q.o[i]),a:order.indexOf(q.a)}});
-  $("quizNote").textContent="Ten questions. Choose an answer, check it, and read the explanation. Score 8 or more to pass and keep your daily streak.";
+  quizSet=dailySet(todayIndex());
+  const passedToday=(()=>{try{return (JSON.parse(localStorage.getItem("englisity-quiz-streak-v1")||"{}")||{}).lastActive===localKey(new Date())}catch(e){return false}})();
+  $("quizNote").textContent="Today’s quiz, "+new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+": ten new questions, the same for everyone today. A new quiz comes every day at midnight. Score 8 or more to pass and keep your daily streak."+(passedToday?" ✓ You have already passed today’s quiz; come back tomorrow for a new one.":"");
  }else{
   const words=deckWords(quizMode);
   if(!words.length){quizSet=[];$("quizArea").innerHTML='<div class="vocab-empty">'+escapeHTML(DECK_EMPTY[quizMode]||"No words here yet.")+'</div>';$("quizProgress").textContent="";return}

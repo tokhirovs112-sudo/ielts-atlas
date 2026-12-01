@@ -116,3 +116,6 @@ When editing existing article pages or the shared learning script, preserve this
 - `ielts-screen.js` gives a "Choose TWO letters" card both of its numbers (Seeing in the Sea 19–20, 21–22).
 - Every passage card on passage-1/2/3 has a `.tag` ("13 QUESTIONS · 20 MIN"); `test_demo_look_pages` checks it.
 - The mock "Next: Writing" pill sits above the exam bottom bar on computers.
+
+## Vocabulary daily quiz (1 Dec)
+- The daily quiz is really daily: `dailySet(todayIndex())` in `js/vocabulary.js` gives ten questions that are the same for everyone on the same date and change at midnight: 3 hand-written questions from `QUESTIONS` (fixed rotation, repeat after 15 days) + 7 made from the word list (fixed rotation of all 209 words, about a month before a word comes back; distractors from the same topic and part of speech). Adding words or questions automatically extends the rotation. `test_daily_vocab_quiz` checks same day = same set, next day = no overlap.

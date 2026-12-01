@@ -269,8 +269,8 @@ export async function handleWritingCheck(request, env, ctx) {
   return json({ ok: true, task, words, provider: useClaude ? "claude" : "workers-ai", left, ...feedback });
 }
 
-// Daily check (cron in wrangler.jsonc): marks the three sample essays once a day and keeps the results
+// Daily check (hourly cron in wrangler.jsonc; results kept 20 h): marks every sample essay once a day and keeps the results
 // in ai_selftest, so the marking quality can be watched without sending any request by hand.
 export async function dailySelfTest(env) {
-  for (const i of [0, 1, 2]) await selfTest(new Request("https://self.test/api/writing-check?selftest=" + i), env, 20);
+  for (let i = 0; i < SAMPLES.length; i++) await selfTest(new Request("https://self.test/api/writing-check?selftest=" + i), env, 20);
 }

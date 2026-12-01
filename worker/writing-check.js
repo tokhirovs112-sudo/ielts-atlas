@@ -158,6 +158,15 @@ async function selfTest(request, env, maxAgeHours = 6, ctx = null) {
   const params = new URL(request.url).searchParams;
   // ?bg=1: answer at once and finish the marking in the background (result in table ai_selftest).
   if (params.has("bg") && ctx) { ctx.waitUntil(selfTest(new Request(request.url.replace(/[?&]bg=1/, "")), env, maxAgeHours)); return json({ started: true }); }
+  // ?stream=1: send a space every few seconds while the AI marks (keeps slow clients connected), then the JSON.
+  if (params.has("stream")) {
+    const { readable, writable } = new TransformStream(), w = writable.getWriter(), enc = new TextEncoder();
+    const beat = setInterval(() => w.write(enc.encode(" ")).catch(() => {}), 4000);
+    const run = selfTest(new Request(request.url.replace(/[?&]stream=1/, "")), env, maxAgeHours)
+      .then(r => r.text()).then(t => { clearInterval(beat); return w.write(enc.encode(t)); }).finally(() => w.close().catch(() => {}));
+    if (ctx) ctx.waitUntil(run);
+    return new Response(readable, { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+  }
   const i = Number(params.get("selftest"));
   const sample = SAMPLES[i];
   if (!sample) return json({ error: "bad-sample" }, 400);

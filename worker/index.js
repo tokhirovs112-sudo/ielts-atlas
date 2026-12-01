@@ -153,13 +153,13 @@ async function serveAudio(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/submit") return handleSubmit(request, env);
     if (url.pathname === "/api/track") return handleTrack(request, env);
     if (url.pathname === "/api/stats") return handleStats(request, env);
     if (url.pathname === "/api/feedback") return handleFeedback(request, env);
-    if (url.pathname === "/api/writing-check") return handleWritingCheck(request, env);
+    if (url.pathname === "/api/writing-check") return handleWritingCheck(request, env, ctx);
     if (url.pathname === "/api/speaking-check") return handleSpeakingCheck(request, env);
     if (url.pathname.startsWith("/assets/audio/")) return serveAudio(request, env);
     return env.ASSETS.fetch(request);

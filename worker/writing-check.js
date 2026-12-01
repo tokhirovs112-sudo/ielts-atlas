@@ -153,12 +153,16 @@ export async function bump(db, day, k, by) {
 
 // Live self-test: marks one of three built-in sample essays (band ~5, ~6.5, ~8). Each result is kept
 // for 6 hours, so the test costs at most a few AI calls a day.
-async function selfTest(request, env, maxAgeHours = 6) {
-  const i = Number(new URL(request.url).searchParams.get("selftest"));
+export const PROMPT_VERSION = "v3"; // change when the marking prompt changes, so self-tests run again
+async function selfTest(request, env, maxAgeHours = 6, ctx = null) {
+  const params = new URL(request.url).searchParams;
+  // ?bg=1: answer at once and finish the marking in the background (result in table ai_selftest).
+  if (params.has("bg") && ctx) { ctx.waitUntil(selfTest(new Request(request.url.replace(/[?&]bg=1/, "")), env, maxAgeHours)); return json({ started: true }); }
+  const i = Number(params.get("selftest"));
   const sample = SAMPLES[i];
   if (!sample) return json({ error: "bad-sample" }, 400);
   const useClaude = Boolean(env.ANTHROPIC_API_KEY);
-  const key = "selftest:v3:" + i + ":" + (useClaude ? "claude" : "workers-ai"); // v3: official descriptors + range rule for 8+ (1 Dec)
+  const key = "selftest:" + PROMPT_VERSION + ":" + i + ":" + (useClaude ? "claude" : "workers-ai"); // v3: official descriptors + range rule for 8+ (1 Dec)
   const now = Date.now();
   if (env.STATS) {
     try {
@@ -182,8 +186,8 @@ async function selfTest(request, env, maxAgeHours = 6) {
   return json({ cached: false, level: sample.level, ...result });
 }
 
-export async function handleWritingCheck(request, env) {
-  if (request.method === "GET" && new URL(request.url).searchParams.has("selftest")) return selfTest(request, env);
+export async function handleWritingCheck(request, env, ctx) {
+  if (request.method === "GET" && new URL(request.url).searchParams.has("selftest")) return selfTest(request, env, 6, ctx);
   if (request.method !== "POST") return json({ error: "method-not-allowed" }, 405);
   const origin = request.headers.get("Origin");
   if (origin && new URL(origin).host !== new URL(request.url).host) return json({ error: "forbidden" }, 403);

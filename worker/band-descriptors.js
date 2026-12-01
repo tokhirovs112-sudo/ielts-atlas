@@ -131,5 +131,7 @@ export const HOW_TO_MARK = [
   "- Mark each criterion on its own. For each one, find the band whose descriptor fits the answer best, reading from band 9 downwards.",
   "- The answer must FULLY fit the positive features of a band to get that band. If it fits most of band 7 but also shows a limiting (negative) feature of band 6, give 6.",
   "- Do not let one criterion pull another up or down: a well-organised answer with weak vocabulary can have CC 7 and LR 5.",
-  "- Do not be generous and do not be harsh: a band 7 must really show the band 7 features; an answer with frequent errors cannot get 7 for grammar."
+  "- Do not be generous and do not be harsh: a band 7 must really show the band 7 features; an answer with frequent errors cannot get 7 for grammar.",
+  "- Accuracy alone never lifts a band: the RANGE must fit too. Bands 8 and 9 are rare. For 8 the answer must show the band 8 positive features (vocabulary: 'skilful use of uncommon and/or idiomatic items' and 'precise meanings'; grammar: 'a wide range of structures', flexibly used; ideas: 'well extended and supported'). A clear, accurate answer that mostly uses common vocabulary and standard sentence patterns is band 7 for LR and GRA, not 8, even with no errors. Ideas that are relevant but rather general or predictable are band 7 for TR/TA, not 8.",
+  "- Before giving 8 or 9 for a criterion, quote in \"reasons\" the words from the answer that show the band 8 feature. If you cannot quote clear evidence, give 7 or lower."
 ].join("\n");

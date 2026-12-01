@@ -108,8 +108,11 @@ export function parseBandFeedback(raw, keyList, aliases = {}) {
   for (const k of keyList) bands[k] = band(src[k] ?? (aliases[k] || []).map(a => src[a]).find(v => v !== undefined));
   if (Object.values(bands).some(v => v === null)) return null;
   const keys = new Set(keyList);
+  const reasons = {};
+  if (obj.reasons && typeof obj.reasons === "object") for (const k of keyList) if (obj.reasons[k]) reasons[k] = clipText(obj.reasons[k], 400);
   return {
     bands,
+    reasons,
     overall: overallBand(Object.values(bands)),
     summary: clipText(obj.summary, 500),
     strengths: (Array.isArray(obj.strengths) ? obj.strengths : []).map(s => clipText(s, 300)).filter(Boolean).slice(0, 4),
@@ -155,7 +158,7 @@ async function selfTest(request, env, maxAgeHours = 6) {
   const sample = SAMPLES[i];
   if (!sample) return json({ error: "bad-sample" }, 400);
   const useClaude = Boolean(env.ANTHROPIC_API_KEY);
-  const key = "selftest:v2:" + i + ":" + (useClaude ? "claude" : "workers-ai"); // v2: official descriptors (1 Dec)
+  const key = "selftest:v3:" + i + ":" + (useClaude ? "claude" : "workers-ai"); // v3: official descriptors + range rule for 8+ (1 Dec)
   const now = Date.now();
   if (env.STATS) {
     try {

@@ -1,0 +1,80 @@
+<!doctype html><html><head><style>
+body{margin:0;background:#fff;font-family:Inter,Arial,sans-serif}
+</style></head><body>
+<svg id="d" xmlns="http://www.w3.org/2000/svg" width="1200" height="790" viewBox="0 0 1200 790">
+<defs>
+ <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f4e9c"/></marker>
+ <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c0392b"/></marker>
+ <marker id="ay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e6a100"/></marker>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcebfb" stop-opacity=".95"/><stop offset="1" stop-color="#a9cdf0" stop-opacity=".85"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa3ad"/><stop offset="1" stop-color="#6f7882"/></linearGradient>
+ <g id="box">
+  <!-- box body in simple oblique view: front face 0..300 x 0..80, depth offset (60,-50) -->
+  <polygon points="0,50 300,50 360,0 60,0" fill="#e9eef3" stroke="#56606b" stroke-width="2"/>
+  <polygon points="0,50 300,50 300,140 0,140" fill="url(#side)" stroke="#56606b" stroke-width="2"/>
+  <polygon points="300,50 360,0 360,90 300,140" fill="#848d97" stroke="#56606b" stroke-width="2"/>
+  <polygon points="14,46 290,46 340,6 64,6" fill="#2b5fae" opacity=".55"/>
+  <text x="150" y="105" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">Box</text>
+ </g>
+ <g id="lid"><polygon points="-14,36 314,36 384,-22 56,-22" fill="url(#glass)" stroke="#3d78c2" stroke-width="2"/></g>
+ <g id="sun"><circle r="26" fill="#f6c21c" stroke="#e39b00" stroke-width="3"/>
+  <g stroke="#e39b00" stroke-width="4" stroke-linecap="round"><line x1="0" y1="-36" x2="0" y2="-50"/><line x1="0" y1="36" x2="0" y2="50"/><line x1="-36" y1="0" x2="-50" y2="0"/><line x1="36" y1="0" x2="50" y2="0"/><line x1="25" y1="25" x2="35" y2="35"/><line x1="-25" y1="-25" x2="-35" y2="-35"/><line x1="25" y1="-25" x2="35" y2="-35"/><line x1="-25" y1="25" x2="-35" y2="35"/></g></g>
+</defs>
+<style>.t{font-size:19px;fill:#1d2a24}.h{font-size:21px;font-weight:700;fill:#1f4e9c}.panel{fill:#fff;stroke:#1f4e9c;stroke-width:2.5;rx:14}</style>
+<!-- Top panel -->
+<rect class="panel" x="290" y="14" width="660" height="330" rx="14"/>
+<rect x="475" y="30" width="290" height="38" rx="6" fill="#eef4fc" stroke="#1f4e9c" stroke-width="2"/>
+<text class="h" x="620" y="56" text-anchor="middle">Box with a transparent top</text>
+<g transform="translate(500,200)">
+ <use href="#box"/><use href="#lid" transform="translate(0,-40)"/>
+ <g stroke="#1f4e9c" stroke-width="3" marker-end="url(#ab)"><line x1="130" y1="-112" x2="130" y2="-72"/><line x1="210" y1="-112" x2="210" y2="-72"/><line x1="290" y1="-112" x2="290" y2="-72"/></g>
+ <text class="t" x="-30" y="-42" text-anchor="end">Transparent top</text>
+ <line x1="-24" y1="-48" x2="10" y2="-48" stroke="#3d78c2" stroke-width="2"/>
+ <rect x="-50" y="66" width="56" height="18" rx="9" fill="#8d96a0" stroke="#56606b"/><text class="t" x="-62" y="81" text-anchor="end">inlet</text>
+ <rect x="300" y="96" width="56" height="18" rx="9" fill="#8d96a0" stroke="#56606b"/><text class="t" x="366" y="111">outlet</text>
+</g>
+<g transform="translate(0,30)">
+<!-- Bottom left -->
+<rect class="panel" x="14" y="340" width="575" height="400" rx="14"/>
+<rect x="150" y="356" width="300" height="38" rx="6" fill="#eef4fc" stroke="#1f4e9c" stroke-width="2"/>
+<text class="h" x="300" y="382" text-anchor="middle">Solar panel to heat air</text>
+<use href="#sun" transform="translate(90,450)"/>
+<text class="t" x="160" y="440">Sun's rays (heat energy)</text>
+<g stroke="#e6a100" stroke-width="3.5" marker-end="url(#ay)"><line x1="210" y1="455" x2="260" y2="505"/><line x1="270" y1="455" x2="320" y2="505"/><line x1="330" y1="455" x2="380" y2="505"/></g>
+<g transform="translate(150,580)">
+ <use href="#box"/><use href="#lid" transform="translate(0,-14)"/>
+ <text class="t" x="-125" y="-22">Transparent top</text>
+ <line x1="-60" y1="-14" x2="0" y2="8" stroke="#3d78c2" stroke-width="2"/>
+ <rect x="-50" y="60" width="56" height="18" rx="9" fill="#8d96a0" stroke="#56606b"/>
+ <text class="t" x="-125" y="40">inlet</text>
+ <line x1="-110" y1="69" x2="-56" y2="69" stroke="#1f4e9c" stroke-width="3" marker-end="url(#ab)"/>
+ <text class="t" x="-125" y="100">cool air in</text>
+ <rect x="300" y="100" width="56" height="18" rx="9" fill="#8d96a0" stroke="#56606b"/>
+ <line x1="362" y1="109" x2="410" y2="109" stroke="#c0392b" stroke-width="3" marker-end="url(#ar)"/>
+ <text class="t" x="318" y="146" style="fill:#c0392b">warm air out</text>
+</g>
+<!-- Bottom right -->
+<rect class="panel" x="611" y="340" width="575" height="400" rx="14"/>
+<rect x="745" y="356" width="310" height="38" rx="6" fill="#eef4fc" stroke="#1f4e9c" stroke-width="2"/>
+<text class="h" x="900" y="382" text-anchor="middle">Solar panel to heat water</text>
+<use href="#sun" transform="translate(687,450)"/>
+<text class="t" x="757" y="440">Sun's rays (heat energy)</text>
+<g stroke="#e6a100" stroke-width="3.5" marker-end="url(#ay)"><line x1="807" y1="455" x2="857" y2="505"/><line x1="867" y1="455" x2="917" y2="505"/><line x1="927" y1="455" x2="977" y2="505"/></g>
+<g transform="translate(747,580)">
+ <use href="#box"/>
+ <path d="M10,62 H270 q14,0 14,-8 q0,-8 -14,-8 H40 q-14,0 -14,-8 q0,-8 14,-8 H300 q14,0 14,-8 q0,-8 -14,-8 H70" fill="none" stroke="#b5651d" stroke-width="7" stroke-linecap="round" transform="translate(0,-14)"/>
+ <use href="#lid" transform="translate(0,-14)"/>
+ <text class="t" x="-125" y="-22">Transparent top</text>
+ <line x1="-60" y1="-14" x2="0" y2="8" stroke="#3d78c2" stroke-width="2"/>
+ <rect x="-50" y="60" width="56" height="18" rx="9" fill="#8d96a0" stroke="#56606b"/>
+ <text class="t" x="-125" y="40">inlet</text>
+ <line x1="-110" y1="69" x2="-56" y2="69" stroke="#1f4e9c" stroke-width="3" marker-end="url(#ab)"/>
+ <text class="t" x="-125" y="100">cool water in</text>
+ <text class="t" x="-125" y="148">water pipe</text>
+ <line x1="-30" y1="140" x2="40" y2="50" stroke="#b5651d" stroke-width="2"/>
+ <rect x="300" y="100" width="56" height="18" rx="9" fill="#8d96a0" stroke="#56606b"/>
+ <line x1="362" y1="109" x2="410" y2="109" stroke="#c0392b" stroke-width="3" marker-end="url(#ar)"/>
+ <text class="t" x="250" y="146" style="fill:#c0392b">warm water out</text>
+</g>
+</g>
+</svg></body></html>

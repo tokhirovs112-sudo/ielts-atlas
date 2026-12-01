@@ -1,0 +1,2758 @@
+{
+ "1": [
+  {
+   "topic": "Advertisements",
+   "q": [
+    [
+     "Do you often see advertisements?",
+     "November 18",
+     0
+    ],
+    [
+     "What kinds of advertisements do you usually notice?",
+     "November 10",
+     0
+    ],
+    [
+     "Where do you usually see advertisements?",
+     "November 10",
+     0
+    ],
+    [
+     "Do you find advertisements interesting?",
+     "November 10",
+     0
+    ],
+    [
+     "Have you ever bought something because of an advertisement?",
+     "November 10",
+     0
+    ],
+    [
+     "Do you prefer advertisements on television or on social media?",
+     "November 18",
+     0
+    ],
+    [
+     "What kinds of advertisements do you dislike?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you see a lot of advertising on trains or other transport?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Cars and driving",
+   "q": [
+    [
+     "Do you prefer being a driver or a passenger?",
+     "November 18",
+     0
+    ],
+    [
+     "Would you like to own an expensive car if you had the chance?",
+     "November 18",
+     0
+    ],
+    [
+     "Have you ever had a long car journey?",
+     "November 18",
+     0
+    ],
+    [
+     "Did you enjoy travelling by car when you were a child?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Clothes",
+   "q": [
+    [
+     "What type of clothes do you prefer to wear?",
+     "November 18",
+     0
+    ],
+    [
+     "Why?",
+     "October 30",
+     0
+    ],
+    [
+     "What do you think about wearing bright colors on other people?",
+     "October 31",
+     0
+    ],
+    [
+     "Will your style of clothes change in the future?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you wear different clothes on weekdays and at weekends?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you like buying designer clothes?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Colours",
+   "q": [
+    [
+     "What is the most popular colour in Uzbekistan?",
+     "November 18",
+     0
+    ],
+    [
+     "Do colours affect your mood?",
+     "November 18",
+     0
+    ],
+    [
+     "Did colour matter to you when you were a child?",
+     "November 18",
+     0
+    ],
+    [
+     "Is there a colour you dislike? Why?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Daily routine",
+   "q": [
+    [
+     "When do you wake up?",
+     "November 18",
+     0
+    ],
+    [
+     "Have you ever changed your routine?",
+     "November 18",
+     0
+    ],
+    [
+     "What part of the day do you like most?",
+     "November 18",
+     0
+    ],
+    [
+     "What is your daily routine?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Feeling bored",
+   "q": [
+    [
+     "What do you do when you feel bored?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you often feel bored?",
+     "November 4",
+     0
+    ],
+    [
+     "What things are boring to you?",
+     "November 18",
+     0
+    ],
+    [
+     "Did you find school boring when you were a child?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Feeling tired",
+   "q": [
+    [
+     "When do you feel tired?",
+     "November 18",
+     0
+    ],
+    [
+     "What do you do to stay active when you feel tired?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you often feel tired?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Food",
+   "q": [
+    [
+     "What is your favourite food?",
+     "November 1",
+     0
+    ],
+    [
+     "Has your favourite food changed since you were younger?",
+     "November 2",
+     0
+    ],
+    [
+     "Is it important for people to have meals with family or friends?",
+     "November 3",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Free time and leisure",
+   "q": [
+    [
+     "What do you usually do in your free time?",
+     "November 3",
+     0
+    ],
+    [
+     "Do you prefer spending your leisure time alone or with other people?",
+     "November 3",
+     0
+    ],
+    [
+     "Do you have more free time on weekdays or at weekends?",
+     "November 3",
+     0
+    ],
+    [
+     "How much free time do you have during the week?",
+     "November 3",
+     0
+    ],
+    [
+     "Did you have more free time when you were a child?",
+     "November 3",
+     0
+    ],
+    [
+     "Do you prefer relaxing at home or going outside?",
+     "November 3",
+     0
+    ],
+    [
+     "Is there any hobby you would like to take up in the future?",
+     "November 3",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Fruits and vegetables",
+   "q": [
+    [
+     "Do you like fruits and vegetables?",
+     "October 30",
+     0
+    ],
+    [
+     "Do you eat fruit every day? Why or why not?",
+     "November 18",
+     0
+    ],
+    [
+     "Was there any fruit you disliked when you were a child?",
+     "November 7",
+     0
+    ],
+    [
+     "What kinds of fruit and vegetables do you dislike?",
+     "November 18",
+     0
+    ],
+    [
+     "Where do people usually buy vegetables?",
+     "November 18",
+     0
+    ],
+    [
+     "Did you dislike eating any vegetables when you were little?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Headphones",
+   "q": [
+    [
+     "Do you use headphones?",
+     "November 18",
+     0
+    ],
+    [
+     "How often do you use headphones?",
+     "October 31",
+     0
+    ],
+    [
+     "What do you usually listen to using headphones?",
+     "October 30",
+     0
+    ],
+    [
+     "Do you find headphones comfortable to wear?",
+     "November 18",
+     0
+    ],
+    [
+     "When would you not use headphones?",
+     "November 18",
+     0
+    ],
+    [
+     "What type of headphones do you use?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Home and accommodation",
+   "q": [
+    [
+     "Do you live in an apartment or a house?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you live alone or with roommates?",
+     "November 3",
+     0
+    ],
+    [
+     "What do you like most about the place where you live?",
+     "November 3",
+     0
+    ],
+    [
+     "Would you prefer to live in a house or an apartment in the future?",
+     "November 5",
+     0
+    ],
+    [
+     "What area do you live in?",
+     "October 30",
+     0
+    ],
+    [
+     "Do you know all your neighbors?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you live with your family or alone?",
+     "November 5",
+     0
+    ],
+    [
+     "How long have you lived in your current home?",
+     "November 18",
+     0
+    ],
+    [
+     "Is there anything you would like to change about your home?",
+     "November 18",
+     0
+    ],
+    [
+     "What can you see from the windows of your home?",
+     "November 5",
+     0
+    ],
+    [
+     "Are there any shops or parks near your home?",
+     "November 11",
+     0
+    ],
+    [
+     "Has your home changed since you were younger?",
+     "November 5",
+     0
+    ],
+    [
+     "Can you describe your home?",
+     "November 10",
+     0
+    ],
+    [
+     "What is your favourite room in your home?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Hometown",
+   "q": [
+    [
+     "Where is your hometown?",
+     "November 18",
+     0
+    ],
+    [
+     "What do you like most about your hometown?",
+     "November 11",
+     0
+    ],
+    [
+     "Has your hometown changed much over the years?",
+     "November 10",
+     0
+    ],
+    [
+     "Would you like to live in your hometown in the future?",
+     "November 10",
+     0
+    ],
+    [
+     "What opportunities are available for young people in your hometown?",
+     "November 10",
+     0
+    ],
+    [
+     "Do you think young people have enough opportunities nowadays?",
+     "November 10",
+     0
+    ],
+    [
+     "How long have you lived in your hometown?",
+     "November 18",
+     0
+    ],
+    [
+     "What kind of place is your hometown?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Jokes and comedy",
+   "q": [
+    [
+     "Do you think laughing is important in daily life?",
+     "November 18",
+     0
+    ],
+    [
+     "Why do people enjoy humorous things?",
+     "November 18",
+     0
+    ],
+    [
+     "Are you good at telling jokes?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you like watching comedy programmes or movies?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Mornings",
+   "q": [
+    [
+     "What do you usually do in the morning?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you like getting up early in the morning?",
+     "November 18",
+     0
+    ],
+    [
+     "What do you usually do on weekend mornings?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you spend your mornings doing the same things on weekdays and at weekends?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Music",
+   "q": [
+    [
+     "Have you learned about music at school?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you know how to play any musical instruments?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you think all children should have music lessons at school?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you think it is easy to learn to play a musical instrument?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "New opportunities",
+   "q": [
+    [
+     "What new opportunities have you had recently?",
+     "November 18",
+     0
+    ],
+    [
+     "Are new opportunities important to people?",
+     "November 18",
+     0
+    ],
+    [
+     "Would you like to have more new opportunities?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Outer space and stars",
+   "q": [
+    [
+     "Have you ever learnt about outer space and stars?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you like science fiction movies?",
+     "November 18",
+     0
+    ],
+    [
+     "Would you like to go into outer space in the future?",
+     "November 18",
+     0
+    ],
+    [
+     "Have you watched any science fiction movies about space?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Paper and letters",
+   "q": [
+    [
+     "Do you prefer writing letters by hand or sending messages?",
+     "November 18",
+     0
+    ],
+    [
+     "Do people still keep handwritten letters today?",
+     "November 18",
+     0
+    ],
+    [
+     "Did you ever make things out of paper when you were a child?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you recycle paper?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Parks",
+   "q": [
+    [
+     "Do you like going to parks?",
+     "November 18",
+     0
+    ],
+    [
+     "Are there any parks you would like to go to in the future?",
+     "November 18",
+     0
+    ],
+    [
+     "Did you like going to parks as a child?",
+     "November 18",
+     0
+    ],
+    [
+     "Would you like to see more parks in your city?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you often visit parks?",
+     "November 11",
+     0
+    ],
+    [
+     "What do people usually do in parks?",
+     "November 11",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Plants",
+   "q": [
+    [
+     "Do you keep plants at home?",
+     "November 18",
+     0
+    ],
+    [
+     "What plants did you grow when you were young?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you know anything about growing plants?",
+     "November 18",
+     0
+    ],
+    [
+     "Do people in Uzbekistan give plants as gifts?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Politeness",
+   "q": [
+    [
+     "How did you learn about politeness when you were a child?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you think being polite is important?",
+     "November 18",
+     0
+    ],
+    [
+     "Have you met anyone very polite recently?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Remembering names",
+   "q": [
+    [
+     "Do you think it is important to remember people's names?",
+     "November 18",
+     0
+    ],
+    [
+     "Is it easy for you to remember people's names?",
+     "November 18",
+     0
+    ],
+    [
+     "How do you usually remember new names?",
+     "November 18",
+     0
+    ],
+    [
+     "What would you do if someone could not remember your name?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Rubbish and recycling",
+   "q": [
+    [
+     "Did you learn about recycling at school?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you think there will be more rubbish in the future?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you recycle rubbish?",
+     "November 18",
+     0
+    ],
+    [
+     "How good is the recycling service in your community?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Saying thank you",
+   "q": [
+    [
+     "Do you often say thank you?",
+     "November 10",
+     0
+    ],
+    [
+     "In what situations do people usually say thank you?",
+     "November 10",
+     0
+    ],
+    [
+     "Is saying thank you common in your country?",
+     "November 10",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Science",
+   "q": [
+    [
+     "Why do you think some people enjoy learning science?",
+     "November 18",
+     0
+    ],
+    [
+     "Which area of science are you most interested in?",
+     "November 18",
+     0
+    ],
+    [
+     "What science subjects did you learn at school?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you like science?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Secondary school",
+   "q": [
+    [
+     "Who did you like the most when you were in high school?",
+     "November 18",
+     0
+    ],
+    [
+     "Were there any subjects you found difficult or disliked at secondary school?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you remember your first day at secondary school?",
+     "November 18",
+     0
+    ],
+    [
+     "Would you recommend your secondary school to others? Why?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Shoes",
+   "q": [
+    [
+     "Do you like buying shoes?",
+     "November 18",
+     0
+    ],
+    [
+     "How often do you buy new shoes?",
+     "November 10",
+     0
+    ],
+    [
+     "What kind of shoes do you usually wear?",
+     "November 10",
+     0
+    ],
+    [
+     "Do you prefer comfortable or fashionable shoes?",
+     "November 18",
+     0
+    ],
+    [
+     "How much money do you usually spend on shoes?",
+     "November 18",
+     0
+    ],
+    [
+     "Have you ever bought shoes online?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Shopping",
+   "q": [
+    [
+     "Do you like shopping?",
+     "November 10",
+     0
+    ],
+    [
+     "How often do you go shopping?",
+     "November 10",
+     0
+    ],
+    [
+     "Do you prefer shopping online or in shops?",
+     "November 10",
+     0
+    ],
+    [
+     "What do you usually buy when you go shopping?",
+     "November 10",
+     0
+    ],
+    [
+     "Do you enjoy shopping with friends or family?",
+     "November 5",
+     0
+    ],
+    [
+     "Do you prefer shopping in small shops or large shopping centres?",
+     "November 18",
+     0
+    ],
+    [
+     "Is shopping popular in your country?",
+     "November 5",
+     0
+    ],
+    [
+     "Do you usually plan what to buy before going shopping?",
+     "November 5",
+     0
+    ],
+    [
+     "What was the last thing you bought?",
+     "November 5",
+     0
+    ],
+    [
+     "Do you think you spend too much money on shopping?",
+     "November 5",
+     0
+    ],
+    [
+     "What are the advantages of online shopping?",
+     "November 18",
+     0
+    ],
+    [
+     "What are the disadvantages of online shopping?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you compare prices in different shops before buying something?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Singing",
+   "q": [
+    [
+     "Is singing popular among people around you?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you listen to music while driving?",
+     "November 18",
+     0
+    ],
+    [
+     "Do your friends think you are good at singing?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you like listening to other people sing?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Sleep",
+   "q": [
+    [
+     "How many hours do you normally sleep at night?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you go to sleep early or stay up late?",
+     "November 18",
+     0
+    ],
+    [
+     "How do you feel after staying up late the night before?",
+     "November 18",
+     0
+    ],
+    [
+     "How do you feel when you wake up early?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Social media",
+   "q": [
+    [
+     "Do your friends use social media apps?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you usually use social media apps?",
+     "November 18",
+     0
+    ],
+    [
+     "What social media apps do you usually use?",
+     "November 3",
+     0
+    ],
+    [
+     "What do you usually do on social media apps?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Teachers",
+   "q": [
+    [
+     "Do you have a favourite teacher?",
+     "November 18",
+     0
+    ],
+    [
+     "What qualities make someone a good teacher?",
+     "October 31",
+     0
+    ],
+    [
+     "Did you have a favourite teacher when you were a child?",
+     "November 6",
+     0
+    ],
+    [
+     "Do you prefer strict or friendly teachers?",
+     "October 31",
+     0
+    ],
+    [
+     "Do you think teachers are different now from when your parents were students?",
+     "November 18",
+     0
+    ],
+    [
+     "Which do you prefer, primary school teachers or high school teachers?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you think teaching is a good job?",
+     "November 18",
+     0
+    ],
+    [
+     "Can websites replace teachers?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "The area you live in",
+   "q": [
+    [
+     "Do you live in a noisy or a quiet area?",
+     "November 18",
+     0
+    ],
+    [
+     "Is the area where you live crowded with people and cars?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you know how many people live in your area?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Tidiness",
+   "q": [
+    [
+     "Did your parents teach you to be tidy when you were young?",
+     "November 18",
+     0
+    ],
+    [
+     "Did you keep things tidy when you were a child?",
+     "November 18",
+     0
+    ],
+    [
+     "What do you think of people who do not keep things tidy?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you keep your room or workspace tidy?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Travelling",
+   "q": [
+    [
+     "What do you usually do during a long journey?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you prefer travelling alone or with other people?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you prefer to sit by the window when travelling?",
+     "November 18",
+     0
+    ],
+    [
+     "Did you have a long journey with your family as a child?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Trying new things",
+   "q": [
+    [
+     "Do you think young people are more willing to try new things than older people?",
+     "November 8",
+     0
+    ],
+    [
+     "Do you like trying new things?",
+     "November 9",
+     0
+    ],
+    [
+     "Is it important to keep trying new things in life?",
+     "November 10",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Watches",
+   "q": [
+    [
+     "Do you wear watches?",
+     "November 18",
+     0
+    ],
+    [
+     "Has someone ever gifted you one?",
+     "November 11",
+     0
+    ],
+    [
+     "Is it okay to spend money on brand watches?",
+     "November 10",
+     0
+    ],
+    [
+     "Do you think it is important to wear a watch?",
+     "November 18",
+     0
+    ],
+    [
+     "Why do some people wear expensive watches?",
+     "November 18",
+     0
+    ],
+    [
+     "Would you like to receive a watch as a gift?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Websites",
+   "q": [
+    [
+     "What are the most popular websites in your country?",
+     "November 18",
+     0
+    ],
+    [
+     "Have there been any changes to the websites you often visit?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you usually get information from websites or from books?",
+     "November 18",
+     0
+    ],
+    [
+     "Would you like to have your own website?",
+     "November 18",
+     0
+    ],
+    [
+     "Have you ever used a study website?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Work and studies",
+   "q": [
+    [
+     "Do you work or are you a student?",
+     "November 18",
+     0
+    ],
+    [
+     "What do you enjoy most about your studies?",
+     "November 18",
+     0
+    ],
+    [
+     "Is there anything you dislike about your studies?",
+     "November 3",
+     0
+    ],
+    [
+     "Why did you choose this subject?",
+     "November 10",
+     0
+    ],
+    [
+     "What would you like to do in the future?",
+     "November 10",
+     0
+    ],
+    [
+     "What subject are you studying?",
+     "November 18",
+     0
+    ],
+    [
+     "What do you dislike, or find boring or difficult, about your work?",
+     "November 18",
+     0
+    ]
+   ]
+  }
+ ],
+ "2": [
+  {
+   "topic": "Events and experiences",
+   "q": [
+    [
+     "Describe an enjoyable evening you spent with friends.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a live competition that you watched.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe an important event that you attended.",
+     "November 10",
+     4
+    ],
+    [
+     "Describe an interview with a famous person that you watched.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a movie that disappointed you.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe an animal character in a story or film.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe an interesting video.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe an exciting book you have read.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a piece of local news that was interesting to you.",
+     "November 10",
+     4
+    ],
+    [
+     "Describe a party you went to recently.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a time when you received good service in a shop.",
+     "November 18",
+     4
+    ]
+   ]
+  },
+  {
+   "topic": "People",
+   "q": [
+    [
+     "Describe a person who has influenced you.",
+     "October 31",
+     4
+    ],
+    [
+     "Describe someone you enjoy spending time with.",
+     "October 30",
+     4
+    ],
+    [
+     "Describe a person you disliked at first but later became friends with.",
+     "November 3",
+     4
+    ],
+    [
+     "Describe an advertisement that featured a famous person.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a family member with whom you would like to work.",
+     "November 10",
+     4
+    ],
+    [
+     "Describe an intelligent person you know.",
+     "November 10",
+     4
+    ],
+    [
+     "Describe a sportsperson who is good at their sport.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a person who likes to grow plants.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a person you know who has a successful business.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a person who is very good at learning languages.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a friend from your childhood whom you remember very well.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a person in your life who really likes taking photos.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a person you know who likes learning history.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe someone you know who wants to work in the medical field.",
+     "November 8",
+     4
+    ],
+    [
+     "Describe a person who did something difficult and succeeded.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a person who taught you a new skill when you were a child.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a person who has worked hard to improve their fitness.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a person you know who is well organised.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe an older person you admire.",
+     "November 9",
+     4
+    ],
+    [
+     "Describe a person you know who is good at making things (by hand or using technology).",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a person you know who you think is very happy.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a popular person in your country.",
+     "November 18",
+     4
+    ]
+   ]
+  },
+  {
+   "topic": "Places",
+   "q": [
+    [
+     "Describe a home that you often visit but would not like to live in.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a place you have travelled to that you would like to recommend to others.",
+     "November 18",
+     5
+    ],
+    [
+     "Describe a natural place that you enjoy spending time in.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a public building you would like to visit (for example, a library or a sports centre).",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a place you enjoy visiting.",
+     "November 9",
+     4
+    ],
+    [
+     "Describe a boring place.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a tall building you like or dislike.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a noisy place you have been to.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a crowded place you have visited.",
+     "November 18",
+     4
+    ]
+   ]
+  },
+  {
+   "topic": "Activities",
+   "q": [
+    [
+     "Describe an activity you enjoy doing in your free time.",
+     "October 30",
+     4
+    ],
+    [
+     "Describe an activity you routinely do but that is a waste of time.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a short trip you often take but do not like.",
+     "November 18",
+     4
+    ]
+   ]
+  },
+  {
+   "topic": "Objects and possessions",
+   "q": [
+    [
+     "Describe an object that is important to you.",
+     "October 31",
+     4
+    ],
+    [
+     "Describe an article you have read about health.",
+     "November 3",
+     4
+    ],
+    [
+     "Describe a type of food eaten on special occasions.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a website that sells second-hand items.",
+     "November 8",
+     4
+    ]
+   ]
+  },
+  {
+   "topic": "Situations and challenges",
+   "q": [
+    [
+     "Describe a difficult situation you successfully handled.",
+     "October 31",
+     4
+    ],
+    [
+     "Describe a time when you sent someone a message and they took a long time to reply.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe an important decision you made with the help of someone.",
+     "November 11",
+     4
+    ],
+    [
+     "Describe a time when you worked in a team.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a time when someone talked to you about something you were not interested in, but you kept listening.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a new law (for example, an environmental law) you would like to introduce in your country.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a time when you saved money to buy something special.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe an ambition or a dream you have.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a time when you changed your opinion about something important.",
+     "November 6",
+     4
+    ],
+    [
+     "Describe a plan that you had to change recently.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a time when you got up early.",
+     "November 18",
+     4
+    ],
+    [
+     "Describe a challenging technological problem you faced.",
+     "November 5",
+     4
+    ],
+    [
+     "Describe a time when you helped someone to solve a problem.",
+     "November 18",
+     4
+    ]
+   ]
+  }
+ ],
+ "3": [
+  {
+   "topic": "Advertising",
+   "q": [
+    [
+     "Why do companies use famous people in advertisements?",
+     "November 18",
+     0
+    ],
+    [
+     "Do famous people make advertisements more effective?",
+     "November 18",
+     0
+    ],
+    [
+     "What makes an advertisement memorable?",
+     "October 30",
+     0
+    ],
+    [
+     "Do people trust advertisements featuring celebrities?",
+     "October 31",
+     0
+    ],
+    [
+     "How have advertisements changed over the years?",
+     "October 30",
+     0
+    ],
+    [
+     "What kinds of advertisements are most common in your country?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Ambition",
+   "q": [
+    [
+     "Is it good or bad to have ambitious people in a team?",
+     "November 18",
+     0
+    ],
+    [
+     "What do most young people in your country dream of?",
+     "November 18",
+     0
+    ],
+    [
+     "Is ambition important for young people?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Animals and nature",
+   "q": [
+    [
+     "Is it necessary for children to learn about animals at school?",
+     "November 18",
+     0
+    ],
+    [
+     "Is it important to have natural places in cities?",
+     "November 18",
+     0
+    ],
+    [
+     "Do children in your country often play outdoors?",
+     "November 18",
+     0
+    ],
+    [
+     "Should children go to the zoo to see animals?",
+     "November 18",
+     0
+    ],
+    [
+     "Do people in Uzbekistan usually keep pets? Why?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Business",
+   "q": [
+    [
+     "Are there any new businesses opening where you live?",
+     "November 18",
+     0
+    ],
+    [
+     "What might cause a business to fail?",
+     "November 18",
+     0
+    ],
+    [
+     "In which fields do companies succeed more easily?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Celebrities and interviews",
+   "q": [
+    [
+     "Why do some famous people often give interviews? Is it all for entertainment?",
+     "November 18",
+     0
+    ],
+    [
+     "Do people share interviews with their friends after watching them?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Cities and places",
+   "q": [
+    [
+     "Are big cities more interesting than small towns?",
+     "November 18",
+     0
+    ],
+    [
+     "Will people still live in tall buildings in the future?",
+     "November 18",
+     0
+    ],
+    [
+     "Why do many people prefer to buy land and build their own houses?",
+     "November 18",
+     0
+    ],
+    [
+     "What kinds of places are usually crowded in Uzbek cities?",
+     "November 18",
+     0
+    ],
+    [
+     "Do crowded cities need some quiet places?",
+     "November 18",
+     0
+    ],
+    [
+     "What places are noisy in your country?",
+     "November 18",
+     0
+    ],
+    [
+     "What do people usually do when they encounter noisy behaviour?",
+     "November 18",
+     0
+    ],
+    [
+     "What effects can noise have on people, for example on their sleep?",
+     "November 18",
+     0
+    ],
+    [
+     "What are the main differences between living in the countryside and living in a city?",
+     "November 14",
+     0
+    ],
+    [
+     "What are the advantages of living in the countryside?",
+     "November 14",
+     0
+    ],
+    [
+     "Why do some people prefer living in big cities?",
+     "November 14",
+     0
+    ],
+    [
+     "What should people consider before choosing a place to live?",
+     "November 14",
+     0
+    ],
+    [
+     "Is it more important to live near your workplace or in a comfortable neighbourhood?",
+     "November 14",
+     0
+    ],
+    [
+     "Do people prefer living in flats or in detached houses?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Communication",
+   "q": [
+    [
+     "What happens if people do not listen carefully when others are talking?",
+     "November 18",
+     0
+    ],
+    [
+     "What topics do children usually talk about with each other?",
+     "November 18",
+     0
+    ],
+    [
+     "Why do people sometimes not reply to messages quickly?",
+     "November 18",
+     0
+    ],
+    [
+     "How has the way people communicate changed?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Competitions",
+   "q": [
+    [
+     "Why do people enjoy watching live competitions?",
+     "November 5",
+     0
+    ],
+    [
+     "What types of competitions are popular in your country?",
+     "November 18",
+     0
+    ],
+    [
+     "Do people prefer watching competitions live or on television?",
+     "November 5",
+     0
+    ],
+    [
+     "Why do some people enjoy taking part in competitions?",
+     "November 5",
+     0
+    ],
+    [
+     "Do you think competition is important for children?",
+     "November 5",
+     0
+    ],
+    [
+     "What are the advantages and disadvantages of competition?",
+     "November 5",
+     0
+    ],
+    [
+     "What competitions do children usually have at school besides art and music?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Customer service",
+   "q": [
+    [
+     "What are the characteristics of good customer service?",
+     "November 18",
+     0
+    ],
+    [
+     "Do staff need to receive training before they serve customers?",
+     "November 18",
+     0
+    ],
+    [
+     "How can companies improve their customer service?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Decision-making",
+   "q": [
+    [
+     "Do you think people make better decisions alone or with the help of others?",
+     "November 10",
+     0
+    ],
+    [
+     "Why do some people find it difficult to make decisions?",
+     "November 10",
+     0
+    ],
+    [
+     "Why do people need other people's help when making personal decisions?",
+     "November 10",
+     0
+    ],
+    [
+     "Do you think parents should make important decisions for their children?",
+     "November 10",
+     0
+    ],
+    [
+     "Is it better to make decisions quickly or take a long time to think?",
+     "November 10",
+     0
+    ],
+    [
+     "Do you think young people are good at making important decisions?",
+     "November 10",
+     0
+    ],
+    [
+     "How has technology changed the way people make decisions?",
+     "November 10",
+     0
+    ],
+    [
+     "At what age do most children begin to make their own decisions?",
+     "November 1",
+     0
+    ],
+    [
+     "What decisions do ordinary people make every day?",
+     "November 4",
+     0
+    ],
+    [
+     "Why do people sometimes change their decisions?",
+     "November 3",
+     0
+    ],
+    [
+     "Why do many young people refuse to take advice from adults?",
+     "November 6",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Education and learning",
+   "q": [
+    [
+     "Is it good for children to learn teamwork at school?",
+     "November 18",
+     0
+    ],
+    [
+     "What skills should children learn before they start school?",
+     "November 18",
+     0
+    ],
+    [
+     "Is it easier for adults to learn from others than to learn by themselves?",
+     "November 18",
+     0
+    ],
+    [
+     "Is it good that many people now use the internet to learn skills?",
+     "November 18",
+     0
+    ],
+    [
+     "Which is more helpful, watching videos or reading books?",
+     "November 18",
+     0
+    ],
+    [
+     "What things do children like to make?",
+     "November 18",
+     0
+    ],
+    [
+     "Should all children take courses to learn how to make things?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Entertainment and the arts",
+   "q": [
+    [
+     "What kinds of movies do people in Uzbekistan like to watch?",
+     "November 18",
+     0
+    ],
+    [
+     "Why do some movies cost a lot to produce?",
+     "November 18",
+     0
+    ],
+    [
+     "How can the arts spread positive emotions in society?",
+     "November 18",
+     0
+    ],
+    [
+     "Do creative workers need a quiet environment to work for long periods?",
+     "November 18",
+     0
+    ],
+    [
+     "Do people like to read the novel before watching the film?",
+     "November 18",
+     0
+    ],
+    [
+     "What kinds of books do people like to read nowadays?",
+     "November 18",
+     0
+    ],
+    [
+     "How are the books young people read different from those older people read?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Ethics in conversation",
+   "q": [
+    [
+     "Are you polite in conversation?",
+     "October 30",
+     0
+    ],
+    [
+     "How can you teach people to be polite?",
+     "October 31",
+     0
+    ],
+    [
+     "How can people be polite when writing letters?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Family and leisure time",
+   "q": [
+    [
+     "What do you do with your family in the evenings?",
+     "October 31",
+     0
+    ],
+    [
+     "What leisure activities do old and young people prefer?",
+     "November 18",
+     0
+    ],
+    [
+     "How do people spend their free time in your country?",
+     "October 31",
+     0
+    ],
+    [
+     "Do people in your country prefer spending time with their friends or their family?",
+     "November 18",
+     0
+    ],
+    [
+     "What is the difference between spending time with friends and spending time with family?",
+     "October 31",
+     0
+    ],
+    [
+     "What do families usually do to strengthen their relationships?",
+     "November 18",
+     0
+    ],
+    [
+     "What kinds of gifts do people bring when they visit others?",
+     "November 18",
+     0
+    ],
+    [
+     "Do people in your country like to visit other people's homes?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Family businesses and working with relatives",
+   "q": [
+    [
+     "What are the advantages of working with family members?",
+     "November 10",
+     0
+    ],
+    [
+     "What are the disadvantages of running a family business?",
+     "November 10",
+     0
+    ],
+    [
+     "Why do some people prefer working for family businesses?",
+     "November 5",
+     0
+    ],
+    [
+     "Do you think family businesses are more successful than other businesses?",
+     "November 5",
+     0
+    ],
+    [
+     "Do you think it is better to work with family members or with people who are not related to you?",
+     "November 10",
+     0
+    ],
+    [
+     "Why do some people prefer running their own family businesses?",
+     "November 10",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Food and culture",
+   "q": [
+    [
+     "Do people usually cook special-occasion food at home or eat out?",
+     "November 18",
+     0
+    ],
+    [
+     "How are eating habits today different from those in the past?",
+     "November 18",
+     0
+    ],
+    [
+     "How does food reflect a country's culture?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Friendship and relationships",
+   "q": [
+    [
+     "Do you think friendship is important in people's lives?",
+     "November 18",
+     0
+    ],
+    [
+     "Why do people need friends?",
+     "November 3",
+     0
+    ],
+    [
+     "Do you think friendship is a psychological need?",
+     "November 3",
+     0
+    ],
+    [
+     "How do friendships affect people's mental well-being?",
+     "November 3",
+     0
+    ],
+    [
+     "Is it easier to make friends nowadays than in the past?",
+     "November 3",
+     0
+    ],
+    [
+     "Do children like to chat with elderly people?",
+     "November 18",
+     0
+    ],
+    [
+     "Is it easy for children to make friends?",
+     "November 18",
+     0
+    ],
+    [
+     "Is it good to make friends with people from older generations?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Gardening and plants",
+   "q": [
+    [
+     "Do many people in your country grow plants for food?",
+     "November 18",
+     0
+    ],
+    [
+     "What kinds of plants do people like to grow at home?",
+     "November 18",
+     0
+    ],
+    [
+     "Why do some people enjoy growing plants?",
+     "November 11",
+     0
+    ],
+    [
+     "What are the benefits of growing plants at home?",
+     "November 18",
+     0
+    ],
+    [
+     "Should children learn how to grow plants?",
+     "November 11",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Happiness and helping others",
+   "q": [
+    [
+     "Why do people sometimes feel bored?",
+     "November 18",
+     0
+    ],
+    [
+     "What things make students happy at school?",
+     "November 18",
+     0
+    ],
+    [
+     "Why are some people unwilling to ask for help? Is that common in Uzbekistan?",
+     "November 18",
+     0
+    ],
+    [
+     "Should people help others?",
+     "November 18",
+     0
+    ],
+    [
+     "Should parents teach their children to help others?",
+     "November 18",
+     0
+    ],
+    [
+     "Do people volunteer to help in their communities?",
+     "November 11",
+     0
+    ],
+    [
+     "What do people do when they feel bored?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Healthy lifestyles",
+   "q": [
+    [
+     "Do you think parents or teachers should be mainly responsible for teaching children about healthy lifestyles?",
+     "November 3",
+     0
+    ],
+    [
+     "How can parents encourage their children to develop healthy habits?",
+     "November 3",
+     0
+    ],
+    [
+     "Do schools do enough to promote healthy lifestyles among students?",
+     "November 3",
+     0
+    ],
+    [
+     "Why do some people find it difficult to maintain a healthy lifestyle?",
+     "November 3",
+     0
+    ],
+    [
+     "How has people's attitude towards health changed compared with the past?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you think a certain amount of stress is good for people?",
+     "November 18",
+     0
+    ],
+    [
+     "What should people do to stay healthy and fit today?",
+     "November 18",
+     0
+    ],
+    [
+     "Does the government have a role in building healthy communities?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "History and culture",
+   "q": [
+    [
+     "Why should historical buildings be protected?",
+     "November 18",
+     0
+    ],
+    [
+     "Would you travel to a foreign country because of its history?",
+     "November 18",
+     0
+    ],
+    [
+     "Why do some people find it difficult to learn history?",
+     "November 18",
+     0
+    ],
+    [
+     "Do people know more about ancient history or modern history?",
+     "November 18",
+     0
+    ],
+    [
+     "Which historical buildings are worth preserving?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Intelligence",
+   "q": [
+    [
+     "Is being intelligent important for getting a good job?",
+     "November 10",
+     0
+    ],
+    [
+     "What kinds of games can help people improve their intelligence?",
+     "November 10",
+     0
+    ],
+    [
+     "Are intelligence tests useful when selecting employees?",
+     "November 10",
+     0
+    ],
+    [
+     "Do you think intelligence is something people are born with or can develop?",
+     "November 10",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Learning languages",
+   "q": [
+    [
+     "Why do children learn languages faster than adults?",
+     "November 18",
+     0
+    ],
+    [
+     "What are the best ways for adults to learn a new language?",
+     "November 18",
+     0
+    ],
+    [
+     "Can people learn a language well using websites?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Medicine and healthcare",
+   "q": [
+    [
+     "Why do some people want to be doctors?",
+     "November 3",
+     0
+    ],
+    [
+     "Why are children attracted to biology?",
+     "November 4",
+     0
+    ],
+    [
+     "Is the healthcare system in your country good?",
+     "November 5",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Money and shopping",
+   "q": [
+    [
+     "Why do some people like shopping at small shops?",
+     "November 18",
+     0
+    ],
+    [
+     "Which is more important, money or happiness?",
+     "November 18",
+     0
+    ],
+    [
+     "Should schools teach students how to manage money from a young age?",
+     "November 18",
+     0
+    ],
+    [
+     "Why is it not easy to save money?",
+     "November 18",
+     0
+    ],
+    [
+     "Should parents teach children to be generous with money?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "News and the media",
+   "q": [
+    [
+     "Do people still read newspapers nowadays?",
+     "November 10",
+     0
+    ],
+    [
+     "Do people pay more attention to local news or national news?",
+     "November 1",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Photography",
+   "q": [
+    [
+     "What kinds of photos do people often take?",
+     "November 18",
+     0
+    ],
+    [
+     "Why do people like taking photos?",
+     "November 18",
+     0
+    ],
+    [
+     "In what situations should people not take photos?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Popular people",
+   "q": [
+    [
+     "Why are some children popular at school?",
+     "November 18",
+     0
+    ],
+    [
+     "Should managers at a company be popular?",
+     "November 18",
+     0
+    ],
+    [
+     "What kinds of teachers are popular among students?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Rules and laws",
+   "q": [
+    [
+     "Is it necessary to have strict rules in natural places?",
+     "November 18",
+     0
+    ],
+    [
+     "Why do some professions have so many rules, such as rules about uniforms?",
+     "November 18",
+     0
+    ],
+    [
+     "What rules do children usually have to follow?",
+     "November 18",
+     0
+    ],
+    [
+     "Should people be punished for breaking environmental rules?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Social media",
+   "q": [
+    [
+     "Do young people like using social media?",
+     "November 4",
+     0
+    ],
+    [
+     "Do older people use social media in the same way as young people?",
+     "November 5",
+     0
+    ],
+    [
+     "Why do some older people find it difficult to use social media?",
+     "November 6",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Special events and celebrations",
+   "q": [
+    [
+     "Why do people enjoy attending special events?",
+     "November 10",
+     0
+    ],
+    [
+     "Do you think traditional celebrations are still important nowadays?",
+     "November 10",
+     0
+    ],
+    [
+     "How have the ways people celebrate special occasions changed?",
+     "November 10",
+     0
+    ],
+    [
+     "Is it better to attend events with family members or friends?",
+     "November 10",
+     0
+    ],
+    [
+     "In your country, is food important at parties? Why?",
+     "November 15",
+     0
+    ],
+    [
+     "How do people celebrate different occasions?",
+     "November 15",
+     0
+    ],
+    [
+     "Do people in your country prefer to celebrate in public places or at home?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you think people will continue to celebrate at home in the future?",
+     "November 15",
+     0
+    ],
+    [
+     "Why do people enjoy celebrating special occasions with others?",
+     "November 15",
+     0
+    ],
+    [
+     "Are there any dress requirements for parties?",
+     "November 18",
+     0
+    ],
+    [
+     "Why do people hold family parties in your country?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Sport and sportspeople",
+   "q": [
+    [
+     "Why do some people become professional sportspeople?",
+     "November 10",
+     0
+    ],
+    [
+     "What qualities does a successful sportsperson need?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you think talented athletes need professional training?",
+     "November 10",
+     0
+    ],
+    [
+     "How do sportspeople influence young people?",
+     "November 10",
+     0
+    ],
+    [
+     "Should governments spend more money supporting professional sports?",
+     "November 10",
+     0
+    ],
+    [
+     "Do you think athletes are paid too much money?",
+     "November 10",
+     0
+    ],
+    [
+     "Should students have physical education and do sports at school?",
+     "November 18",
+     0
+    ],
+    [
+     "What are the most popular sports in your country?",
+     "November 18",
+     0
+    ],
+    [
+     "Should governments invest in hosting big sports events?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Technology and the internet",
+   "q": [
+    [
+     "Are there any differences between the videos young and old people like?",
+     "November 18",
+     0
+    ],
+    [
+     "Why do people like the newest tech products?",
+     "November 3",
+     0
+    ],
+    [
+     "How does technology affect education?",
+     "November 4",
+     0
+    ],
+    [
+     "What changes has technology brought to film production?",
+     "November 18",
+     0
+    ],
+    [
+     "Do you think it is better to seek emotional support from AI than from a real person?",
+     "November 6",
+     0
+    ],
+    [
+     "Should governments regulate video content online?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Time management and routines",
+   "q": [
+    [
+     "Why do some people dislike following a routine?",
+     "November 18",
+     0
+    ],
+    [
+     "Should parents teach their children to be well organised?",
+     "November 18",
+     0
+    ],
+    [
+     "What can people do to become more organised?",
+     "November 18",
+     0
+    ],
+    [
+     "Why do people get up early?",
+     "November 18",
+     0
+    ],
+    [
+     "What are the benefits of arriving on time?",
+     "November 18",
+     0
+    ],
+    [
+     "If everyone went to bed early, would everyone get up early?",
+     "November 18",
+     0
+    ],
+    [
+     "What kinds of plans do people often make?",
+     "November 18",
+     0
+    ],
+    [
+     "Do people like it when plans change at the last minute?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Travel and tourism",
+   "q": [
+    [
+     "What are the benefits of travelling when there are fewer people?",
+     "November 18",
+     0
+    ],
+    [
+     "In what situations do people need to speak a foreign language?",
+     "November 18",
+     0
+    ],
+    [
+     "What are the benefits of travelling abroad?",
+     "November 18",
+     0
+    ],
+    [
+     "What are the common ways that people travel?",
+     "November 18",
+     0
+    ],
+    [
+     "When do people usually choose to go on vacation?",
+     "November 18",
+     0
+    ],
+    [
+     "What influence does tourism have on local people?",
+     "November 18",
+     0
+    ],
+    [
+     "How do people prepare for a holiday?",
+     "November 18",
+     0
+    ]
+   ]
+  },
+  {
+   "topic": "Work and leadership",
+   "q": [
+    [
+     "What makes a good team leader?",
+     "November 18",
+     0
+    ],
+    [
+     "Why is teamwork important in the workplace?",
+     "November 18",
+     0
+    ],
+    [
+     "What qualities do people need to succeed in difficult tasks?",
+     "November 18",
+     0
+    ],
+    [
+     "Do people often face changes at work?",
+     "November 18",
+     0
+    ],
+    [
+     "What should people prepare before a job interview?",
+     "November 18",
+     0
+    ],
+    [
+     "Do managers need to be well organised?",
+     "November 18",
+     0
+    ],
+    [
+     "Is it important to like your job?",
+     "November 18",
+     0
+    ]
+   ]
+  }
+ ]
+}

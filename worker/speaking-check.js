@@ -9,7 +9,7 @@ import { DAILY, ID, json, countWords, clipText, askClaude, askWorkersAI, ensureT
 import { SPEAKING, criterionText, HOW_TO_MARK, SPEAKING_REFERENCE } from "./band-descriptors.js";
 import { SPEAKING_SAMPLES } from "./speaking-samples.js";
 
-export const SPEAKING_PROMPT_VERSION = "s3"; // s3 (6 Dec): band 8-9 Part 1 reference answer from the owner + a band 6 answer
+export const SPEAKING_PROMPT_VERSION = "s4"; // s4 (6 Dec): s3 + Pronunciation = nearest band of FC/LR/GRA (set in code), FC includes topic development
 
 const SPEAK = { deviceVoice: 8, ipVoice: 16 };
 const COST = { answer: 1, mock: 4 };
@@ -29,7 +29,8 @@ function buildSpeakingPrompt(mode, parts) {
     "- Informal, idiomatic and colloquial language used naturally (e.g. 'a piece of cake', 'kind of flaky', 'did some digging', 'a workaround', 'step up', 'a cleaning freak', 'it becomes a chore') is evidence of a HIGH Lexical Resource (band 8: 'uses less common and idiomatic items skilfully'), never a word-choice error.",
     "- Normal features of fluent speech are not errors and not signs of weak fluency: fillers (um, uh, you know, like, I mean), discourse markers (honestly, let's say, right?, if that makes sense), repetition for emphasis, self-corrections, sentences that change direction, ellipsis, and moving between present and past tense while telling a story. Count hesitation against Fluency only when the speaker is clearly searching for words or grammar; at band 8-9 hesitation is content-related.",
     "- For Grammar, count only clear errors that a proficient speaker would not make (wrong verb forms, wrong word forms, missing words that confuse the meaning). A long answer with a wide range of complex structures and only occasional slips is GRA 8.",
-    "- Pronunciation: you cannot hear the candidate, so give P equal to the average of FC, LR and GRA rounded down to a whole band, and lower it only if the transcript contains garbled or wrong words that suggest the speech recogniser could not understand the speaker.",
+    "- Pronunciation: you cannot hear the candidate, so give P equal to the average of FC, LR and GRA rounded to the nearest whole band, and lower it only if the transcript contains garbled or wrong words that suggest the speech recogniser could not understand the speaker.",
+    "- Fluency and Coherence also covers how fully the candidate develops the topic: smooth but short answers that only list simple facts are FC 6-7; FC 8-9 needs ideas that are developed, explained and linked at length.",
     "- Do not reward long answers for length alone, and do not punish short Part 1 answers that fully answer the question.",
     SPEAKING_REFERENCE,
     "Very short answers cannot show a high band: if the candidate says little, the bands must reflect that. If the transcript is empty or not English, give low bands and say so.",
@@ -74,6 +75,16 @@ export async function markSpeaking(env, mode, parts) {
     try {
       const raw = useClaude ? await askClaude(env, prompt) : await askWorkersAI(env, prompt);
       feedback = parseBandFeedback(raw, ["FC", "LR", "GRA", "P"]);
+      // Pronunciation cannot be heard: use the other three bands (nearest whole band) unless the AI found signs of
+      // unclear speech (it then gives P at least 2 bands lower than that).
+      if (feedback && feedback.bands) {
+        const b = feedback.bands, est = Math.round((b.FC + b.LR + b.GRA) / 3);
+        if (!(b.P <= est - 2) && b.P !== est) {
+          b.P = est;
+          if (feedback.reasons) feedback.reasons.P = "Band " + est + ": estimated from the other three criteria, because only the transcript is available; no signs of unclear speech in it.";
+          feedback.overall = overallBand(Object.values(b));
+        }
+      }
       if (!feedback) lastError = "unreadable reply: " + String(raw).slice(0, 160);
     } catch (e) { lastError = String(e && e.message || e).slice(0, 200); }
   }

@@ -153,7 +153,7 @@ export async function bump(db, day, k, by) {
 
 // Live self-test: marks one of three built-in sample essays (band ~5, ~6.5, ~8). Each result is kept
 // for 6 hours, so the test costs at most a few AI calls a day.
-export const PROMPT_VERSION = "v8"; // v8 (6 Dec): v6 + band 9 does not need length, personal experience or "more ideas" (a reference essay in v7 made marks lower, so it was removed)
+export const PROMPT_VERSION = "v9"; // v9 (6 Dec): v6 + "length above the minimum is not a band feature" (v7 reference essay and v8 "give 9" rules made writing marks less accurate)
 async function selfTest(request, env, maxAgeHours = 6, ctx = null) {
   const params = new URL(request.url).searchParams;
   // ?bg=1: answer at once and finish the marking in the background (result in table ai_selftest).

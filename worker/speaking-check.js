@@ -7,6 +7,9 @@
 // a full mock = 4), plus a speaking allowance per device and per network.
 import { DAILY, ID, json, countWords, clipText, askClaude, askWorkersAI, ensureTable, bump, overallBand, parseBandFeedback } from "./writing-check.js";
 import { SPEAKING, criterionText, HOW_TO_MARK } from "./band-descriptors.js";
+import { SPEAKING_SAMPLES } from "./speaking-samples.js";
+
+export const SPEAKING_PROMPT_VERSION = "s1"; // change when the speaking prompt changes, so the text self-tests run again
 
 const SPEAK = { deviceVoice: 8, ipVoice: 16 };
 const COST = { answer: 1, mock: 4 };
@@ -70,7 +73,43 @@ export async function markSpeaking(env, mode, parts) {
   return { feedback, lastError, provider: useClaude ? "claude" : "workers-ai" };
 }
 
-export async function handleSpeakingCheck(request, env) {
+// Text self-test: GET /api/speaking-check?selftest=N marks SPEAKING_SAMPLES[N] from its transcript (no audio);
+// result in ai_selftest, key speaking:<version>:N:<provider>, kept maxAgeHours. ?stream=1 keeps slow clients connected.
+async function speakingTextSelfTest(request, env, ctx, maxAgeHours = 6) {
+  const params = new URL(request.url).searchParams;
+  if (params.has("stream")) {
+    const { readable, writable } = new TransformStream(), w = writable.getWriter(), enc = new TextEncoder();
+    const beat = setInterval(() => w.write(enc.encode(" ")).catch(() => {}), 4000);
+    const run = speakingTextSelfTest(new Request(request.url.replace(/[?&]stream=1/, "")), env, null, maxAgeHours)
+      .then(r => r.text()).then(t => { clearInterval(beat); return w.write(enc.encode(t)); }).finally(() => w.close().catch(() => {}));
+    if (ctx) ctx.waitUntil(run);
+    return new Response(readable, { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+  }
+  const i = Number(params.get("selftest"));
+  const sample = SPEAKING_SAMPLES[i];
+  if (!sample) return json({ error: "no-sample" }, 404);
+  if (!env.AI && !env.ANTHROPIC_API_KEY) return json({ error: "ai-not-configured" }, 503);
+  const key = "speaking:" + SPEAKING_PROMPT_VERSION + ":" + i + ":" + (env.ANTHROPIC_API_KEY ? "claude" : "workers-ai");
+  if (env.STATS) {
+    try {
+      await env.STATS.prepare("CREATE TABLE IF NOT EXISTS ai_selftest (k TEXT PRIMARY KEY, ts INTEGER, result TEXT)").run();
+      const row = await env.STATS.prepare("SELECT ts, result FROM ai_selftest WHERE k = ?1").bind(key).first();
+      if (row && Date.now() - row.ts < maxAgeHours * 3600 * 1000) return json({ cached: true, ...JSON.parse(row.result) });
+    } catch (e) {}
+  }
+  const started = Date.now();
+  const marked = await markSpeaking(env, "answer", [{ part: sample.part, questions: sample.questions, seconds: sample.seconds, text: sample.text, words: countWords(sample.text) }]);
+  const result = { level: sample.level, part: sample.part, provider: marked.provider, ms: Date.now() - started, feedback: marked.feedback ? { ...marked.feedback, overall: overallBand(Object.values(marked.feedback.bands)) } : null, error: marked.lastError };
+  if (env.STATS && marked.feedback) { try { await env.STATS.prepare("INSERT OR REPLACE INTO ai_selftest (k, ts, result) VALUES (?1, ?2, ?3)").bind(key, Date.now(), JSON.stringify(result)).run(); } catch (e) {} }
+  return json(result);
+}
+
+export async function speakingTextSelfTests(env) {
+  for (let i = 0; i < SPEAKING_SAMPLES.length; i++) await speakingTextSelfTest(new Request("https://self.test/api/speaking-check?selftest=" + i), env, null, 20);
+}
+
+export async function handleSpeakingCheck(request, env, ctx) {
+  if (request.method === "GET" && new URL(request.url).searchParams.has("selftest")) return speakingTextSelfTest(request, env, ctx);
   if (request.method !== "POST") return json({ error: "method-not-allowed" }, 405);
   const origin = request.headers.get("Origin");
   if (origin && new URL(origin).host !== new URL(request.url).host) return json({ error: "forbidden" }, 403);

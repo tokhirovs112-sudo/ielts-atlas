@@ -6,10 +6,10 @@
 // Daily limits share the "all" pool with the writing check (cost points: one answer = 1,
 // a full mock = 4), plus a speaking allowance per device and per network.
 import { DAILY, ID, json, countWords, clipText, askClaude, askWorkersAI, ensureTable, bump, overallBand, parseBandFeedback } from "./writing-check.js";
-import { SPEAKING, criterionText, HOW_TO_MARK } from "./band-descriptors.js";
+import { SPEAKING, criterionText, HOW_TO_MARK, SPEAKING_REFERENCE } from "./band-descriptors.js";
 import { SPEAKING_SAMPLES } from "./speaking-samples.js";
 
-export const SPEAKING_PROMPT_VERSION = "s2"; // s2 (6 Dec): judge natural spoken English (idioms, fillers, spoken grammar), Pronunciation from the other bands // change when the speaking prompt changes, so the text self-tests run again
+export const SPEAKING_PROMPT_VERSION = "s3"; // s3 (6 Dec): band 8-9 Part 1 reference answer from the owner + a band 6 answer
 
 const SPEAK = { deviceVoice: 8, ipVoice: 16 };
 const COST = { answer: 1, mock: 4 };
@@ -31,6 +31,7 @@ function buildSpeakingPrompt(mode, parts) {
     "- For Grammar, count only clear errors that a proficient speaker would not make (wrong verb forms, wrong word forms, missing words that confuse the meaning). A long answer with a wide range of complex structures and only occasional slips is GRA 8.",
     "- Pronunciation: you cannot hear the candidate, so give P equal to the average of FC, LR and GRA rounded down to a whole band, and lower it only if the transcript contains garbled or wrong words that suggest the speech recogniser could not understand the speaker.",
     "- Do not reward long answers for length alone, and do not punish short Part 1 answers that fully answer the question.",
+    SPEAKING_REFERENCE,
     "Very short answers cannot show a high band: if the candidate says little, the bands must reflect that. If the transcript is empty or not English, give low bands and say so.",
     mode === "answer" ? "This is a single practice answer, so mention in the summary that a full test gives a fairer estimate." : "This is a full test (Parts 1, 2 and 3).",
     "Feedback is for a student. Use simple, clear English. Quote the candidate's own words exactly when you correct them. Corrections must be real grammar or word-choice errors only. If a sentence has no grammar or vocabulary error, leave it out completely: do not offer 'more natural', shorter or more idiomatic versions, never change punctuation (the transcript's punctuation is a guess), and never add or remove contractions. Returning no corrections is fine.",

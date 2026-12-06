@@ -7,7 +7,7 @@
 // total per day so the free allowance or the bill can't run away. Essays are not stored.
 
 import { SAMPLES, SAMPLE_QUESTION } from "./writing-samples.js";
-import { WRITING, criterionText, HOW_TO_MARK } from "./band-descriptors.js";
+import { WRITING, criterionText, HOW_TO_MARK, WRITING_REFERENCE } from "./band-descriptors.js";
 
 export const DAILY = { device: 5, ip: 12, totalFree: 30, totalClaude: 400 }; // 30: the official-descriptor prompt costs about 300 Workers AI neurons a check (free: 10,000 a day)
 export const ID = /^[a-z0-9]{8,40}$/;
@@ -36,6 +36,8 @@ export function buildPrompt({ task, question, data, essay, words }) {
     task === 1
       ? "- Task 1: check the figures the candidate reports against the chart data given (the figures are approximate readings of a chart, so small differences are fine). An overview of the main trends/differences is needed for band 7 (\"It presents a clear overview\"); band 6 needs at least \"a relevant overview is attempted\"; mechanical recounting of detail with no overview points to band 5."
       : "- Task 2: statistics or real data are NOT needed; ideas must be relevant, extended and supported with explanation or examples. Check every part of the question is answered and the position is clear throughout.",
+    "",
+    task === 2 ? WRITING_REFERENCE : "",
     "",
     "First decide the bands: for each criterion, write in \"reasons\" which band descriptor fits and, if it is below 9, the main feature of the next band up that the answer does not show. Then give the bands.",
     "Feedback is for a student. Use simple, clear English. Quote the student's own words exactly when you correct them. Never rewrite the whole answer.",
@@ -153,7 +155,7 @@ export async function bump(db, day, k, by) {
 
 // Live self-test: marks one of three built-in sample essays (band ~5, ~6.5, ~8). Each result is kept
 // for 6 hours, so the test costs at most a few AI calls a day.
-export const PROMPT_VERSION = "v6"; // v6 (1 Dec): v3 + band 9 rare, signposting = CC 7, Task 1 overview/approximate figures (v4/v5 calibration examples made marks generous)
+export const PROMPT_VERSION = "v7"; // v7 (6 Dec): band 8.5-9 reference essay from the owner + a band 6 example; band 9 does not need length or personal experience
 async function selfTest(request, env, maxAgeHours = 6, ctx = null) {
   const params = new URL(request.url).searchParams;
   // ?bg=1: answer at once and finish the marking in the background (result in table ai_selftest).

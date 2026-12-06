@@ -1,5 +1,5 @@
 // Speaking answers with known levels, used by the speaking self-test (GET /api/speaking-check?selftest=N),
-// marked from the transcript (no audio). From the owner, 6 Dec: both about band 8-9.
+// marked from the transcript (no audio). 0-1 from the owner, 6 Dec (about band 8-9); 2 accurate but simple (about 6.5); 3 weak (about 5.5).
 export const SPEAKING_SAMPLES = [
   {
     level: "about 8.5-9 (owner's sample)", part: 2, seconds: 125,
@@ -10,5 +10,15 @@ export const SPEAKING_SAMPLES = [
     level: "about 8-9 (owner's sample)", part: 1, seconds: 150,
     questions: ["Do you like to keep your things tidy?", "Do people in your family think you are a tidy person?", "Are you more tidy at work or at home?", "Do you think it's important to be tidy all the time?"],
     text: "Absolutely. I can't function well in a messy environment. Um, I find that I automatically just become so restless and stressed as soon as I'm in a place where there's this big clutter of, uh, things like dishes and stuff like that. Absolutely not. Um, I don't think my mom has gotten to see this new version of me, um, because lately I've been particularly tidy. I make sure that I keep things, um, neat everywhere I go. Um, you know, I make sure I do the dishes, whereas before I would never really do that. I would just have this big pile of dishes sitting in the sink and my mom would probably take care of it. But now, now that I'm an adult and now that I'm living, uh, by myself with my wife, I need to step up, you know what I mean? Be the bigger man. Um, at the moment I'm working from home, so, uh, it's really difficult to make that distinction. But, um, when I do work, uh, I try and have my desk organized as well. Um, but if I were to, let's say, um, go outside and do projects outside, uh, meet up with people, obviously I'm going to be, um, more cautious outside, right? Like I don't want to offend anybody, uh, whereas at home I might be a little bit more relaxed. But, um, you never know. Like, it's pretty much the same, honestly. Well, um, I wouldn't exactly say that we can, uh, stay tidy like at all times, right? 24/7. Uh, at some point it just becomes a chore, um, having to make sure that everything's organized. Um, although I think just having a system where, um, you keep things tidy and neat, that works, but being this cleaning freak, um, no, I'm not one of those guys."
+  },
+  {
+    level: "about 6.5 (accurate but simple)", part: 1, seconds: 40,
+    questions: ["What do you usually do in the morning?"],
+    text: "Well, on weekdays I usually get up at about 7 o'clock. First I have a quick breakfast, usually some bread, and tea, and then I check my phone for messages. After that I take the bus to university, which takes around half an hour. To be honest, I am not really a morning person, so I often feel a bit sleepy until I have had my second cup of tea. At weekends it is different, because I can sleep a little longer, and sometimes I go for a walk in the park with my friends."
+  },
+  {
+    level: "about 5.5 (frequent errors and hesitation)", part: 1, seconds: 62,
+    questions: ["What do you usually do at weekends?"],
+    text: "Uh, at weekend I usually, um, stay at home and, uh, sleep more because in weekday I am very busy with my study. Sometimes I go to, uh, bazaar with my mother for buy some vegetable and fruits. Also I like to play football with my friends, uh, in the stadium near my house. It is very, um, interesting for me because, uh, I can relax and, um, forget about my problems. In the evening we, uh, watching film together with my family. I think weekend is, um, very important for every people because they need rest."
   }
 ];

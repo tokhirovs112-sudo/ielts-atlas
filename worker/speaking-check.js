@@ -9,7 +9,7 @@ import { DAILY, ID, json, countWords, clipText, askClaude, askWorkersAI, ensureT
 import { SPEAKING, criterionText, HOW_TO_MARK } from "./band-descriptors.js";
 import { SPEAKING_SAMPLES } from "./speaking-samples.js";
 
-export const SPEAKING_PROMPT_VERSION = "s1"; // change when the speaking prompt changes, so the text self-tests run again
+export const SPEAKING_PROMPT_VERSION = "s2"; // s2 (6 Dec): judge natural spoken English (idioms, fillers, spoken grammar), Pronunciation from the other bands // change when the speaking prompt changes, so the text self-tests run again
 
 const SPEAK = { deviceVoice: 8, ipVoice: 16 };
 const COST = { answer: 1, mock: 4 };
@@ -24,7 +24,13 @@ function buildSpeakingPrompt(mode, parts) {
     ...SPEAKING.map(([k, name, table]) => criterionText(name + " (" + k + "):", table)),
     "",
     HOW_TO_MARK.replace("CC 7 and LR 5", "FC 7 and LR 5"),
-    "Important: you only have an automatic speech-to-text transcript, not the sound. The transcript may tidy up the speech (fillers like 'umm' and false starts can be missing, and punctuation is guessed). For Fluency and Coherence use the transcript together with the speaking time and words per minute given (natural fluent speech is roughly 110-160 words per minute; under about 80 suggests slow, hesitant speech). For Pronunciation you cannot hear the candidate: give a cautious estimate (usually close to the other bands) and lower it only if the transcript has strange or wrong words that suggest the speech recogniser could not understand them.",
+    "Important: you only have an automatic speech-to-text transcript, not the sound. The transcript may tidy up the speech (fillers like 'umm' and false starts can be missing, and punctuation is guessed). For Fluency and Coherence use the transcript together with the speaking time and words per minute given (natural fluent speech is roughly 110-160 words per minute; under about 80 suggests slow, hesitant speech). For Pronunciation you cannot hear the candidate: follow the Pronunciation rule below.",
+    "SPOKEN ENGLISH: you are marking speech, not writing. Judge it the way an examiner listening to a natural conversation would:",
+    "- Informal, idiomatic and colloquial language used naturally (e.g. 'a piece of cake', 'kind of flaky', 'did some digging', 'a workaround', 'step up', 'a cleaning freak', 'it becomes a chore') is evidence of a HIGH Lexical Resource (band 8: 'uses less common and idiomatic items skilfully'), never a word-choice error.",
+    "- Normal features of fluent speech are not errors and not signs of weak fluency: fillers (um, uh, you know, like, I mean), discourse markers (honestly, let's say, right?, if that makes sense), repetition for emphasis, self-corrections, sentences that change direction, ellipsis, and moving between present and past tense while telling a story. Count hesitation against Fluency only when the speaker is clearly searching for words or grammar; at band 8-9 hesitation is content-related.",
+    "- For Grammar, count only clear errors that a proficient speaker would not make (wrong verb forms, wrong word forms, missing words that confuse the meaning). A long answer with a wide range of complex structures and only occasional slips is GRA 8.",
+    "- Pronunciation: you cannot hear the candidate, so give P equal to the average of FC, LR and GRA rounded down to a whole band, and lower it only if the transcript contains garbled or wrong words that suggest the speech recogniser could not understand the speaker.",
+    "- Do not reward long answers for length alone, and do not punish short Part 1 answers that fully answer the question.",
     "Very short answers cannot show a high band: if the candidate says little, the bands must reflect that. If the transcript is empty or not English, give low bands and say so.",
     mode === "answer" ? "This is a single practice answer, so mention in the summary that a full test gives a fairer estimate." : "This is a full test (Parts 1, 2 and 3).",
     "Feedback is for a student. Use simple, clear English. Quote the candidate's own words exactly when you correct them. Corrections must be real grammar or word-choice errors only. If a sentence has no grammar or vocabulary error, leave it out completely: do not offer 'more natural', shorter or more idiomatic versions, never change punctuation (the transcript's punctuation is a guess), and never add or remove contractions. Returning no corrections is fine.",

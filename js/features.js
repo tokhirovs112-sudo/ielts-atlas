@@ -5,7 +5,7 @@
   const BOOKMARKS = "englisity-bookmarks-v1";
   const STREAK_KEY = "englisity-quiz-streak-v1";
   // Winter (15 Dec – 10 Jan, or ?winter=1 / ?winter=0): the logo wears a snow cap on every page.
-  const WINTER = (() => { const q = (location.search.match(/[?&]winter=([01])/) || [])[1], d = new Date(), m = d.getMonth(), day = d.getDate(); return q ? q === "1" : (m === 11 && day >= 15) || (m === 0 && day <= 10); })();
+  const WINTER = (() => { const q = (String(location.search || "").match(/[?&]winter=([01])/) || [])[1], d = new Date(), m = d.getMonth(), day = d.getDate(); return q ? q === "1" : (m === 11 && day >= 15) || (m === 0 && day <= 10); })();
   const snowCap = root => { if (!WINTER) return; (root || document).querySelectorAll('img[src*="englisity-mark.svg"]').forEach(img => { img.src = img.getAttribute("src").replace(/englisity-mark\.svg(\?[^"]*)?$/, "englisity-mark-winter.svg?v=20261207"); }); };
   if (WINTER) { document.documentElement.classList.add("snowcap"); snowCap(); }
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };

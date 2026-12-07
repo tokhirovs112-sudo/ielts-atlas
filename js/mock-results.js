@@ -22,6 +22,10 @@
       try { window.EnglisityTrack && window.EnglisityTrack.finish(data.score || 0, data.total || 0, "Full mock " + test + " " + section); } catch (e) {}
     },
     clear(test) { const d = read(); delete d[test]; write(d); },
+    // Like the real exam, scores and answers are shown only after all four parts are finished.
+    complete: test => SECTIONS.every(s => (read()[test] || {})[s]),
+    // A section page opened from the hub with ?review=1 after the whole mock is done shows the marked answers.
+    reviewing: test => /[?&]review=1\b/.test(location.search) && SECTIONS.every(s => (read()[test] || {})[s]),
     listeningBand: s => fromRaw(LISTENING, s),
     readingBand: s => fromRaw(READING, s),
     roundBand,

@@ -51,6 +51,29 @@
   tabs.addEventListener("click", e => { const b = e.target.closest(".nav-numbers button"); if (b) { q = +b.textContent; document.getElementById("ieLReview").checked = marked.has(q); setTimeout(paintNums, 20); } });
   new MutationObserver(() => { renderPart(); paintNums(); }).observe(tabs, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
   if (status) new MutationObserver(renderPart).observe(status, { childList: true, characterData: true, subtree: true });
+  // Map / plan / diagram questions: the picture on the left, its questions on the right (CSS only applies on computers).
+  area.querySelectorAll("img.campus-map, .listening-diagram img, .listening-plan img").forEach(img => {
+    let w = img;
+    while (w.parentElement && !w.parentElement.matches(".question-content, .section-panel")) w = w.parentElement;
+    const host = w.parentElement;
+    if (!host || host.querySelector(".ie-mapgrid")) return;
+    const grid = document.createElement("div"); grid.className = "ie-mapgrid";
+    const left = document.createElement("div"); left.className = "ie-mapcol";
+    const right = document.createElement("div"); right.className = "ie-qcol";
+    const title = w.previousElementSibling;
+    const isGroupHead = el => el && el.tagName === "H3" && /^Questions?\s/i.test(el.textContent.trim());
+    w.before(grid);
+    if (title && title.tagName === "H3" && !isGroupHead(title)) left.appendChild(title);
+    left.appendChild(w);
+    let n = grid.nextElementSibling;
+    while (n && !isGroupHead(n)) { const next = n.nextElementSibling; right.appendChild(n); n = next; }
+    grid.append(left, right);
+  });
+  // Plain IELTS look: the empty answer box shows its question number
+  area.querySelectorAll('.q input:not([type="radio"]):not([type="checkbox"])').forEach(inp => {
+    const n = (inp.closest("[data-n]") || {}).dataset?.n || (inp.id || "").replace(/\D/g, "");
+    if (n) inp.placeholder = n;
+  });
   // Running = the test area is showing
   // The test screen is always white: switch a dark page to light while the test runs (computers only), then restore.
   const wide = matchMedia("(min-width:900px)"), root = document.documentElement;

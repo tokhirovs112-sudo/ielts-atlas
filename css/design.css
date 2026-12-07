@@ -3776,3 +3776,70 @@ body:not(#_):not(#_) .fb-chip{transition:none!important}
 @media (max-width:899px){.ie-arrows .ie-retry{display:none!important}}
 /* The "Next: Writing" pill sits above the exam screen's bottom bar, so it never covers Try again / Finish */
 @media (min-width:900px){body:is(.practice-mode,.exam-mode,.ie-listen,.ie-write,.ft-submitted) .mock-next-pill{bottom:80px!important}}
+
+/* ===== COMPACT LISTENING SCREEN (7 Dec, owner: too much empty space, map too big, use the plain IELTS style) ===== */
+@media (min-width:900px){
+  body:not(#_):not(#_):not(#_).ie-listen #testArea{max-width:none!important;margin:0!important;padding:0 48px!important}
+  body:not(#_):not(#_):not(#_).ie-listen main.wrap{padding-top:128px!important}
+  body:not(#_):not(#_):not(#_).ie-listen .section-panel{padding:4px 0 24px!important}
+  body:not(#_):not(#_):not(#_).ie-listen .question-content{font-size:15px!important;line-height:1.5!important;max-width:1400px}
+  body:not(#_):not(#_):not(#_).ie-listen .question-content h3{margin:18px 0 4px!important;font-size:16px!important}
+  body:not(#_):not(#_):not(#_).ie-listen .question-content h4{margin:12px 0 2px!important;font-size:15px!important}
+  body:not(#_):not(#_):not(#_).ie-listen .question-content p{margin:2px 0!important}
+  body:not(#_):not(#_):not(#_).ie-listen .notes-fact{margin:2px 0!important;padding:0!important}
+  /* every question: a plain line, no box */
+  body:not(#_):not(#_):not(#_).ie-listen .q:not(.mcq-question){margin:0!important;padding:3px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;min-height:0!important}
+  body:not(#_):not(#_):not(#_).ie-listen .part-four-summary,body:not(#_):not(#_):not(#_).ie-listen .matching-list,body:not(#_):not(#_):not(#_).ie-listen .letter-questions{margin:4px 0!important;padding:0!important;border:0!important;gap:0!important;background:none!important}
+  body:not(#_):not(#_):not(#_).ie-listen .part-four-line{display:block!important}
+  body:not(#_):not(#_):not(#_).ie-listen .part-four-line label{display:inline!important;font-weight:400!important}
+  body:not(#_):not(#_):not(#_).ie-listen .q input[type="text"],body:not(#_):not(#_):not(#_).ie-listen .q input:not([type]){display:inline-block!important;width:170px!important;height:30px!important;min-height:0!important;margin:0 6px!important;padding:2px 8px!important;font-size:15px!important;border:1px solid #9aa5a0!important;border-radius:3px!important;vertical-align:baseline!important;background:#fff!important;text-align:center}
+  body:not(#_):not(#_):not(#_).ie-listen .q input::placeholder{color:#7a8580!important;font-weight:700}
+  body:not(#_):not(#_):not(#_).ie-listen .part-four-line>span{display:inline!important}
+  body:not(#_):not(#_):not(#_).ie-listen .letter-question,body:not(#_):not(#_):not(#_).ie-listen .matching-list>.q{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;border-top:0!important;padding:4px 0!important}
+  body:not(#_):not(#_):not(#_).ie-listen .letter-question label,body:not(#_):not(#_):not(#_).ie-listen .matching-list>.q label{min-width:220px;font-weight:400!important}
+  body:not(#_):not(#_):not(#_).ie-listen .q select{width:150px!important;height:32px!important;min-height:0!important;padding:2px 8px!important;font-size:14.5px!important;border-radius:3px!important}
+  body:not(#_):not(#_):not(#_).ie-listen .feature-options{margin:6px 0 8px!important;padding:10px 14px!important;max-width:760px}
+  body:not(#_):not(#_):not(#_).ie-listen .mcq-question{margin:10px 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+  body:not(#_):not(#_):not(#_).ie-listen .mcq-question legend{font-weight:600!important;margin-bottom:2px!important}
+  body:not(#_):not(#_):not(#_).ie-listen .mcq-option,body:not(#_):not(#_):not(#_).ie-listen .part-three-checkbox-option{min-height:0!important;margin:0!important;padding:3px 6px!important;border:0!important;background:none!important;box-shadow:none!important;font-weight:400!important}
+  body:not(#_):not(#_):not(#_).ie-listen .mcq-option *,body:not(#_):not(#_):not(#_).ie-listen .part-three-checkbox-option *{font-weight:400}
+  body:not(#_):not(#_):not(#_).ie-listen .mcq-option b,body:not(#_):not(#_):not(#_).ie-listen .part-three-checkbox-option b{font-weight:700}
+  body:not(#_):not(#_):not(#_).ie-listen .mcq-options{gap:0!important}
+  body:not(#_):not(#_):not(#_).ie-listen .part-three-choice-box{padding:0!important;border:0!important;background:none!important}
+  /* map or diagram on the left, its questions on the right */
+  body:not(#_):not(#_):not(#_).ie-listen .ie-mapgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin:8px 0}
+  body:not(#_):not(#_):not(#_).ie-listen .ie-mapgrid .ie-mapcol{position:sticky;top:150px}
+  body:not(#_):not(#_):not(#_).ie-listen .ie-mapgrid .ie-mapcol :is(figure,.campus-map-wrap){margin:0!important;max-width:100%!important;padding:0!important}
+  body:not(#_):not(#_):not(#_).ie-listen .ie-mapgrid .ie-mapcol img{display:block;width:auto!important;max-width:100%!important;max-height:calc(100vh - 420px)!important;height:auto!important;margin:0 auto}
+  body:not(#_):not(#_):not(#_).ie-listen .ie-mapgrid .ie-qcol>*:first-child{margin-top:0!important}
+}
+/* the start screens follow the light / dark choice */
+@media (min-width:900px){
+html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_):has(#fullTest) .mode-gate:not([hidden]),
+html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_):has(main.test-main:not(#fullTest)) .mode-gate:not([hidden]){background:#f3f6f4!important}
+html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_):has(#fullTest) .mode-gate h1,
+html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_):has(main.test-main:not(#fullTest)) .mode-gate :is(h1,h2){color:#10241b!important}
+html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_):has(#fullTest) .mode-gate .mode-card>p,
+html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_):has(main.test-main:not(#fullTest)) .mode-gate p{color:#44544c!important}
+html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_):has(#fullTest) .mode-gate .mode-kicker,
+html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_):has(main.test-main:not(#fullTest)) .mode-gate [class*="kicker"]{color:#1d6b4f!important}
+html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_):has(#fullTest) .mode-gate .mode-card:before{background-color:#e3ebe6!important}
+html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_) .mode-gate #examModeButton{background:#1d7a57!important}
+html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_) .mode-gate #examModeButton *{color:#fff!important}
+html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_) .mode-gate #practiceModeButton{background:#fff!important;border:1px solid #c9d4ce!important}
+html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_) .mode-gate #practiceModeButton *{color:#10241b!important}
+html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_) .mode-gate #practiceModeButton span span{color:#44544c!important}
+}
+@media (min-width:900px){
+  html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_) .mode-gate .ie-gate-back{color:#1d6b4f!important}
+  html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen:not([hidden]){background:#f3f6f4!important;color:#10241b!important}
+  html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen :is(h1,h2){color:#10241b!important}
+  html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen .eyebrow{color:#1d6b4f!important}
+  html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen .muted{color:#44544c!important}
+  html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen .mode-choice{background:#fff!important;border:1px solid #c9d4ce!important}
+  html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen .mode-choice strong{color:#10241b!important}
+  html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen .mode-choice span{color:#44544c!important}
+  html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen #exam{background:#1d7a57!important;border:0!important}
+  html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen #exam :is(strong,span){color:#fff!important}
+  html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen .ie-gate-back{color:#1d6b4f!important}
+}

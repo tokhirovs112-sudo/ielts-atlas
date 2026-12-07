@@ -204,6 +204,11 @@ function submit(auto) {
     submitConfirmed = true;
     return;
   }
+  // Full mock test: like the real exam, no score or answers until all four parts are done (then the hub links back here with ?review=1).
+  const REVEAL = !T.mock || !!(window.EnglisityMock && window.EnglisityMock.reviewing(T.mock));
+  const snap = {};
+  allQuestions.forEach(q => { if (q.type !== "pick") snap[q.n] = valueOf(q); });
+  [...new Set(allQuestions.filter(q => q.group).map(q => q.group))].forEach(g => { snap["pick" + g] = pickSelected(g); });
   submitted = true;
   document.getElementById("submitWarning").hidden = true;
   let score = 0;
@@ -211,6 +216,7 @@ function submit(auto) {
   allQuestions.forEach(q => {
     const ok = isCorrect(q), val = valueOf(q);
     if (ok) { score++; perPart[q.part]++; } else wrong.push(q.n);
+    if (!REVEAL) return;
     const f = document.getElementById("f" + q.n);
     f.hidden = false;
     f.className = "question-feedback " + (ok ? "correct" : "incorrect");
@@ -227,15 +233,17 @@ function submit(auto) {
   const used = Math.floor((Date.now() - startTime) / 1000);
   const result = document.getElementById("testResult");
   result.hidden = false;
-  result.innerHTML = '<strong>Your score: ' + score + ' / ' + TOTAL + '</strong>' +
+  if (!REVEAL) result.innerHTML = '<strong>Reading finished: your answers are saved</strong><span>Like the real exam, you will see your score and the correct answers after you finish all four parts of this mock test.</span>';
+  else result.innerHTML = '<strong>Your score: ' + score + ' / ' + TOTAL + '</strong>' +
     '<div class="ft-band">Estimated band <b>' + bandFor(score) + '</b><small>Academic Reading conversion, as a guide only</small></div>' +
     '<div class="ft-breakdown">' + T.parts.map((part, pi) => { const n = allQuestions.filter(q => q.part === pi).length; return '<button type="button" data-go="' + pi + '"><span>' + esc(part.label) + '</span><b>' + perPart[pi] + ' / ' + n + '</b><i style="width:' + Math.round(perPart[pi] / n * 100) + '%"></i></button>'; }).join("") + '</div>' +
     '<span>Time used: ' + Math.floor(used / 60) + ' min ' + (used % 60) + ' s' + (used > SECONDS ? " (over the 60-minute limit)" : "") + '</span>' +
     (wrong.length ? '<span>Review these questions: ' + wrong.map(n => '<button type="button" class="ft-review" data-n="' + n + '">' + n + '</button>').join("") + '</span>' : '<span>Perfect score — excellent work!</span>');
   try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
   // Part of a full mock test: save the section result and offer the next section.
-  if (T.mock && window.EnglisityMock) {
-    window.EnglisityMock.save(T.mock, "reading", { score, total: TOTAL, band: window.EnglisityMock.readingBand(score) });
+  if (T.mock && window.EnglisityMock && REVEAL) result.insertAdjacentHTML("beforeend", '<a class="ft-next-section" href="mock-tests.html">← Back to full mock tests</a>');
+  else if (T.mock && window.EnglisityMock) {
+    window.EnglisityMock.save(T.mock, "reading", { score, total: TOTAL, band: window.EnglisityMock.readingBand(score), answers: snap });
     result.insertAdjacentHTML("beforeend", '<a class="ft-next-section" href="' + esc(T.next) + '">Next section: ' + esc(T.nextLabel) + ' →</a>');
     window.EnglisityMock.autoNext(T.next, T.nextLabel);
   }
@@ -300,6 +308,11 @@ function start(isExam) {
 document.getElementById("practiceModeButton").addEventListener("click", () => start(false));
 // Full mock test flow: arriving from the previous section starts exam mode straight away.
 if (T.mock && /[?&]start=exam\b/.test(location.search)) setTimeout(() => start(true), 0);
+// Review from the hub after the whole mock is finished: show the saved answers, marked.
+if (T.mock && window.EnglisityMock && window.EnglisityMock.reviewing(T.mock)) {
+  const saved = (window.EnglisityMock.get(T.mock).reading || {}).answers;
+  if (saved) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(saved)); } catch (_) {} restore(); setTimeout(() => { start(false); submit(true); }, 0); }
+}
 document.getElementById("examModeButton").addEventListener("click", async () => { start(true); try { if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); } catch (_) {} });
 
 // ---------- Resizable split ----------

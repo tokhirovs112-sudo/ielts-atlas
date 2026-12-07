@@ -370,6 +370,19 @@ def test_reading_tests_full_marks(browser, pw):
     for slug in READING_TESTS:
         R.current = "reading " + slug
         page, problems = open_page(ctx, f"pages/{slug}.html")
+        mock = re.match(r"mock-(\d+)-reading$", slug)
+        if mock:
+            # Full mock: Submit saves the answers but shows no score or answers until all four parts are done...
+            choose_practice_mode(page)
+            submit_answers(page)
+            page.wait_for_timeout(400)
+            if page.is_visible("#submitWarning"):
+                page.click("#submitAnyway"); page.wait_for_timeout(400)
+            res = page.inner_text("#testResult")
+            check("answers are saved" in res and "Your score" not in res and not page.query_selector(".question-feedback:not([hidden])"), "a full mock shows the reading answers straight after Submit")
+            # ...then the hub links back with ?review=1 and the marked test is shown.
+            page.evaluate(f"""() => {{ const d = {{}}; d['mock-{mock.group(1)}'] = {{listening: {{at: 1, band: 6}}, reading: {{at: 1, band: 6}}, writing: {{at: 1, band: 6}}, speaking: {{at: 1, band: 6}}}}; localStorage.setItem('englisity-mock-results-v1', JSON.stringify(d)); }}""")
+            page.goto(BASE + f"pages/{slug}.html?review=1"); page.wait_for_timeout(800)
         choose_practice_mode(page)
         submit_answers(page)
         page.wait_for_timeout(400)
@@ -420,6 +433,7 @@ def test_reading_tests_full_marks(browser, pw):
             before = page.inner_text("#timerDisplay")
             page.wait_for_timeout(2200)
             check(page.inner_text("#timerDisplay") != before, "exam timer does not count down")
+        if mock: page.evaluate("localStorage.removeItem('englisity-mock-results-v1')")
         no_problems(problems, slug)
         page.close()
     ctx.close()
@@ -454,6 +468,10 @@ def test_show_in_passage(browser, pw):
     for slug in READING_TESTS:
         R.current = "show in passage " + slug
         page, problems = open_page(ctx, f"pages/{slug}.html")
+        mock = re.match(r"mock-(\d+)-reading$", slug)
+        if mock:  # mock answers are shown only in review mode, after all four parts
+            page.evaluate(f"""() => {{ const d = {{}}; d['mock-{mock.group(1)}'] = {{listening: {{at: 1, band: 6}}, reading: {{at: 1, band: 6}}, writing: {{at: 1, band: 6}}, speaking: {{at: 1, band: 6}}}}; localStorage.setItem('englisity-mock-results-v1', JSON.stringify(d)); }}""")
+            page.goto(BASE + f"pages/{slug}.html?review=1"); page.wait_for_timeout(600)
         choose_practice_mode(page)
         submit_answers(page)
         page.wait_for_timeout(300)
@@ -580,9 +598,27 @@ def test_listening_tests_full_marks(browser, pw):
         page.evaluate("document.getElementById('submit').click()")
         page.wait_for_timeout(600)
         text = page.evaluate("[...document.querySelectorAll('#results, #resultModal')].map(e => e.innerText).join(' ')")
+        mock = re.match(r"mock-(\d+)-listening$", slug)
+        if mock:
+            # Full mock: like the real exam, no score or answers until all four parts are finished.
+            check("answers are saved" in text and "Result:" not in text and "Correct answer" not in text, "a full mock shows the listening answers straight after Submit")
+            saved = page.evaluate(f"(JSON.parse(localStorage.getItem('englisity-mock-results-v1')||'{{}}')['mock-{mock.group(1)}']||{{}}).listening||{{}}")
+            check(saved.get("score") == 40 and len(saved.get("answers") or {}) == 40, f"the mock listening result was not saved with its answers ({saved.get('score')})")
+            page.evaluate(f"""() => {{ const d = JSON.parse(localStorage.getItem('englisity-mock-results-v1')||'{{}}'); const t = d['mock-{mock.group(1)}']; ['reading','writing','speaking'].forEach(s => t[s] = t[s] || {{at: Date.now(), band: 6}}); localStorage.setItem('englisity-mock-results-v1', JSON.stringify(d)); }}""")
+            page.goto(BASE + f"pages/{slug}.html?review=1"); page.wait_for_timeout(1200)
+            text = page.evaluate("[...document.querySelectorAll('#results, #resultModal')].map(e => e.innerText).join(' ')")
+            page.evaluate("localStorage.removeItem('englisity-mock-results-v1')")
         m = re.search(r"Result:\s*(\d+)\s*/\s*40", text)
         score = int(m.group(1)) if m else None
-        check(score == 40, f"the official answers score {score}/40")
+        check(score == 40, f"the official answers score {score}/40" + (" in review mode" if mock else ""))
+        if slug == "listening-test-05":
+            # Leaving the test and coming back starts it fresh (answers are kept only on a reload).
+            page.goto(BASE + f"pages/{slug}.html"); page.wait_for_timeout(300)
+            page.evaluate("[...document.querySelectorAll('#testArea input:not([type=radio]):not([type=checkbox])')].slice(0,3).forEach(i => { i.value = 'x'; i.dispatchEvent(new Event('input', {bubbles: true})); })")
+            page.goto(BASE + "pages/listening.html"); page.wait_for_timeout(300)
+            page.goto(BASE + f"pages/{slug}.html"); page.wait_for_timeout(600)
+            left = page.evaluate("[...document.querySelectorAll('#testArea input:not([type=radio]):not([type=checkbox])')].filter(i => i.value).length")
+            check(left == 0, f"answers came back after leaving the test ({left} still filled)")
         no_problems(problems, slug)
         page.close()
     ctx.close()

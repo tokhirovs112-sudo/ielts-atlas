@@ -1,18 +1,18 @@
 "use strict";
 
-const CACHE_NAME = "englisity-pwa-v97";
+const CACHE_NAME = "englisity-pwa-v98";
 const APP_ROOT = new URL(self.registration.scope);
 
 const CORE_FILES = [
   "./",
   "index.html",
   "css/style.css",
-  "css/design.css?v=20261201-1",
+  "css/design.css?v=20261207-1",
   "css/mobile.css?v=20261103-responsive-pwa-2",
   "js/app.js?v=20261128-refresh",
-  "js/features.js?v=20261206-1",
+  "js/features.js?v=20261207-1",
   "js/resources.js?v=20261130-dollar",
-  "js/vocabulary.js?v=20261201-daily",
+  "js/vocabulary.js?v=20261207-winter",
   "js/article-learning.js?v=20261130-dollar",
   "pages/vocabulary.html",
   "articles/hobbies-mentally-sharp.html",

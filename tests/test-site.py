@@ -769,7 +769,7 @@ def test_vocabulary(browser, pw):
     gap = page.evaluate("Math.round(document.getElementById('vocabTabs').getBoundingClientRect().top - Math.max(0, document.querySelector('.topbar').getBoundingClientRect().bottom))")
     check(gap >= 0, f"the vocabulary tab bar covers the site header when scrolling ({gap}px)")
     cards = page.locator(".topic-card")
-    check(cards.count() == 13, f"expected 13 topic cards, found {cards.count()}")
+    check(cards.count() == 14, f"expected 14 topic cards, found {cards.count()}")
     total = page.evaluate("[...document.querySelectorAll('.topic-card .topic-meta b:first-child')].reduce((a, b) => a + parseInt(b.textContent), 0)")
     check(total == c["all"], f"topic cards cover {total} words but there are {c['all']}")
     page.click(".topic-card >> nth=5")
@@ -1660,6 +1660,29 @@ def test_feedback_card(browser, pw):
     page.wait_for_timeout(600)
     check(any("days=all" in u for u in asked) and "All time" in page.inner_text("#rangeText"), f"stats page: All time button does not ask for all time {asked}")
     ctx.close()
+
+
+def test_winter_touches(browser, pw):
+    """Winter touches on the home page: snow, ❄ date and New Year greeting from 15 December to 10 January; the
+    New Year challenge under the calendar all December; nothing in the rest of the year."""
+    import datetime
+    def state(when):
+        ctx = browser.new_context(**DESKTOP, service_workers="block")
+        page = ctx.new_page()
+        page.clock.set_fixed_time(when)
+        page.goto(BASE + "index.html")
+        page.wait_for_timeout(500)
+        out = (page.evaluate("!!document.querySelector('.dash-snow')"), page.is_visible("#winterGoal"), page.inner_text("#dashHello"), page.inner_text("#winterGoal") if page.is_visible("#winterGoal") else "")
+        ctx.close()
+        return out
+    snow, goal, hello, text = state(datetime.datetime(2026, 12, 7, 10))
+    check(not snow and goal and "New Year challenge" in text and "24 days to go" in text, f"7 December: expected the challenge without snow, got snow={snow} goal={text!r}")
+    snow, goal, hello, text = state(datetime.datetime(2026, 12, 28, 10))
+    check(snow and goal and "2027 is almost here" in hello, f"28 December: expected snow, challenge and '2027 is almost here', got snow={snow} hello={hello!r}")
+    snow, goal, hello, text = state(datetime.datetime(2027, 1, 1, 10))
+    check(snow and "Happy New Year" in hello and "Start 2027" in text, f"1 January: expected the New Year greeting, got {hello!r} / {text!r}")
+    snow, goal, hello, text = state(datetime.datetime(2027, 3, 1, 10))
+    check(not snow and not goal and "New Year" not in hello, f"1 March: winter touches still showing (snow={snow}, goal={goal})")
 
 
 def test_daily_vocab_quiz(browser, pw):

@@ -624,7 +624,7 @@
     speaking: { pill: "Speaking", cta: ["Start a speaking mock test", "#mockSection"], note: "With an examiner voice",
       stats: [[C("speaking-cue", 62), "Part 2 cue cards", "Recent topics with their “You should say” points."], [C("speaking-mocks", 16), "Speaking mock tests", "Parts 1, 2 and 3 in one go, timed like the real exam."], ["<b>3</b>", "Parts to practise", "Record your answers and get AI feedback."]] },
     vocabulary: { pill: "Vocabulary", cta: ["Take the daily quiz", "#quiz"], note: "About 2 minutes",
-      stats: [[C("vocab-words", 209), "IELTS words", "With examples, common combinations and typical mistakes."], [C("vocab-topics", 13), "Topics", "Education, environment, technology, health and more."], ["<b>5</b>", "Ways to practise", "Today, topics, flashcards, quiz and your own word list."]] },
+      stats: [[C("vocab-words", 219), "IELTS words", "With examples, common combinations and typical mistakes."], [C("vocab-topics", 14), "Topics", "Education, environment, technology, health and more."], ["<b>5</b>", "Ways to practise", "Today, topics, flashcards, quiz and your own word list."]] },
     articles: { pill: "Articles", cta: ["Browse articles", "#libraryResources"], note: "Three English levels",
       stats: [[C("articles", 10), "Articles", "Interesting topics to practise reading."], ["<b>3</b>", "English levels", "A1–A2, B1–B2 and C1–C2."], ["<b>5</b>", "Quiz questions each", "Plus flashcards for the new words."]] },
     podcasts: { pill: "Podcasts", cta: ["Browse podcasts", "#libraryResources"], note: "Three English levels",

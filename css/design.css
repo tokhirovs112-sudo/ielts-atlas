@@ -3583,6 +3583,26 @@ body:not(#_):not(#_) .ft-grid .library-card{padding:24px!important;border-radius
   body:not(#_):not(#_).ie-write .mw-task .eng-timer{display:none!important}
 }
 /* =====================================================================
+   WINTER TOUCHES (home page: html.winter 15 Dec – 10 Jan = snow, ❄ date; html.winter-cal all December – 10 Jan = calendar challenge; set by index.html)
+   ===================================================================== */
+html.winter .dash-banner>*:not(.dash-snow):not(.dash-circ){position:relative;z-index:1}
+.dash-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.dash-snow i{position:absolute;top:-12px;left:calc(var(--x) * 1%);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:0;animation:dash-snow var(--d) linear var(--w) 2 forwards}
+.dash-snow i.fl{width:auto;height:auto;background:none;border-radius:0;color:#fff;font-style:normal;font-size:calc(var(--s) * 3)}
+@keyframes dash-snow{0%{transform:translate(0,0);opacity:0}10%{opacity:.85}90%{opacity:.85}100%{transform:translate(18px,420px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.dash-snow{display:none}}
+@media (min-width:900px){.dash-snow i{left:calc(70% + var(--x) * .28%)}}
+@media (max-width:899px){.dash-snow{opacity:.45}}
+html.winter .dash-date::before{content:"❄ ";}
+.dash-winter-goal{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:#e8f4fb;color:#0d3b57;font-size:14px;line-height:1.5}
+.dash-winter-goal b{display:block;color:#0b4f7a}
+.dash-winter-goal span{display:inline-block;margin-top:2px;font-weight:700}
+html[data-theme="dark"] .dash-winter-goal{background:#0e1d27;color:#cfe6f5;border:1px solid #23394a}
+html[data-theme="dark"] .dash-winter-goal b{color:#9fd3f5}
+html.winter-cal .dash-calgrid span.done{position:relative}
+html.winter-cal .dash-calgrid span.done::after{content:"❄";position:absolute;top:-5px;right:-3px;font-size:11px;line-height:1;color:#0b6fa8}
+html.winter-cal[data-theme="dark"] .dash-calgrid span.done::after{color:#9fd3f5}
+/* =====================================================================
    IELTS SCREEN FOR WRITING PRACTICE (js/ielts-practice-write.js): ≥900px while a task is open (body.ie-pwrite)
    Phones: the wrappers vanish (display:contents) and the page looks as before.
    ===================================================================== */

@@ -353,6 +353,22 @@ html[data-theme="dark"] .task-also-reported{color:#bfbfbf;border-color:#3c3c3c}
         </select>
       </div>
       <div class="task-library-grid" id="task2TaskGrid">
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="fuel-cost-environment" data-sort-date="2026-11-06">
+          <span class="task-library-card-content">
+            <strong>Raising fuel prices to solve environmental problems</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 6</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="positive-negative" data-open-task2-detail="sport-big-business" data-sort-date="2026-11-06">
+          <span class="task-library-card-content">
+            <strong>Sport as a big business</strong>
+            <span class="task-category-tag">Positive / negative development</span>
+            <span class="task-reported-date">Last reported: November 6</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
         <button class="task-library-card" type="button" data-task2-category="positive-negative" data-open-task2-detail="children-more-freedom" data-sort-date="2026-12-04">
           <span class="task-library-card-content">
             <strong>Children have more freedom than in the past</strong>
@@ -696,6 +712,33 @@ html[data-theme="dark"] .task-also-reported{color:#bfbfbf;border-color:#3c3c3c}
       </div>
 
       <div class="task-library-grid" id="task1TaskGrid">
+        <button class="task-library-card" type="button" data-task1-category="pie-chart" data-open-task-detail="university-library-survey" data-sort-date="2026-11-06">
+          <img src="../images/task1/university-library-survey.png" alt="Four pie charts showing how postgraduate and undergraduate students rated a university library&#x27;s range of books and its non-printed material as very good, satisfactory or very bad" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Students&#x27; opinions of a university library</strong>
+            <span class="task-category-tag">Pie chart</span>
+            <span>Four pie charts · Last reported: November 6</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="bar-chart" data-open-task-detail="trips-men-women-2007" data-sort-date="2026-11-06">
+          <img src="../images/task1/trips-men-women-2007.png" alt="Horizontal bar chart showing the number of trips made by men and women in a European country in 2007 for day trips, sports and entertainment, visiting friends, shopping and travelling to work" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Trips made by men and women by purpose (2007)</strong>
+            <span class="task-category-tag">Bar chart</span>
+            <span>Horizontal bar chart · Last reported: November 6</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="bar-chart" data-open-task-detail="retirement-age-2004-2008" data-sort-date="2026-11-06">
+          <img src="../images/task1/retirement-age-2004-2008.png" alt="Two bar charts showing the average retirement age of men and women in Denmark, France, Germany, Italy, the Netherlands, Sweden and the UK in 2004 and 2008" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Average retirement age of men and women (2004 and 2008)</strong>
+            <span class="task-category-tag">Bar chart</span>
+            <span>Two bar charts · Last reported: November 6</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
         <button class="task-library-card" type="button" data-task1-category="line-graph" data-open-task-detail="trains-punctuality-2000-2009" data-sort-date="2026-12-04">
           <img src="../images/task1/trains-punctuality-2000-2009.png" alt="Two line graphs: the number of train passengers in millions from 2000 to 2009, and the percentage of trains running on time compared with a target of 95%" loading="lazy" decoding="async">
           <span class="task-library-card-content">
@@ -1110,6 +1153,30 @@ html[data-theme="dark"] .task-also-reported{color:#bfbfbf;border-color:#3c3c3c}
     }
 
     const task1Tasks = {
+      "university-library-survey": {
+        data: "Four pie charts, percentage of students' ratings of a university library (each chart adds up to 100%). Range of books: postgraduates very good 55%, satisfactory 33%, very bad 12%; undergraduates very good 28%, satisfactory 50%, very bad 22%. Non-printed material (e.g. video, CD/DVD): postgraduates very good 27%, satisfactory 48%, very bad 25%; undergraduates very good 52%, satisfactory 25%, very bad 23%. Postgraduates rate the books more highly; undergraduates rate the non-printed material more highly.",
+        title: "Students' opinions of a university library",
+        instruction: "The charts below show the responses of undergraduate and postgraduate students to a questionnaire about a university library.",
+        image: "../images/task1/university-library-survey.png",
+        alt: "Four pie charts showing how postgraduate and undergraduate students rated a university library's range of books and its non-printed material as very good, satisfactory or very bad",
+        reported: "November 6"
+      },
+      "trips-men-women-2007": {
+        data: "Horizontal bar chart, number of trips in 2007 (values read from the bars; no unit given). Women / men: day trip 24 / 37; sports and entertainment 132 / 142; visiting friends 206 / 197; shopping 283 / 193; travelling to work 213 / 334. Men make far more trips to work; women make far more shopping trips; day trips are the least common purpose for both.",
+        title: "Trips made by men and women by purpose (2007)",
+        instruction: "The chart below shows the number of trips made by men and women in a European country in 2007, and the purpose of these trips.",
+        image: "../images/task1/trips-men-women-2007.png",
+        alt: "Horizontal bar chart showing the number of trips made by men and women in a European country in 2007 for day trips, sports and entertainment, visiting friends, shopping and travelling to work",
+        reported: "November 6"
+      },
+      "retirement-age-2004-2008": {
+        data: "Two bar charts, average retirement age in years (values read from the bars), 2004 / 2008. Men: Denmark 62 / 62.5; France 58.7 / 59; Germany 61 / 62; Italy 60 / 60; Netherlands 62.7 / 63; Sweden 63.2 / 63.5; UK 62.7 / 62.9. Women: Denmark 59.9 / 60.5; France 58.8 / 58.7; Germany 60.5 / 61; Italy 60 / 59.4; Netherlands 62 / 62.5; Sweden 63 / 63.5; UK 61 / 61.7. Retirement ages rose in most countries; Sweden is highest and France lowest for both sexes; women's ages fell slightly in France and Italy, and men's stayed the same in Italy.",
+        title: "Average retirement age of men and women (2004 and 2008)",
+        instruction: "The bar charts below show the average retirement age of men and women in seven countries in 2004 and 2008.",
+        image: "../images/task1/retirement-age-2004-2008.png",
+        alt: "Two bar charts showing the average retirement age of men and women in Denmark, France, Germany, Italy, the Netherlands, Sweden and the UK in 2004 and 2008",
+        reported: "November 6"
+      },
       "trains-punctuality-2000-2009": {
         data: "Two line graphs (values read from the lines). 1) Train passengers, millions, 2000–2009: 36.3, 41, 42.3, 36.7, 42, 47.5, 42.3, 42, 40, 42.3 (peak 47.5 in 2005). 2) Percentage of trains running on time, 2000–2009: 92, 93.5, 95, 95.5, 96, 94.7, 92, 93, 97, 97; target 95% every year. Punctuality met or beat the target in 2002–2004 and 2008–2009, and fell below it in 2000–2001 and 2005–2007.",
         title: "Train passengers and punctuality (2000–2009)",
@@ -1343,6 +1410,16 @@ html[data-theme="dark"] .task-also-reported{color:#bfbfbf;border-color:#3c3c3c}
     document.querySelectorAll("[data-open-task-detail]").forEach(button => button.addEventListener("click", () => showTaskDetail(button.dataset.openTaskDetail)));
 
     const task2Tasks = {
+      "fuel-cost-environment": {
+        title: "Raising fuel prices to solve environmental problems",
+        question: "The best way to solve environmental problems is to increase the cost of fuel for cars and other vehicles. To what extent do you agree or disagree?",
+        reported: "November 6"
+      },
+      "sport-big-business": {
+        title: "Sport as a big business",
+        question: "Nowadays, sport is a big business, with high earnings for professional athletes and a large number of companies involved financially and in other ways. Is this a positive or negative development?",
+        reported: "November 6"
+      },
       "children-more-freedom": {
         title: "Children have more freedom than in the past",
         question: "In many parts of the world, children are given more freedom today than in the past. Is this a positive or negative development?",
@@ -1651,7 +1728,7 @@ html[data-theme="dark"] .task-also-reported{color:#bfbfbf;border-color:#3c3c3c}
     })();
   </script>
 
-<script src="../js/features.js?v=20261207-4"></script>
+<script src="../js/features.js?v=20261207-5"></script>
 <script src="../js/writing-exit.js?v=20261105-exit-warning-1"></script>
 <script src="../js/writing-ai.js?v=20261127-mock"></script>
 <script src="../js/ielts-practice-write.js?v=20261201-1"></script>

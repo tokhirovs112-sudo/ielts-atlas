@@ -47,31 +47,8 @@ p2=('<div class="question-content part-three-content">'
  + mcq3(19,"What did Marie find out about people’s attitude to visiting Scotland?",["Most people would be interested in visiting it.","People knew a surprising amount about it.","People only wanted to see a limited number of places."])
  + mcq3(20,"What improvement has Marie introduced at the Rook Hotel?",["getting better feedback from customers","providing more information for customers","making contact with more customers"])
  + "</div>")
-SVG='''<figure class="listening-diagram" style="margin:14px 0;max-width:680px"><svg viewBox="0 0 680 400" role="img" aria-label="Diagram of the Education House building: a cooling tower and a weather station on the roof, timber shutters and a shower tower on the right side, a tank in the basement, a balcony, a light shelf and windows on the left side" style="width:100%;height:auto;background:#fff;border:1px solid #c9cfcc;border-radius:8px;font-family:Inter,Arial,sans-serif">
-<text x="340" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#111">Education House</text>
-<rect x="150" y="96" width="330" height="236" fill="#fafafa" stroke="#222" stroke-width="2"/>
-<line x1="150" y1="155" x2="480" y2="155" stroke="#222"/><line x1="150" y1="214" x2="480" y2="214" stroke="#222"/><line x1="150" y1="273" x2="480" y2="273" stroke="#222"/>
-<rect x="215" y="54" width="44" height="42" fill="#eee" stroke="#222" stroke-width="2"/><line x1="222" y1="64" x2="252" y2="64" stroke="#222"/><line x1="222" y1="74" x2="252" y2="74" stroke="#222"/><line x1="222" y1="84" x2="252" y2="84" stroke="#222"/>
-<text x="237" y="44" text-anchor="middle" font-size="13" fill="#111">Cooling tower <tspan font-weight="700">(21)</tspan></text>
-<line x1="420" y1="96" x2="420" y2="62" stroke="#222" stroke-width="2"/><line x1="408" y1="66" x2="432" y2="66" stroke="#222" stroke-width="2"/><circle cx="420" cy="60" r="4" fill="#222"/>
-<text x="420" y="48" text-anchor="middle" font-size="13" fill="#111">Weather station <tspan font-weight="700">(22)</tspan></text>
-<g stroke="#222" stroke-width="1.5"><line x1="466" y1="104" x2="466" y2="206"/><line x1="472" y1="104" x2="472" y2="206"/><line x1="478" y1="104" x2="478" y2="206"/></g>
-<text x="560" y="118" font-size="13" fill="#111">Timber shutters</text><line x1="556" y1="114" x2="482" y2="130" stroke="#555"/>
-<rect x="490" y="100" width="16" height="200" fill="#e9f2f8" stroke="#222" stroke-width="2"/>
-<text x="560" y="200" font-size="13" fill="#111">Shower tower <tspan font-weight="700">(23)</tspan></text><line x1="556" y1="196" x2="508" y2="200" stroke="#555"/>
-<rect x="150" y="332" width="330" height="48" fill="#f1f1f1" stroke="#222" stroke-width="2"/><text x="315" y="362" text-anchor="middle" font-size="13" fill="#333">Basement</text>
-<line x1="40" y1="332" x2="640" y2="332" stroke="#222" stroke-width="2"/>
-<rect x="410" y="344" width="52" height="28" fill="#dfe9ef" stroke="#222" stroke-width="2"/>
-<text x="560" y="364" font-size="13" fill="#111">Tank <tspan font-weight="700">(24)</tspan></text><line x1="556" y1="360" x2="464" y2="358" stroke="#555"/>
-<rect x="118" y="252" width="32" height="5" fill="#222"/><line x1="120" y1="252" x2="120" y2="236" stroke="#222" stroke-width="1.5"/><line x1="118" y1="236" x2="150" y2="236" stroke="#222" stroke-width="1.5"/>
-<text x="28" y="248" font-size="13" fill="#111">Balcony <tspan font-weight="700">(25)</tspan></text><line x1="100" y1="250" x2="117" y2="250" stroke="#555"/>
-<rect x="128" y="186" width="30" height="4" fill="#222"/>
-<text x="28" y="192" font-size="13" fill="#111">Light shelf</text><line x1="96" y1="188" x2="126" y2="188" stroke="#555"/>
-<rect x="150" y="110" width="10" height="34" fill="#cfe3ef" stroke="#222"/>
-<text x="28" y="132" font-size="13" fill="#111">Windows <tspan font-weight="700">(26)</tspan></text><line x1="104" y1="128" x2="148" y2="128" stroke="#555"/>
-<circle cx="80" cy="302" r="22" fill="#cfe5d6" stroke="#2f6b4a"/><line x1="80" y1="324" x2="80" y2="332" stroke="#2f6b4a" stroke-width="3"/>
-<circle cx="600" cy="300" r="22" fill="#cfe5d6" stroke="#2f6b4a"/><line x1="600" y1="322" x2="600" y2="332" stroke="#2f6b4a" stroke-width="3"/>
-</svg></figure>'''
+# Diagram: the owner's own picture (cropped from his screenshot, enlarged 3x)
+SVG='''<figure class="listening-diagram" style="margin:14px 0;max-width:680px"><img src="../assets/listening/listening-05-education-house.png" width="852" height="642" alt="Diagram of the Education House building: a cooling tower and a weather station on the roof, timber shutters and a shower tower on the right side, a tank in the basement, a balcony, a light shelf and windows on the left side" style="display:block;width:100%;max-width:680px;height:auto;background:#fff;border:1px solid #c9cfcc;border-radius:8px" loading="lazy"></figure>'''
 OPT=L("fresh air is removed","fresh air is pulled in","heat loss is reduced","rainwater is checked","rainwater is used","old air is removed","temperature is checked","water temperature is reduced","water is stored")
 p3=('<div class="question-content part-three-content">'
  '<h3>Questions 21–26</h3><p><strong>Label the diagram below.</strong></p>'

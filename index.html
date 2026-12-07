@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/design.css?v=20261207-1">
+  <link rel="stylesheet" href="css/design.css?v=20261207-2">
 </head>
 <body class="home-page">
   <header class="topbar">
@@ -128,11 +128,14 @@
     var winter=wq?wq==="1":(mo===11&&dm>=15)||(mo===0&&dm<=10);
     var challenge=wq?wq==="1":mo===11||(mo===0&&dm<=10); // New Year challenge: all of December to 10 January
     if(challenge)document.documentElement.classList.add("winter-cal");
+    if(challenge&&mo===11){var cd=32-dm;document.querySelector(".dash-lead").insertAdjacentHTML("afterend",'<p class="dash-count" id="dashCount">❄ '+(cd===1?'Last day of '+now.getFullYear()+'! One more test?':cd+' days until '+(now.getFullYear()+1)+' · One test a day?')+'</p>')}
+    // The snow falls on the first visit of the day only (always with ?winter=1, for previews).
+    var snowToday=true;try{var sk=now.toDateString();snowToday=wq==="1"||localStorage.getItem("englisity-snow-day")!==sk;localStorage.setItem("englisity-snow-day",sk)}catch(e){}
     if(winter){
       document.documentElement.classList.add("winter");
       var snow='<span class="dash-snow" aria-hidden="true">';
       for(var f=0;f<18;f++)snow+='<i style="--x:'+(3+f*5.4).toFixed(1)+';--s:'+(3+(f*7)%6)+'px;--d:'+(5+(f*3)%5)+'s;--w:'+((f*1.7)%3).toFixed(1)+'s"'+(f%5===2?' class="fl">❄':'>')+'</i>';
-      document.querySelector(".dash-banner").insertAdjacentHTML("afterbegin",snow+"</span>");
+      if(snowToday)document.querySelector(".dash-banner").insertAdjacentHTML("afterbegin",snow+"</span>");
       if(mo===11&&dm>=25)document.getElementById("dashHello").textContent+=", 2027 is almost here";
       if(mo===0)document.getElementById("dashHello").textContent="Happy New Year!";
     }
@@ -163,8 +166,9 @@
     document.getElementById("calDays").textContent=count;
     document.querySelector("#calDays + small").textContent=count===1?"Day practised":"Days practised";
     if(challenge){
-      var goal=document.getElementById("winterGoal"),left=mo===11?31-dm:0;
-      goal.innerHTML=mo===11?'<b>❄ New Year challenge</b> Practise every day until 31 December.'+(count?' You have practised '+count+(count===1?' day':' days')+' this month.':'')+' <span>'+(left===0?'Last day!':left+(left===1?' day':' days')+' to go')+'</span>':'<b>❄ Happy New Year!</b> Start 2027 with a test today.';
+      var goal=document.getElementById("winterGoal");
+      var BADGES=[[3,"First snowflake"],[7,"Frosty week"],[14,"Snowstorm"],[21,"Blizzard"],[31,"Winter champion"]],nb=null;for(var bi=0;bi<BADGES.length;bi++)if(count<BADGES[bi][0]){nb=BADGES[bi];break}
+      goal.innerHTML=mo===11?'<b>❄ New Year challenge</b> Practise every day until 31 December.'+(count?' You have practised '+count+(count===1?' day':' days')+' this month.':'')+(nb?' <span>Next badge: '+nb[1]+' at '+nb[0]+' days</span>':' <span>All badges won!</span>')+' <a href="pages/progress.html#winter">See your badges →</a>':'<b>❄ Happy New Year!</b> Start '+now.getFullYear()+' with a test today. <a href="pages/progress.html#winter">See your winter badges →</a>';
       goal.hidden=false;
     }
     // Question of the day: real TRUE / FALSE / NOT GIVEN questions from the site's Reading tests.
@@ -189,7 +193,7 @@
   <footer class="home-footer"><p><strong>Englisity</strong> <span>·</span> Learn English with purpose, at your own pace.</p></footer>
   <script src="js/resources.js?v=20261130-dollar"></script>
   <script src="js/mock-results.js?v=20261129-pill"></script><script src="js/app.js?v=20261128-refresh"></script>
-  <script src="js/features.js?v=20261207-1"></script>
+  <script src="js/features.js?v=20261207-2"></script>
 <!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ac91466da98a415b93a1320d7a491246"}'></script>
 </body>
 </html>

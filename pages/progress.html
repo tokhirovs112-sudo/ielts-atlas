@@ -14,7 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/englisity-mark.svg?v=20261117-logo">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/englisity-app-icon.png?v=20261117-logo">
-  <link rel="stylesheet" href="../css/design.css?v=20261207-1">
+  <link rel="stylesheet" href="../css/design.css?v=20261207-2">
   <style>
     .pg-wrap{max-width:980px;margin:0 auto;padding:26px 0 44px}
     .pg-hero{margin-bottom:20px}.pg-hero h1{margin:4px 0 6px}.pg-hero p{margin:0;color:var(--ink-5d7166,#62756b)}
@@ -195,6 +195,17 @@ document.addEventListener("DOMContentLoaded",function(){
     }).join("")+'</ul></section>';
   }
   const known=(words.known||[]).length,learning=(words.saved||[]).length;
+  // Winter badges (all December to 10 January, or ?winter=1): days practised in December.
+  (function(){
+    const q=(location.search.match(/[?&]winter=([01])/)||[])[1],now=new Date(),mo=now.getMonth(),dm=now.getDate();
+    if(!(q?q==="1":mo===11||(mo===0&&dm<=10)))return;
+    const y=mo===11?now.getFullYear():now.getFullYear()-1,k=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    const days=new Set();(read("englisity-history-v1",[])||[]).forEach(x=>{if(x&&x.at){const d=new Date(x.at);if(d.getFullYear()===y&&d.getMonth()===11)days.add(d.getDate())}});
+    const st=read("englisity-quiz-streak-v1",{})||{};if(st.lastActive&&st.lastActive.startsWith(y+"-12-"))days.add(Number(st.lastActive.slice(8)));
+    const n=days.size,B=[[3,"❄️","First snowflake"],[7,"🧣","Frosty week"],[14,"🌨️","Snowstorm"],[21,"⛄","Blizzard"],[31,"🏆","Winter champion"]];
+    let dots="";for(let d=1;d<=31;d++)dots+='<i class="'+(days.has(d)?"on":"")+(mo===11&&d===dm?" today":"")+'" title="'+d+' December">'+(days.has(d)?"❄":d)+'</i>';
+    html+='<section class="pg-card pg-winter" id="winter"><div class="pg-ov-head"><h2>❄ New Year challenge</h2><span class="pg-wcount">'+n+' of 31 days</span></div><p class="pg-note">Practise on as many days of December as you can. Every day with a finished test or quiz adds a snowflake.</p><div class="pg-wdots">'+dots+'</div><div class="pg-badges">'+B.map(b=>{const won=n>=b[0];return '<div class="pg-badge'+(won?' won':'')+'"><span>'+b[1]+'</span><b>'+b[2]+'</b><small>'+(won?'Won!':(b[0]-n)+' more '+(b[0]-n===1?'day':'days'))+'</small></div>'}).join("")+'</div></section>';
+  })();
   html+='<section class="pg-card"><h2>Habits</h2><div class="pg-mini"><div><b>🔥 '+(streak.current||0)+'</b><span>day streak (longest '+(streak.longest||0)+')</span></div><div><b>'+known+'</b><span>words you know · '+learning+' learning</span></div><div><b>'+(vstats.passed||0)+'</b><span>vocabulary quizzes passed</span></div></div></section>';
   if(saved.length)html+='<section class="pg-card"><h2>Saved resources</h2><div class="pg-saved">'+saved.map(x=>'<a href="'+esc(x.url)+'">'+esc(x.title)+'</a>').join("")+'</div></section>';
   html+='<p class="pg-note">Your progress is kept only in this browser. Clearing browser data, or using another phone or computer, starts it fresh. '+(rows.length?'<button class="pg-clear" type="button" id="pgClear">Clear my results</button>':'')+'</p>';
@@ -208,7 +219,7 @@ document.addEventListener("DOMContentLoaded",function(){
     <strong>Englisity</strong>
     <a href="../index.html">Back home ↑</a>
   </footer>
-<script src="../js/features.js?v=20261207-1"></script>
+<script src="../js/features.js?v=20261207-2"></script>
 <!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ac91466da98a415b93a1320d7a491246"}'></script>
 </body>
 </html>

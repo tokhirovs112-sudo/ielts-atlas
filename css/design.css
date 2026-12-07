@@ -3602,6 +3602,24 @@ html[data-theme="dark"] .dash-winter-goal b{color:#9fd3f5}
 html.winter-cal .dash-calgrid span.done{position:relative}
 html.winter-cal .dash-calgrid span.done::after{content:"❄";position:absolute;top:-5px;right:-3px;font-size:11px;line-height:1;color:#0b6fa8}
 html.winter-cal[data-theme="dark"] .dash-calgrid span.done::after{color:#9fd3f5}
+html.snowcap[data-theme="dark"] img[src*="englisity-mark-winter.svg"]{content:url("../assets/englisity-mark-winter-dark.svg?v=20261207")}
+.dash-count{display:inline-block;margin:12px 0 0;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.22);color:#fff;font-size:14px;font-weight:600}
+.dash-winter-goal a{display:inline-block;min-height:28px;line-height:28px;margin-top:2px;color:#0b4f7a;font-weight:700;text-decoration:underline}
+html[data-theme="dark"] .dash-winter-goal a{color:#9fd3f5}
+.pg-winter .pg-wcount{font-weight:700;color:var(--r-accent,#176b5b)}
+.pg-wdots{display:grid;grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:6px;margin:12px 0 16px}
+.pg-wdots i{display:grid;place-items:center;height:32px;border-radius:50%;background:var(--r-soft,#f1f3f2);color:var(--ink-5f6b66,#5f6b66);font:600 12px/1 Inter,sans-serif;font-style:normal}
+.pg-wdots i.on{background:#e3f1fa;color:#0b6fa8;font-size:15px}
+.pg-wdots i.today{box-shadow:inset 0 0 0 2px #1a1a1a}
+.pg-badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
+.pg-badge{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border:1px solid var(--r-line,#e3e7e5);border-radius:14px;text-align:center;opacity:.55;filter:grayscale(1)}
+.pg-badge.won{opacity:1;filter:none;background:#eef7fc;border-color:#bfdcef}
+.pg-badge span{font-size:28px;line-height:1}
+.pg-badge b{font-size:14px}
+.pg-badge small{font-size:12.5px;color:var(--ink-5f6b66,#5f6b66)}
+html[data-theme="dark"] .pg-wdots i.on{background:#0e1d27;color:#9fd3f5}
+html[data-theme="dark"] .pg-wdots i.today{box-shadow:inset 0 0 0 2px #f2f2f2}
+html[data-theme="dark"] .pg-badge.won{background:#0e1d27;border-color:#23394a}
 /* =====================================================================
    IELTS SCREEN FOR WRITING PRACTICE (js/ielts-practice-write.js): ≥900px while a task is open (body.ie-pwrite)
    Phones: the wrappers vanish (display:contents) and the page looks as before.

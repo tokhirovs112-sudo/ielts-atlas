@@ -4,6 +4,10 @@
   const KEY = "englisity-progress-v1";
   const BOOKMARKS = "englisity-bookmarks-v1";
   const STREAK_KEY = "englisity-quiz-streak-v1";
+  // Winter (15 Dec – 10 Jan, or ?winter=1 / ?winter=0): the logo wears a snow cap on every page.
+  const WINTER = (() => { const q = (location.search.match(/[?&]winter=([01])/) || [])[1], d = new Date(), m = d.getMonth(), day = d.getDate(); return q ? q === "1" : (m === 11 && day >= 15) || (m === 0 && day <= 10); })();
+  const snowCap = root => { if (!WINTER) return; (root || document).querySelectorAll('img[src*="englisity-mark.svg"]').forEach(img => { img.src = img.getAttribute("src").replace(/englisity-mark\.svg(\?[^"]*)?$/, "englisity-mark-winter.svg?v=20261207"); }); };
+  if (WINTER) { document.documentElement.classList.add("snowcap"); snowCap(); }
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
   const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
   const localDateKey = (date = new Date()) => [date.getFullYear(), String(date.getMonth()+1).padStart(2,"0"), String(date.getDate()).padStart(2,"0")].join("-");
@@ -564,6 +568,7 @@
     '<div class="sb-foot"><div class="sb-streak"><b>' + (streak > 0 ? "🔥 " + streak + "-day streak" : "🔥 Start a streak today") + "</b><small>" + (streak > 0 ? "Practise today to keep it going" : "Finish any test to begin") + '</small></div>' +
     '<button class="sb-theme" type="button" role="switch" aria-checked="false"></button></div>';
   document.body.insertBefore(aside, document.body.firstChild);
+  if (document.documentElement.classList.contains("snowcap")) aside.querySelectorAll('img[src*="englisity-mark.svg"]').forEach(img => { img.src = img.getAttribute("src").replace(/englisity-mark\.svg(\?[^"]*)?$/, "englisity-mark-winter.svg?v=20261207"); });
   document.body.classList.add("has-sb");
   // "Hide menu" button: the sidebar shrinks to an icon rail; remembered on this device.
   try { if (localStorage.getItem("englisity-sb-mini") === "1") document.body.classList.add("sb-mini"); } catch (e) {}

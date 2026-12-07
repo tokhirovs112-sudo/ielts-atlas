@@ -623,7 +623,7 @@
     reading: { pill: "Reading", cta: ["Start a full Reading test", "full-tests.html"], note: "60 minutes · 40 questions",
       stats: [[C("reading-passages", 10), "Practice passages", "About 20 minutes each. Every answer is shown in the text."], [C("reading-full", 2), "Full Reading tests", "Three passages and 40 questions, with an estimated band."], [C("mock-tests", 3), "Full mock tests", "Reading as part of a complete exam day."]] },
     listening: { pill: "Listening", cta: ["Start Listening Mock 01", "listening-test-01.html"], note: "About 30 minutes",
-      stats: [[C("listening-tests", 4), "Full listening tests", "40 questions in 4 parts, marked out of 40."], ["<b>4</b>", "Parts in every test", "From everyday conversations to academic lectures."], [C("mock-tests", 3), "Full mock tests", "Listening as part of a complete exam day."]] },
+      stats: [[C("listening-tests", 5), "Full listening tests", "40 questions in 4 parts, marked out of 40."], ["<b>4</b>", "Parts in every test", "From everyday conversations to academic lectures."], [C("mock-tests", 3), "Full mock tests", "Listening as part of a complete exam day."]] },
     writing: { pill: "Writing", cta: ["Choose a writing task", "#taskChooser"], note: "AI gives an estimated band",
       stats: [[C("writing-task1", 20), "Task 1 questions", "Charts, tables, maps and processes from recent exams."], [C("writing-task2", 39), "Task 2 questions", "Recent essay questions, newest first."], ["<b>4</b>", "Marking criteria", "Task response, coherence, vocabulary and grammar."]] },
     speaking: { pill: "Speaking", cta: ["Start a speaking mock test", "#mockSection"], note: "With an examiner voice",

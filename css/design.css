@@ -3843,3 +3843,20 @@ html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_) .mode-gate #p
   html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen #exam :is(strong,span){color:#fff!important}
   html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen .ie-gate-back{color:#1d6b4f!important}
 }
+
+/* ===== DARK MODE: ONE GREEN (8 Dec, owner approved) =====
+   Surfaces are black/grey; the single mint green (#6ee7b7) is only for things to press or notice. */
+html[data-theme="dark"] body:not(#_):not(#_):not(#_) .page-hero.sec-banner,
+html[data-theme="dark"] body:not(#_):not(#_):not(#_) .dash-banner{background:#121212!important;border:1px solid #262626!important;box-shadow:inset 0 3px 0 #6ee7b7!important}
+html[data-theme="dark"] body:not(#_) :is(.dash-circ,.sec-circ){display:none!important}
+html[data-theme="dark"] body:not(#_):not(#_):not(#_) .sec-banner>p,html[data-theme="dark"] body:not(#_):not(#_):not(#_) .dash-banner p{color:#cfcfcf!important}
+html[data-theme="dark"] body:not(#_):not(#_):not(#_) .dash-banner .dash-date,html[data-theme="dark"] body:not(#_):not(#_):not(#_) .dash-banner [class*="kicker"]{color:#6ee7b7!important}
+html[data-theme="dark"] body:not(#_):not(#_):not(#_) .sec-banner .listening-hero-meta span,
+html[data-theme="dark"] body:not(#_):not(#_):not(#_) .sec-banner .sec-tag,
+html[data-theme="dark"] body:not(#_):not(#_):not(#_) .dash-banner #dashCount{background:#1e1e1e!important;color:#e5e5e5!important;border:1px solid #2e2e2e!important}
+html[data-theme="dark"] body:not(#_):not(#_) .sb-streak{background:#141414!important;border:1px solid #262626!important}
+html[data-theme="dark"] body:not(#_):not(#_) .sb-streak b{color:#6ee7b7!important}
+html[data-theme="dark"] body:not(#_):not(#_) .hm-ico,html[data-theme="dark"] body:not(#_):not(#_) .hm-skill-mock .hm-ico,
+html[data-theme="dark"] body:not(#_):not(#_) .mock-banner-icon{background:#1c1c1c!important;color:#6ee7b7!important}
+html[data-theme="dark"] .sb-theme[aria-checked="true"] .sw-tg{background:#6ee7b7}
+html[data-theme="dark"] .sb-theme[aria-checked="true"] .sw-tg:after{background:#0b0b0b}

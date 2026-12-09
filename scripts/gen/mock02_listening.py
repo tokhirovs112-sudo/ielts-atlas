@@ -12,7 +12,7 @@ rep("results.innerHTML='<h2>Result: '+score+'/40</h2><p class=\"muted\">Raw scor
     "results.innerHTML='<h2>Result: '+score+'/40 · estimated band '+(window.EnglisityMock?window.EnglisityMock.listeningBand(score).toFixed(1):'')+'</h2><p class=\"muted\">Band from the usual Listening conversion table, as a guide only. Open “Evidence” to see what the speaker said.</p><p><a class=\"ft-next-section\" href=\"mock-02-reading.html?start=exam\">Next section: Reading →</a></p><div class=\"grid\">'")
 s=re.sub(r"const STORE='[^']*';","const STORE='englisity-mock-02-listening';",s,count=1)
 rep("window.location.href='listening.html'","window.location.href='mock-tests.html'")
-rep('<script src="../js/listening-mini-player.js','<script src="../js/mock-results.js?v=20261129-mint"></script><script src="../js/listening-mini-player.js')
+rep('<script src="../js/listening-mini-player.js','<script src="../js/mock-results.js?v=20261209-1"></script><script src="../js/listening-mini-player.js')
 m=re.search(r'(<button type="button" class="mode-choice" id="practice">.*?</button>)(<button type="button" class="mode-choice" id="exam">.*?</button>)',s,re.S)
 exam=m.group(2).replace('<strong>Exam mode</strong>','<strong>Exam mode <em class="mode-rec">Recommended for a mock test</em></strong>',1)
 s=s[:m.start()]+exam+m.group(1)+s[m.end():]

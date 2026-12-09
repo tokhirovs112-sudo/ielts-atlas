@@ -394,7 +394,8 @@
     const slug=page.replace(/\.html$/,"");
     const inArticle=/\/articles\//.test(location.pathname);
     const SECTION_OF={index:"home",reading:"reading","passage-1":"reading","passage-2":"reading","passage-3":"reading","full-tests":"reading",listening:"listening",writing:"writing",speaking:"speaking",vocabulary:"vocabulary",articles:"articles",podcasts:"podcasts",about:"about",share:"share",stats:"stats"};
-    const section=inArticle?"articles":SECTION_OF[slug]||(document.getElementById("resizableTest")?"reading":/^listening-test/.test(slug)?"listening":"other");
+    const mockPart=(slug.match(/^mock-\d+-(listening|reading|writing|speaking)$/)||[])[1];
+    const section=inArticle?"articles":SECTION_OF[slug]||mockPart||(document.getElementById("resizableTest")?"reading":/^listening-test/.test(slug)?"listening":"other");
     let ignored=false;try{ignored=localStorage.getItem("englisity-track-ignore")==="1";}catch(e){}
     // Not counted: "Do Not Track", automated browsers (bots, link previews) and the owner's own devices.
     const enabled=live&&!dnt&&!navigator.webdriver&&!ignored&&section!=="stats";
@@ -428,8 +429,8 @@
     setInterval(()=>flush(false),60000);
     return {
       add,
-      start(){add("start",{item:(section==="listening"?"Listening: ":section==="articles"?"Article quiz: ":"Reading: ")+testName});},
-      finish(score,total,name,wrong){add("finish",Object.assign({item:name||((section==="listening"?"Listening: ":section==="articles"?"Article quiz: ":"Reading: ")+testName),score,total},wrong?{wrong}:{}));},
+      start(){add("start",{item:(section==="listening"?"Listening: ":section==="articles"?"Article quiz: ":section==="writing"?"Writing: ":section==="speaking"?"Speaking: ":"Reading: ")+testName});},
+      finish(score,total,name,wrong){add("finish",Object.assign({item:name||((section==="listening"?"Listening: ":section==="articles"?"Article quiz: ":section==="writing"?"Writing: ":section==="speaking"?"Speaking: ":"Reading: ")+testName),score,total},wrong?{wrong}:{}));},
       view(){add("view",{ref:document.referrer||""});}
     };
   }catch(e){return NOOP;}})();

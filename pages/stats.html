@@ -50,7 +50,10 @@
   .st-self{margin:0 0 14px;padding:12px 14px;border:1px solid #dce9df;border-radius:12px;background:#f6fbf7}.st-self label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.st-self input{margin-top:3px;width:17px;height:17px;accent-color:#276c5c}.st-self b{display:block;color:#17352b}.st-self small{display:block;color:#5d706b;margin-top:2px;line-height:1.5}
 html[data-theme="dark"] .st-self{background:#202020;border-color:#353535}html[data-theme="dark"] .st-self b{color:#f2f2f2}html[data-theme="dark"] .st-self small{color:#bfbfbf}
 </style>
-<style>.st-h3{margin:18px 0 8px;font-size:15px}.st-fb{list-style:none;margin:0;padding:0;display:grid;gap:10px}.st-fb li{padding:12px 14px;border:1px solid var(--r-line,#e2e8e4);border-radius:14px}.st-fb small{color:var(--ink-5f7369,#5f7369)}.st-fb-r{margin-top:4px;font-size:14px}.st-fb p{margin:6px 0 0;white-space:pre-wrap}</style>
+<style>.st-summary ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15.5px;line-height:1.55;color:#22352d}.st-summary li::marker{color:#2f7d68}
+.st-note{color:#6b7c73;font-size:13px}html[data-theme="dark"] .st-note{color:#a8a8a8}.st-d{display:block;margin-top:4px;font-style:normal;font-size:12.5px;font-weight:700}.st-d.up{color:#1d7a4f}.st-d.down{color:#b4452f}.st-d.same{color:#6b7c73;font-weight:600}
+html[data-theme="dark"] .st-summary ul{color:#e2e2e2}html[data-theme="dark"] .st-summary li::marker{color:#6ee7b7}html[data-theme="dark"] .st-d.up{color:#6ee7b7}html[data-theme="dark"] .st-d.down{color:#ff9f8a}html[data-theme="dark"] .st-d.same{color:#a8a8a8}
+.st-h3{margin:18px 0 8px;font-size:15px}.st-fb{list-style:none;margin:0;padding:0;display:grid;gap:10px}.st-fb li{padding:12px 14px;border:1px solid var(--r-line,#e2e8e4);border-radius:14px}.st-fb small{color:var(--ink-5f7369,#5f7369)}.st-fb-r{margin-top:4px;font-size:14px}.st-fb p{margin:6px 0 0;white-space:pre-wrap}</style>
 </head>
 <body>
   <header class="topbar">
@@ -85,6 +88,7 @@ html[data-theme="dark"] .st-self{background:#202020;border-color:#353535}html[da
       <div class="st-head"><div><h1>Englisity statistics</h1><p id="rangeText"></p></div>
         <div class="st-ranges" role="group" aria-label="Time period">
           <button type="button" data-days="1">Today</button><button type="button" data-days="7">7 days</button><button type="button" data-days="30" class="active">30 days</button><button type="button" data-days="90">90 days</button><button type="button" data-days="365">1 year</button><button type="button" data-days="all">All time</button></div></div>
+      <div class="st-panel st-summary"><h2>Summary</h2><div id="summary"></div></div>
       <div class="st-cards" id="cards"></div>
       <div class="st-self" id="selfBox"><label><input type="checkbox" id="countMe"> <span><b>Count my own visits from this device</b><small>Leave this off so your own testing does not hide what students do. Your past visits from this device are also left out of the numbers.</small></span></label></div>
       <div class="st-panel" id="fbPanel"><h2>Student feedback</h2><p class="note">From the “How was this test?” card after each test. Every answer is also sent to your Telegram.</p><div id="fbTotals"></div><div class="st-grid2"><div><h3 class="st-h3">What was bad</h3><div id="fbBad"></div></div><div><h3 class="st-h3">What was especially good</h3><div id="fbGood"></div></div></div><h3 class="st-h3">By test</h3><div id="fbTests"></div><h3 class="st-h3">Latest comments</h3><div id="fbLatest"></div></div>
@@ -92,7 +96,7 @@ html[data-theme="dark"] .st-self{background:#202020;border-color:#353535}html[da
       <div class="st-panel"><h2>Time spent by section</h2><p class="note">Active time only: reading, scrolling, typing or listening. Idle open tabs are not counted.</p><div id="sections"></div></div>
       <div class="st-panel"><h2>Where visitors leave</h2><p class="note">The last page of each visit. “Left within 15 seconds” means the visitor closed the site almost straight away, often a sign the page did not give them what they expected.</p><div id="exits"></div></div>
       <div class="st-panel"><h2>Tests</h2><p class="note">Started = chose a mode or began the quiz. Finished = submitted answers.</p><div id="tests"></div></div>
-      <div class="st-panel"><h2>Hardest questions</h2><p class="note">Questions answered wrongly most often in finished tests. A question almost everyone gets wrong may be very hard, or its answer key may need checking.</p><div id="hardest"></div></div>
+      <div class="st-panel"><h2>Hardest questions</h2><p class="note">Questions answered wrongly most often in finished tests (only real attempts with at least a quarter right; near-empty submissions are left out). A question almost everyone gets wrong may be very hard, or its answer key may need checking.</p><div id="hardest"></div></div>
       <div class="st-panel"><h2>Most opened speaking questions and writing tasks</h2><div id="opens"></div></div>
       <div class="st-grid2">
         <div class="st-panel"><h2>Top pages</h2><div id="pages"></div></div>
@@ -109,6 +113,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtMin=s=>{s=Math.round(s||0);if(s<60)return s+" sec";const m=Math.round(s/60);return m<60?m+" min":(m/60).toFixed(m<600?1:0)+" h"};
 const SECTION={home:"Home",reading:"Reading",listening:"Listening",writing:"Writing",speaking:"Speaking",vocabulary:"Vocabulary",articles:"Articles",podcasts:"Podcasts",about:"About",share:"Share / report",other:"Other"};
+// Short test names: "Reading: Full Mock Test 1 · Reading — 40 questions, 60 minutes" → "Full Mock Test 1 · Reading"
+const tname=v=>{v=String(v||"").replace(/^Full mock mock-0*(\d+) (\w)(\w*)$/i,(m,n,a,b)=>"Full Mock Test "+n+" · "+a.toUpperCase()+b).replace(/\s+[—–-]\s+\d+\s+questions.*$/i,"");const m=v.match(/^(\w+):\s*(.*)$/);return m&&(new RegExp("\\b"+m[1]+"\\b","i").test(m[2])||/Full Mock Test/i.test(m[2]))?m[2]:v};
 const COUNTRY=c=>{try{return new Intl.DisplayNames(["en"],{type:"region"}).of(c)||c}catch(e){return c}};
 let days=30,pw="";
 const myVid=(()=>{try{return localStorage.getItem("englisity-vid")||""}catch(e){return ""}})();
@@ -128,18 +134,49 @@ async function load(){
  $("countMe").checked=!ignoring();
  $("login").hidden=true;$("dash").hidden=false;$("loginMsg").textContent="";render(data);
 }
+
+// The same test can appear under an older and a newer name: add them up under the short name.
+function mergeTests(list){const m={};for(const r of list||[]){const k=tname(r.item);const t=m[k]||(m[k]={item:k,started:0,people:0,finished:0,sum:0,n:0,total:r.total});t.started+=r.started||0;t.people+=r.people||0;t.finished+=r.finished||0;if(r.avg_score!=null&&r.finished){t.sum+=r.avg_score*r.finished;t.n+=r.finished}t.total=t.total||r.total}
+ return Object.values(m).map(t=>({item:t.item,started:t.started,people:t.people,finished:t.finished,avg_score:t.n?Math.round(10*t.sum/t.n)/10:null,total:t.total})).sort((a,b)=>b.started-a.started||b.finished-a.finished)}
+// Plain-language summary of the period, written from the numbers below it.
+function summary(d){
+ const t=d.totals||{},P=d.prev,pt=(P&&P.totals)||{},people=t.visitors||0,out=[];
+ const period=d.all?"since "+d.from:d.days===1?"today":"in the last "+d.days+" days",before=d.days===1?"yesterday":"the "+d.days+" days before";
+ const n=(x,one,many)=>x+" "+(x===1?one:many);
+ if(!people){out.push("Nobody has visited "+period+" yet.");return '<ul>'+out.map(x=>'<li>'+x+'</li>').join("")+'</ul>';}
+ let s1=n(people,"person","people")+" visited "+period;
+ if(P){const b=pt.visitors||0;s1+=b===people?", the same as "+before:people>b?", "+(people-b)+" more than "+before+(b?" (↑ "+Math.round(100*(people-b)/b)+"%)":""):", "+(b-people)+" fewer than "+before+" (↓ "+Math.round(100*(b-people)/b)+"%)";}
+ out.push(s1+"."+(!P&&!d.all&&d.first_day?' <small class="st-note">(Statistics started on '+esc(d.first_day)+', so there is no full earlier period to compare with yet.)</small>':''));
+ out.push(n(d.new_visitors||0,"was","were").replace(/^(\d+) (was|were)/,"$1 $2")+" new, and "+n(d.returning||0,"person came","people came")+" back on another day.");
+ const secs=(d.sections||[]).filter(r=>r.seconds>0);
+ if(secs.length&&t.seconds){const top=secs[0];out.push("They spent "+fmtMin(t.seconds)+" on the site in total (about "+fmtMin(t.seconds/people)+" each). Most time went to "+(SECTION[top.section]||top.section)+" ("+Math.round(100*top.seconds/t.seconds)+"%).");}
+ const tt=d.tests_total||{},tests=mergeTests(d.tests);
+ if(tt.started||tt.finished){let s3="Tests: "+(tt.started||0)+" started and "+(tt.finished||0)+" finished";if(tt.started)s3+=" ("+Math.min(100,Math.round(100*(tt.finished||0)/tt.started))+"%)";if(tt.near_empty)s3+=". "+n(tt.near_empty,"test was","tests were")+" submitted almost empty (under 10% right), so they were probably just being looked at";const top=tests.slice().sort((a,b)=>b.started-a.started)[0];if(top&&top.started>1)s3+=". Most started: "+esc(tname(top.item))+" ("+top.started+")";out.push(s3+".");
+  const stuck=tests.filter(x=>x.started>=3&&!x.finished).sort((a,b)=>b.started-a.started)[0];if(stuck)out.push("⚠ "+esc(tname(stuck.item))+" was started "+stuck.started+" times but never finished. Students may be stopping part-way (it may feel too long), or something may be wrong.");}
+ else out.push("No tests were started "+period+".");
+ const dev=d.devices||[],devTotal=dev.reduce((a,r)=>a+r.visitors,0);if(devTotal){const top=dev[0];out.push(Math.round(100*top.visitors/devTotal)+"% used a "+({phone:"phone",computer:"computer",tablet:"tablet"}[top.device]||top.device)+".");}
+ const ref=(d.referrers||[])[0];if(ref)out.push("Most visitors who came from a link came from "+esc(ref.referrer)+" ("+n(ref.visitors,"person","people")+").");
+ if(d.visits){const pct=Math.round(100*(d.quick_bounces||0)/d.visits);const ex=(d.exits||[]).filter(e=>e.quick)[0];if(pct>=30)out.push("⚠ "+pct+"% of visits ended on the first page within 15 seconds"+(ex?", most often on "+esc(String(ex.path).replace(/^\/(pages|articles)\//,"").replace(/\.html$/,"")||"home"):"")+".");}
+ const fb=(d.feedback||{}).totals||{};if(fb.n)out.push("Feedback: "+n(fb.n,"answer","answers")+" ("+(fb.great||0)+" Amazing, "+(fb.ok||0)+" OK, "+(fb.bad||0)+" Bad).");
+ const hard=(d.hardest||[])[0];if(hard&&hard.rate>=80)out.push("⚠ Question "+hard.question+" in "+esc(tname(hard.item))+" was answered wrongly "+hard.rate+"% of the time. Worth checking the answer key.");
+ return '<ul>'+out.map(x=>'<li>'+x+'</li>').join("")+'</ul>';
+}
 function render(d){
  $("rangeText").textContent=d.all?"All time: from "+d.from+" to "+d.today+" ("+d.days+" days) · times in Uzbekistan time":d.days===1?"Today ("+d.today+")":"From "+d.from+" to "+d.today+" · times in Uzbekistan time";
  const t=d.totals||{},people=t.visitors||0;
- const cards=[["On the site now",d.live_now||0,"active in the last 5 minutes"],["Visitors",people,"different people"],["New visitors",d.new_visitors,"first visit in this period"],["Came back",d.returning,people?Math.round(100*d.returning/people)+"% visited on 2+ days":"visited on 2+ days"],["Time practising",fmtMin(t.seconds),people?"about "+fmtMin((t.seconds||0)/Math.max(1,people))+" per visitor":""],
-  ["Today",(d.today_||{}).visitors||0,"visitors · "+fmtMin((d.today_||{}).seconds)],["Last 7 days",(d.last7||{}).visitors||0,"visitors"],["Page views",t.views||0,"pages opened"],["Visits",t.sessions||0,"separate visits"]];cards.splice(7,1);
- $("cards").innerHTML=cards.map(([a,b,c])=>'<div class="st-card"><span>'+esc(a)+'</span><b>'+esc(b)+'</b><small>'+esc(c)+'</small></div>').join("");
+ const P=d.prev,pt=(P&&P.totals)||{},tt=d.tests_total||{},ptt=(P&&P.tests_total)||{};
+ // Change compared with the period just before (same length). Nothing for "All time".
+ const delta=(now,before,isTime)=>{if(!P)return "";now=+now||0;before=+before||0;if(now===before)return '<em class="st-d same">same as before</em>';const up=now>before,diff=Math.abs(now-before);const pct=before?Math.round(100*diff/before):null;return '<em class="st-d '+(up?"up":"down")+'">'+(up?"↑ ":"↓ ")+(isTime?fmtMin(diff):diff)+(pct!==null&&pct<1000?" ("+pct+"%)":"")+' vs before</em>'};
+ const cards=[["On the site now",d.live_now||0,"active in the last 5 minutes",""],["Visitors",people,"different people",delta(people,pt.visitors)],["New visitors",d.new_visitors,"first visit in this period",delta(d.new_visitors,P&&P.new_visitors)],["Came back",d.returning,people?Math.round(100*d.returning/people)+"% visited on 2+ days":"visited on 2+ days",delta(d.returning,P&&P.returning)],["Time practising",fmtMin(t.seconds),people?"about "+fmtMin((t.seconds||0)/Math.max(1,people))+" per visitor":"",delta(t.seconds,pt.seconds,true)],
+  ["Tests finished",tt.finished||0,(tt.started||0)+" started",delta(tt.finished,ptt.finished)],["Visits",t.sessions||0,"separate visits",delta(t.sessions,pt.sessions)],["Page views",t.views||0,"pages opened",delta(t.views,pt.views)]];
+ $("cards").innerHTML=cards.map(([a,b,c,e])=>'<div class="st-card"><span>'+esc(a)+'</span><b>'+esc(b)+'</b><small>'+esc(c)+'</small>'+(e||"")+'</div>').join("");
+ $("summary").innerHTML=summary(d);
  const byDay=Object.fromEntries((d.per_day||[]).map(r=>[r.day,r]));const per=[];if(d.days>1){for(let t=new Date(d.from+"T00:00:00Z");t<=new Date(d.today+"T00:00:00Z");t.setUTCDate(t.getUTCDate()+1)){const k=t.toISOString().slice(0,10);per.push(byDay[k]||{day:k,visitors:0,views:0,seconds:0});}}else per.push(...(d.per_day||[]));const max=Math.max(1,...per.map(r=>r.visitors));
  $("chart").innerHTML=per.some(r=>r.visitors)?per.map(r=>'<div class="st-bar" style="height:'+Math.max(2,Math.round(160*r.visitors/max))+'px" title="'+esc(r.day)+': '+r.visitors+' visitors, '+r.views+' page views, '+fmtMin(r.seconds)+'"></div>').join(""):'<p class="st-empty">No visits yet in this period.</p>';
  $("axis").innerHTML=per.length?'<span>'+esc(per[0].day)+'</span><span>busiest day: '+max+' visitors</span><span>'+esc(per[per.length-1].day)+'</span>':"";
  $("sections").innerHTML=table(d.sections,[{key:"section",label:"Section",fmt:v=>SECTION[v]||v},{key:"seconds",label:"Time",num:true,bar:true,fmt:v=>fmtMin(v)},{key:"visitors",label:"People",num:true},{key:"views",label:"Page views",num:true}]);
- $("tests").innerHTML=table(d.tests,[{key:"item",label:"Test"},{key:"started",label:"Started",num:true,bar:true},{key:"finished",label:"Finished",num:true},{key:"avg_score",label:"Average score",num:true,fmt:(v,r)=>v==null?"–":v+(r.total?" / "+r.total:"")}],"No tests started yet.");
- $("hardest").innerHTML=table(d.hardest,[{key:"item",label:"Test"},{key:"question",label:"Question",num:true,fmt:v=>"Q"+v},{key:"rate",label:"Wrong",num:true,bar:true,fmt:(v,r)=>v+"% ("+r.wrong+" of "+r.finishes+")"}],"Shown once a test has been finished at least 3 times.");
+ $("tests").innerHTML=table(mergeTests(d.tests),[{key:"item",label:"Test"},{key:"started",label:"Started",num:true,bar:true},{key:"finished",label:"Finished",num:true},{key:"avg_score",label:"Average score",num:true,fmt:(v,r)=>v==null?"–":v+(r.total?" / "+r.total:"")}],"No tests started yet.");
+ $("hardest").innerHTML=table(d.hardest,[{key:"item",label:"Test",fmt:tname},{key:"question",label:"Question",num:true,fmt:v=>"Q"+v},{key:"rate",label:"Wrong",num:true,bar:true,fmt:(v,r)=>v+"% ("+r.wrong+" of "+r.finishes+")"}],"Shown once a test has been finished at least 3 times.");
  $("opens").innerHTML=table(d.opens,[{key:"item",label:"Question or task",fmt:(v,r)=>(SECTION[r.section]||r.section)+" · "+v},{key:"opens",label:"Opened",num:true,bar:true},{key:"people",label:"People",num:true}],"Nothing opened yet.");
  const pageName=v=>String(v||"").replace(/^\/(pages|articles)\//,"").replace(/\.html$/,"")||"home";
  $("exits").innerHTML=(d.visits?'<p class="note">'+d.visits+' visits in this period · '+(d.quick_bounces||0)+' left from the first page within 15 seconds.</p>':'')+table(d.exits,[{key:"path",label:"Page",fmt:pageName},{key:"views",label:"Views",num:true},{key:"left",label:"Visits ended here",num:true},{key:"quick",label:"Left within 15 s",num:true,bar:true}],"Not enough visits yet.");
@@ -162,7 +199,7 @@ $("logout").addEventListener("click",()=>{try{sessionStorage.removeItem("englisi
 if(pw)load();else if(location.protocol==="https:"||/^localhost$/.test(location.hostname))fetch("/api/stats",{cache:"no-store"}).then(r=>r.json()).then(d=>{$("setupState").textContent=d.configured===false?"⚠ The password is not set up yet. Add the secret STATS_PASSWORD in Cloudflare (Worker → Settings → Variables and Secrets), then reload this page.":d.configured?"✓ Password is set up. Enter it to see your statistics.":"";$("setupState").className="st-setup "+(d.configured===false?"bad":"good");}).catch(()=>{});
 })();
 </script>
-<script src="../js/features.js?v=20261207-5"></script>
+<script src="../js/features.js?v=20261209-1"></script>
 <!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ac91466da98a415b93a1320d7a491246"}'></script>
 </body>
 </html>

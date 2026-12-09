@@ -1695,6 +1695,21 @@ def test_feedback_card(browser, pw):
     page.click('[data-days="all"]')
     page.wait_for_timeout(600)
     check(any("days=all" in u for u in asked) and "All time" in page.inner_text("#rangeText"), f"stats page: All time button does not ask for all time {asked}")
+    # Summary on top, in plain sentences, and each number compared with the period before.
+    week = {**fake, "days": 7, "from": "2026-11-24", "totals": {"visitors": 12, "sessions": 15, "views": 40, "seconds": 1800}, "new_visitors": 9, "returning": 3,
+            "tests_total": {"started": 6, "finished": 3, "near_empty": 1}, "tests": [{"item": "Reading: Full Mock Test 1 · Reading — 40 questions, 60 minutes", "started": 4, "people": 3, "finished": 0},
+            {"item": "Full mock mock-01 reading", "started": 0, "people": 0, "finished": 2, "avg_score": 20, "total": 40}],
+            "sections": [{"section": "reading", "seconds": 1200, "visitors": 8, "views": 20}], "devices": [{"device": "phone", "visitors": 9}, {"device": "computer", "visitors": 3}],
+            "prev": {"from": "2026-11-17", "totals": {"visitors": 8, "sessions": 9, "views": 40, "seconds": 600}, "new_visitors": 9, "returning": 1, "tests_total": {"started": 2, "finished": 1}}}
+    ctx.route("**/api/stats*", lambda r: r.fulfill(status=200, body=json.dumps(week), content_type="application/json"))
+    page.click('[data-days="7"]')
+    page.wait_for_timeout(600)
+    summ = page.inner_text("#summary")
+    check("12 people visited in the last 7 days, 4 more than the 7 days before" in summ and "75% used a phone" in summ and "Most time went to Reading" in summ
+          and "1 test was submitted almost empty" in summ and "Full Mock Test 1 · Reading (4)" in summ, "stats page: summary is wrong: " + summ[:400])
+    check("never finished" not in summ, "stats page: a mock test started and finished under two names is reported as never finished")
+    cards = page.inner_text("#cards")
+    check("↑ 4 (50%) vs before" in cards and "same as before" in cards and "↑ 20 min" in cards, "stats page: comparison arrows missing: " + cards[:300])
     ctx.close()
 
 

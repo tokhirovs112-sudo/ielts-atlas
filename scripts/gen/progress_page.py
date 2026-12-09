@@ -58,7 +58,7 @@ MAIN='''  <main class="container pg-wrap" id="progressPage">
     <section class="page-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">My progress</span></nav><h1>My progress</h1><p>Your test scores and estimated bands, saved on this device.</p></section>
     <div id="pgOut"></div>
   </main>
-<script src="../js/mock-results.js?v=20261129-mint"></script>
+<script src="../js/mock-results.js?v=20261209-1"></script>
 <script>
 document.addEventListener("DOMContentLoaded",function(){
   const $=id=>document.getElementById(id);

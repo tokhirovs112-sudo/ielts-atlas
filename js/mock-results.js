@@ -19,7 +19,7 @@
       d[test] = d[test] || {};
       d[test][section] = Object.assign({ at: Date.now() }, data);
       write(d);
-      try { window.EnglisityTrack && window.EnglisityTrack.finish(data.score || 0, data.total || 0, "Full mock " + test + " " + section); } catch (e) {}
+      try { window.EnglisityTrack && window.EnglisityTrack.finish(data.score || 0, data.total || 0, (section[0].toUpperCase() + section.slice(1)) + ": Full Mock Test " + parseInt(test.replace(/\D/g, ""), 10) + " · " + section[0].toUpperCase() + section.slice(1)); } catch (e) {}
     },
     clear(test) { const d = read(); delete d[test]; write(d); },
     // Like the real exam, scores and answers are shown only after all four parts are finished.

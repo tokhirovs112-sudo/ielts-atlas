@@ -120,14 +120,17 @@ export async function handleStats(request, env) {
   const db = env.STATS;
   await ensureSchema(db);
   let from = dayOf(now - (days - 1) * 86400 * 1000);
+  const first = await db.prepare("SELECT MIN(day) AS d FROM events").first("d");
   if (all) {
-    const first = await db.prepare("SELECT MIN(day) AS d FROM events").first("d");
     from = first && first < today ? first : today;
     days = Math.round((Date.parse(today + "T00:00:00Z") - Date.parse(from + "T00:00:00Z")) / 86400000) + 1;
   }
   const q = (sql, ...args) => db.prepare(sql).bind(...args);
+  // The period just before this one, the same length, for the "compared with before" arrows.
+  const prevFrom = new Date(Date.parse(from + "T00:00:00Z") - days * 86400 * 1000).toISOString().slice(0, 10);
+  const prevRange = "day >= ?1 AND day < ?3 AND vid IS NOT ?2";
   const range = "day >= ?1 AND vid IS NOT ?2";
-  const [totals, todayRow, weekRow, returning, perDay, sections, starts, finishes, opens, pages, devices, countries, referrers, newVisitors, liveNow, details, flow] = await db.batch([
+  const [totals, todayRow, weekRow, returning, perDay, sections, starts, finishes, opens, pages, devices, countries, referrers, newVisitors, liveNow, details, flow, prevTotals, prevNew, prevReturning, testTotals, prevTests] = await db.batch([
     q(`SELECT COUNT(DISTINCT vid) AS visitors, COUNT(DISTINCT sid) AS sessions, SUM(type='view') AS views, COALESCE(SUM(seconds),0) AS seconds FROM events WHERE ${range}`, from, exclude),
     q("SELECT COUNT(DISTINCT vid) AS visitors, COALESCE(SUM(seconds),0) AS seconds FROM events WHERE day = ?1 AND vid IS NOT ?2", today, exclude),
     q("SELECT COUNT(DISTINCT vid) AS visitors FROM events WHERE day >= ?1 AND vid IS NOT ?2", dayOf(now - 6 * 86400 * 1000), exclude),
@@ -143,9 +146,15 @@ export async function handleStats(request, env) {
     q(`SELECT referrer, COUNT(DISTINCT vid) AS visitors FROM events WHERE ${range} AND referrer IS NOT NULL GROUP BY referrer ORDER BY visitors DESC LIMIT 15`, from, exclude),
     q(`SELECT COUNT(*) AS n FROM (SELECT vid, MIN(day) AS first FROM events WHERE vid IS NOT ?2 GROUP BY vid HAVING first >= ?1)`, from, exclude),
     q("SELECT COUNT(DISTINCT vid) AS n FROM events WHERE ts >= ?1 AND vid IS NOT ?2", now - 5 * 60 * 1000, exclude),
-    q(`SELECT item, total, detail FROM events WHERE type='finish' AND detail IS NOT NULL AND ${range} ORDER BY ts DESC LIMIT 3000`, from, exclude),
+    // Only real attempts (at least a quarter right): near-empty submissions would make every question look hard.
+    q(`SELECT item, total, detail FROM events WHERE type='finish' AND detail IS NOT NULL AND score * 4 >= total AND ${range} ORDER BY ts DESC LIMIT 3000`, from, exclude),
     // Page-by-page flow of each visit, to see where visitors leave and how fast.
-    q(`SELECT sid, path, type, seconds FROM events WHERE ${range} AND sid IS NOT NULL AND type IN ('view','active') ORDER BY sid, ts, id LIMIT 20000`, from, exclude)
+    q(`SELECT sid, path, type, seconds FROM events WHERE ${range} AND sid IS NOT NULL AND type IN ('view','active') ORDER BY sid, ts, id LIMIT 20000`, from, exclude),
+    q(`SELECT COUNT(DISTINCT vid) AS visitors, COUNT(DISTINCT sid) AS sessions, SUM(type='view') AS views, COALESCE(SUM(seconds),0) AS seconds FROM events WHERE ${prevRange}`, prevFrom, exclude, from),
+    q(`SELECT COUNT(*) AS n FROM (SELECT vid, MIN(day) AS first FROM events WHERE vid IS NOT ?2 GROUP BY vid HAVING first >= ?1 AND first < ?3)`, prevFrom, exclude, from),
+    q(`SELECT COUNT(*) AS n FROM (SELECT vid FROM events WHERE ${prevRange} GROUP BY vid HAVING COUNT(DISTINCT day) > 1)`, prevFrom, exclude, from),
+    q(`SELECT SUM(type='start') AS started, SUM(type='finish') AS finished, SUM(type='finish' AND total >= 10 AND score * 10 < total) AS near_empty FROM events WHERE ${range}`, from, exclude),
+    q(`SELECT SUM(type='start') AS started, SUM(type='finish') AS finished FROM events WHERE ${prevRange}`, prevFrom, exclude, from)
   ]);
   const one = r => (r.results && r.results[0]) || {};
   const finishMap = Object.fromEntries((finishes.results || []).map(r => [r.item, r]));
@@ -188,9 +197,12 @@ export async function handleStats(request, env) {
   try { feedback = await feedbackSummary(db, from, exclude); } catch (e) { feedback = { error: String(e.message || e).slice(0, 120) }; }
   const exits = Object.values(exitMap).filter(e => e.left).sort((a, b) => b.quick - a.quick || b.left - a.left).slice(0, 25);
   return json({
-    days, all, from, today, excluded: !!exclude, live_now: one(liveNow).n || 0,
+    days, all, from, today, first_day: first || null, excluded: !!exclude, live_now: one(liveNow).n || 0,
     exits, visits, quick_bounces: quickBounces, hardest: hardest.filter(h => h.finishes >= 3).slice(0, 25),
     totals: one(totals), today_: one(todayRow), last7: one(weekRow),
+    tests_total: one(testTotals),
+    // Nothing to compare with for "All time", or when the period before starts before the first recorded day.
+    prev: all || !first || prevFrom < first ? null : { from: prevFrom, totals: one(prevTotals), new_visitors: one(prevNew).n || 0, returning: one(prevReturning).n || 0, tests_total: one(prevTests) },
     returning: one(returning).n || 0, new_visitors: one(newVisitors).n || 0,
     per_day: perDay.results || [], sections: sections.results || [], tests,
     opens: opens.results || [], pages: pages.results || [], devices: devices.results || [],

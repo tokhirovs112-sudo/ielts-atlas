@@ -1710,6 +1710,14 @@ def test_feedback_card(browser, pw):
     check("never finished" not in summ, "stats page: a mock test started and finished under two names is reported as never finished")
     cards = page.inner_text("#cards")
     check("↑ 4 (50%) vs before" in cards and "same as before" in cards and "↑ 20 min" in cards, "stats page: comparison arrows missing: " + cards[:300])
+    # Tabs: Overview first; each tab shows its own panels and is remembered in the address.
+    check(page.is_visible("#summary") and not page.is_visible("#tests"), "stats page: the Overview tab does not show only the overview")
+    page.click('[data-tab="tests"]')
+    page.wait_for_timeout(200)
+    check(page.is_visible("#tests") and not page.is_visible("#summary") and page.url.endswith("#tests") and "Full Mock Test 1 · Reading" in page.inner_text("#tests"), "stats page: the Tests tab does not open")
+    page.reload(); page.wait_for_timeout(800)
+    check(page.is_visible("#tests"), "stats page: the open tab is not remembered after a reload")
+    page.click('[data-tab="overview"]')
     ctx.close()
 
 

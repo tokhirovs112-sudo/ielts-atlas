@@ -50,7 +50,23 @@
   .st-self{margin:0 0 14px;padding:12px 14px;border:1px solid #dce9df;border-radius:12px;background:#f6fbf7}.st-self label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.st-self input{margin-top:3px;width:17px;height:17px;accent-color:#276c5c}.st-self b{display:block;color:#17352b}.st-self small{display:block;color:#5d706b;margin-top:2px;line-height:1.5}
 html[data-theme="dark"] .st-self{background:#202020;border-color:#353535}html[data-theme="dark"] .st-self b{color:#f2f2f2}html[data-theme="dark"] .st-self small{color:#bfbfbf}
 </style>
-<style>.st-summary ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15.5px;line-height:1.55;color:#22352d}.st-summary li::marker{color:#2f7d68}
+<style>.st-tabs{display:flex;gap:2px;border-bottom:1px solid #dfe8e1;margin:0 0 16px;overflow-x:auto;scrollbar-width:none}
+.st-tabs button{flex:none;min-height:44px;padding:10px 16px;border:0;border-bottom:3px solid transparent;background:none;color:#5a6f64;font:inherit;font-weight:700;font-size:15px;cursor:pointer;margin-bottom:-1px}
+.st-tabs button[aria-selected="true"]{color:#183b34;border-bottom-color:#1f6b55}.st-tabs button:hover{color:#183b34}
+.st-badge{display:inline-block;min-width:20px;padding:1px 6px;border-radius:99px;background:#1f6b55;color:#fff;font-size:12px;line-height:18px;text-align:center;margin-left:4px}
+.st-cards5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.st-ovgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:14px}.st-ovgrid .st-panel{margin:0}
+.st-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}.st-grid3 .st-panel{margin:0}
+.st-chart-big{height:220px}.st-chart-big .st-bar{max-width:90px}
+.st-more{margin-top:10px;padding:6px 0;border:0;background:none;color:#1f6b55;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;min-height:32px}
+.st-donut-wrap{display:flex;align-items:center;gap:22px}.st-donut{flex:none;width:118px;height:118px;border-radius:50%;position:relative}.st-donut:after{content:"";position:absolute;inset:26px;border-radius:50%;background:#fff}
+.st-legend{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}.st-legend li{display:flex;align-items:center;gap:8px}.st-legend i{width:11px;height:11px;border-radius:3px;flex:none}.st-legend b{margin-left:auto;padding-left:14px}
+.st-mini{list-style:none;margin:0;padding:0}.st-mini li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #eef2ef;font-size:14px}.st-mini li:last-child{border:0}.st-mini b{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:1100px){.st-cards5{grid-template-columns:repeat(3,minmax(0,1fr))}.st-grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.st-ovgrid,.st-grid3{grid-template-columns:1fr}.st-cards5{grid-template-columns:repeat(2,minmax(0,1fr))}.st-cards5>:last-child{grid-column:1/-1}}
+html[data-theme="dark"] .st-tabs{border-color:#2a2a2a}html[data-theme="dark"] body:not(#_):not(#_):not(#_) .st-tabs button{color:#a8a8a8!important;background:none!important;border-top:0!important;border-left:0!important;border-right:0!important;border-radius:0!important;box-shadow:none!important}html[data-theme="dark"] body:not(#_):not(#_):not(#_) .st-tabs button[aria-selected="true"]{color:#f2f2f2!important;border-bottom:3px solid #6ee7b7!important}html[data-theme="dark"] body:not(#_):not(#_):not(#_) .st-tabs button[aria-selected="false"]{border-bottom:3px solid transparent!important}
+html[data-theme="dark"] .st-badge{background:#6ee7b7;color:#0b0b0b}html[data-theme="dark"] .st-more{color:#6ee7b7}html[data-theme="dark"] .st-donut:after{background:#1a1a1a}html[data-theme="dark"] .st-mini li{border-color:#272727;color:#dcdcdc}html[data-theme="dark"] .st-legend{color:#dcdcdc}
+.st-summary ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15.5px;line-height:1.55;color:#22352d}.st-summary li::marker{color:#2f7d68}
 .st-note{color:#6b7c73;font-size:13px}html[data-theme="dark"] .st-note{color:#a8a8a8}.st-d{display:block;margin-top:4px;font-style:normal;font-size:12.5px;font-weight:700}.st-d.up{color:#1d7a4f}.st-d.down{color:#b4452f}.st-d.same{color:#6b7c73;font-weight:600}
 html[data-theme="dark"] .st-summary ul{color:#e2e2e2}html[data-theme="dark"] .st-summary li::marker{color:#6ee7b7}html[data-theme="dark"] .st-d.up{color:#6ee7b7}html[data-theme="dark"] .st-d.down{color:#ff9f8a}html[data-theme="dark"] .st-d.same{color:#a8a8a8}
 .st-h3{margin:18px 0 8px;font-size:15px}.st-fb{list-style:none;margin:0;padding:0;display:grid;gap:10px}.st-fb li{padding:12px 14px;border:1px solid var(--r-line,#e2e8e4);border-radius:14px}.st-fb small{color:var(--ink-5f7369,#5f7369)}.st-fb-r{margin-top:4px;font-size:14px}.st-fb p{margin:6px 0 0;white-space:pre-wrap}</style>
@@ -88,22 +104,51 @@ html[data-theme="dark"] .st-summary ul{color:#e2e2e2}html[data-theme="dark"] .st
       <div class="st-head"><div><h1>Englisity statistics</h1><p id="rangeText"></p></div>
         <div class="st-ranges" role="group" aria-label="Time period">
           <button type="button" data-days="1">Today</button><button type="button" data-days="7">7 days</button><button type="button" data-days="30" class="active">30 days</button><button type="button" data-days="90">90 days</button><button type="button" data-days="365">1 year</button><button type="button" data-days="all">All time</button></div></div>
-      <div class="st-panel st-summary"><h2>Summary</h2><div id="summary"></div></div>
-      <div class="st-cards" id="cards"></div>
-      <div class="st-self" id="selfBox"><label><input type="checkbox" id="countMe"> <span><b>Count my own visits from this device</b><small>Leave this off so your own testing does not hide what students do. Your past visits from this device are also left out of the numbers.</small></span></label></div>
-      <div class="st-panel" id="fbPanel"><h2>Student feedback</h2><p class="note">From the “How was this test?” card after each test. Every answer is also sent to your Telegram.</p><div id="fbTotals"></div><div class="st-grid2"><div><h3 class="st-h3">What was bad</h3><div id="fbBad"></div></div><div><h3 class="st-h3">What was especially good</h3><div id="fbGood"></div></div></div><h3 class="st-h3">By test</h3><div id="fbTests"></div><h3 class="st-h3">Latest comments</h3><div id="fbLatest"></div></div>
-      <div class="st-panel"><h2>Visitors per day</h2><div class="st-chart" id="chart"></div><div class="st-axis" id="axis"></div></div>
-      <div class="st-panel"><h2>Time spent by section</h2><p class="note">Active time only: reading, scrolling, typing or listening. Idle open tabs are not counted.</p><div id="sections"></div></div>
-      <div class="st-panel"><h2>Where visitors leave</h2><p class="note">The last page of each visit. “Left within 15 seconds” means the visitor closed the site almost straight away, often a sign the page did not give them what they expected.</p><div id="exits"></div></div>
-      <div class="st-panel"><h2>Tests</h2><p class="note">Started = chose a mode or began the quiz. Finished = submitted answers.</p><div id="tests"></div></div>
-      <div class="st-panel"><h2>Hardest questions</h2><p class="note">Questions answered wrongly most often in finished tests (only real attempts with at least a quarter right; near-empty submissions are left out). A question almost everyone gets wrong may be very hard, or its answer key may need checking.</p><div id="hardest"></div></div>
-      <div class="st-panel"><h2>Most opened speaking questions and writing tasks</h2><div id="opens"></div></div>
-      <div class="st-grid2">
-        <div class="st-panel"><h2>Top pages</h2><div id="pages"></div></div>
-        <div class="st-panel"><h2>Where visitors come from</h2><div id="refs"></div></div>
-        <div class="st-panel"><h2>Devices</h2><div id="devices"></div></div>
-        <div class="st-panel"><h2>Countries</h2><div id="countries"></div></div>
+      <div class="st-tabs" role="tablist" aria-label="Statistics">
+        <button type="button" role="tab" data-tab="overview" aria-selected="true">Overview</button><button type="button" role="tab" data-tab="visitors" aria-selected="false">Visitors</button><button type="button" role="tab" data-tab="tests" aria-selected="false">Tests</button><button type="button" role="tab" data-tab="feedback" aria-selected="false">Feedback <span class="st-badge" id="fbBadge" hidden></span></button><button type="button" role="tab" data-tab="traffic" aria-selected="false">Traffic</button></div>
+
+      <div class="st-pane" data-pane="overview" role="tabpanel">
+        <div class="st-cards st-cards5" id="cards"></div>
+        <div class="st-ovgrid">
+          <div class="st-panel st-summary"><h2>Summary</h2><div id="summary"></div></div>
+          <div class="st-panel"><h2>Visitors per day</h2><div class="st-chart" id="chart"></div><div class="st-axis" id="axis"></div></div>
+        </div>
+        <div class="st-grid3">
+          <div class="st-panel"><h2>Time by section</h2><div id="ovSections"></div><button type="button" class="st-more" data-go="visitors">All sections →</button></div>
+          <div class="st-panel"><h2>Devices</h2><div id="ovDevices"></div></div>
+          <div class="st-panel"><h2>Top pages</h2><div id="ovPages"></div><button type="button" class="st-more" data-go="traffic">All pages →</button></div>
+        </div>
       </div>
+
+      <div class="st-pane" data-pane="visitors" role="tabpanel" hidden>
+        <div class="st-cards" id="cards2"></div>
+        <div class="st-panel"><h2>Visitors per day</h2><div class="st-chart st-chart-big" id="chart2"></div><div class="st-axis" id="axis2"></div></div>
+        <div class="st-panel"><h2>Time spent by section</h2><p class="note">Active time only: reading, scrolling, typing or listening. Idle open tabs are not counted.</p><div id="sections"></div></div>
+        <div class="st-grid2">
+          <div class="st-panel"><h2>Devices</h2><div id="devices"></div></div>
+          <div class="st-panel"><h2>Countries</h2><div id="countries"></div></div>
+        </div>
+      </div>
+
+      <div class="st-pane" data-pane="tests" role="tabpanel" hidden>
+        <div class="st-panel"><h2>Tests</h2><p class="note">Started = chose a mode or began the quiz. Finished = submitted answers.</p><div id="tests"></div></div>
+        <div class="st-panel"><h2>Hardest questions</h2><p class="note">Questions answered wrongly most often in finished tests (only real attempts with at least a quarter right; near-empty submissions are left out). A question almost everyone gets wrong may be very hard, or its answer key may need checking.</p><div id="hardest"></div></div>
+        <div class="st-panel"><h2>Most opened speaking questions and writing tasks</h2><div id="opens"></div></div>
+      </div>
+
+      <div class="st-pane" data-pane="feedback" role="tabpanel" hidden>
+        <div class="st-panel" id="fbPanel"><h2>Student feedback</h2><p class="note">From the “How was this test?” card after each test. Every answer is also sent to your Telegram.</p><div id="fbTotals"></div><div class="st-grid2"><div><h3 class="st-h3">What was bad</h3><div id="fbBad"></div></div><div><h3 class="st-h3">What was especially good</h3><div id="fbGood"></div></div></div><h3 class="st-h3">By test</h3><div id="fbTests"></div><h3 class="st-h3">Latest comments</h3><div id="fbLatest"></div></div>
+      </div>
+
+      <div class="st-pane" data-pane="traffic" role="tabpanel" hidden>
+        <div class="st-panel"><h2>Where visitors leave</h2><p class="note">The last page of each visit. “Left within 15 seconds” means the visitor closed the site almost straight away, often a sign the page did not give them what they expected.</p><div id="exits"></div></div>
+        <div class="st-grid2">
+          <div class="st-panel"><h2>Top pages</h2><div id="pages"></div></div>
+          <div class="st-panel"><h2>Where visitors come from</h2><div id="refs"></div></div>
+        </div>
+      </div>
+
+      <div class="st-self" id="selfBox"><label><input type="checkbox" id="countMe"> <span><b>Count my own visits from this device</b><small>Leave this off so your own testing does not hide what students do. Your past visits from this device are also left out of the numbers.</small></span></label></div>
       <div class="st-actions"><span id="updated"></span><button type="button" id="logout">Lock this page</button></div>
     </section>
   </main>
@@ -115,6 +160,7 @@ const fmtMin=s=>{s=Math.round(s||0);if(s<60)return s+" sec";const m=Math.round(s
 const SECTION={home:"Home",reading:"Reading",listening:"Listening",writing:"Writing",speaking:"Speaking",vocabulary:"Vocabulary",articles:"Articles",podcasts:"Podcasts",about:"About",share:"Share / report",other:"Other"};
 // Short test names: "Reading: Full Mock Test 1 · Reading — 40 questions, 60 minutes" → "Full Mock Test 1 · Reading"
 const tname=v=>{v=String(v||"").replace(/^Full mock mock-0*(\d+) (\w)(\w*)$/i,(m,n,a,b)=>"Full Mock Test "+n+" · "+a.toUpperCase()+b).replace(/\s+[—–-]\s+\d+\s+questions.*$/i,"");const m=v.match(/^(\w+):\s*(.*)$/);return m&&(new RegExp("\\b"+m[1]+"\\b","i").test(m[2])||/Full Mock Test/i.test(m[2]))?m[2]:v};
+const pageName=v=>({"/":"Home","home":"Home"})[v]||String(v||"").replace(/^\/(pages|articles)\//,"").replace(/\.html$/,"").replace(/-/g," ").replace(/^./,c=>c.toUpperCase())||"Home";
 const COUNTRY=c=>{try{return new Intl.DisplayNames(["en"],{type:"region"}).of(c)||c}catch(e){return c}};
 let days=30,pw="";
 const myVid=(()=>{try{return localStorage.getItem("englisity-vid")||""}catch(e){return ""}})();
@@ -167,20 +213,22 @@ function render(d){
  const P=d.prev,pt=(P&&P.totals)||{},tt=d.tests_total||{},ptt=(P&&P.tests_total)||{};
  // Change compared with the period just before (same length). Nothing for "All time".
  const delta=(now,before,isTime)=>{if(!P)return "";now=+now||0;before=+before||0;if(now===before)return '<em class="st-d same">same as before</em>';const up=now>before,diff=Math.abs(now-before);const pct=before?Math.round(100*diff/before):null;return '<em class="st-d '+(up?"up":"down")+'">'+(up?"↑ ":"↓ ")+(isTime?fmtMin(diff):diff)+(pct!==null&&pct<1000?" ("+pct+"%)":"")+' vs before</em>'};
- const cards=[["On the site now",d.live_now||0,"active in the last 5 minutes",""],["Visitors",people,"different people",delta(people,pt.visitors)],["New visitors",d.new_visitors,"first visit in this period",delta(d.new_visitors,P&&P.new_visitors)],["Came back",d.returning,people?Math.round(100*d.returning/people)+"% visited on 2+ days":"visited on 2+ days",delta(d.returning,P&&P.returning)],["Time practising",fmtMin(t.seconds),people?"about "+fmtMin((t.seconds||0)/Math.max(1,people))+" per visitor":"",delta(t.seconds,pt.seconds,true)],
-  ["Tests finished",tt.finished||0,(tt.started||0)+" started",delta(tt.finished,ptt.finished)],["Visits",t.sessions||0,"separate visits",delta(t.sessions,pt.sessions)],["Page views",t.views||0,"pages opened",delta(t.views,pt.views)]];
- $("cards").innerHTML=cards.map(([a,b,c,e])=>'<div class="st-card"><span>'+esc(a)+'</span><b>'+esc(b)+'</b><small>'+esc(c)+'</small>'+(e||"")+'</div>').join("");
+ const card=([a,b,c,e])=>'<div class="st-card"><span>'+esc(a)+'</span><b>'+esc(b)+'</b><small>'+esc(c)+'</small>'+(e||"")+'</div>';
+ const C={now:["On the site now",d.live_now||0,"active in the last 5 minutes",""],visitors:["Visitors",people,"different people",delta(people,pt.visitors)],fresh:["New visitors",d.new_visitors,"first visit in this period",delta(d.new_visitors,P&&P.new_visitors)],back:["Came back",d.returning,people?Math.round(100*d.returning/people)+"% visited on 2+ days":"visited on 2+ days",delta(d.returning,P&&P.returning)],time:["Time practising",fmtMin(t.seconds),people?"about "+fmtMin((t.seconds||0)/Math.max(1,people))+" per visitor":"",delta(t.seconds,pt.seconds,true)],
+  tests:["Tests finished",tt.finished||0,(tt.started||0)+" started",delta(tt.finished,ptt.finished)],visits:["Visits",t.sessions||0,"separate visits",delta(t.sessions,pt.sessions)],views:["Page views",t.views||0,"pages opened",delta(t.views,pt.views)]};
+ $("cards").innerHTML=["visitors","fresh","back","time","tests"].map(k=>card(C[k])).join("");
+ $("cards2").innerHTML=["now","visitors","fresh","back","time","visits","views","tests"].map(k=>card(C[k])).join("");
  $("summary").innerHTML=summary(d);
  const byDay=Object.fromEntries((d.per_day||[]).map(r=>[r.day,r]));const per=[];if(d.days>1){for(let t=new Date(d.from+"T00:00:00Z");t<=new Date(d.today+"T00:00:00Z");t.setUTCDate(t.getUTCDate()+1)){const k=t.toISOString().slice(0,10);per.push(byDay[k]||{day:k,visitors:0,views:0,seconds:0});}}else per.push(...(d.per_day||[]));const max=Math.max(1,...per.map(r=>r.visitors));
- $("chart").innerHTML=per.some(r=>r.visitors)?per.map(r=>'<div class="st-bar" style="height:'+Math.max(2,Math.round(160*r.visitors/max))+'px" title="'+esc(r.day)+': '+r.visitors+' visitors, '+r.views+' page views, '+fmtMin(r.seconds)+'"></div>').join(""):'<p class="st-empty">No visits yet in this period.</p>';
- $("axis").innerHTML=per.length?'<span>'+esc(per[0].day)+'</span><span>busiest day: '+max+' visitors</span><span>'+esc(per[per.length-1].day)+'</span>':"";
+ const bars=h=>per.some(r=>r.visitors)?per.map(r=>'<div class="st-bar" style="height:'+Math.max(2,Math.round(h*r.visitors/max))+'px" title="'+esc(r.day)+': '+r.visitors+' visitors, '+r.views+' page views, '+fmtMin(r.seconds)+'"></div>').join(""):'<p class="st-empty">No visits yet in this period.</p>';
+ const axis=per.length?'<span>'+esc(per[0].day)+'</span><span>busiest day: '+max+' visitors</span><span>'+esc(per[per.length-1].day)+'</span>':"";
+ $("chart").innerHTML=bars(160);$("axis").innerHTML=axis;$("chart2").innerHTML=bars(210);$("axis2").innerHTML=axis;
  $("sections").innerHTML=table(d.sections,[{key:"section",label:"Section",fmt:v=>SECTION[v]||v},{key:"seconds",label:"Time",num:true,bar:true,fmt:v=>fmtMin(v)},{key:"visitors",label:"People",num:true},{key:"views",label:"Page views",num:true}]);
  $("tests").innerHTML=table(mergeTests(d.tests),[{key:"item",label:"Test"},{key:"started",label:"Started",num:true,bar:true},{key:"finished",label:"Finished",num:true},{key:"avg_score",label:"Average score",num:true,fmt:(v,r)=>v==null?"–":v+(r.total?" / "+r.total:"")}],"No tests started yet.");
  $("hardest").innerHTML=table(d.hardest,[{key:"item",label:"Test",fmt:tname},{key:"question",label:"Question",num:true,fmt:v=>"Q"+v},{key:"rate",label:"Wrong",num:true,bar:true,fmt:(v,r)=>v+"% ("+r.wrong+" of "+r.finishes+")"}],"Shown once a test has been finished at least 3 times.");
  $("opens").innerHTML=table(d.opens,[{key:"item",label:"Question or task",fmt:(v,r)=>(SECTION[r.section]||r.section)+" · "+v},{key:"opens",label:"Opened",num:true,bar:true},{key:"people",label:"People",num:true}],"Nothing opened yet.");
- const pageName=v=>String(v||"").replace(/^\/(pages|articles)\//,"").replace(/\.html$/,"")||"home";
  $("exits").innerHTML=(d.visits?'<p class="note">'+d.visits+' visits in this period · '+(d.quick_bounces||0)+' left from the first page within 15 seconds.</p>':'')+table(d.exits,[{key:"path",label:"Page",fmt:pageName},{key:"views",label:"Views",num:true},{key:"left",label:"Visits ended here",num:true},{key:"quick",label:"Left within 15 s",num:true,bar:true}],"Not enough visits yet.");
- $("pages").innerHTML=table(d.pages,[{key:"path",label:"Page",fmt:v=>String(v||"").replace(/^\/(pages|articles)\//,"").replace(/\.html$/,"")||"home"},{key:"views",label:"Views",num:true,bar:true},{key:"people",label:"People",num:true}]);
+ $("pages").innerHTML=table(d.pages,[{key:"path",label:"Page",fmt:pageName},{key:"views",label:"Views",num:true,bar:true},{key:"people",label:"People",num:true}]);
  $("refs").innerHTML=table(d.referrers,[{key:"referrer",label:"Came from"},{key:"visitors",label:"People",num:true,bar:true}],"No links from other sites yet (people typing the address or using a bookmark are not shown here).");
  $("devices").innerHTML=table(d.devices,[{key:"device",label:"Device",fmt:v=>({phone:"Phone",computer:"Computer",tablet:"Tablet"})[v]||v},{key:"visitors",label:"People",num:true,bar:true}]);
  $("countries").innerHTML=table(d.countries,[{key:"country",label:"Country",fmt:v=>COUNTRY(v)},{key:"visitors",label:"People",num:true,bar:true}]);
@@ -190,8 +238,22 @@ function render(d){
  $("fbGood").innerHTML=table(fb.good_reasons,[{key:"reason",label:"Reason"},{key:"n",label:"Times",num:true,bar:true}],"None yet.");
  $("fbTests").innerHTML=table(fb.per_test,[{key:"item",label:"Test"},{key:"bad",label:"😞",num:true,bar:true},{key:"ok",label:"😐",num:true},{key:"great",label:"🤩",num:true},{key:"n",label:"Answers",num:true}],"None yet.");
  $("fbLatest").innerHTML=(fb.latest||[]).length?'<ul class="st-fb">'+fb.latest.map(r=>'<li><b>'+(R[r.rating]||esc(r.rating))+'</b> · '+esc(r.item)+(r.total?' · '+r.score+'/'+r.total:'')+' <small>'+esc(new Date(r.ts).toLocaleString())+' · '+esc(r.device||"")+'</small>'+(r.reasons?'<div class="st-fb-r">'+esc(r.reasons.split(" | ").join(", "))+'</div>':'')+(r.comment?'<p>'+esc(r.comment)+'</p>':'')+'</li>').join("")+'</ul>':'<p class="st-empty">None yet.</p>';
+ const mini=(rows,label,val,empty)=>rows&&rows.length?'<ul class="st-mini">'+rows.slice(0,5).map(r=>'<li><span>'+esc(label(r))+'</span><b>'+esc(val(r))+'</b></li>').join("")+'</ul>':'<p class="st-empty">'+(empty||"No data yet.")+'</p>';
+ $("ovSections").innerHTML=mini((d.sections||[]).filter(r=>r.seconds>0),r=>SECTION[r.section]||r.section,r=>fmtMin(r.seconds));
+ $("ovPages").innerHTML=mini(d.pages,r=>pageName(r.path),r=>r.views+" views");
+ const dev=d.devices||[],dt=dev.reduce((x,r)=>x+r.visitors,0),COL=["#2f7d68","#8fd1ad","#cfe6d8"],DCOL=["#6ee7b7","#2f7d68","#3a3a3a"],dark=document.documentElement.dataset.theme==="dark";let acc=0;
+ $("ovDevices").innerHTML=dt?'<div class="st-donut-wrap"><div class="st-donut" style="background:conic-gradient('+dev.map((r,i)=>{const s0=acc;acc+=100*r.visitors/dt;return (dark?DCOL:COL)[i%3]+" "+s0+"% "+acc+"%"}).join(",")+')" role="img" aria-label="Devices"></div><ul class="st-legend">'+dev.map((r,i)=>'<li><i style="background:'+(dark?DCOL:COL)[i%3]+'"></i>'+esc(({phone:"Phone",computer:"Computer",tablet:"Tablet"})[r.device]||r.device)+'<b>'+Math.round(100*r.visitors/dt)+'%</b></li>').join("")+'</ul></div>':'<p class="st-empty">No data yet.</p>';
+ const fbn=((d.feedback||{}).totals||{}).n||0;$("fbBadge").hidden=!fbn;$("fbBadge").textContent=fbn;
  $("updated").textContent="Updated "+new Date().toLocaleTimeString();
 }
+// Tabs: Overview · Visitors · Tests · Feedback · Traffic (remembered in the address, e.g. stats.html#tests)
+function showTab(name,push){const ok=[...document.querySelectorAll("[data-pane]")].some(p=>p.dataset.pane===name);if(!ok)name="overview";
+ document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===name)));
+ document.querySelectorAll("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!==name);
+ if(push)history.replaceState(null,"",name==="overview"?location.pathname:"#"+name);}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab,true)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{showTab(b.dataset.go,true);window.scrollTo({top:0})}));
+showTab(location.hash.slice(1)||"overview",false);
 $("countMe").addEventListener("change",e=>{try{localStorage.setItem("englisity-track-ignore",e.target.checked?"0":"1")}catch(x){}load();});
 $("loginForm").addEventListener("submit",e=>{e.preventDefault();pw=$("pw").value.trim();if(pw)load();});
 document.querySelectorAll("[data-days]").forEach(b=>b.addEventListener("click",()=>{days=b.dataset.days==="all"?"all":+b.dataset.days;document.querySelectorAll("[data-days]").forEach(x=>x.classList.toggle("active",x===b));load();}));

@@ -509,6 +509,8 @@
 // Exam screens (reading and listening tests) keep the top bar so the test has the full width.
 (function () {
   if (document.querySelector(".sb")) return;
+  // The owner's statistics page uses the whole width (owner asked to remove the left menu there, 9 Dec).
+  if (/\/stats(\.html)?$/.test(location.pathname)) return;
   const nav = document.getElementById("navigation");
   const topbar = document.querySelector(".topbar");
   if (!nav || !topbar) return;

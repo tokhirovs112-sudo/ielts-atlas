@@ -663,6 +663,7 @@
 // Exam timers flash in the last 10 minutes and again at 5 minutes, like the real computer-delivered IELTS (10 Dec).
 // Works for every exam screen: reading (#timerDisplay) and writing (.ie-wtime b).
 (function () {
+  if (typeof setInterval !== "function") return;
   const parse = t => { const m = /(-?)(\d+):(\d{2})/.exec(t || ""); return m && !m[1] ? (+m[2]) * 60 + (+m[3]) : null; };
   setInterval(() => {
     document.querySelectorAll("#timerDisplay, .ie-wtime b").forEach(el => {

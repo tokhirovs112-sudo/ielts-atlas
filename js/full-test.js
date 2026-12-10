@@ -44,7 +44,21 @@ function renderPick(g) {
     g.pickOpts.map(([l, t]) => '<label class="pick-option"><input type="checkbox" class="pick-input" data-group="' + g.pick + '" data-q="' + nums.join(" ") + '" value="' + l + '"><span><b>' + l + '</b> ' + esc(t) + '</span></label>').join("") +
     '</div><p class="pick-status" id="pickStatus' + g.pick + '">0 of 2 selected</p>' + nums.map(n => '<div class="question-feedback" id="f' + n + '" hidden></div>').join("") + '<span id="q' + nums[1] + '" class="pick-anchor"></span></section>';
 }
+// Drag-and-drop summary (owner, 10 Dec): one summary with numbered gaps and the list of words as tiles. A word can be
+// dragged onto a gap, or tapped and then placed (phones, keyboards). Each gap keeps a hidden <select> holding the letter,
+// so saving, marking and review work exactly as for any other question.
+function renderDrag(g) {
+  const paras = [[]];
+  g.questions.forEach(q => { if (q.br && paras[paras.length - 1].length) paras.push([]); paras[paras.length - 1].push(q); });
+  const gap = q => '<span class="dd-card" id="q' + q.n + '" data-q="' + q.n + '"><button type="button" class="dd-gap" data-n="' + q.n + '" aria-label="Gap ' + q.n + ', empty">' + q.n + '</button>' + renderControl(q).replace('<select ', '<select hidden tabindex="-1" ') + '</span>';
+  return '<div class="dd-summary">' + (g.summary ? '<div class="dd-title">' + esc(g.summary.toUpperCase()) + '</div>' : "") +
+    paras.map(ps => '<p>' + ps.map(q => esc(q.p).replace("______", gap(q))).join(" ") + '</p>').join("") + '</div>' +
+    '<div class="dd-bank-title">' + esc(g.boxTitle || "List of Words") + '</div><div class="dd-bank" data-dd="' + g.questions[0].n + '">' +
+    g.box.map(([l, t]) => '<button type="button" class="dd-word" draggable="true" data-v="' + l + '">' + esc(t) + '</button>').join("") + '</div>' +
+    g.questions.map(q => '<div class="question-feedback" id="f' + q.n + '" hidden></div>').join("");
+}
 function renderGroup(g, pi) {
+  if (g.drag) return '<section class="question-section dd-section"><div class="section-kicker">' + kindOf(g) + '</div><h3>' + esc(g.title) + '</h3><p class="test-instructions">' + esc(g.instructions) + '</p>' + renderDrag(g) + '</section>';
   const box = g.box ? '<div class="ft-box"><div class="ft-box-title">' + (g.boxTitle || (g.box.length > 6 ? "List of effects" : "List of endings")) + '</div>' + g.box.map(([l, t]) => '<div><b>' + l + '</b> ' + esc(t) + '</div>').join("") + '</div>' : "";
   const letters = !g.box && !g.pick && g.questions[0].type === "select" ? '<div class="notice">Choose a paragraph letter, ' + g.questions[0].letters[0] + '–' + g.questions[0].letters.slice(-1) + ', from Reading ' + esc(T.parts[pi].label) + '.</div>' : "";
   return '<section class="question-section"><div class="section-kicker">' + kindOf(g) + '</div><h3>' + esc(g.title) + '</h3><p class="test-instructions">' + esc(g.instructions) + '</p>' +
@@ -124,6 +138,41 @@ root.addEventListener("click", e => {
   if (nav) { const n = +nav.dataset.n; showPart(partOf(n), n); setCurrent(n); }
 });
 
+// ---------- Drag-and-drop gaps ----------
+const wordOf = (bank, v) => bank?.querySelector('.dd-word[data-v="' + v + '"]');
+function syncDrag() {
+  root.querySelectorAll(".dd-bank").forEach(bank => {
+    const sec = bank.closest(".dd-section"), used = new Set();
+    sec.querySelectorAll(".dd-gap").forEach(b => {
+      const sel = document.getElementById("a" + b.dataset.n), v = sel?.value || "", w = wordOf(bank, v);
+      if (v) used.add(v);
+      b.textContent = v && w ? w.textContent : b.dataset.n;
+      b.classList.toggle("filled", !!v);
+      b.disabled = !!sel?.disabled;
+      b.setAttribute("aria-label", "Gap " + b.dataset.n + (v && w ? ": " + w.textContent + ". Press to remove." : ", empty"));
+    });
+    bank.querySelectorAll(".dd-word").forEach(w => { const u = used.has(w.dataset.v); w.classList.toggle("used", u); w.disabled = u || submitted; w.draggable = !u && !submitted; });
+  });
+}
+let ddPicked = null;
+const ddPick = w => { root.querySelectorAll(".dd-word.picked").forEach(x => x.classList.remove("picked")); ddPicked = w && !w.disabled ? w : null; ddPicked?.classList.add("picked"); root.classList.toggle("dd-placing", !!ddPicked); };
+const ddPlace = (gapBtn, v) => {
+  const sel = document.getElementById("a" + gapBtn.dataset.n);
+  if (!sel || sel.disabled) return;
+  sel.value = v || ""; sel.dispatchEvent(new Event("change", { bubbles: true }));
+  ddPick(null); setCurrent?.(+gapBtn.dataset.n);
+};
+root.addEventListener("click", e => {
+  const w = e.target.closest(".dd-word"), gapBtn = e.target.closest(".dd-gap");
+  if (w) { ddPick(ddPicked === w ? null : w); return; }
+  if (gapBtn) { if (ddPicked) ddPlace(gapBtn, ddPicked.dataset.v); else if (gapBtn.classList.contains("filled")) ddPlace(gapBtn, ""); }
+});
+root.addEventListener("dragstart", e => { const w = e.target.closest?.(".dd-word"); if (!w) return; e.dataTransfer.setData("text/plain", w.dataset.v); e.dataTransfer.effectAllowed = "move"; ddPick(w); });
+root.addEventListener("dragend", () => { ddPick(null); root.querySelectorAll(".dd-gap.over").forEach(x => x.classList.remove("over")); });
+root.addEventListener("dragover", e => { const g = e.target.closest?.(".dd-gap"); if (g && !g.disabled) { e.preventDefault(); g.classList.add("over"); } });
+root.addEventListener("dragleave", e => e.target.closest?.(".dd-gap")?.classList.remove("over"));
+root.addEventListener("drop", e => { const g = e.target.closest?.(".dd-gap"); if (!g) return; e.preventDefault(); g.classList.remove("over"); ddPlace(g, e.dataTransfer.getData("text/plain")); });
+
 // ---------- Answers ----------
 const clean = s => String(s || "").trim().toLowerCase().replace(/[.!?;,:'"“”‘’]/g, "").replace(/\s+/g, " ");
 const pickSelected = g => [...root.querySelectorAll('.pick-input[data-group="' + g + '"]:checked')].map(i => i.value);
@@ -176,7 +225,7 @@ function restore() {
   Object.keys(data).filter(k => k.startsWith("pick")).forEach(k => (data[k] || []).forEach(v => {
     const box = root.querySelector('.pick-input[data-group="' + k.slice(4) + '"][value="' + v + '"]'); if (box) { box.checked = true; any = true; }
   }));
-  syncPicks();
+  syncPicks(); syncDrag();
   if (typeof data.part === "number") showPart(data.part);
   return any;
 }
@@ -187,7 +236,7 @@ function syncPicks() {
     document.getElementById("pickStatus" + g).textContent = n + " of 2 selected" + (n === 2 ? " — untick one to change" : "");
   });
 }
-root.addEventListener("change", e => { if (e.target.closest(".pick-input")) syncPicks(); updateProgress(); save(); });
+root.addEventListener("change", e => { if (e.target.closest(".pick-input")) syncPicks(); syncDrag(); updateProgress(); save(); });
 root.addEventListener("input", () => { updateProgress(); save(); });
 
 // ---------- Scoring ----------
@@ -228,6 +277,8 @@ function submit(auto) {
     root.querySelector('.qnav-btn[data-n="' + q.n + '"]')?.classList.add(ok ? "right" : "wrong");
   });
   root.querySelectorAll("input,select").forEach(x => x.disabled = true);
+  syncDrag();
+  if (REVEAL) root.querySelectorAll(".dd-gap").forEach(b => { const q = byNumber(+b.dataset.n); b.classList.add(isCorrect(q) ? "right" : "wrong"); });
   document.getElementById("checkAnswers").disabled = true;
   if (timer) clearInterval(timer);
   const used = Math.floor((Date.now() - startTime) / 1000);
@@ -268,7 +319,8 @@ document.getElementById("resetTest").addEventListener("click", () => {
   root.querySelectorAll("input,select").forEach(x => { x.disabled = false; if (x.type === "radio" || x.type === "checkbox") x.checked = false; else x.value = ""; });
   root.querySelectorAll(".question-feedback").forEach(x => { x.hidden = true; x.innerHTML = ""; });
   root.querySelectorAll(".qnav-btn").forEach(b => b.classList.remove("right", "wrong", "done"));
-  syncPicks();
+  root.querySelectorAll(".dd-gap").forEach(b => b.classList.remove("right", "wrong"));
+  syncPicks(); syncDrag();
   try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
   document.getElementById("checkAnswers").disabled = false;
   document.getElementById("testResult").hidden = true;
@@ -307,6 +359,7 @@ function start(isExam) {
 }
 document.getElementById("practiceModeButton").addEventListener("click", () => start(false));
 // Full mock test flow: arriving from the previous section starts exam mode straight away.
+syncDrag();
 if (T.mock && /[?&]start=exam\b/.test(location.search)) setTimeout(() => start(true), 0);
 // Review from the hub after the whole mock is finished: show the saved answers, marked.
 if (T.mock && window.EnglisityMock && window.EnglisityMock.reviewing(T.mock)) {

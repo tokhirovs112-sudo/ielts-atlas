@@ -462,6 +462,36 @@ SHOW_ALL_EVIDENCE = r"""async () => {
 }"""
 
 
+def test_drag_summary(browser, pw):
+    """Full Mock Test 3, Q14-18: words are dragged (computer) or tapped then placed (phone) into the summary gaps."""
+    for label, kw in [("computer", {"viewport": {"width": 1366, "height": 900}}), ("phone", {**pw.devices["iPhone 13"]})]:
+        R.current = "drag-and-drop summary on a " + label
+        ctx = browser.new_context(**kw)
+        page, problems = open_page(ctx, "pages/mock-03-reading.html")
+        choose_practice_mode(page)
+        page.evaluate("document.querySelector('.part-tab[data-go=\"1\"]').click()")
+        page.wait_for_timeout(300)
+        check(page.locator(".dd-gap").count() == 5 and page.locator(".dd-word").count() == 10 and page.locator(".dd-summary p").count() == 3,
+              "the summary should have 5 gaps, 10 words and 3 paragraphs")
+        if label == "computer":
+            page.drag_and_drop(".dd-word[data-v='C']", ".dd-gap[data-n='14']")
+        else:
+            page.tap(".dd-word[data-v='C']"); page.tap(".dd-gap[data-n='14']")
+        page.wait_for_timeout(200)
+        check(page.evaluate("document.getElementById('a14').value") == "C" and page.inner_text(".dd-gap[data-n='14']") == "spread"
+              and page.locator(".dd-word[data-v='C'].used").count() == 1, "placing 'spread' in gap 14 did not work")
+        page.click(".dd-gap[data-n='14']")  # a filled gap empties when pressed
+        page.wait_for_timeout(200)
+        check(page.evaluate("document.getElementById('a14').value") == "" and page.inner_text(".dd-gap[data-n='14']") == "14", "pressing a filled gap does not empty it")
+        for n, v in [(14, "C"), (15, "G"), (16, "H"), (17, "D"), (18, "J")]:
+            page.click(f".dd-word[data-v='{v}']"); page.click(f".dd-gap[data-n='{n}']")
+        page.wait_for_timeout(200)
+        page.reload(); page.wait_for_timeout(800)
+        check(page.inner_text(".dd-gap[data-n='18']") == "risks", "placed words are not kept after a reload")
+        no_problems(problems, "mock-03-reading drag")
+        ctx.close()
+
+
 def test_show_in_passage(browser, pw):
     """After submitting, every 'Show in passage' button highlights the exact evidence and offers a way back."""
     ctx = browser.new_context(**DESKTOP, service_workers="block")

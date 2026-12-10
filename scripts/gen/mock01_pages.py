@@ -4,7 +4,7 @@ src=open(R+'pages/full-tests.html').read()
 head=src[:src.index('<style>')]
 links=src[src.index('</style>')+8:src.index('</head>')]
 topbar=src[src.index('<body>')+6:src.index('<main class="container">')].replace('<a class="active" href="reading.html">','<a href="reading.html">')
-SCRIPTS='<script src="../js/features.js?v=20261129-look2"></script><script src="../js/app.js?v=20261128-refresh"></script><!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "ac91466da98a415b93a1320d7a491246"}\'></script>'
+SCRIPTS='<script src="../js/features.js?v=20261210-5"></script><script src="../js/app.js?v=20261128-refresh"></script><!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "ac91466da98a415b93a1320d7a491246"}\'></script>'
 def page(path,title,desc,css,body,scripts):
     h=head.replace('Full IELTS Reading Test — Englisity',title).replace('pages/full-tests.html',path)
     h=re.sub(r'(<meta name="description" content=")[^"]*',r'\g<1>'+desc,h)
@@ -51,7 +51,7 @@ wbody=('<main class="container"><section class="page-hero">'+CRUMB('Writing')+'<
  '<div class="mw-bar"><div class="mw-tabs"><button class="mw-tab on" type="button" data-task="1">Task 1<small id="mwTab1">0 w</small></button><button class="mw-tab" type="button" data-task="2">Task 2<small id="mwTab2">0 w</small></button></div><span class="mw-sp"></span><span class="mw-timer" id="mwTimer" aria-live="off">60:00</span><button class="mw-finish" type="button" id="mwFinish">Finish writing</button></div>'
  +task(1,20,150,T1Q,T1I,chart)+task(2,40,250,T2Q,T2I)+
  '<section class="mw-summary" id="mwSummary" hidden></section></main>')
-WJS='''<script src="../js/mock-results.js?v=20261209-1"></script><script src="../js/writing-ai.js?v=20261127-mock"></script><script>
+WJS='''<script src="../js/mock-results.js?v=20261210-5"></script><script src="../js/writing-ai.js?v=20261127-mock"></script><script>
 (function(){
   const KEY="englisity-mock-01-writing", SECONDS=3600;
   const TASKS={task1:{task:1,id:"mock-01-task1",question:%s,data:%s},task2:{task:2,id:"mock-01-task2",question:%s,data:""}};
@@ -124,7 +124,7 @@ BREAK=('<section class="mk-break" id="mkBreak" hidden><div class="lab">BREAK</di
 sbody=('<main class="container"><section class="page-hero">'+CRUMB('Speaking')+'<div class="eyebrow">FULL MOCK TEST 1 · SECTION 4 OF 4</div><h1>Speaking</h1><p>Parts 1, 2 and 3, about 11–14 minutes. Turn on “Record my answers” to get an AI band estimate at the end.</p></section>'
  +BREAK+'<section class="panel practice-screen" id="mockSection"></section></main>')
 SJS=('<script>window.ENGLISITY_CUSTOM_MOCK='+json.dumps(spk,ensure_ascii=False)+';</script>'
- '<script src="../js/mock-results.js?v=20261209-1"></script><script src="../js/speaking-ai.js?v=20261127-2"></script><script src="../js/speaking-mock.js?v=20261128-p1"></script>'
+ '<script src="../js/mock-results.js?v=20261210-5"></script><script src="../js/speaking-ai.js?v=20261127-2"></script><script src="../js/speaking-mock.js?v=20261128-p1"></script>'
  '<script>(function(){const box=document.getElementById("mockSection");window.EnglisitySpeakingMock.init(box);window.EnglisitySpeakingMock.show(1);'
  'if(/[?&]break=1\\b/.test(location.search)){const br=document.getElementById("mkBreak"),tm=document.getElementById("mkBreakTime");box.hidden=true;br.hidden=false;let left=600;const end=()=>{clearInterval(t);br.hidden=true;box.hidden=false;history.replaceState(null,"",location.pathname);window.scrollTo(0,0)};const show=()=>{tm.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")};show();const t=setInterval(()=>{left--;if(left<=0)end();else show()},1000);document.getElementById("mkBreakSkip").addEventListener("click",end)}'
  'const mark=()=>{const r=(window.EnglisityMock.get("mock-01").speaking)||{};if(!r.at)window.EnglisityMock.save("mock-01","speaking",{band:null})};'
@@ -144,7 +144,7 @@ hbody=('<main class="container mk"><section class="page-hero"><nav class="breadc
  '<div class="mk-resume" id="mkResume" hidden><span class="i" aria-hidden="true">i</span><div><b id="mkResumeTitle"></b><small id="mkResumeText"></small></div><span class="sp"></span><button class="mk-btn ghost" type="button" id="mkClear">✕ Clear</button><a class="mk-btn pri" id="mkResumeGo" href="#">Resume →</a></div>'
  '<section class="mk-score" id="mkScore" hidden><div class="lab">ESTIMATED BAND</div><div class="big none" id="mkBig">—</div><div class="conf" id="mkConf"></div><div class="parts" id="mkParts"></div><p id="mkNote">Finish a section of a full mock test to see your estimated band.</p></section>'
  '<div class="mk-grid" id="mkGrid"></div></main>')
-HJS='''<script src="../js/mock-results.js?v=20261209-1"></script><script>
+HJS='''<script src="../js/mock-results.js?v=20261210-5"></script><script>
 (function(){
   const TESTS=[{id:"mock-01",title:"Full Mock Test 1",isNew:true,links:{listening:"mock-01-listening.html",reading:"mock-01-reading.html",writing:"mock-01-writing.html",speaking:"mock-01-speaking.html"},counts:{listening:40,reading:40,writing:2,speaking:3}}];
   const M=window.EnglisityMock,S=M.SECTIONS,NAME={listening:"Listening",reading:"Reading",writing:"Writing",speaking:"Speaking"};

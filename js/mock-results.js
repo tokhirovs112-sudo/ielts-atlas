@@ -31,46 +31,32 @@
     roundBand,
     // Exam-day flow: after a section ends, the next one starts by itself after a short countdown.
     // The student can start at once or stay to review (the "Next section" button stays on the page).
-    autoNext(url, label, seconds) {
-      seconds = seconds || 15;
+    // After a section of a full mock: like exam day, one plain screen covers the test with the next part's countdown
+    // and a single Skip button (owner, 10 Dec: no "Stay and review", no result pop-ups). opts.done names the part
+    // just finished; opts.wait is a promise to wait for first (Writing waits for its AI marking).
+    autoNext(url, label, seconds, opts) {
+      seconds = seconds || 10; opts = opts || {};
       if (document.getElementById("mockAutoNext")) return;
       const box = document.createElement("div");
-      box.id = "mockAutoNext";
-      box.className = "mock-autonext";
-      box.setAttribute("role", "status");
-      box.innerHTML = '<div><b></b><small>Like the real exam, the next part starts automatically.</small></div><button type="button" class="stay">Stay and review</button><a class="go" href="' + url + '">Start now →</a>';
-      document.body.append(box);
-      const b = box.querySelector("b");
-      let left = seconds;
-      const show = () => { b.textContent = label + " starts in " + left + " s"; };
-      show();
-      const t = setInterval(() => { left--; if (left <= 0) { clearInterval(t); location.href = url; } else show(); }, 1000);
-      // Staying to review: the countdown stops, but a small "Next" button stays in the corner so the student can move on when ready.
-      const stop = () => {
-        clearInterval(t); box.remove(); document.removeEventListener("click", review, true);
-        if (document.getElementById("mockNextPill")) return;
-        const pill = document.createElement("a");
-        pill.id = "mockNextPill"; pill.className = "mock-next-pill"; pill.href = url;
-        pill.innerHTML = '<small>When you are ready</small><b>Next: ' + label + ' →</b>';
-        document.body.append(pill); document.body.classList.add("has-next-pill");
-        // Sit above any bar fixed to the bottom of the screen (e.g. question numbers + Submit); re-checked as the page changes.
-        const place = () => {
-          let lift = 0;
-          document.querySelectorAll("nav, footer, div, section, aside").forEach(el => {
-            if (el === pill || pill.contains(el)) return;
-            const cs = getComputedStyle(el);
-            if ((cs.position !== "fixed" && cs.position !== "sticky") || cs.display === "none" || cs.visibility === "hidden") return;
-            const r = el.getBoundingClientRect();
-            if (r.height > 0 && r.height < 160 && r.width > innerWidth * 0.4 && innerHeight - r.bottom < 4) lift = Math.max(lift, r.height);
-          });
-          pill.style.bottom = lift ? (lift + 12) + "px" : "";
-        };
-        place(); setInterval(place, 700); addEventListener("resize", place);
+      box.id = "mockAutoNext"; box.className = "mock-next-screen";
+      box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", "mockNextTitle");
+      const part = (location.pathname.match(/mock-\d+-(listening|reading|writing|speaking)/) || [])[1];
+      const done = opts.done || (part ? part[0].toUpperCase() + part.slice(1) + " finished" : "Part finished");
+      box.innerHTML = '<div class="mock-next-card"><h2 id="mockNextTitle"></h2><p class="mock-next-line" aria-live="polite"></p><a class="mock-next-skip" href="' + url + '">Skip →</a></div>';
+      box.querySelector("h2").textContent = done;
+      document.body.append(box); document.body.classList.add("mock-next-open");
+      document.querySelectorAll("#resultModal").forEach(m => { m.hidden = true; });
+      const line = box.querySelector(".mock-next-line"), skip = box.querySelector(".mock-next-skip");
+      const go = () => { location.href = url; };
+      const count = () => {
+        let left = seconds;
+        const show = () => { line.textContent = label + " starts in " + left + " s"; };
+        show(); skip.hidden = false;
+        const t = setInterval(() => { left--; if (left <= 0) { clearInterval(t); go(); } else show(); }, 1000);
       };
-      // Reviewing answers ("Show in passage", "View in test", question numbers) means the student wants to stay.
-      const review = e => { if (!box.contains(e.target) && e.target.closest && e.target.closest(".view-in-test, .review-transcript, .ft-review, .qnav-btn, [data-view-question], [data-go]")) stop(); };
-      document.addEventListener("click", review, true);
-      box.querySelector(".stay").addEventListener("click", stop);
+      if (opts.wait) { line.textContent = "Saving your answers…"; skip.hidden = true; Promise.resolve(opts.wait).then(count, count); }
+      else count();
+      skip.focus?.();
     },
     // Overall band from the sections that have a band; partial = fewer than four.
     overall(test) {

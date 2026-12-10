@@ -659,3 +659,19 @@
     hero.after(row);
   }
 })();
+
+// Exam timers flash in the last 10 minutes and again at 5 minutes, like the real computer-delivered IELTS (10 Dec).
+// Works for every exam screen: reading (#timerDisplay) and writing (.ie-wtime b).
+(function () {
+  const parse = t => { const m = /(-?)(\d+):(\d{2})/.exec(t || ""); return m && !m[1] ? (+m[2]) * 60 + (+m[3]) : null; };
+  setInterval(() => {
+    document.querySelectorAll("#timerDisplay, .ie-wtime b").forEach(el => {
+      const host = el.closest(".ie-time, .ie-wtime, .reading-timer") || el;
+      const s = parse(el.textContent);
+      const flash = s !== null && ((s <= 600 && s > 590) || (s <= 300 && s > 290));
+      host.classList.toggle("ie-flash", flash);
+      host.classList.toggle("ie-flash-on", flash && Math.floor(Date.now() / 500) % 2 === 0);
+      host.classList.toggle("ie-low", s !== null && s <= 300);
+    });
+  }, 500);
+})();

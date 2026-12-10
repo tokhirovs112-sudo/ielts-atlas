@@ -90,3 +90,64 @@
   new MutationObserver(sync).observe(area, { attributes: true, attributeFilter: ["hidden"] });
   sync(); renderPart();
 })();
+
+// Exam mode works like the real computer-delivered Listening test (10 Dec): the recording starts by itself and plays
+// once; it cannot be paused or moved, only the volume changes; the time left is shown; when it ends there are
+// 2 minutes to check answers, then the answers are submitted. Practice mode keeps the normal player.
+(() => {
+  "use strict";
+  const audio = document.getElementById("audio"), examBtn = document.getElementById("exam"), practiceBtn = document.getElementById("practice"), submit = document.getElementById("submit");
+  if (!audio || !examBtn || !submit) return;
+  const CHECK = 120;
+  let exam = false, player = null, checkTimer = null, checkLeft = 0, finished = false;
+  const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  const build = () => {
+    player?.remove();
+    player = document.createElement("div");
+    player.className = "ie-xplayer"; player.setAttribute("role", "group"); player.setAttribute("aria-label", "Recording");
+    player.innerHTML = '<span class="ie-xstate">Recording</span><span class="ie-xbar" aria-hidden="true"><i></i></span><span class="ie-xleft" aria-live="off"></span>'
+      + '<label>🔊<span class="sr-only">Volume</span><input type="range" min="0" max="1" step="0.05" value="' + audio.volume + '" aria-label="Volume"></label>';
+    audio.after(player);
+    player.querySelector("input").addEventListener("input", e => { audio.volume = +e.target.value; });
+    update();
+  };
+  const update = () => {
+    if (!player) return;
+    const d = audio.duration || 0, t = audio.currentTime || 0;
+    player.querySelector(".ie-xbar i").style.width = d ? (100 * t / d) + "%" : "0";
+    const state = player.querySelector(".ie-xstate"), left = player.querySelector(".ie-xleft");
+    if (checkTimer) { state.textContent = "Check your answers"; state.className = "ie-xstate ie-xcheck"; left.textContent = fmt(checkLeft) + " left"; }
+    else if (finished) { state.textContent = "Answers submitted"; left.textContent = ""; }
+    else { state.textContent = audio.paused && !t ? "Starting…" : "Recording"; left.textContent = d ? fmt(d - t) + " left" : ""; }
+  };
+  const startCheck = () => {
+    if (checkTimer || finished) return;
+    checkLeft = CHECK;
+    checkTimer = setInterval(() => {
+      checkLeft--; update();
+      if (checkLeft <= 0) { clearInterval(checkTimer); checkTimer = null; finished = true; update(); submit.click(); }
+    }, 1000);
+    update();
+  };
+  const start = () => {
+    exam = true; finished = false; clearInterval(checkTimer); checkTimer = null;
+    audio.controls = false; audio.hidden = true; build();
+    const p = audio.play();
+    if (p && p.catch) p.catch(() => {
+      // The browser blocked automatic playback: one click starts it.
+      const b = document.createElement("button"); b.type = "button"; b.className = "ie-xstart"; b.textContent = "▶ Start the recording";
+      player.prepend(b); b.addEventListener("click", () => { audio.play(); b.remove(); });
+    });
+  };
+  const stop = () => { exam = false; clearInterval(checkTimer); checkTimer = null; player?.remove(); player = null; audio.hidden = false; audio.controls = true; };
+  examBtn.addEventListener("click", () => setTimeout(start, 0));
+  practiceBtn?.addEventListener("click", () => setTimeout(stop, 0));
+  audio.addEventListener("timeupdate", update);
+  audio.addEventListener("loadedmetadata", update);
+  // No pausing in exam mode (media keys, headphone buttons): carry on playing.
+  audio.addEventListener("pause", () => { if (exam && !audio.ended && !finished && audio.currentTime > 0) setTimeout(() => { if (exam && audio.paused && !audio.ended) audio.play().catch(() => {}); }, 150); });
+  audio.addEventListener("ended", () => { if (exam) startCheck(); });
+  // Submitting early ends the check time; the page shows the results as before.
+  submit.addEventListener("click", () => { if (exam && !finished) { finished = true; clearInterval(checkTimer); checkTimer = null; audio.pause(); update(); } });
+  document.getElementById("quitTest")?.addEventListener("click", () => setTimeout(() => { if (!document.getElementById("testArea") || document.getElementById("testArea").hidden) stop(); }, 0));
+})();

@@ -313,7 +313,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('resultModal').h
 $('reset').onclick=()=>{if(!confirm('Clear all answers and restart?'))return;clearAll();try{localStorage.removeItem(STORE)}catch(e){}done=false;document.querySelectorAll('.q').forEach(x=>x.classList.remove('good','bad'));results.classList.remove('show');answeredCount();showSection(currentSection);audio.pause();audio.currentTime=0;lastTime=0};
 answeredCount();
 })();
-</script><script src="../js/listening-mini-player.js?v=20261111-1"></script><script src="../js/app.js?v=20261128-refresh"></script><script src="../js/features.js?v=20261129-look2"></script></body></html>'''
+</script><script src="../js/listening-mini-player.js?v=20261111-1"></script><script src="../js/app.js?v=20261128-refresh"></script><script src="../js/features.js?v=20261210-5"></script></body></html>'''
 script = (script.replace("__KEY__", json.dumps(key, ensure_ascii=False))
                 .replace("__PAIRS__", json.dumps(pairs))
                 .replace("__EVIDENCE__", json.dumps(evidence, ensure_ascii=False)))

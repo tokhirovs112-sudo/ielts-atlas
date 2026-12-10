@@ -4,7 +4,7 @@ src=open(R+'pages/full-tests.html').read()
 head=src[:src.index('<style>')]
 links=src[src.index('</style>')+8:src.index('</head>')]
 topbar=src[src.index('<body>')+6:src.index('<main class="container">')].replace('<a class="active" href="reading.html">','<a href="reading.html">')
-SCRIPTS='<script src="../js/features.js?v=20261129-look2"></script><script src="../js/app.js?v=20261128-refresh"></script><!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "ac91466da98a415b93a1320d7a491246"}\'></script>'
+SCRIPTS='<script src="../js/features.js?v=20261210-5"></script><script src="../js/app.js?v=20261128-refresh"></script><!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "ac91466da98a415b93a1320d7a491246"}\'></script>'
 REN=[]
 def page(path,title,desc,css,body,scripts):
     for x,y in REN: path=path.replace(x,y);title=title.replace(x,y);desc=desc.replace(x,y);body=body.replace(x,y);scripts=scripts.replace(x,y)

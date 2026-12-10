@@ -11,7 +11,7 @@ hbody=('<main class="container mk"><section class="page-hero"><nav class="breadc
  '<div class="mk-resume" id="mkResume" hidden><span class="i" aria-hidden="true">i</span><div><b id="mkResumeTitle"></b><small id="mkResumeText"></small></div><span class="sp"></span><button class="mk-btn ghost" type="button" id="mkClear">✕ Clear</button><a class="mk-btn pri" id="mkResumeGo" href="#">Resume →</a></div>'
  '<section class="mk-score" id="mkScore" hidden><div class="lab">ESTIMATED BAND</div><div class="big none" id="mkBig">—</div><div class="conf" id="mkConf"></div><div class="parts" id="mkParts"></div><p id="mkNote">Finish a section of a full mock test to see your estimated band.</p></section>'
  '<div class="mk-grid" id="mkGrid"></div></main>')
-HJS='''<script src="../js/mock-results.js?v=20261209-1"></script><script>
+HJS='''<script src="../js/mock-results.js?v=20261210-5"></script><script>
 (function(){
   const TESTS=[{id:"mock-02",title:"Full Mock Test 2",isNew:true,links:{listening:"mock-02-listening.html",reading:"mock-02-reading.html",writing:"mock-02-writing.html",speaking:"mock-02-speaking.html"},counts:{listening:40,reading:40,writing:2,speaking:3}},{id:"mock-01",title:"Full Mock Test 1",isNew:false,links:{listening:"mock-01-listening.html",reading:"mock-01-reading.html",writing:"mock-01-writing.html",speaking:"mock-01-speaking.html"},counts:{listening:40,reading:40,writing:2,speaking:3}}];
   const M=window.EnglisityMock,S=M.SECTIONS,NAME={listening:"Listening",reading:"Reading",writing:"Writing",speaking:"Speaking"};

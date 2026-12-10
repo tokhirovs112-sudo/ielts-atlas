@@ -11,7 +11,7 @@ wbody=('<main class="container"><section class="page-hero">'+CRUMB('Writing')+'<
  '<div class="mw-bar"><div class="mw-tabs"><button class="mw-tab on" type="button" data-task="1">Task 1<small id="mwTab1">0 w</small></button><button class="mw-tab" type="button" data-task="2">Task 2<small id="mwTab2">0 w</small></button></div><span class="mw-sp"></span><span class="mw-timer" id="mwTimer" aria-live="off">60:00</span><button class="mw-finish" type="button" id="mwFinish">Finish writing</button></div>'
  +task(1,20,150,T1Q,T1I,chart)+task(2,40,250,T2Q,T2I)+
  '<section class="mw-summary" id="mwSummary" hidden></section></main>')
-WJS='''<script src="../js/mock-results.js?v=20261209-1"></script><script src="../js/ielts-write.js?v=20261129-1" defer></script><script src="../js/writing-ai.js?v=20261127-mock"></script><script>
+WJS='''<script src="../js/mock-results.js?v=20261210-5"></script><script src="../js/ielts-write.js?v=20261129-1" defer></script><script src="../js/writing-ai.js?v=20261127-mock"></script><script>
 (function(){
   const KEY="englisity-mock-01-writing", SECONDS=3600;
   const TASKS={task1:{task:1,id:"mock-01-task1",question:%s,data:%s},task2:{task:2,id:"mock-01-task2",question:%s,data:""}};
@@ -80,7 +80,7 @@ BREAK=('<section class="mk-break" id="mkBreak" hidden><div class="lab">BREAK</di
 sbody=('<main class="container"><section class="page-hero">'+CRUMB('Speaking')+'<div class="eyebrow">FULL MOCK TEST 1 · SECTION 4 OF 4</div><h1>Speaking</h1><p>Parts 1, 2 and 3, about 11–14 minutes. Turn on “Record my answers” to get an AI band estimate at the end.</p></section>'
  +BREAK+'<section class="panel practice-screen" id="mockSection"></section></main>')
 SJS=('<script>window.ENGLISITY_CUSTOM_MOCK='+json.dumps(spk,ensure_ascii=False)+';</script>'
- '<script src="../js/mock-results.js?v=20261209-1"></script><script src="../js/speaking-ai.js?v=20261127-2"></script><script src="../js/speaking-mock.js?v=20261128-p1"></script>'
+ '<script src="../js/mock-results.js?v=20261210-5"></script><script src="../js/speaking-ai.js?v=20261127-2"></script><script src="../js/speaking-mock.js?v=20261128-p1"></script>'
  '<script>(function(){const box=document.getElementById("mockSection");window.EnglisitySpeakingMock.init(box);window.EnglisitySpeakingMock.show('+str(spk.get("n",1))+');'
  'if(/[?&]break=1\\b/.test(location.search)){const br=document.getElementById("mkBreak"),tm=document.getElementById("mkBreakTime");box.hidden=true;br.hidden=false;let left=600;const end=()=>{clearInterval(t);br.hidden=true;box.hidden=false;history.replaceState(null,"",location.pathname);window.scrollTo(0,0)};const show=()=>{tm.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")};show();const t=setInterval(()=>{left--;if(left<=0)end();else show()},1000);document.getElementById("mkBreakSkip").addEventListener("click",end)}'
  'const mark=()=>{const r=(window.EnglisityMock.get("mock-01").speaking)||{};if(!r.at)window.EnglisityMock.save("mock-01","speaking",{band:null})};'

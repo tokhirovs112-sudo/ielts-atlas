@@ -378,8 +378,10 @@ def test_reading_tests_full_marks(browser, pw):
             page.wait_for_timeout(400)
             if page.is_visible("#submitWarning"):
                 page.click("#submitAnyway"); page.wait_for_timeout(400)
+            check(page.is_visible("#mockAutoNext .mock-next-skip") and page.query_selector_all("#mockAutoNext a, #mockAutoNext button").__len__() == 1 and page.is_hidden("#resetTest"), "a full mock shows more than one Skip button, or Try again, after Submit")
+            page.evaluate("document.getElementById('mockAutoNext').remove()")
             res = page.inner_text("#testResult")
-            check("answers are saved" in res and "Your score" not in res and not page.query_selector(".question-feedback:not([hidden])"), "a full mock shows the reading answers straight after Submit")
+            check("Your score" not in res and not page.query_selector(".question-feedback:not([hidden])"), "a full mock shows the reading answers straight after Submit")
             # ...then the hub links back with ?review=1 and the marked test is shown.
             page.evaluate(f"""() => {{ const d = {{}}; d['mock-{mock.group(1)}'] = {{listening: {{at: 1, band: 6}}, reading: {{at: 1, band: 6}}, writing: {{at: 1, band: 6}}, speaking: {{at: 1, band: 6}}}}; localStorage.setItem('englisity-mock-results-v1', JSON.stringify(d)); }}""")
             page.goto(BASE + f"pages/{slug}.html?review=1"); page.wait_for_timeout(800)
@@ -397,7 +399,7 @@ def test_reading_tests_full_marks(browser, pw):
             source = open("js/redwoods.js", encoding="utf-8").read()
             keys = {name: json.loads(re.sub(r"(\w+):", r'"\1":', re.search(r"const %s=(\{[^}]*\});" % name, source).group(1))) for name in ("key", "peopleKey", "textKey")}
         if page.is_visible("#mockAutoNext"):
-            page.click("#mockAutoNext .stay")  # full mock test: stay on the page instead of moving to Writing
+            page.evaluate("document.getElementById('mockAutoNext').remove()")  # full mock test: stop the countdown to Writing
         try_again(page)
         page.wait_for_timeout(400)
         choose_practice_mode(page)
@@ -422,7 +424,7 @@ def test_reading_tests_full_marks(browser, pw):
         check(got == total, f"entering the correct answers scores only {got}/{total}")
         # "Try again" clears everything.
         if page.is_visible("#mockAutoNext"):
-            page.click("#mockAutoNext .stay")
+            page.evaluate("document.getElementById('mockAutoNext').remove()")
         try_again(page)
         page.wait_for_timeout(400)
         left = page.evaluate("[...document.querySelectorAll('input[type=text]')].filter(i => i.value).length + [...document.querySelectorAll('input[type=radio]:checked,input[type=checkbox]:checked')].length")
@@ -509,7 +511,7 @@ def test_show_in_passage(browser, pw):
             page.click("#submitAnyway")
             page.wait_for_timeout(300)
         if page.is_visible("#mockAutoNext"):
-            page.click("#mockAutoNext .stay")
+            page.evaluate("document.getElementById('mockAutoNext').remove()")
         count = page.evaluate("document.querySelectorAll('.view-in-test').length")
         if slug != "redwoods":
             check(count >= 10, f"only {count} 'Show in passage' buttons after submitting")
@@ -631,7 +633,7 @@ def test_listening_tests_full_marks(browser, pw):
         mock = re.match(r"mock-(\d+)-listening$", slug)
         if mock:
             # Full mock: like the real exam, no score or answers until all four parts are finished.
-            check("answers are saved" in text and "Result:" not in text and "Correct answer" not in text, "a full mock shows the listening answers straight after Submit")
+            check("Listening finished" in page.inner_text("#mockAutoNext") and "saved" not in text and "Result:" not in text and "Correct answer" not in text, "a full mock shows the listening answers straight after Submit")
             saved = page.evaluate(f"(JSON.parse(localStorage.getItem('englisity-mock-results-v1')||'{{}}')['mock-{mock.group(1)}']||{{}}).listening||{{}}")
             check(saved.get("score") == 40 and len(saved.get("answers") or {}) == 40, f"the mock listening result was not saved with its answers ({saved.get('score')})")
             page.evaluate(f"""() => {{ const d = JSON.parse(localStorage.getItem('englisity-mock-results-v1')||'{{}}'); const t = d['mock-{mock.group(1)}']; ['reading','writing','speaking'].forEach(s => t[s] = t[s] || {{at: Date.now(), band: 6}}); localStorage.setItem('englisity-mock-results-v1', JSON.stringify(d)); }}""")
@@ -1538,7 +1540,6 @@ def test_full_mock_test(browser, pw):
     check(sorted(marked) == [1, 2] and "6.5" in page.inner_text("#mwBand"), f"after finishing, both tasks are not marked by AI: {marked}, {page.inner_text('#mwBand')!r}")
     check(page.is_hidden("#task1Draft") and page.is_hidden("#mwFinish"), "the exam is still editable after finishing")
     check(page.evaluate("EnglisityMock.get('mock-01').writing.band") == 6.5, "the Writing band is not saved for the hub")
-    page.click("#mockAutoNext .stay")
     # Speaking: the fixed mock runs to the end and is saved.
     page.goto(BASE + "pages/mock-01-speaking.html")
     page.wait_for_timeout(500)
@@ -1577,7 +1578,7 @@ def test_full_mock_test(browser, pw):
     page.evaluate("document.getElementById('submit').click()")
     page.wait_for_timeout(300)
     check(page.is_visible("#mockAutoNext") and "Reading starts in" in page.inner_text("#mockAutoNext"), "no countdown to Reading after Listening")
-    page.click("#mockAutoNext .go")
+    page.click("#mockAutoNext .mock-next-skip")
     page.wait_for_timeout(700)
     check("mock-01-reading.html?start=exam" in page.url and page.is_hidden("#modeGate") and page.evaluate("document.body.classList.contains('exam-mode')"), "Reading does not start in exam mode after Listening")
     submit_answers(page)
@@ -1586,17 +1587,15 @@ def test_full_mock_test(browser, pw):
         page.click("#submitAnyway")
         page.wait_for_timeout(300)
     check("Writing starts in" in page.inner_text("#mockAutoNext"), "no countdown to Writing after Reading")
-    page.click("#mockAutoNext .stay")
-    check(page.query_selector("#mockAutoNext") is None and page.is_visible(".ft-next-section"), "'Stay and review' does not stop the countdown")
-    check(page.is_visible("#mockNextPill") and page.get_attribute("#mockNextPill", "href").startswith("mock-01-writing.html") and "Next: Writing" in page.inner_text("#mockNextPill"),
-          "after 'Stay and review' there is no Next button to move on to Writing")
+    check(page.is_hidden("#resetTest") and page.is_hidden("#ieRetry"), "'Try again' is offered in the middle of a full mock")
+    check(page.get_attribute("#mockAutoNext .mock-next-skip", "href").startswith("mock-01-writing.html"), "Skip does not lead to Writing")
     page.goto(BASE + "pages/mock-01-writing.html")
     page.wait_for_timeout(300)
-    page.evaluate("const k='englisity-mock-01-writing'; const s=JSON.parse(localStorage.getItem(k)); s.started=Date.now()-3601000; s.finished=false; localStorage.setItem(k, JSON.stringify(s))")
+    page.evaluate("const k='englisity-mock-01-writing'; const s=JSON.parse(localStorage.getItem(k)||'{}'); s.t1='word '.repeat(160); s.t2='word '.repeat(260); s.started=Date.now()-3601000; s.finished=false; localStorage.setItem(k, JSON.stringify(s))")
     page.reload()
     page.wait_for_timeout(1500)
     check(page.is_visible("#mwSummary") and "break starts in" in page.inner_text("#mockAutoNext"), "Writing does not finish by itself when time is up")
-    page.click("#mockAutoNext .go")
+    page.click("#mockAutoNext .mock-next-skip")
     page.wait_for_timeout(1300)
     check(page.is_visible("#mkBreak") and page.is_hidden("#mockSection") and page.inner_text("#mkBreakTime").startswith("09:"), "no 10-minute break before Speaking")
     page.click("#mkBreakSkip")

@@ -108,6 +108,8 @@ document.getElementById("iePrev").addEventListener("click", () => goTo(curN - 1)
 document.getElementById("ieNext").addEventListener("click", () => goTo(curN + 1));
 document.getElementById("ieFinish").addEventListener("click", () => document.getElementById("checkAnswers").click());
 document.getElementById("ieRetry").addEventListener("click", () => document.getElementById("resetTest").click());
+// Full mock tests are one attempt, like exam day: no "Try again" (owner, 10 Dec).
+if (T.mock && !(window.EnglisityMock && window.EnglisityMock.reviewing(T.mock))) document.body.classList.add("ft-mock-test");
 document.getElementById("ieReview").addEventListener("change", e => root.querySelector('.qnav-btn[data-n="' + curN + '"]')?.classList.toggle("review", e.target.checked));
 document.getElementById("ieSize").addEventListener("click", e => { const on = root.classList.toggle("ie-big"); e.currentTarget.setAttribute("aria-pressed", on ? "true" : "false"); });
 { const card = document.querySelector("#modeGate .mode-card"); if (card) card.insertAdjacentHTML("beforeend", '<a class="ie-gate-back" href="' + (T.mock ? "mock-tests.html" : "full-tests.html") + '">← Back to ' + (T.mock ? "full mock tests" : "Reading tests") + '</a>'); }
@@ -284,7 +286,7 @@ function submit(auto) {
   const used = Math.floor((Date.now() - startTime) / 1000);
   const result = document.getElementById("testResult");
   result.hidden = false;
-  if (!REVEAL) result.innerHTML = '<strong>Reading finished: your answers are saved</strong><span>Like the real exam, you will see your score and the correct answers after you finish all four parts of this mock test.</span>';
+  if (!REVEAL) result.innerHTML = '<strong>Reading finished</strong>';
   else result.innerHTML = '<strong>Your score: ' + score + ' / ' + TOTAL + '</strong>' +
     '<div class="ft-band">Estimated band <b>' + bandFor(score) + '</b><small>Academic Reading conversion, as a guide only</small></div>' +
     '<div class="ft-breakdown">' + T.parts.map((part, pi) => { const n = allQuestions.filter(q => q.part === pi).length; return '<button type="button" data-go="' + pi + '"><span>' + esc(part.label) + '</span><b>' + perPart[pi] + ' / ' + n + '</b><i style="width:' + Math.round(perPart[pi] / n * 100) + '%"></i></button>'; }).join("") + '</div>' +
@@ -296,7 +298,7 @@ function submit(auto) {
   else if (T.mock && window.EnglisityMock) {
     window.EnglisityMock.save(T.mock, "reading", { score, total: TOTAL, band: window.EnglisityMock.readingBand(score), answers: snap });
     result.insertAdjacentHTML("beforeend", '<a class="ft-next-section" href="' + esc(T.next) + '">Next section: ' + esc(T.nextLabel) + ' →</a>');
-    window.EnglisityMock.autoNext(T.next, T.nextLabel);
+    window.EnglisityMock.autoNext(T.next, T.nextLabel, 10, { done: "Reading finished" });
   }
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   document.body.classList.add("ft-submitted");

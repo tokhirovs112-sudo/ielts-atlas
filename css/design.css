@@ -3882,3 +3882,54 @@ html[data-theme="dark"] .dd-gap.filled{background:#17242b;border-color:#6aa1bf}h
 body:not(#_):not(#_) .dd-summary,body:not(#_):not(#_) .dd-summary p{color:#1f2a2e!important;font-size:15px}
 html[data-theme="dark"] body:not(#_):not(#_) .dd-summary,html[data-theme="dark"] body:not(#_):not(#_) .dd-summary p{color:#e5e5e5!important}
 body:not(#_):not(#_) .dd-summary .dd-title{color:#1f2a2e!important}html[data-theme="dark"] body:not(#_):not(#_) .dd-summary .dd-title{color:#f2f2f2!important}
+/* ===== EXAM REALISM (10 Dec, not live until the owner approves) ===== */
+@keyframes ieFlash{0%,49%{background:#b42318;color:#fff}50%,100%{background:transparent;color:inherit}}
+.ie-flash{border-radius:6px;padding:2px 10px}
+body:not(#_):not(#_):not(#_) .ie-flash.ie-flash-on{background:#b42318!important;color:#fff!important}body:not(#_):not(#_):not(#_) .ie-flash.ie-flash-on *{color:#fff!important}
+.ie-low b,.ie-low #timerDisplay,.ie-low strong{color:#b42318!important}
+/* Listening exam mode: the recording plays once, no pause or seeking; volume only (like the real test) */
+.ie-xplayer{display:flex;align-items:center;gap:14px;font-size:14px;color:#22352d}
+.ie-xplayer .ie-xstate{font-weight:700;white-space:nowrap}
+.ie-xplayer .ie-xbar{width:200px;height:6px;border-radius:3px;background:#dfe6e2;overflow:hidden}
+.ie-xplayer .ie-xbar i{display:block;height:100%;width:0;background:#1d6b4f}
+.ie-xplayer .ie-xleft{font-variant-numeric:tabular-nums;font-weight:700;min-width:96px}
+.ie-xplayer label{display:flex;align-items:center;gap:6px;font-weight:600}
+.ie-xplayer input[type=range]{width:110px;accent-color:#1d6b4f}
+.ie-xplayer .ie-xstart{min-height:36px;padding:6px 14px;border:0;border-radius:8px;background:#1d7a57;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.ie-xcheck{background:#fff4e5;border:1px solid #f3c98b;color:#7a4b12;border-radius:8px;padding:6px 12px;font-weight:700}
+@media (min-width:900px){body:not(#_):not(#_).ie-listen .audio-panel .ie-xplayer{order:2;flex:0 1 auto;margin:0 6px 0 0}}
+.ie-xplayer{flex-wrap:wrap;row-gap:8px}.ie-xplayer .ie-xbar{flex:1 1 120px;min-width:80px;max-width:220px}
+html body:not(#_):not(#_):not(#_):not(#_) .ie-flash.ie-flash-on :is(#timerDisplay,#timerNote,b,span,strong){color:#fff!important}
+
+/* ===== MOCK: NEXT PART SCREEN (10 Dec, owner: one Skip button, no review pop-ups) ===== */
+.mock-next-screen{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:24px;background:rgba(243,246,244,.97)}
+.mock-next-card{width:min(440px,100%);padding:34px 30px 30px;border:1px solid #dfe8e1;border-radius:16px;background:#fff;text-align:center;box-shadow:0 18px 50px rgba(16,36,27,.12)}
+.mock-next-card h2{margin:0 0 8px;font-size:24px;color:#10241b}
+.mock-next-line{margin:0 0 22px;font-size:16px;color:#44544c;font-variant-numeric:tabular-nums}
+.mock-next-skip{display:inline-block;min-width:150px;padding:12px 26px;border-radius:10px;background:#1d7a57;color:#fff!important;font-weight:700;font-size:16px;text-decoration:none}
+.mock-next-skip:hover{background:#17654a}
+body.mock-next-open{overflow:hidden}
+html[data-theme="dark"] .mock-next-screen{background:rgba(0,0,0,.96)}html[data-theme="dark"] .mock-next-card{background:#141414;border-color:#2a2a2a}
+html[data-theme="dark"] .mock-next-card h2{color:#f2f2f2}html[data-theme="dark"] .mock-next-line{color:#cfcfcf}html[data-theme="dark"] .mock-next-skip{background:#6ee7b7;color:#0b0b0b!important}
+.mw-offscreen{position:absolute!important;left:-10000px!important;top:0!important;width:800px!important}
+html body.ft-mock-test:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#ieRetry,#resetTest,.ie-retry){display:none!important}
+/* ===== LISTENING: OPTIONS ON ONE LINE + SLIM BOTTOM BAR (10 Dec, owner: A/B/C not on the same line; part bar too big and ugly) ===== */
+body .section-panel :is(.mcq-option,.part-three-checkbox-option){align-items:flex-start!important}
+body .section-panel :is(.mcq-option,.part-three-checkbox-option)>input:is([type=radio],[type=checkbox]){flex:0 0 auto;width:16px!important;height:16px!important;min-height:0!important;margin:3px 0 0!important;padding:0!important}
+@media (min-width:901px){
+  body:not(#_):not(#_).ie-listen #bottomBar{height:48px!important}
+  body:not(#_):not(#_).ie-listen #bottomBar .ie-review{padding:0 12px;font-size:13px}
+  body:not(#_):not(#_).ie-listen #bottomBar .ie-review input{width:15px;height:15px}
+  body:not(#_):not(#_).ie-listen .section-item{padding:0 8px}
+  body:not(#_):not(#_).ie-listen .section-tab{min-height:30px;padding:0 8px!important;margin-right:4px;font-size:13.5px!important;font-weight:650!important}
+  body:not(#_):not(#_).ie-listen .nav-numbers button{width:26px;min-width:26px!important;height:26px;font-size:13px!important}
+  body:not(#_):not(#_).ie-listen .ie-larrows{gap:6px;padding:0 2px 0 10px}
+  body:not(#_):not(#_).ie-listen .ie-larrows button{width:34px;height:34px;min-height:34px;font-size:18px}
+  body:not(#_):not(#_).ie-listen #submit{height:34px!important;min-height:34px!important;padding:0 14px!important;font-size:14px!important}
+  body:not(#_):not(#_).ie-listen .answered-count{font-size:12px!important}
+}
+.practice-icon svg{width:26px!important;height:26px!important;display:block}
+html[data-theme="dark"] body:not(.ie-listen) .ie-xplayer,html[data-theme="dark"] body:not(.ie-listen) .ie-xplayer :is(.ie-xstate,.ie-xleft,label){color:#e8efeb!important}
+html[data-theme="dark"] body:not(.ie-listen) .ie-xplayer .ie-xbar{background:#3a3f3d}
+html[data-theme="dark"] body:not(.ie-listen) .ie-xplayer .ie-xbar i{background:#6ee7b7}
+@media (max-width:899px){html[data-theme="dark"] .ie-xplayer,html[data-theme="dark"] .ie-xplayer :is(.ie-xstate,.ie-xleft,label){color:#e8efeb!important}html[data-theme="dark"] .ie-xplayer .ie-xbar{background:#3a3f3d!important}}

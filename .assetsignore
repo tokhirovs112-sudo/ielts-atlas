@@ -13,3 +13,4 @@ site-quality.yml
 .gitignore
 tests
 content-staging
+docs

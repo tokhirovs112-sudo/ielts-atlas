@@ -54,34 +54,19 @@
       <p class="dash-date" id="dashDate">Free IELTS practice</p>
       <h1 id="home-title"><span id="dashHello">Welcome</span></h1>
       <p class="dash-lead">Free IELTS practice tests with instant band scores. Practice tests are marked as soon as you finish, and AI marks your Writing and Speaking. No sign-up.</p>
+      <div class="dash-actions">
+        <a class="dash-act dash-act-pri" href="pages/mock-tests.html">Take a full mock test <span aria-hidden="true">→</span></a>
+        <a class="dash-act dash-act-sec" href="#skills">Practise one skill</a>
+      </div>
     </section>
 
-    <section class="dash-card dash-next" id="dashNext" aria-labelledby="dashNextTitle">
+    <section class="dash-card dash-next" id="dashNext" aria-labelledby="dashNextTitle" hidden>
       <div class="dash-next-text"><p class="dash-eyebrow dash-eyebrow-g"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Full mock test</p>
         <h2 id="dashNextTitle">Take a full IELTS mock test</h2>
         <p id="dashNextText">Listening, Reading, Writing and Speaking like exam day, with an estimated overall band. <b data-count="mock-tests">3</b> tests, about 2 h 45 min each.</p>
         <ul class="dash-dots"><li>Results after all four parts, like exam day</li><li>AI marks Writing and Speaking</li><li>10-minute break before Speaking</li></ul></div>
       <a class="hm-btn hm-btn-pri dash-next-btn" id="dashNextBtn" href="pages/mock-tests.html">Start a mock test <span aria-hidden="true">→</span></a>
     </section>
-
-    <div class="dash-row">
-      <section class="dash-card dash-qod" aria-labelledby="qodTitle">
-        <p class="dash-eyebrow" id="qodTitle">Question of the day · Reading</p>
-        <div class="dash-qod-grid">
-          <div class="dash-qod-text"><b id="qodPassage"></b><p id="qodExcerpt"></p></div>
-          <div><p class="dash-qod-ins">Does the statement agree with the information in the text? Choose <b>TRUE</b>, <b>FALSE</b> or <b>NOT GIVEN</b>.</p>
-            <p class="dash-qod-q" id="qodQ"></p>
-            <div class="dash-opts" id="qodOpts"><button type="button" data-v="TRUE"><i>A</i>TRUE</button><button type="button" data-v="FALSE"><i>B</i>FALSE</button><button type="button" data-v="NOT GIVEN"><i>C</i>NOT GIVEN</button></div>
-            <p class="dash-qod-why" id="qodWhy" hidden></p></div>
-        </div>
-      </section>
-      <section class="dash-card dash-cal" aria-labelledby="calTitle">
-        <h2 class="sr-only" id="calTitle">Your practice this month</h2>
-        <div class="dash-stats"><div><b id="calStreak">0</b><small>Day streak</small></div><div><b id="calDays">0</b><small>Days practised</small></div></div>
-        <div class="dash-calgrid" id="calGrid" aria-label="Days you practised this month"></div>
-        <p class="dash-winter-goal" id="winterGoal" hidden></p>
-      </section>
-    </div>
 
     <section class="hm-section" id="skills" aria-labelledby="skills-title">
       <div class="hm-head"><h2 id="skills-title">Practise one skill</h2><p>Every practice test is marked as soon as you finish.</p></div>
@@ -104,6 +89,25 @@
         <li><a href="pages/writing.html#task1"><time datetime="2026-12-01"><small>Dec</small>1</time><span class="latest-text"><span class="latest-skill">Writing</span><strong>Two new Task 1 questions</strong><span class="latest-desc">A line graph on mobile phone contract costs and a bar chart on doctors’ pay in seven countries.</span></span><span class="latest-go" aria-hidden="true">→</span></a></li>
       </ol>
     </section>
+
+    <div class="dash-row">
+      <section class="dash-card dash-qod" aria-labelledby="qodTitle">
+        <p class="dash-eyebrow" id="qodTitle">Question of the day · Reading</p>
+        <div class="dash-qod-grid">
+          <div class="dash-qod-text"><b id="qodPassage"></b><p id="qodExcerpt"></p></div>
+          <div><p class="dash-qod-ins">Does the statement agree with the information in the text? Choose <b>TRUE</b>, <b>FALSE</b> or <b>NOT GIVEN</b>.</p>
+            <p class="dash-qod-q" id="qodQ"></p>
+            <div class="dash-opts" id="qodOpts"><button type="button" data-v="TRUE"><i>A</i>TRUE</button><button type="button" data-v="FALSE"><i>B</i>FALSE</button><button type="button" data-v="NOT GIVEN"><i>C</i>NOT GIVEN</button></div>
+            <p class="dash-qod-why" id="qodWhy" hidden></p></div>
+        </div>
+      </section>
+      <section class="dash-card dash-cal" aria-labelledby="calTitle">
+        <h2 class="sr-only" id="calTitle">Your practice this month</h2>
+        <div class="dash-stats"><div><b id="calStreak">0</b><small>Day streak</small></div><div><b id="calDays">0</b><small>Days practised</small></div></div>
+        <div class="dash-calgrid" id="calGrid" aria-label="Days you practised this month"></div>
+        <p class="dash-winter-goal" id="winterGoal" hidden></p>
+      </section>
+    </div>
 
     <section class="hm-section" aria-labelledby="more-title">
       <div class="hm-head"><h2 id="more-title">More ways to learn</h2></div>
@@ -148,7 +152,7 @@
       document.getElementById("dashNextTitle").textContent="Continue Full Mock Test "+n;
       document.getElementById("dashNextText").textContent=best.done.map(function(x){return label[x]}).join(", ")+" done"+(typeof b==="number"?" (band "+b.toFixed(1)+")":"")+". "+label[next]+" is next.";
       var btn=document.getElementById("dashNextBtn");btn.href="pages/"+best.t+"-"+next+".html";btn.innerHTML="Continue with "+label[next]+' <span aria-hidden="true">→</span>';
-      document.getElementById("dashNext").classList.add("is-resume");
+      document.getElementById("dashNext").classList.add("is-resume");document.getElementById("dashNext").hidden=false;
     }
     // Practice calendar: days with a finished test or quiz, this month.
     var hist=read("englisity-history-v1");if(Array.isArray(hist))hist.forEach(function(x){if(x&&x.at)practised[key(new Date(x.at))]=1});
@@ -164,6 +168,7 @@
     document.getElementById("calGrid").innerHTML=cells.join("");
     document.getElementById("calStreak").textContent=(streak>0?"🔥 ":"")+streak;
     document.getElementById("calDays").textContent=count;
+    if(!count&&!streak){var cal=document.querySelector(".dash-cal");cal.classList.add("dash-cal-new");cal.querySelector(".dash-stats").insertAdjacentHTML("afterend",'<p class="dash-cal-invite"><b>Start your streak today.</b> Finish any test or quiz and it shows up here, day by day.</p>')}
     document.querySelector("#calDays + small").textContent=count===1?"Day practised":"Days practised";
     if(challenge){
       var goal=document.getElementById("winterGoal");

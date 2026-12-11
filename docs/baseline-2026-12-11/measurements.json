@@ -1,0 +1,2007 @@
+{
+"index.html|laptop": {
+"h": 2832,
+"overflowX": false,
+"over": [
+"SPAN.dash-circ dash-circ1"
+],
+"taps": 46,
+"smallTaps": 1,
+"smallEx": [
+"See your badges \u2192"
+],
+"tiny": 10,
+"tinyEx": [
+"Dec@9.92px",
+"Reading@11.2px"
+],
+"fontSizes": [
+10,
+11,
+13,
+14,
+15,
+16,
+17,
+20,
+24,
+28,
+46
+],
+"btnStyles": 4,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter",
+"\"DM Sans\""
+]
+},
+"pages/reading.html|laptop": {
+"h": 1832,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 33,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 4,
+"tinyEx": [
+"About 20 minutes@10px",
+"About 20 minutes@10px"
+],
+"fontSizes": [
+10,
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+20,
+23,
+46
+],
+"btnStyles": 2,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/listening.html|laptop": {
+"h": 2247,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 34,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 34,
+"tinyEx": [
+"40 questions@11px",
+"4 sections@11px"
+],
+"fontSizes": [
+10,
+11,
+13,
+14,
+15,
+16,
+17,
+20,
+21,
+32,
+46
+],
+"btnStyles": 2,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/writing.html|laptop": {
+"h": 2370,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 47,
+"smallTaps": 10,
+"smallEx": [
+"INPUT",
+"INPUT",
+"INPUT"
+],
+"tiny": 8,
+"tinyEx": [
+"Dec@9.92px",
+"Task 2 \u00b7 Positive / @11.2px"
+],
+"fontSizes": [
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+20,
+23,
+46
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter",
+"\"DM Sans\""
+]
+},
+"pages/speaking.html|laptop": {
+"h": 2419,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 39,
+"smallTaps": 4,
+"smallEx": [
+"INPUT",
+"INPUT",
+"INPUT"
+],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+14,
+15,
+16,
+17,
+19,
+20,
+23,
+46
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/full-tests.html|laptop": {
+"h": 1302,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 32,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 3,
+"tinyEx": [
+"40 QUESTIONS \u00b7 60 MI@11px",
+"40 QUESTIONS \u00b7 60 MI@11px"
+],
+"fontSizes": [
+11,
+13,
+14,
+15,
+16,
+17,
+20,
+46
+],
+"btnStyles": 2,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/mock-tests.html|laptop": {
+"h": 1238,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 44,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 1,
+"tinyEx": [
+"NEW@11.2px"
+],
+"fontSizes": [
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+20,
+46
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/articles.html|laptop": {
+"h": 2835,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 55,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+12,
+13,
+14,
+15,
+16,
+17,
+20,
+23,
+46
+],
+"btnStyles": 5,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/podcasts.html|laptop": {
+"h": 3385,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 63,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+12,
+13,
+14,
+15,
+16,
+17,
+20,
+23,
+46
+],
+"btnStyles": 5,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/vocabulary.html|laptop": {
+"h": 1574,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 39,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+14,
+15,
+16,
+17,
+20,
+24,
+29,
+46
+],
+"btnStyles": 4,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/progress.html|laptop": {
+"h": 1984,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 35,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+19,
+20,
+28,
+46
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/about.html|laptop": {
+"h": 1767,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 33,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+14,
+15,
+16,
+17,
+18,
+20,
+46
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/share.html|laptop": {
+"h": 1507,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 38,
+"smallTaps": 1,
+"smallEx": [
+"INPUT"
+],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+14,
+15,
+16,
+17,
+20,
+46
+],
+"btnStyles": 4,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/passage-1.html|laptop": {
+"h": 1802,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 34,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+14,
+15,
+16,
+17,
+20,
+46
+],
+"btnStyles": 2,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/herding.html|laptop": {
+"h": 900,
+"overflowX": false,
+"over": [],
+"taps": 42,
+"smallTaps": 18,
+"smallEx": [
+"INPUT",
+"INPUT",
+"INPUT"
+],
+"tiny": 1,
+"tinyEx": [
+"Choose a mode to beg@11px"
+],
+"fontSizes": [
+11,
+13,
+14,
+16,
+17,
+18,
+20,
+25,
+28
+],
+"btnStyles": 5,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/full-test-01.html|laptop": {
+"h": 900,
+"overflowX": false,
+"over": [
+"DIV.qnav-part",
+"BUTTON.part-tab",
+"SPAN."
+],
+"taps": 93,
+"smallTaps": 64,
+"smallEx": [
+"INPUT",
+"INPUT",
+"INPUT"
+],
+"tiny": 1,
+"tinyEx": [
+"CHOOSE A MODE TO BEG@10px"
+],
+"fontSizes": [
+10,
+12,
+13,
+14,
+15,
+16,
+17,
+20,
+22,
+24,
+31
+],
+"btnStyles": 8,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/listening-test-01.html|laptop": {
+"h": 900,
+"overflowX": false,
+"over": [],
+"taps": 16,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+15,
+16,
+17,
+20,
+48
+],
+"btnStyles": 4,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/mock-01-reading.html|laptop": {
+"h": 900,
+"overflowX": false,
+"over": [
+"DIV.qnav-part",
+"BUTTON.part-tab",
+"SPAN."
+],
+"taps": 88,
+"smallTaps": 61,
+"smallEx": [
+"INPUT",
+"INPUT",
+"INPUT"
+],
+"tiny": 1,
+"tinyEx": [
+"CHOOSE A MODE TO BEG@10px"
+],
+"fontSizes": [
+10,
+12,
+13,
+14,
+15,
+16,
+17,
+20,
+22,
+24,
+31
+],
+"btnStyles": 8,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/mock-01-writing.html|laptop": {
+"h": 900,
+"overflowX": false,
+"over": [],
+"taps": 19,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+14,
+15,
+16,
+17
+],
+"btnStyles": 2,
+"h1": 0,
+"fonts": [
+"Inter",
+"Manrope"
+]
+},
+"pages/mock-01-speaking.html|laptop": {
+"h": 1457,
+"overflowX": false,
+"over": [],
+"taps": 34,
+"smallTaps": 2,
+"smallEx": [
+"INPUT",
+"INPUT"
+],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+14,
+15,
+16,
+17,
+20,
+23,
+39
+],
+"btnStyles": 4,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"articles/sleep.html|laptop": {
+"h": 1394,
+"overflowX": false,
+"over": [],
+"taps": 32,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+14,
+15,
+16,
+17,
+20,
+25,
+39
+],
+"btnStyles": 4,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"index.html|tablet": {
+"h": 4048,
+"overflowX": false,
+"over": [
+"SPAN.dash-circ dash-circ1"
+],
+"taps": 45,
+"smallTaps": 1,
+"smallEx": [
+"See your badges \u2192"
+],
+"tiny": 11,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px",
+"Dec@9.92px"
+],
+"fontSizes": [
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+19,
+22,
+24,
+32
+],
+"btnStyles": 4,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter",
+"\"DM Sans\""
+]
+},
+"pages/reading.html|tablet": {
+"h": 2328,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 32,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 5,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px",
+"About 20 minutes@10px"
+],
+"fontSizes": [
+9,
+10,
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+19,
+32
+],
+"btnStyles": 2,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/listening.html|tablet": {
+"h": 2632,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 33,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 35,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px",
+"40 questions@11px"
+],
+"fontSizes": [
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+19,
+21,
+25,
+32
+],
+"btnStyles": 2,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/writing.html|tablet": {
+"h": 2680,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 46,
+"smallTaps": 10,
+"smallEx": [
+"INPUT",
+"INPUT",
+"INPUT"
+],
+"tiny": 9,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px",
+"Dec@9.92px"
+],
+"fontSizes": [
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+19,
+20,
+32
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter",
+"\"DM Sans\""
+]
+},
+"pages/speaking.html|tablet": {
+"h": 2938,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 38,
+"smallTaps": 4,
+"smallEx": [
+"INPUT",
+"INPUT",
+"INPUT"
+],
+"tiny": 1,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px"
+],
+"fontSizes": [
+9,
+12,
+13,
+14,
+15,
+16,
+17,
+19,
+32
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/full-tests.html|tablet": {
+"h": 1926,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 31,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 4,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px",
+"40 QUESTIONS \u00b7 60 MI@11px"
+],
+"fontSizes": [
+9,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+19,
+32
+],
+"btnStyles": 2,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/mock-tests.html|tablet": {
+"h": 1893,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 43,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 2,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px",
+"NEW@11.2px"
+],
+"fontSizes": [
+9,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+19,
+20,
+32
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/articles.html|tablet": {
+"h": 3338,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 54,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 1,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px"
+],
+"fontSizes": [
+9,
+12,
+13,
+14,
+15,
+16,
+17,
+19,
+32
+],
+"btnStyles": 5,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/podcasts.html|tablet": {
+"h": 3961,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 62,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 1,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px"
+],
+"fontSizes": [
+9,
+12,
+13,
+14,
+15,
+16,
+17,
+19,
+32
+],
+"btnStyles": 5,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/vocabulary.html|tablet": {
+"h": 1904,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 38,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 1,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px"
+],
+"fontSizes": [
+9,
+12,
+13,
+14,
+15,
+16,
+17,
+19,
+24,
+29,
+32
+],
+"btnStyles": 5,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/progress.html|tablet": {
+"h": 2288,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 34,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 1,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px"
+],
+"fontSizes": [
+9,
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+19,
+28,
+32
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/about.html|tablet": {
+"h": 2199,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 32,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 1,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px"
+],
+"fontSizes": [
+9,
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+19,
+32
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/share.html|tablet": {
+"h": 1825,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 37,
+"smallTaps": 1,
+"smallEx": [
+"INPUT"
+],
+"tiny": 1,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px"
+],
+"fontSizes": [
+9,
+12,
+13,
+14,
+15,
+16,
+17,
+19,
+32
+],
+"btnStyles": 4,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/passage-1.html|tablet": {
+"h": 2081,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 33,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 1,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px"
+],
+"fontSizes": [
+9,
+12,
+13,
+14,
+15,
+16,
+17,
+19,
+32
+],
+"btnStyles": 2,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/herding.html|tablet": {
+"h": 5321,
+"overflowX": false,
+"over": [],
+"taps": 41,
+"smallTaps": 18,
+"smallEx": [
+"INPUT",
+"INPUT",
+"INPUT"
+],
+"tiny": 2,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px",
+"Choose a mode to beg@11px"
+],
+"fontSizes": [
+9,
+11,
+12,
+13,
+14,
+16,
+17,
+19,
+25,
+28
+],
+"btnStyles": 4,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/full-test-01.html|tablet": {
+"h": 6419,
+"overflowX": false,
+"over": [
+"DIV.qnav-part",
+"BUTTON.qnav-btn",
+"BUTTON.qnav-btn"
+],
+"taps": 91,
+"smallTaps": 64,
+"smallEx": [
+"INPUT",
+"INPUT",
+"INPUT"
+],
+"tiny": 2,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px",
+"CHOOSE A MODE TO BEG@10px"
+],
+"fontSizes": [
+9,
+10,
+12,
+13,
+14,
+15,
+16,
+17,
+19,
+22,
+24,
+28
+],
+"btnStyles": 7,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/listening-test-01.html|tablet": {
+"h": 1180,
+"overflowX": false,
+"over": [],
+"taps": 14,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 1,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px"
+],
+"fontSizes": [
+9,
+12,
+13,
+15,
+18,
+19,
+37
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/mock-01-reading.html|tablet": {
+"h": 5890,
+"overflowX": false,
+"over": [
+"DIV.qnav-part",
+"BUTTON.qnav-btn",
+"BUTTON.qnav-btn"
+],
+"taps": 86,
+"smallTaps": 61,
+"smallEx": [
+"INPUT",
+"INPUT",
+"INPUT"
+],
+"tiny": 2,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px",
+"CHOOSE A MODE TO BEG@10px"
+],
+"fontSizes": [
+9,
+10,
+12,
+13,
+14,
+15,
+16,
+17,
+19,
+22,
+24,
+28
+],
+"btnStyles": 7,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/mock-01-writing.html|tablet": {
+"h": 2153,
+"overflowX": false,
+"over": [],
+"taps": 32,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 1,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px"
+],
+"fontSizes": [
+9,
+12,
+13,
+14,
+15,
+16,
+17,
+19,
+21,
+28
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/mock-01-speaking.html|tablet": {
+"h": 1732,
+"overflowX": false,
+"over": [],
+"taps": 33,
+"smallTaps": 2,
+"smallEx": [
+"INPUT",
+"INPUT"
+],
+"tiny": 1,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px"
+],
+"fontSizes": [
+9,
+12,
+13,
+14,
+15,
+16,
+17,
+19,
+28
+],
+"btnStyles": 4,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"articles/sleep.html|tablet": {
+"h": 1731,
+"overflowX": false,
+"over": [],
+"taps": 31,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 1,
+"tinyEx": [
+"LEARN WITH PURPOSE@9px"
+],
+"fontSizes": [
+9,
+12,
+13,
+14,
+15,
+16,
+17,
+19,
+25,
+28
+],
+"btnStyles": 4,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"index.html|phone": {
+"h": 4017,
+"overflowX": false,
+"over": [
+"SPAN.dash-circ dash-circ1"
+],
+"taps": 27,
+"smallTaps": 1,
+"smallEx": [
+"See your badges \u2192"
+],
+"tiny": 10,
+"tinyEx": [
+"Dec@9.92px",
+"Reading@11.2px"
+],
+"fontSizes": [
+10,
+11,
+13,
+14,
+15,
+16,
+17,
+20,
+22,
+24,
+32
+],
+"btnStyles": 4,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter",
+"\"DM Sans\""
+]
+},
+"pages/reading.html|phone": {
+"h": 2338,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 14,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 4,
+"tinyEx": [
+"About 20 minutes@10px",
+"About 20 minutes@10px"
+],
+"fontSizes": [
+10,
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+19,
+28
+],
+"btnStyles": 2,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/listening.html|phone": {
+"h": 2866,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 15,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 34,
+"tinyEx": [
+"40 questions@11px",
+"4 sections@11px"
+],
+"fontSizes": [
+10,
+11,
+13,
+14,
+15,
+16,
+17,
+18,
+24,
+28
+],
+"btnStyles": 2,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/writing.html|phone": {
+"h": 2735,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 28,
+"smallTaps": 10,
+"smallEx": [
+"INPUT",
+"INPUT",
+"INPUT"
+],
+"tiny": 8,
+"tinyEx": [
+"Dec@9.92px",
+"Task 2 \u00b7 Positive / @11.2px"
+],
+"fontSizes": [
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+19,
+20,
+28
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter",
+"\"DM Sans\""
+]
+},
+"pages/speaking.html|phone": {
+"h": 3324,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 20,
+"smallTaps": 4,
+"smallEx": [
+"INPUT",
+"INPUT",
+"INPUT"
+],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+14,
+15,
+16,
+17,
+19,
+28
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/full-tests.html|phone": {
+"h": 1952,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 13,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 3,
+"tinyEx": [
+"40 QUESTIONS \u00b7 60 MI@11px",
+"40 QUESTIONS \u00b7 60 MI@11px"
+],
+"fontSizes": [
+11,
+13,
+14,
+15,
+16,
+17,
+28
+],
+"btnStyles": 2,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/mock-tests.html|phone": {
+"h": 1997,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 25,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 1,
+"tinyEx": [
+"NEW@11.2px"
+],
+"fontSizes": [
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+20,
+28
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/articles.html|phone": {
+"h": 4510,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 36,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+12,
+13,
+14,
+15,
+16,
+17,
+19,
+28
+],
+"btnStyles": 5,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/podcasts.html|phone": {
+"h": 5820,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 44,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+12,
+13,
+14,
+15,
+16,
+17,
+19,
+28
+],
+"btnStyles": 5,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/vocabulary.html|phone": {
+"h": 1890,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1",
+"A."
+],
+"taps": 20,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+14,
+15,
+16,
+17,
+24,
+28,
+29
+],
+"btnStyles": 5,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/progress.html|phone": {
+"h": 2897,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 16,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+19,
+28
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/about.html|phone": {
+"h": 2695,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 14,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+14,
+15,
+16,
+17,
+18,
+28
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/share.html|phone": {
+"h": 1930,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 19,
+"smallTaps": 1,
+"smallEx": [
+"INPUT"
+],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+14,
+15,
+16,
+17,
+28
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/passage-1.html|phone": {
+"h": 1813,
+"overflowX": false,
+"over": [
+"SPAN.sec-circ sec-circ1"
+],
+"taps": 15,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+14,
+15,
+16,
+17,
+28
+],
+"btnStyles": 2,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/herding.html|phone": {
+"h": 7024,
+"overflowX": false,
+"over": [],
+"taps": 32,
+"smallTaps": 18,
+"smallEx": [
+"INPUT",
+"INPUT",
+"INPUT"
+],
+"tiny": 1,
+"tinyEx": [
+"Choose a mode to beg@11px"
+],
+"fontSizes": [
+11,
+13,
+14,
+15,
+16,
+17,
+22,
+25
+],
+"btnStyles": 5,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/full-test-01.html|phone": {
+"h": 8544,
+"overflowX": false,
+"over": [
+"DIV.qnav-part active",
+"BUTTON.qnav-btn",
+"BUTTON.qnav-btn"
+],
+"taps": 82,
+"smallTaps": 24,
+"smallEx": [
+"INPUT",
+"INPUT",
+"INPUT"
+],
+"tiny": 1,
+"tinyEx": [
+"CHOOSE A MODE TO BEG@10px"
+],
+"fontSizes": [
+10,
+12,
+13,
+14,
+15,
+16,
+17,
+21,
+22
+],
+"btnStyles": 8,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/listening-test-01.html|phone": {
+"h": 873,
+"overflowX": false,
+"over": [],
+"taps": 5,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+15,
+17,
+18,
+32
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/mock-01-reading.html|phone": {
+"h": 7849,
+"overflowX": false,
+"over": [
+"DIV.qnav-part active",
+"BUTTON.qnav-btn",
+"BUTTON.qnav-btn"
+],
+"taps": 77,
+"smallTaps": 21,
+"smallEx": [
+"INPUT",
+"INPUT",
+"INPUT"
+],
+"tiny": 1,
+"tinyEx": [
+"CHOOSE A MODE TO BEG@10px"
+],
+"fontSizes": [
+10,
+12,
+13,
+14,
+15,
+16,
+17,
+21,
+22
+],
+"btnStyles": 8,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/mock-01-writing.html|phone": {
+"h": 1796,
+"overflowX": false,
+"over": [],
+"taps": 14,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+14,
+15,
+16,
+17,
+19,
+21,
+27
+],
+"btnStyles": 3,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"pages/mock-01-speaking.html|phone": {
+"h": 1508,
+"overflowX": false,
+"over": [],
+"taps": 15,
+"smallTaps": 2,
+"smallEx": [
+"INPUT",
+"INPUT"
+],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+14,
+15,
+16,
+17,
+19,
+27
+],
+"btnStyles": 4,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+},
+"articles/sleep.html|phone": {
+"h": 1766,
+"overflowX": false,
+"over": [],
+"taps": 13,
+"smallTaps": 0,
+"smallEx": [],
+"tiny": 0,
+"tinyEx": [],
+"fontSizes": [
+13,
+14,
+15,
+16,
+17,
+20,
+27
+],
+"btnStyles": 4,
+"h1": 1,
+"fonts": [
+"Manrope",
+"Inter"
+]
+}
+}

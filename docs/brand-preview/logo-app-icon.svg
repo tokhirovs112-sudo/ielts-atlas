@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Englisity</title>
+  <defs><linearGradient id="t" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#4F46E5"/><stop offset="1" stop-color="#3730A3"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#t)"/>
+  <g transform="translate(9.5 9.5) scale(.7)"><path d="M58 10 L30 10 C17 10 9 20 7 36 C12 29 18 21 30 19 L52 19 C55 17 57 14 58 10 Z" fill="#fff"/><path d="M48 28 L32 28 C20 28 10 36 10 46 C10 51 13 54 18 54 L46 54 C50 51 53 48 54 45 L22 45 C23 39 27 35 33 35 L43 35 C46 33 47 31 48 28 Z" fill="#fff"/><circle cx="55.5" cy="31.5" r="3.6" fill="#93C5FD"/></g>
+</svg>

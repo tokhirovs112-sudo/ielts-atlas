@@ -19,4 +19,4 @@ fig.suptitle("The number and the purpose of trips made by men and women\nin a ce
 h,l=ax.get_legend_handles_labels()
 leg=ax.legend(h,l,loc="upper center",bbox_to_anchor=(0.42,-0.08),ncol=2,frameon=False,fontsize=11.5)
 for p in leg.get_patches(): p.set_edgecolor("#999")
-fig.savefig("/home/claude/ielts-atlas/images/task1/trips-men-women-2007.png",facecolor="white"); plt.close(fig)
+fig.savefig("/home/claude/ielts-atlas/images/task1/trips-men-women-2007.webp",facecolor="white"); plt.close(fig)

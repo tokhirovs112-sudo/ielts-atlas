@@ -95,7 +95,7 @@ p2 = (
     '<h3>Questions 16–20</h3><p><strong>Label the map below.</strong></p>'
     '<p>Choose the correct letter, <strong>A–H</strong>, next to Questions 16–20.</p>'
     '<h3>RICHLANDS STATION</h3>'
-    '<div class="campus-map-wrap"><img class="campus-map" src="../images/richlands-station-map.jpg" width="800" height="1054" '
+    '<div class="campus-map-wrap"><img class="campus-map" src="../images/richlands-station-map.webp" width="800" height="1054" '
     'alt="Plan of Richlands Station: the platform and ticket offices in the centre, Progress Road at the top, Garden Road on the right, '
     'rail lines on the left, a pedestrian path and a cycle path, and locations labelled A to H."></div>'
     '<div class="matching-list">'

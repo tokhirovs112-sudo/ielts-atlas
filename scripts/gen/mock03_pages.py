@@ -11,7 +11,7 @@ o2t='Give reasons for your answer and include any relevant examples from your ow
 for o,n in [(o1,n1),(o2,n2)]:
     assert o in s and J(o) in s,o[:40]
     s=s.replace(o,n).replace(J(o),J(n))
-s=re.sub(r'<img class="mw-chart"[^>]*>','<img class="mw-chart" src="../images/mock/mock-03-task1-chart.png" alt="Stacked bar chart showing the percentage of a drug company’s sales in America, Europe and Asia from 2002 to 2006. America: 41, 35, 27, 29, 30. Europe: 34, 35, 38, 34, 30. Asia: 25, 30, 35, 37, 40." width="1640" height="1120">',s,count=1)
+s=re.sub(r'<img class="mw-chart"[^>]*>','<img class="mw-chart" src="../images/mock/mock-03-task1-chart.webp" alt="Stacked bar chart showing the percentage of a drug company’s sales in America, Europe and Asia from 2002 to 2006. America: 41, 35, 27, 29, 30. Europe: 34, 35, 38, 34, 30. Asia: 25, 30, 35, 37, 40." width="1640" height="1120">',s,count=1)
 m=re.search(r'data:"Line graph, average monthly contract cost[^"]*"',s); assert m
 s=s[:m.start()]+'data:"'+J("Stacked bar chart, percentage of a drug company's total sales by region (each year adds up to 100%). 2002 / 2003 / 2004 / 2005 / 2006: America 41 / 35 / 27 / 29 / 30; Europe 34 / 35 / 38 / 34 / 30; Asia 25 / 30 / 35 / 37 / 40. Asia rises steadily and has the largest share by 2006; America falls from the largest share in 2002.")+'"'+s[m.end():]
 s=s.replace('Task 1 line graph','Task 1 bar chart')

@@ -1,13 +1,13 @@
 "use strict";
 
-const CACHE_NAME = "englisity-pwa-v105";
+const CACHE_NAME = "englisity-pwa-v107";
 const APP_ROOT = new URL(self.registration.scope);
 
 const CORE_FILES = [
   "./",
   "index.html",
   "css/style.css",
-  "css/design.css?v=20261210-5",
+  "css/design.css?v=20261211-2",
   "css/mobile.css?v=20261103-responsive-pwa-2",
   "js/app.js?v=20261128-refresh",
   "js/features.js?v=20261210-6",
@@ -29,9 +29,9 @@ const CORE_FILES = [
   "pages/reading.html",
   "pages/listening.html",
   "pages/writing.html",
-  "images/task1/image_2026-11-09_15-50-02.png",
-  "images/task1/image_2026-11-09_15-50-03.png",
-  "images/task1/photo_2026-11-09_15-50-18.jpg",
+  "images/task1/image_2026-11-09_15-50-02.webp",
+  "images/task1/image_2026-11-09_15-50-03.webp",
+  "images/task1/photo_2026-11-09_15-50-18.webp",
   "pages/speaking.html",
   "pages/listening-test-01.html",
   "pages/listening-test-02.html",
@@ -61,7 +61,7 @@ const CORE_FILES = [
   "js/share.js?v=20261111-visible-1",
   "js/listening-mini-player.js?v=20261116-mobile-1",
   "js/word-lookup.js?v=20261125-colours",
-  "images/richlands-station-map.jpg",
+  "images/richlands-station-map.webp",
   "pages/life-on-mars.html",
   "pages/beatrix-potter.html",
   "pages/halley-vi.html"

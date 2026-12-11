@@ -3933,3 +3933,26 @@ html[data-theme="dark"] body:not(.ie-listen) .ie-xplayer,html[data-theme="dark"]
 html[data-theme="dark"] body:not(.ie-listen) .ie-xplayer .ie-xbar{background:#3a3f3d}
 html[data-theme="dark"] body:not(.ie-listen) .ie-xplayer .ie-xbar i{background:#6ee7b7}
 @media (max-width:899px){html[data-theme="dark"] .ie-xplayer,html[data-theme="dark"] .ie-xplayer :is(.ie-xstate,.ie-xleft,label){color:#e8efeb!important}html[data-theme="dark"] .ie-xplayer .ie-xbar{background:#3a3f3d!important}}
+/* Line icons instead of text symbols and emoji (11 Dec, owner: "too simple for a professional website") */
+:is(.mode-icon,.icon,.mock-banner-icon,.studio-mic-icon,.sound-core span)>svg{width:1em;height:1em;display:block;margin:auto}
+.sound-core span>svg{width:40px;height:40px}
+/* Exam mode = one attempt, on every test (11 Dec, owner): no "Try again". Practice mode keeps it. */
+html body.exam-mode:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#ieRetry,#resetTest,.ie-retry){display:none!important}
+/* Slim bottom bar on every reading test too: full tests, mock reading and single passages (11 Dec) */
+@media (min-width:900px){
+  body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav{height:48px!important;min-height:48px!important}
+  body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) main.ie-screen>.ie-nav{height:48px;min-height:48px}
+  body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) :is(#fullTest,.ie-screen) .ie-review{padding:0 12px;font-size:13px}
+  body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) :is(#fullTest,.ie-screen) .ie-review input{width:15px;height:15px}
+  body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-part{padding:0 8px!important}
+  body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-part .part-tab{min-height:30px!important;padding:0 8px!important;font-size:13.5px!important}
+  body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-part .part-tab em{font-size:12.5px!important}
+  body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .qnav-btn,body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-q{width:26px!important;min-width:26px!important;height:26px!important;min-height:26px!important;font-size:13px!important}
+  body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-nums{padding:0 10px}
+  body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .ie-nums b{font-size:13.5px;margin-right:8px}
+  body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) :is(#fullTest,.ie-screen) .ie-arrows{gap:6px;padding:0 10px}
+  body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) :is(#fullTest,.ie-screen) .ie-arrows button{width:34px;height:34px;min-height:34px;font-size:18px}
+  body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) :is(#fullTest,.ie-screen) .ie-arrows :is(.ie-finish,.ie-retry){width:auto;padding:0 14px;font-size:14px}
+}
+/* Tap-to-define words take the paragraph's colour, so they never go pale on the white exam screen in dark mode (11 Dec) */
+html[data-theme="dark"] body:not(#_):not(#_) .vocab-word{color:inherit!important}

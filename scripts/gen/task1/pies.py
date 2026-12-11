@@ -18,4 +18,4 @@ for ax,(yr,v) in zip(axs,d.items()):
 fig.legend(w,labels,loc="center right",frameon=False,fontsize=13,handlelength=1.1,handleheight=1.1)
 fig.suptitle("Main reasons for choosing a particular UK university",fontsize=16,color="#1d2a24",y=0.98)
 plt.subplots_adjust(left=0.02,right=0.72,top=0.84,bottom=0.02,wspace=0.05)
-fig.savefig("/home/claude/work/ielts-atlas/images/task1/uk-university-reasons.png",facecolor="white")
+fig.savefig("/home/claude/work/ielts-atlas/images/task1/uk-university-reasons.webp",facecolor="white")

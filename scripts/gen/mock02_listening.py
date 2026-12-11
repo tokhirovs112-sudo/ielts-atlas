@@ -5,7 +5,7 @@ def rep(a,b,count=1):
     global s
     assert a in s,(a[:80]); s=s.replace(a,b,count)
 rep("audio.addEventListener('ended',()=>{if(mode==='exam')$('status').textContent='Recording finished. You can now submit your answers.'});",
-    "audio.addEventListener('ended',()=>{if(mode!=='exam')return;let left=120;const upd=()=>{$('status').textContent='Recording finished. You have '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' to check your answers; then they are submitted automatically.'};upd();const t=setInterval(()=>{left--;if(done){clearInterval(t);return}if(left<=0){clearInterval(t);$('submit').click()}else upd()},1000)});")
+    "")
 rep(" done=true;window.EnglisityProgress?.recordActivity?.();",
     " done=true;window.EnglisityProgress?.recordActivity?.();window.EnglisityMock&&window.EnglisityMock.save('mock-02','listening',{score:score,total:40,band:window.EnglisityMock.listeningBand(score)});window.EnglisityMock&&window.EnglisityMock.autoNext('mock-02-reading.html?start=exam','Reading');")
 rep("results.innerHTML='<h2>Result: '+score+'/40</h2><p class=\"muted\">Raw score only; this is not an official IELTS band conversion. Open “Evidence” to see what the speaker said.</p><div class=\"grid\">'",

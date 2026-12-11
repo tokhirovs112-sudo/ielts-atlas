@@ -3956,3 +3956,14 @@ html body.exam-mode:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#ieRetry,#resetT
 }
 /* Tap-to-define words take the paragraph's colour, so they never go pale on the white exam screen in dark mode (11 Dec) */
 html[data-theme="dark"] body:not(#_):not(#_) .vocab-word{color:inherit!important}
+/* Check phase after the recording: one plain line "Time to check your answers 1:58", no pill, no empty bar (11 Dec, owner) */
+.ie-xplayer.ie-xchecking :is(.ie-xbar,label){display:none!important}
+.ie-xplayer.ie-xchecking .ie-xstate{background:none!important;border:0!important;padding:0!important;font-weight:600}
+.ie-xplayer.ie-xchecking .ie-xleft{font-weight:800;font-variant-numeric:tabular-nums;min-width:3.2em}
+body.ie-listen.exam-mode #status:empty,body.ie-listen #status:empty{display:none}
+/* Timer warning: a roomy pill that doesn't squeeze the text or move the header (11 Dec, owner: "feels squeezed") */
+body:not(#_):not(#_):not(#_) :is(#timerDisplay,.ie-wtime b,.ie-timer,.timer):is(.ie-flash,.ie-low),
+body:not(#_):not(#_):not(#_) .ie-flash{display:inline-flex!important;align-items:center;gap:6px;padding:5px 14px!important;border-radius:999px!important;line-height:1.2!important;white-space:nowrap;box-sizing:border-box}
+html body:not(#_):not(#_):not(#_):not(#_):not(#_) :is(.ie-time,.ie-wtime,.reading-timer){display:inline-flex!important;align-items:baseline;gap:6px;padding:6px 16px!important;border-radius:999px!important;line-height:1.2!important;white-space:nowrap;transition:background-color .2s ease,color .2s ease}
+body:has(.ie-xplayer:not([hidden])) #status{display:none!important}
+body:has(.ie-xplayer:not([hidden])) .ie-lstatus{display:none!important}

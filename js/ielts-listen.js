@@ -116,7 +116,8 @@
     const d = audio.duration || 0, t = audio.currentTime || 0;
     player.querySelector(".ie-xbar i").style.width = d ? (100 * t / d) + "%" : "0";
     const state = player.querySelector(".ie-xstate"), left = player.querySelector(".ie-xleft");
-    if (checkTimer) { state.textContent = "Check your answers"; state.className = "ie-xstate ie-xcheck"; left.textContent = fmt(checkLeft) + " left"; }
+    player.classList.toggle("ie-xchecking", !!checkTimer);
+    if (checkTimer) { state.textContent = "Time to check your answers"; state.className = "ie-xstate"; left.textContent = fmt(checkLeft); }
     else if (finished) { state.textContent = "Answers submitted"; left.textContent = ""; }
     else { state.textContent = audio.paused && !t ? "Starting…" : "Recording"; left.textContent = d ? fmt(d - t) + " left" : ""; }
   };

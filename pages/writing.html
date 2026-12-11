@@ -19,8 +19,8 @@
   <meta property="og:description" content="Practise IELTS Writing Task 1 and Task 2 with real-style prompts, timers and drafts saved in your browser.">
   <meta name="twitter:card" content="summary_large_image">
   <title>Writing Practice — Englisity</title>
-  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../css/tokens.css?v=20261211-brand2"><link rel="stylesheet" href="../css/style.css">
-  <script src="../js/resources.js?v=20261130-dollar" defer></script>
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../css/tokens.css?v=20261211-inter"><link rel="stylesheet" href="../css/style.css">
+  <script src="../js/resources.js?v=20261211-emoji" defer></script>
   <script src="../js/app.js?v=20261211-brand" defer></script>
 
   <style>
@@ -259,7 +259,7 @@ html[data-theme="dark"] .task-also-reported{color:#bfbfbf;border-color:#373b4c}
   <link rel="icon" type="image/svg+xml" href="../assets/englisity-mark.svg?v=20261211-logo">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/englisity-app-icon.png?v=20261211-logo">
-  <link rel="stylesheet" href="../css/design.css?v=20261211-cal">
+  <link rel="stylesheet" href="../css/design.css?v=20261211-sec2">
 </head>
 
 <body>
@@ -297,11 +297,6 @@ html[data-theme="dark"] .task-also-reported{color:#bfbfbf;border-color:#373b4c}
       <p>Recent Task 1 and Task 2 questions. Write your answer, then get an estimated band and corrections from AI.</p>
     </section>
 
-    <!-- LATEST REPORTED: filled automatically with the four newest task cards (data-sort-date). -->
-    <section class="writing-latest" id="writingLatest" aria-labelledby="writingLatestTitle" hidden>
-      <div class="writing-latest-head"><h2 id="writingLatestTitle">Latest reported questions</h2><a href="share.html?type=questions&amp;section=Writing">Got a new one? Share it →</a></div>
-      <ol class="latest-list" id="writingLatestList"></ol>
-    </section>
 
     <!-- CHOOSE A WRITING TASK -->
     <section class="panel" id="taskChooser">
@@ -323,6 +318,12 @@ html[data-theme="dark"] .task-also-reported{color:#bfbfbf;border-color:#373b4c}
           <div class="resource-actions"><button class="small-button primary" type="button" data-open-task="task2">Practise Task 2</button></div>
         </article>
       </div>
+    </section>
+
+    <!-- LATEST REPORTED: filled automatically with the four newest task cards (data-sort-date). -->
+    <section class="writing-latest" id="writingLatest" aria-labelledby="writingLatestTitle" hidden>
+      <div class="writing-latest-head"><h2 id="writingLatestTitle">Latest reported questions</h2><a href="share.html?type=questions&amp;section=Writing">Got a new one? Share it →</a></div>
+      <ol class="latest-list" id="writingLatestList"></ol>
     </section>
 
     <!-- TASK 1 LIBRARY -->
@@ -1728,7 +1729,7 @@ html[data-theme="dark"] .task-also-reported{color:#bfbfbf;border-color:#373b4c}
     })();
   </script>
 
-<script src="../js/features.js?v=20261211-brand"></script>
+<script src="../js/features.js?v=20261211-sec2"></script>
 <script src="../js/writing-exit.js?v=20261105-exit-warning-1"></script>
 <script src="../js/writing-ai.js?v=20261127-mock"></script>
 <script src="../js/ielts-practice-write.js?v=20261201-1"></script>

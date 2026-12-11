@@ -2,7 +2,7 @@ window.ATLAS_RESOURCES = [
   {
     id: 27,
     type: "article",
-    title: "Why the World Can’t Replace the US Dollar",
+    title: "Why the World Can’t Replace the US Dollar 💵",
     level: "C1",
     topic: "Economics",
     date: "2026-11-30",
@@ -12,7 +12,7 @@ window.ATLAS_RESOURCES = [
   {
     id: 1,
     type: "article",
-    title: "Why Can AI Be So Confident and Still Be Wrong?",
+    title: "Why Can AI Be So Confident and Still Be Wrong? 🤖",
     level: "B2",
     topic: "Technology",
     date: "2026-10-21",
@@ -22,7 +22,7 @@ window.ATLAS_RESOURCES = [
   {
     id: 2,
     type: "article",
-    title: "Why Do We Need to Sleep?",
+    title: "Why Do We Need to Sleep? 😴",
     level: "A2",
     topic: "Science",
     date: "2026-10-18",
@@ -32,7 +32,7 @@ window.ATLAS_RESOURCES = [
   {
     id: 4,
     type: "podcast",
-    title: "Everyday English Conversations",
+    title: "Everyday English Conversations 💬",
     level: "A1",
     topic: "Daily life",
     date: "2026-10-20",
@@ -42,7 +42,7 @@ window.ATLAS_RESOURCES = [
   {
     id: 5,
     type: "podcast",
-    title: "Ideas, Work and Technology",
+    title: "Ideas, Work and Technology 💡",
     level: "B1",
     topic: "Technology",
     date: "2026-10-17",
@@ -52,7 +52,7 @@ window.ATLAS_RESOURCES = [
   {
     id: 8,
     type: "article",
-    title: "Are We Entering a Dangerous New Phase of Climate Change?",
+    title: "Are We Entering a Dangerous New Phase of Climate Change? 🌍",
     level: "B2",
     topic: "Climate",
     date: "2026-10-22",
@@ -62,7 +62,7 @@ window.ATLAS_RESOURCES = [
   {
     id: 9,
     type: "article",
-    title: "Health Scares for a New Generation Must Be Tackled with Solid Science",
+    title: "Health Scares for a New Generation Must Be Tackled with Solid Science 🧪",
     level: "C1",
     topic: "Health",
     date: "2026-10-23",
@@ -72,7 +72,7 @@ window.ATLAS_RESOURCES = [
   {
     id: 10,
     type: "podcast",
-    title: "How to enter 'flow state' command",
+    title: "How to enter 'flow state' command 🧠",
     level: "B2",
     topic: "Education",
     date: "2026-10-20",
@@ -82,7 +82,7 @@ window.ATLAS_RESOURCES = [
   {
     id: 7,
     type: "article",
-    title: "What You Should Do When You Have Zero Motivation",
+    title: "What You Should Do When You Have Zero Motivation 🔋",
     level: "B2",
     topic: "Personal Development",
     date: "2026-10-21",
@@ -92,7 +92,7 @@ window.ATLAS_RESOURCES = [
   {
     id: 11,
     type: "article",
-    title: "The Art of a Better Nap",
+    title: "The Art of a Better Nap 🛌",
     level: "B2",
     topic: "Sleep & Well-being",
     date: "2026-11-04",
@@ -102,7 +102,7 @@ window.ATLAS_RESOURCES = [
   {
     id: 12,
     type: "article",
-    title: "Beyond Words: The Power of Learning a Language",
+    title: "Beyond Words: The Power of Learning a Language 🗣️",
     level: "C1",
     topic: "Language & Culture",
     date: "2026-11-04",
@@ -112,7 +112,7 @@ window.ATLAS_RESOURCES = [
   {
     id: 14,
     type: "podcast",
-    title: "An Introduction to Performance Art",
+    title: "An Introduction to Performance Art 🎭",
     level: "B2",
     topic: "Arts & Culture",
     date: "2026-11-05",
@@ -122,7 +122,7 @@ window.ATLAS_RESOURCES = [
   {
     id: 15,
     type: "podcast",
-    title: "Is There Something Wrong With Democracy?",
+    title: "Is There Something Wrong With Democracy? 🗳️",
     level: "C1",
     topic: "Politics & Society",
     date: "2026-11-05",
@@ -132,7 +132,7 @@ window.ATLAS_RESOURCES = [
   ,{
     id: 16,
     type: "podcast",
-    title: "Gen Z vs Boomers: Is “OK Boomer” Ageist?",
+    title: "Gen Z vs Boomers: Is “OK Boomer” Ageist? 🆚",
     level: "C1",
     topic: "Society & Culture",
     date: "2026-11-05",
@@ -142,7 +142,7 @@ window.ATLAS_RESOURCES = [
   ,{
     id: 18,
     type: "article",
-    title: "Advantages and Disadvantages of Artificial Intelligence",
+    title: "Advantages and Disadvantages of Artificial Intelligence ⚖️",
     level: "B2",
     topic: "Technology & Society",
     date: "2026-11-05",
@@ -151,7 +151,7 @@ window.ATLAS_RESOURCES = [
   }  ,{
     id: 17,
     type: "podcast",
-    title: "The Teenage Women Changing the Face of Boxing",
+    title: "The Teenage Women Changing the Face of Boxing 🥊",
     level: "B2",
     topic: "Sports & Society",
     date: "2026-11-05",
@@ -161,7 +161,7 @@ window.ATLAS_RESOURCES = [
   ,{
     id: 19,
     type: "podcast",
-    title: "What Are Weddings Like in Your Country?",
+    title: "What Are Weddings Like in Your Country? 💍",
     level: "A2",
     topic: "Culture & Traditions",
     date: "2026-11-09",
@@ -171,7 +171,7 @@ window.ATLAS_RESOURCES = [
   ,{
     id: 20,
     type: "podcast",
-    title: "Talking About Mistakes",
+    title: "Talking About Mistakes 🙈",
     level: "A2",
     topic: "Learning & Personal Development",
     date: "2026-11-09",
@@ -181,7 +181,7 @@ window.ATLAS_RESOURCES = [
   ,{
     id: 21,
     type: "podcast",
-    title: "What's Your Dream Job?",
+    title: "What's Your Dream Job? 💼",
     level: "A2",
     topic: "Jobs & Careers",
     date: "2026-11-09",
@@ -191,7 +191,7 @@ window.ATLAS_RESOURCES = [
   ,{
     id: 22,
     type: "podcast",
-    title: "How to Talk About Your Daily Routine",
+    title: "How to Talk About Your Daily Routine ⏰",
     level: "A2",
     topic: "Daily Life",
     date: "2026-11-09",
@@ -201,7 +201,7 @@ window.ATLAS_RESOURCES = [
   ,{
     id: 23,
     type: "podcast",
-    title: "Octopuses or Dolphins? Which Is Your Favourite?",
+    title: "Octopuses or Dolphins? Which Is Your Favourite? 🐙",
     level: "A2",
     topic: "Animals & Nature",
     date: "2026-11-09",
@@ -211,7 +211,7 @@ window.ATLAS_RESOURCES = [
   ,{
     id: 24,
     type: "podcast",
-    title: "How to Talk About Your Family Tree in English",
+    title: "How to Talk About Your Family Tree in English 🌳",
     level: "A2",
     topic: "Family & Relationships",
     date: "2026-11-09",
@@ -221,7 +221,7 @@ window.ATLAS_RESOURCES = [
   ,{
     id: 25,
     type: "podcast",
-    title: "Talking About Games 🎲♟️",
+    title: "Talking About Games 🎲",
     level: "A2",
     topic: "Games & Hobbies",
     date: "2026-11-09",
@@ -232,7 +232,7 @@ window.ATLAS_RESOURCES = [
   ,{
     id: 26,
     type: "article",
-    title: "Hobbies That Keep You Mentally Sharp",
+    title: "Hobbies That Keep You Mentally Sharp 🧩",
     level: "C1",
     topic: "Hobbies & Well-being",
     date: "2026-11-10",

@@ -1743,6 +1743,17 @@ def test_feedback_card(browser, pw):
         page.click(".fb-x")
         page.wait_for_timeout(500)
         check(len(posted) == 2 and posted[1]["rating"] == "great", "feedback card: closing after a rating does not keep the rating")
+        # Full mock: no card between parts (like exam day), one card after the last part.
+        page.goto(BASE + "pages/mock-01-listening.html")
+        page.evaluate("localStorage.removeItem('englisity-mock-results-v1');(()=>{const s=JSON.parse(localStorage.getItem('englisity-feedback-v1'));s.last=0;s.closed=0;localStorage.setItem('englisity-feedback-v1',JSON.stringify(s))})()")
+        page.evaluate("EnglisityMock.save('mock-01','listening',{score:30,total:40})")
+        page.wait_for_timeout(2300)
+        check(page.locator(".fb-card").count() == 0, "feedback card: shown between full mock parts")
+        page.goto(BASE + "pages/mock-01-speaking.html")
+        page.evaluate("EnglisityMock.save('mock-01','reading',{score:30,total:40});EnglisityMock.save('mock-01','writing',{score:12,total:18});EnglisityMock.save('mock-01','speaking',{score:12,total:18})")
+        page.wait_for_selector(".fb-card.in", timeout=6000)
+        check("How was this test?" in page.inner_text(".fb-card"), "feedback card: not asked after the whole full mock")
+        page.evaluate("localStorage.removeItem('englisity-mock-results-v1')")
         ctx.close()
     ctx = browser.new_context(**DESKTOP, service_workers="block")
     fake = {"days": 30, "from": "2026-11-01", "today": "2026-11-30", "totals": {}, "feedback": {"totals": {"n": 2, "bad": 1, "ok": 0, "great": 1},

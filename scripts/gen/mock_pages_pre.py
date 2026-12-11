@@ -4,7 +4,7 @@ src=open(R+'pages/full-tests.html').read()
 head=src[:src.index('<style>')]
 links=src[src.index('</style>')+8:src.index('</head>')]
 topbar=src[src.index('<body>')+6:src.index('<main class="container">')].replace('<a class="active" href="reading.html">','<a href="reading.html">')
-SCRIPTS='<script src="../js/features.js?v=20261211-brand"></script><script src="../js/app.js?v=20261211-brand"></script><!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "ac91466da98a415b93a1320d7a491246"}\'></script>'
+SCRIPTS='<script src="../js/features.js?v=20261211-sec2"></script><script src="../js/app.js?v=20261211-brand"></script><!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "ac91466da98a415b93a1320d7a491246"}\'></script>'
 REN=[]
 def page(path,title,desc,css,body,scripts):
     for x,y in REN: path=path.replace(x,y);title=title.replace(x,y);desc=desc.replace(x,y);body=body.replace(x,y);scripts=scripts.replace(x,y)
@@ -21,7 +21,7 @@ WCSS='''
 .mw-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0;padding:12px 16px;border:1px solid #e3e7ef;border-radius:16px;background:#fff}
 .mw-tabs{display:flex;gap:6px}.mw-tab{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #e3e7ef;background:#fff;color:#2b3346;font-weight:800}
 .mw-tab.on{background:#4d52ac;border-color:#4d52ac;color:#fff}.mw-tab small{font-weight:600;opacity:.85;margin-left:6px}
-.mw-sp{flex:1}.mw-timer{font:800 1.2rem/1 "Manrope","DM Sans",sans-serif;color:#2b3346;font-variant-numeric:tabular-nums}.mw-timer.low{color:#a33a35}
+.mw-sp{flex:1}.mw-timer{font:800 1.2rem/1 "Inter","Segoe UI",sans-serif;color:#2b3346;font-variant-numeric:tabular-nums}.mw-timer.low{color:#a33a35}
 .mw-res{margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card,#fff)}.mw-res h3{margin:0 0 8px;font-size:1.02rem}.mw-band{font-size:1.5rem;font-weight:800;margin:6px 0 2px}.mw-band:empty,.mw-how:empty{display:none}.mw-end{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}.mw-again{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font-weight:700}.mw-finish{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:#4d52ac;color:#fff;font-weight:800}
 .mw-task{padding:22px;border:1px solid #e3e7ef;border-radius:20px;background:#fff;margin-bottom:22px}
 .mw-task h2{margin:0 0 6px;font-size:1.3rem}.mw-meta{margin:0 0 14px;color:var(--ink-718078,#767c88);font-size:.9rem}

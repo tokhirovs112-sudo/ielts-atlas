@@ -35,7 +35,7 @@
 
   /* Type */
   --font-text:"Inter","Segoe UI",Roboto,Arial,sans-serif;
-  --font-display:"Manrope","Inter","Segoe UI",sans-serif;
+  --font-display:"Inter","Segoe UI",sans-serif;
   --fs-xs:12px;   /* secondary labels only; nothing smaller */
   --fs-sm:14px;   /* meta lines, chips with words people must read */
   --fs-md:16px;   /* body, buttons, menu */

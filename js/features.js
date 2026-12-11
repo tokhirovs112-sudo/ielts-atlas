@@ -452,6 +452,12 @@
   // "How was this test?" card (js/feedback.js, loaded only when needed), shortly after a result shows.
   function askFeedback(name,score,total){
     try{
+      // Full mock tests: ask once, only after all four parts are finished (not between parts, like exam day).
+      const mk=location.pathname.match(/\/mock-(\d+)-/);
+      if(mk){
+        if(!(window.EnglisityMock&&window.EnglisityMock.complete("mock-"+mk[1])))return;
+        name="Full Mock Test "+parseInt(mk[1],10);
+      }
       const item=String(name||((/listening/.test(page)?"Listening: ":"Reading: ")+(document.title||"").replace(/\s*[—|-]\s*(IELTS Reading|IELTS Listening)?\s*\|?\s*Englisity.*$/i,"").trim())).slice(0,140);
       const exam=document.body.classList.contains("exam-mode")||((document.getElementById("modeTitle")||{}).textContent||"").trim()==="Exam mode";
       const go=()=>window.EnglisityFeedback&&window.EnglisityFeedback.ask({item,score,total,exam});

@@ -3967,3 +3967,50 @@ body:not(#_):not(#_):not(#_) .ie-flash{display:inline-flex!important;align-items
 html body:not(#_):not(#_):not(#_):not(#_):not(#_) :is(.ie-time,.ie-wtime,.reading-timer){display:inline-flex!important;align-items:baseline;gap:6px;padding:6px 16px!important;border-radius:999px!important;line-height:1.2!important;white-space:nowrap;transition:background-color .2s ease,color .2s ease}
 body:has(.ie-xplayer:not([hidden])) #status{display:none!important}
 body:has(.ie-xplayer:not([hidden])) .ie-lstatus{display:none!important}
+
+/* ===== ONE MENU ON EVERY DEVICE (A2, 11 Dec 2026) =====
+   Computers keep the sidebar above. Tablets and phones get the SAME menu (js/features.js) as a slide-in drawer,
+   opened by the top bar's ☰ button; the old drop-down link list (#navigation) is hidden. Uses css/tokens.css. */
+html body .sb-close{display:none}
+html body .sb-scrim[hidden]{display:none!important}
+@media(min-width:1024px){
+  html body.has-sb .sb-settings{display:grid;gap:10px}
+  html body.has-sb .sb-settings .sb-label{margin:4px 12px 0}
+}
+@media(max-width:1023.98px){
+  html body.has-sb #navigation{display:none!important}
+  html body.has-sb .topbar .menu-toggle{display:inline-flex!important;margin-left:auto}
+  html body.has-sb .sb,html body.has-sb.sb-test .sb{display:flex!important;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:1000;width:min(304px,86vw);box-sizing:border-box;padding:14px 14px calc(16px + env(safe-area-inset-bottom));background:var(--c-surface);border-right:1px solid var(--c-border);overflow-y:auto;overscroll-behavior:contain;font-family:var(--font-text);transform:translateX(-102%);visibility:hidden;transition:transform var(--motion) var(--ease),visibility 0s linear var(--motion)}
+  html body.has-sb.sb-open .sb{transform:none;visibility:visible;transition:transform var(--motion) var(--ease);box-shadow:0 10px 40px rgba(0,0,0,.18)}
+  html body.has-sb.sb-open{overflow:hidden}
+  html body .sb-scrim{position:fixed;inset:0;z-index:999;background:var(--c-overlay)}
+  html body.has-sb .sb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 10px}
+  html body.has-sb .sb-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--c-text);font:800 18px/1.1 var(--font-display)}
+  html body.has-sb .sb-brand img{width:36px;height:36px}
+  html body.has-sb .sb-brand small{display:block;margin-top:3px;font:700 var(--fs-xs)/1 var(--font-text);letter-spacing:.1em;color:var(--c-text-muted)}
+  html body.has-sb .sb-collapse{display:none!important}
+  html body.has-sb .sb-close{display:inline-flex;align-items:center;justify-content:center;width:var(--tap-min);height:var(--tap-min);border:1px solid var(--c-border);border-radius:var(--r-md);background:transparent;color:var(--c-text);cursor:pointer}
+  html body.has-sb .sb-close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  html body.has-sb .sb-label{margin:16px 12px 6px;font:700 var(--fs-xs)/1.2 var(--font-text);letter-spacing:.1em;text-transform:uppercase;color:var(--c-text-muted)}
+  html body.has-sb .sb-nav a{display:flex;align-items:center;gap:12px;min-height:var(--tap-min);padding:0 12px;border-radius:var(--r-md);color:var(--c-text);text-decoration:none;font:600 var(--fs-md)/1.2 var(--font-text)}
+  html body.has-sb .sb-nav a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  html body.has-sb .sb-nav a.on{background:var(--c-primary-soft);color:var(--c-primary-strong);font-weight:700}
+  html body.has-sb .sb-nav a:focus-visible,html body.has-sb .sb-close:focus-visible,html body.has-sb .sb-theme:focus-visible{outline:2px solid var(--c-focus);outline-offset:2px}
+  html body.has-sb .sb-foot{margin-top:auto;padding-top:16px;display:grid;gap:10px}
+  /* Streak card keeps the sidebar's own look (green in light mode, grey in dark mode); only size and text colour here. */
+  html body.has-sb .sb-streak{padding:12px 14px}
+  html body.has-sb .sb-streak b{display:block;font-size:var(--fs-md)}
+  html body.has-sb .sb-streak small{display:block;margin-top:2px;font-size:var(--fs-sm)}
+  html:not([data-theme="dark"]) body.has-sb .sb-streak,html:not([data-theme="dark"]) body.has-sb .sb-streak small{color:#fff}
+  html body.has-sb .sb-settings{display:grid;gap:8px;border-top:1px solid var(--c-border);padding-top:4px}
+  html body.has-sb .sb-settings .sb-label{margin:12px 12px 2px}
+  html body.has-sb .sb-theme{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 12px;border:1px solid var(--c-border);border-radius:var(--r-md);background:var(--c-surface);color:var(--c-text);font:600 var(--fs-md)/1.2 var(--font-text);text-align:left;cursor:pointer}
+  html body.has-sb .sb-theme .sw-tx{flex:1;display:grid;gap:2px}
+  html body.has-sb .sb-theme .sw-tx b{font-size:15px}
+  html body.has-sb .sb-theme .sw-tx small{font-size:var(--fs-xs);color:var(--c-text-muted);font-weight:500}
+  html body.has-sb .sb-theme .sw-tg{position:relative;width:40px;height:24px;border-radius:var(--r-pill);background:var(--c-border);flex:0 0 auto}
+  html body.has-sb .sb-theme .sw-tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform var(--motion-fast) var(--ease)}
+  html body.has-sb .sb-theme[aria-checked="true"] .sw-tg{background:var(--c-primary)}
+  html body.has-sb .sb-theme[aria-checked="true"] .sw-tg::after{transform:translateX(16px)}
+  html body.has-sb .sb-install{justify-content:center}
+}

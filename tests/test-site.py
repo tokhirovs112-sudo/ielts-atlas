@@ -320,8 +320,13 @@ def test_dark_mode_and_menu(browser, pw):
     if page.is_visible("#menuToggle"):
         page.click("#menuToggle")
         page.wait_for_timeout(300)
-        visible = page.evaluate("[...document.querySelectorAll('nav a')].filter(a => a.offsetParent).length")
-        check(visible >= 5, f"phone menu shows only {visible} links after tapping the menu button")
+        visible = page.evaluate("[...document.querySelectorAll('.sb-nav a')].filter(a => a.getBoundingClientRect().right > 0 && a.offsetParent).length")
+        check(visible >= 10, f"phone menu shows only {visible} links after tapping the menu button")
+        check(page.is_visible('.sb-nav a[href$="progress.html"]'), "phone menu has no My progress link")
+        check(page.is_visible(".sb-settings .sb-theme") and not page.is_visible("#navigation"), "phone menu: settings are not apart from the links, or the old drop-down still shows")
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(300)
+        check(not page.evaluate("document.body.classList.contains('sb-open')"), "phone menu does not close with Escape")
     no_problems(problems, "phone menu")
     ctx.close()
 
@@ -1107,7 +1112,7 @@ def test_phone_layout(browser, pw):
         if page.is_visible("#menuToggle"):
             page.click("#menuToggle")
             page.wait_for_timeout(250)
-            links = page.evaluate("[...document.querySelectorAll('#navigation a')].filter(a => a.offsetParent).length")
+            links = page.evaluate("[...document.querySelectorAll('.sb-nav a')].filter(a => a.offsetParent).length")
             check(links >= 5, f"phone turned sideways, {path}: the menu shows {links} links")
         else:
             check(False, f"phone turned sideways, {path}: no menu button")
@@ -1611,7 +1616,7 @@ def test_full_mock_test(browser, pw):
     check(not page.is_visible(".sb") and page.is_visible(".topbar"), "phone: the sidebar shows instead of the top bar")
     page.click("#menuToggle")
     page.wait_for_timeout(250)
-    check(page.is_visible('#navigation a[href$="mock-tests.html"]'), "phone menu has no Mock tests link")
+    check(page.is_visible('.sb-nav a[href$="mock-tests.html"]'), "phone menu has no Full mock tests link")
     no_problems(problems, "full mock test phone")
     ctx.close()
 

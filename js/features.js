@@ -504,8 +504,9 @@
     observer.observe(document.body,{childList:true,subtree:true});
   });
 })();
-// Left sidebar menu on laptops and desktops (27 Nov 2026). Built from the page's own menu links,
-// plus "Full mock tests" and "My progress". Phones keep the top bar and the ☰ menu.
+// One menu on every device (A2, 11 Dec 2026): a left sidebar on laptops and desktops (≥1024px) and the SAME
+// menu as a slide-in drawer on tablets and phones, opened by the top bar's ☰ button. Built from the page's
+// own menu links, plus "Full mock tests" and "My progress". Settings (theme, install) sit apart from the links.
 // Exam screens (reading and listening tests) keep the top bar so the test has the full width.
 (function () {
   if (document.querySelector(".sb")) return;
@@ -549,19 +550,20 @@
   } catch (e) {}
   const aside = document.createElement("aside");
   aside.className = "sb";
+  aside.id = "sbMenu";
   aside.setAttribute("aria-label", "Main menu");
   aside.innerHTML =
     '<div class="sb-top"><a class="sb-brand" href="' + prefix + 'index.html"><img src="' + prefix + 'assets/englisity-mark.svg?v=20261117-logo" alt=""><span>Englisity<small>LEARN WITH PURPOSE</small></span></a>' +
     '<button class="sb-collapse" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>' +
     '<nav class="sb-nav">' +
     linkFor("Home", prefix + "index.html", "home") +
+    '<div class="sb-label">IELTS Practice</div>' +
     linkFor("Full mock tests", P("mock-tests"), "mock") +
-    '<div class="sb-label">Practice</div>' +
     linkFor("Reading", hrefOf("reading", P("reading")), "reading") +
     linkFor("Listening", hrefOf("listening", P("listening")), "listening") +
     linkFor("Writing", hrefOf("writing", P("writing")), "writing") +
     linkFor("Speaking", hrefOf("speaking", P("speaking")), "speaking") +
-    '<div class="sb-label">Learn</div>' +
+    '<div class="sb-label">Learning Library</div>' +
     linkFor("Vocabulary", hrefOf("vocabulary", P("vocabulary")), "vocabulary") +
     linkFor("Articles", hrefOf("articles", P("articles")), "articles") +
     linkFor("Podcasts", hrefOf("podcasts", P("podcasts")), "podcasts") +
@@ -569,7 +571,8 @@
     linkFor("My progress", prefix + "pages/progress.html", "progress") +
     "</nav>" +
     '<div class="sb-foot"><div class="sb-streak"><b>' + (streak > 0 ? "🔥 " + streak + "-day streak" : "🔥 Start a streak today") + "</b><small>" + (streak > 0 ? "Practise today to keep it going" : "Finish any test to begin") + '</small></div>' +
-    '<button class="sb-theme" type="button" role="switch" aria-checked="false"></button></div>';
+    '<div class="sb-settings" role="group" aria-label="Settings"><div class="sb-label">Settings</div>' +
+    '<button class="sb-theme" type="button" role="switch" aria-checked="false"></button></div></div>';
   document.body.insertBefore(aside, document.body.firstChild);
   if (document.documentElement.classList.contains("snowcap")) aside.querySelectorAll('img[src*="englisity-mark.svg"]').forEach(img => { img.src = img.getAttribute("src").replace(/englisity-mark\.svg(\?[^"]*)?$/, "englisity-mark-winter.svg?v=20261207"); });
   document.body.classList.add("has-sb");
@@ -578,7 +581,8 @@
   const colBtn = aside.querySelector(".sb-collapse");
   const colSync = () => { const mini = document.body.classList.contains("sb-mini"); colBtn.setAttribute("aria-label", mini ? "Show menu" : "Hide menu"); colBtn.title = mini ? "Show menu" : "Hide menu"; colBtn.setAttribute("aria-expanded", mini ? "false" : "true"); };
   colSync();
-  colBtn.addEventListener("click", () => { const mini = document.body.classList.toggle("sb-mini"); try { localStorage.setItem("englisity-sb-mini", mini ? "1" : "0"); } catch (e) {} colSync(); });
+  const drawerMode = () => window.matchMedia("(max-width: 1023.98px)").matches;
+  colBtn.addEventListener("click", () => { if (drawerMode()) return; const mini = document.body.classList.toggle("sb-mini"); try { localStorage.setItem("englisity-sb-mini", mini ? "1" : "0"); } catch (e) {} colSync(); });
   aside.querySelectorAll(".sb-nav a").forEach(a => a.title = a.textContent.trim());
   // While a test is running (the mode gate has gone), hide the sidebar: the exam gets the whole screen, nothing to click away to.
   const gate = document.querySelector(".mode-gate, #modeGate, #modeScreen");
@@ -601,12 +605,39 @@
     const orig = topbar.querySelector(".pwa-install-button");
     let copy = aside.querySelector(".sb-install");
     if (orig && !orig.hidden && !orig.disabled && getComputedStyle(orig).display !== "none" || orig && orig.offsetParent) {
-      if (!copy) { copy = document.createElement("button"); copy.type = "button"; copy.className = "sb-theme sb-install"; copy.addEventListener("click", () => orig.click()); aside.querySelector(".sb-foot").append(copy); }
+      if (!copy) { copy = document.createElement("button"); copy.type = "button"; copy.className = "sb-theme sb-install"; copy.addEventListener("click", () => orig.click()); aside.querySelector(".sb-settings").append(copy); }
       copy.textContent = orig.textContent.trim() || "Install Englisity";
     } else if (copy) copy.remove();
   };
   syncInstall();
   new MutationObserver(syncInstall).observe(topbar, { childList: true, subtree: true, attributes: true });
+  // Tablets and phones: the ☰ button opens this menu as a drawer instead of the old drop-down list.
+  const toggle = document.getElementById("menuToggle");
+  const scrim = document.createElement("div");
+  scrim.className = "sb-scrim"; scrim.hidden = true;
+  document.body.appendChild(scrim);
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button"; closeBtn.className = "sb-close"; closeBtn.setAttribute("aria-label", "Close menu");
+  closeBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  aside.querySelector(".sb-top").appendChild(closeBtn);
+  const setOpen = open => {
+    document.body.classList.toggle("sb-open", open);
+    scrim.hidden = !open;
+    if (toggle) toggle.setAttribute("aria-expanded", String(open));
+    if (open) { const first = aside.querySelector(".sb-nav a.on") || aside.querySelector(".sb-nav a"); if (first) first.focus({ preventScroll: true }); }
+    else if (toggle && aside.contains(document.activeElement)) toggle.focus();
+  };
+  if (toggle) {
+    toggle.setAttribute("aria-controls", "sbMenu");
+    toggle.setAttribute("aria-expanded", "false");
+    // Capture phase, so the old drop-down handler in app.js never runs while this menu exists.
+    toggle.addEventListener("click", e => { e.preventDefault(); e.stopImmediatePropagation(); setOpen(!document.body.classList.contains("sb-open")); }, true);
+  }
+  closeBtn.addEventListener("click", () => setOpen(false));
+  scrim.addEventListener("click", () => setOpen(false));
+  aside.addEventListener("click", e => { if (e.target.closest(".sb-nav a")) setOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("sb-open")) setOpen(false); });
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", e => { if (e.matches) setOpen(false); });
   // Phones: the top menu also gets the new "Full mock tests" link.
   if (!nav.querySelector('a[href$="mock-tests.html"]') && home) {
     const a = document.createElement("a");

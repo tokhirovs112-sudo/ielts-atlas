@@ -1,0 +1,118 @@
+/* Englisity design tokens (A1, 11 Dec 2026).
+   One place for colours, type, spacing, corners, shadows and motion.
+   Loaded before every other stylesheet. The old stylesheets do not use these yet; pages move over
+   one at a time (see docs/ENGINEERING-INSTRUCTIONS.md and the audit). Values below match today's
+   green look exactly, so loading this file changes nothing visible except that the text font
+   (Inter) is now actually loaded on every device instead of falling back to Arial/Roboto.
+   The indigo identity is prepared under html[data-brand="indigo"] and is NOT switched on anywhere
+   until the owner approves the homepage preview. */
+
+/* Text font, served from Englisity itself (SIL Open Font License, see assets/fonts/Inter-LICENSE.txt). */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url("../assets/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  /* Colour: today's green identity */
+  --c-primary:#0f7a55;          /* banners, main buttons */
+  --c-primary-strong:#1f5548;   /* hover, active menu text */
+  --c-primary-soft:#e4eae7;     /* active menu item, selected chips */
+  --c-link:#346d55;
+  --c-accent:#2563eb;           /* soft blue: info, secondary highlights */
+  --c-bg:#f2f4f3;
+  --c-surface:#ffffff;
+  --c-surface-2:#f7f8f8;        /* sidebar, quiet panels */
+  --c-border:#e2e9e1;
+  --c-text:#111a16;
+  --c-text-muted:#5d6c64;       /* never lighter than this for text (5.6:1 on white) */
+  --c-on-primary:#ffffff;
+  --c-success:#15803d;
+  --c-danger:#b42318;
+  --c-warning:#b45309;
+  --c-focus:#2563eb;
+  --c-overlay:rgba(10,20,16,.45);
+
+  /* Type */
+  --font-text:"Inter","Segoe UI",Roboto,Arial,sans-serif;
+  --font-display:"Manrope","Inter","Segoe UI",sans-serif;
+  --fs-xs:12px;   /* secondary labels only; nothing smaller */
+  --fs-sm:14px;   /* meta lines, chips with words people must read */
+  --fs-md:16px;   /* body, buttons, menu */
+  --fs-lg:18px;
+  --fs-xl:22px;
+  --fs-2xl:28px;
+  --fs-3xl:36px;
+  --lh-tight:1.2;
+  --lh-text:1.55;
+
+  /* Space (4 px grid) */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px;
+
+  /* Corners */
+  --r-sm:6px; --r-md:10px; --r-lg:14px; --r-pill:999px;
+
+  /* Shadow and motion */
+  --shadow-raised:0 1px 2px rgba(16,24,20,.06),0 4px 14px rgba(16,24,20,.06);
+  --motion-fast:150ms; --motion:200ms; --ease:cubic-bezier(.2,.7,.2,1);
+
+  /* Layout */
+  --sb-width:248px;
+  --tap-min:44px;
+}
+
+html[data-theme="dark"]{
+  --c-primary:#9fd8b6;
+  --c-primary-strong:#c8ecd6;
+  --c-primary-soft:#1c1c1c;
+  --c-link:#9fd8b6;
+  --c-accent:#93c5fd;
+  --c-bg:#000000;
+  --c-surface:#121212;
+  --c-surface-2:#0a0a0a;
+  --c-border:#2f2f2f;
+  --c-text:#ececec;
+  --c-text-muted:#a3a3a3;
+  --c-on-primary:#06110b;
+  --c-success:#4ade80;
+  --c-danger:#f87171;
+  --c-warning:#fbbf24;
+  --c-focus:#93c5fd;
+  --c-overlay:rgba(0,0,0,.6);
+  --shadow-raised:0 1px 2px rgba(0,0,0,.5);
+}
+
+/* Prepared indigo/blue identity (audit section 6). Not used on any live page yet. */
+html[data-brand="indigo"]{
+  --c-primary:#4f46e5;
+  --c-primary-strong:#4338ca;
+  --c-primary-soft:#eef2ff;
+  --c-link:#4338ca;
+  --c-accent:#2563eb;
+  --c-bg:#f8fafc;
+  --c-surface:#ffffff;
+  --c-surface-2:#f8fafc;
+  --c-border:#e2e8f0;
+  --c-text:#0f172a;
+  --c-text-muted:#475569;
+  --c-focus:#4f46e5;
+}
+html[data-brand="indigo"][data-theme="dark"]{
+  --c-primary:#a5b4fc;
+  --c-primary-strong:#c7d2fe;
+  --c-primary-soft:#1e1b4b;
+  --c-link:#a5b4fc;
+  --c-accent:#93c5fd;
+  --c-bg:#0b0d17;
+  --c-surface:#141726;
+  --c-surface-2:#10121f;
+  --c-border:#262a3d;
+  --c-text:#e2e8f0;
+  --c-text-muted:#94a3b8;
+  --c-on-primary:#0b0d17;
+  --c-focus:#a5b4fc;
+}
+
+@media (prefers-reduced-motion:reduce){:root{--motion-fast:0ms;--motion:0ms}}

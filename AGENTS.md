@@ -208,3 +208,9 @@ When editing existing article pages or the shared learning script, preserve this
 - Listening: A/B/C radios sit on the same line as the letter; the bottom part bar on computers is a slim 48 px. All test pictures (maps, Task 1 charts) are WebP (lossless for charts when smaller), about 2 MB → 0.7 MB in total; listening maps load early, not lazily. Use WebP for new pictures.
 - Timer: a roomy pill (6px 16px, fully rounded) that flashes red at 10 and 5 minutes. Listening check phase: one plain line "Time to check your answers 1:58" in the header; no pill, no second note, no page timers (the player alone auto-submits).
 - Applies to EVERY test, not just mocks (owner, 11 Dec: "apply these changes to all"): exam mode never shows "Try again" (practice mode keeps it); the slim 48 px bottom bar is on all listening AND reading screens (full tests, mock reading, single passages); A/B/C options sit on one line; start-screen and hub icons are line SVGs, not text symbols or emoji. When adding a test or page, keep all of these.
+
+## Design foundations (A1, 11 Dec, owner approved the audit roadmap)
+- `css/tokens.css` is loaded FIRST on every page (before style.css), with a preload of `assets/fonts/inter-latin-wght-normal.woff2`. It holds colour (`--c-*`), type (`--fs-xs` 12 … `--fs-3xl` 36, minimum 12 px), spacing (`--sp-*`), corner (`--r-*`), shadow and motion tokens. Values match today's green look; new or redesigned components must use these tokens instead of new hex values.
+- Inter is self-hosted (OFL, `assets/fonts/Inter-LICENSE.txt`), so every device shows the same text font. Latin-ext loads only when such characters appear.
+- The indigo identity is prepared under `html[data-brand="indigo"]` but is NOT switched on anywhere until the owner approves the homepage preview.
+- When bumping `?v=` versions, include `articles/*.html` too (they were left on old design.css/features.js versions until 11 Dec).

@@ -1,4 +1,4 @@
-# Listening Mock 05: built from the current Listening Mock 04 page with new questions, key, evidence and audio.
+# Listening Test 5: built from the current Listening Test 4 page with new questions, key, evidence and audio.
 import re, json, html
 R='/home/claude/work/ielts-atlas/'
 src=open('/home/claude/gen/build_mock03.py').read()
@@ -116,8 +116,8 @@ sub(r'const EVIDENCE=\{.*?\};',"const EVIDENCE="+json.dumps(ev,ensure_ascii=Fals
 s=s.replace('../assets/audio/listening-mock-04.mp3','../assets/audio/listening-mock-05.mp3')
 s=s.replace("const STORE='englisity-listening-04'","const STORE='englisity-listening-05'")
 s=s.replace('listening-test-04','listening-test-05').replace('Mock Test 04','Mock Test 05').replace('Mock 04','Mock 05').replace('MOCK TEST 04','MOCK TEST 05').replace('MOCK 04','MOCK 05')
-s=re.sub(r'(<meta name="description" content=")[^"]*"',r'\1Free IELTS Listening Mock Test 05: a job with an airline, a hotel scholarship, an energy-saving building and a textiles course. 40 questions, 4 parts."',s,count=1)
-s=re.sub(r'(<meta property="og:description" content=")[^"]*"',r'\1Free IELTS Listening Mock Test 05: a job with an airline, a hotel scholarship, an energy-saving building and a textiles course. 40 questions, 4 parts."',s)
+s=re.sub(r'(<meta name="description" content=")[^"]*"',r'\1Free IELTS Listening Test 5: a job with an airline, a hotel scholarship, an energy-saving building and a textiles course. 40 questions, 4 parts."',s,count=1)
+s=re.sub(r'(<meta property="og:description" content=")[^"]*"',r'\1Free IELTS Listening Test 5: a job with an airline, a hotel scholarship, an energy-saving building and a textiles course. 40 questions, 4 parts."',s)
 for bad in ['Bislama','Vanuatu','Beechen','peer assessment','walking holiday']:
     if bad.lower() in s.lower(): print('WARN still contains',bad, [m.start() for m in re.finditer(bad,s,re.I)][:3])
 open(R+'pages/listening-test-05.html','w').write(s)

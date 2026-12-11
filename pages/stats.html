@@ -159,7 +159,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fmtMin=s=>{s=Math.round(s||0);if(s<60)return s+" sec";const m=Math.round(s/60);return m<60?m+" min":(m/60).toFixed(m<600?1:0)+" h"};
 const SECTION={home:"Home",reading:"Reading",listening:"Listening",writing:"Writing",speaking:"Speaking",vocabulary:"Vocabulary",articles:"Articles",podcasts:"Podcasts",about:"About",share:"Share / report",other:"Other"};
 // Short test names: "Reading: Full Mock Test 1 · Reading — 40 questions, 60 minutes" → "Full Mock Test 1 · Reading"
-const tname=v=>{v=String(v||"").replace(/^Full mock mock-0*(\d+) (\w)(\w*)$/i,(m,n,a,b)=>"Full Mock Test "+n+" · "+a.toUpperCase()+b).replace(/\s+[—–-]\s+\d+\s+questions.*$/i,"");const m=v.match(/^(\w+):\s*(.*)$/);return m&&(new RegExp("\\b"+m[1]+"\\b","i").test(m[2])||/Full Mock Test/i.test(m[2]))?m[2]:v};
+const tname=v=>{v=String(v||"").replace(/Listening Mock Test 0?(\d)/i,"Listening Test $1").replace(/^Full mock mock-0*(\d+) (\w)(\w*)$/i,(m,n,a,b)=>"Full Mock Test "+n+" · "+a.toUpperCase()+b).replace(/\s+[—–-]\s+\d+\s+questions.*$/i,"");const m=v.match(/^(\w+):\s*(.*)$/);return m&&(new RegExp("\\b"+m[1]+"\\b","i").test(m[2])||/Full Mock Test/i.test(m[2]))?m[2]:v};
 const pageName=v=>({"/":"Home","home":"Home"})[v]||String(v||"").replace(/^\/(pages|articles)\//,"").replace(/\.html$/,"").replace(/-/g," ").replace(/^./,c=>c.toUpperCase())||"Home";
 const COUNTRY=c=>{try{return new Intl.DisplayNames(["en"],{type:"region"}).of(c)||c}catch(e){return c}};
 let days=30,pw="";

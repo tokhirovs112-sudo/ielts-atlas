@@ -17,13 +17,13 @@ m=re.search(r'(<button type="button" class="mode-choice" id="practice">.*?</butt
 exam=m.group(2).replace('<strong>Exam mode</strong>','<strong>Exam mode <em class="mode-rec">Recommended for a mock test</em></strong>',1)
 s=s[:m.start()]+exam+m.group(1)+s[m.end():]
 rep('<h2>Choose how to practise</h2>','<h2>Start the Listening test</h2>')
-s=s.replace('ENGLISITY · LISTENING MOCK 03','FULL MOCK TEST 2 · SECTION 1 OF 4').replace('IELTS Listening Mock Test 03','Full Mock Test 2 · Listening').replace('LISTENING MOCK TEST 03','FULL MOCK TEST 2 · LISTENING').replace('LISTENING MOCK 03 · RESULTS','FULL MOCK TEST 2 · LISTENING RESULTS')
+s=s.replace('ENGLISITY · LISTENING TEST 3','FULL MOCK TEST 2 · SECTION 1 OF 4').replace('IELTS Listening Test 3','Full Mock Test 2 · Listening').replace('LISTENING MOCK TEST 03','FULL MOCK TEST 2 · LISTENING').replace('LISTENING TEST 3 · RESULTS','FULL MOCK TEST 2 · LISTENING RESULTS')
 s=re.sub(r'<title>[^<]*</title>','<title>Full Mock Test 2 · Listening — Englisity</title>',s,count=1)
-s=s.replace('Free IELTS Listening Mock Test 03:','Free Full Mock Test 2 · Listening:')
+s=s.replace('Free IELTS Listening Test 3:','Free Full Mock Test 2 · Listening:')
 s=s.replace('pages/listening-test-03.html','pages/mock-02-listening.html')
 s=re.sub(r'(<meta property="og:title" content=")[^"]*','\\1Full Mock Test 2 · Listening — Englisity',s)
 open(R+'mock-02-listening.html','w').write(s)
-# fix mock 1 meta description (it still described Listening Mock 04)
+# fix mock 1 meta description (it still described Listening Test 4)
 m1=open(R+'mock-01-listening.html').read()
 d='Free Full Mock Test 1 · Listening: patient details at a sports clinic, a plan of the Sports Super Centre, Just-in-Time production and the African clawed frog. 40 questions, 4 parts.'
 m1=re.sub(r'Free Full Mock Test 1 · Listening: a town festival[^"]*',d,m1)

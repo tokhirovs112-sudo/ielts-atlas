@@ -3232,11 +3232,11 @@ body:not(#_) .dash-opts button.wrong{border-color:#d64545!important;background:#
 .dash-calgrid span{width:40px;height:40px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:15px;background:var(--d-chip);color:var(--d-ink2)}
 .dash-calgrid span.dow{width:auto;height:auto;background:none;font-size:12.5px;color:var(--d-mut)}
 .dash-calgrid span.pad{background:none}
-.dash-calgrid span.done{background:#0f7a55;color:#fff;font-weight:700}
-html[data-theme="dark"] .dash-calgrid span.done{background:#6ee7b7;color:#03140d}
+.dash-calgrid span.done{background:#4f46e5;color:#fff;font-weight:700}
+html[data-theme="dark"] .dash-calgrid span.done{background:#a5b4fc;color:#1e1b4b}
 .dash-calgrid span.today{outline:2px solid var(--d-ink);outline-offset:1px;font-weight:700;color:var(--d-ink)}
 .dash-calgrid span.today.done{color:#fff}
-html[data-theme="dark"] .dash-calgrid span.today.done{color:#03140d}
+html[data-theme="dark"] .dash-calgrid span.today.done{color:#1e1b4b}
 .dash-skills{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 body:not(#_) .dash-skills .hm-skill{border-radius:24px!important;padding:24px!important;background:var(--d-card)!important;border-color:var(--d-line)!important}
 .dash-band{display:block;margin-top:12px;font-style:normal;font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--d-g)}
@@ -3594,18 +3594,18 @@ html.winter .dash-banner>*:not(.dash-snow):not(.dash-circ){position:relative;z-i
 @media (min-width:900px){.dash-snow i{left:calc(70% + var(--x) * .28%)}}
 @media (max-width:899px){.dash-snow{opacity:.45}}
 html.winter .dash-date::before{content:"❄ ";}
-.dash-winter-goal{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:#e8f4fb;color:#0d3b57;font-size:14px;line-height:1.5}
-.dash-winter-goal b{display:block;color:#0b4f7a}
+.dash-winter-goal{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:#eef2ff;color:#1e1b4b;font-size:14px;line-height:1.5}
+.dash-winter-goal b{display:block;color:#3730a3}
 .dash-winter-goal span{display:inline-block;margin-top:2px;font-weight:700}
-html[data-theme="dark"] .dash-winter-goal{background:#0e1d27;color:#cfe6f5;border:1px solid #23394a}
-html[data-theme="dark"] .dash-winter-goal b{color:#9fd3f5}
+html[data-theme="dark"] .dash-winter-goal{background:#161a33;color:#e0e7ff;border:1px solid #2e3466}
+html[data-theme="dark"] .dash-winter-goal b{color:#c7d2fe}
 html.winter-cal .dash-calgrid span.done{position:relative}
 html.winter-cal .dash-calgrid span.done::after{content:"❄";position:absolute;top:-5px;right:-3px;font-size:11px;line-height:1;color:#0b6fa8}
 html.winter-cal[data-theme="dark"] .dash-calgrid span.done::after{color:#9fd3f5}
 html.snowcap[data-theme="dark"] img[src*="englisity-mark-winter.svg"]{content:url("../assets/englisity-mark-winter-dark.svg?v=20261211-logo")}
 .dash-count{display:inline-block;margin:12px 0 0;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.22);color:#fff;font-size:14px;font-weight:600}
-.dash-winter-goal a{display:inline-block;min-height:28px;line-height:28px;margin-top:2px;color:#0b4f7a;font-weight:700;text-decoration:underline}
-html[data-theme="dark"] .dash-winter-goal a{color:#9fd3f5}
+.dash-winter-goal a{display:inline-block;min-height:28px;line-height:28px;margin-top:2px;color:#4338ca;font-weight:700;text-decoration:underline}
+html[data-theme="dark"] .dash-winter-goal a{color:#c7d2fe}
 .pg-winter .pg-wcount{font-weight:700;color:var(--r-accent,#4a4eb0)}
 .pg-wdots{display:grid;grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:6px;margin:12px 0 16px}
 .pg-wdots i{display:grid;place-items:center;height:32px;border-radius:50%;background:var(--r-soft,#f1f3f2);color:var(--ink-5f6b66,#646871);font:600 12px/1 Inter,sans-serif;font-style:normal}
@@ -4087,3 +4087,23 @@ html body:not(#_):not(#_):not(#_) .dash-banner a.dash-act-pri{background:#ffffff
 html[data-theme="dark"] body:not(#_):not(#_):not(#_) .dash-banner a.dash-act-pri{background:#a5b4fc!important;color:#0b0d17!important}
 html body:not(#_):not(#_):not(#_) .dash-banner a.dash-act-sec{color:#ffffff!important}
 html[data-theme="dark"] body:not(#_):not(#_):not(#_) .dash-banner a.dash-act-sec{color:#e2e8f0!important}
+
+/* ===== SECTION PAGES: COMPACT HEADER (step 4, 11 Dec 2026) =====
+   The big banner + number cards became one compact header: title, one line, the real counts, one action.
+   Tests now start on the first screen. Done marks stay green (they mean "finished"). Token-based. */
+html body:not(#_):not(#_) .page-hero.sec-banner.sec-compact{padding:28px 32px!important;margin-bottom:24px!important;min-height:0!important}
+html body:not(#_):not(#_) .sec-compact .sec-circ{display:none!important}
+html body:not(#_):not(#_) .sec-compact h1{font-size:clamp(26px,3vw,34px)!important;line-height:1.15!important;margin:10px 0 8px!important}
+html body:not(#_):not(#_) .sec-compact > p:not(.sec-facts){max-width:760px;margin:0!important;font-size:var(--fs-md)!important;line-height:1.5!important}
+html body:not(#_):not(#_) .sec-compact .sec-facts{margin:12px 0 0!important;font-size:var(--fs-sm)!important;line-height:1.5;color:rgba(255,255,255,.92)!important}
+html body:not(#_):not(#_) .sec-compact .sec-facts b{font-weight:800;color:#ffffff}
+html body:not(#_):not(#_) .sec-compact .sec-facts span{margin:0 6px;opacity:.7}
+html[data-theme="dark"] body:not(#_):not(#_) .sec-compact .sec-facts{color:#cbd5e1!important}
+html[data-theme="dark"] body:not(#_):not(#_) .sec-compact .sec-facts b{color:#e0e7ff}
+html body:not(#_):not(#_) .sec-compact .sec-actions{margin-top:16px!important}
+@media(max-width:600px){
+  html body:not(#_):not(#_) .page-hero.sec-banner.sec-compact{padding:22px 20px!important;border-radius:18px!important}
+}
+html body .sec-done{display:inline-flex;align-self:flex-start;align-items:center;gap:4px;width:max-content;margin-bottom:8px;padding:3px 10px;border-radius:var(--r-pill);background:#eef2ff;color:#3730a3;font:700 var(--fs-xs)/1.4 var(--font-text)}
+html[data-theme="dark"] body .sec-done{background:#1e1b4b;color:#c7d2fe}
+html body:not(#_):not(#_) .sec-compact .listening-hero-meta{display:none!important}

@@ -672,7 +672,7 @@
   const B = {
     reading: { pill: "Reading", cta: ["Start a full Reading test", "full-tests.html"], note: "60 minutes · 40 questions",
       stats: [[C("reading-passages", 10), "Practice passages", "About 20 minutes each. Every answer is shown in the text."], [C("reading-full", 3), "Full Reading tests", "Three passages and 40 questions, with an estimated band."], [C("mock-tests", 3), "Full mock tests", "Reading as part of a complete exam day."]] },
-    listening: { pill: "Listening", cta: ["Start Listening Mock 01", "listening-test-01.html"], note: "About 30 minutes",
+    listening: { pill: "Listening", cta: ["Start Listening Test 5", "listening-test-05.html"], note: "About 30 minutes", next: ["listening-test-05", "listening-test-04", "listening-test-03", "listening-test-02", "listening-test-01"], nextLabel: n => "Start Listening Test " + n.slice(-1),
       stats: [[C("listening-tests", 5), "Full listening tests", "40 questions in 4 parts, marked out of 40."], ["<b>4</b>", "Parts in every test", "From everyday conversations to academic lectures."], [C("mock-tests", 3), "Full mock tests", "Listening as part of a complete exam day."]] },
     writing: { pill: "Writing", cta: ["Choose a writing task", "#taskChooser"], note: "AI gives an estimated band",
       stats: [[C("writing-task1", 23), "Task 1 questions", "Charts, tables, maps and processes from recent exams."], [C("writing-task2", 41), "Task 2 questions", "Recent essay questions, newest first."], ["<b>4</b>", "Marking criteria", "Task response, coherence, vocabulary and grammar."]] },
@@ -684,7 +684,7 @@
       stats: [[C("articles", 10), "Articles", "Interesting topics to practise reading."], ["<b>3</b>", "English levels", "A1–A2, B1–B2 and C1–C2."], ["<b>5</b>", "Quiz questions each", "Plus flashcards for the new words."]] },
     podcasts: { pill: "Podcasts", cta: ["Browse podcasts", "#libraryResources"], note: "Three English levels",
       stats: [[C("podcasts", 14), "Podcasts and videos", "Real English to practise listening."], ["<b>3</b>", "English levels", "A1–A2, B1–B2 and C1–C2."]] },
-    "full-tests": { pill: "Full Reading tests", cta: ["Start Full Reading Test 3", "full-test-03.html"], note: "60 minutes · 40 questions" },
+    "full-tests": { pill: "Full Reading tests", cta: ["Start Full Reading Test 3", "full-test-03.html"], note: "60 minutes · 40 questions", next: ["full-test-03", "full-test-02", "full-test-01"], nextLabel: n => "Start Full Reading Test " + n.slice(-1) },
     "passage-1": { pill: "Reading · Passage 1" }, "passage-2": { pill: "Reading · Passage 2" }, "passage-3": { pill: "Reading · Passage 3" },
     "mock-tests": { pill: "Full mock tests", cta: ["Start Full Mock Test 3", "mock-03-listening.html"], note: "About 2 h 45 min" },
     progress: { pill: "My progress" }, about: { pill: "About Englisity" }, share: { pill: "Share your questions" }
@@ -693,18 +693,37 @@
   hero.dataset.banner = "1";
   hero.classList.add("sec-banner");
   hero.insertAdjacentHTML("afterbegin", '<span class="sec-circ sec-circ1" aria-hidden="true"></span><span class="sec-circ sec-circ2" aria-hidden="true"></span><span class="sec-pill">' + B.pill + "</span>");
+  // Section pages (step 4, 11 Dec): the start button opens the newest test you have not finished yet.
+  let hist = [];
+  try { hist = JSON.parse(localStorage.getItem("englisity-history-v1")) || []; } catch (e) {}
+  const doneSlug = slug => hist.some(x => x && typeof x.path === "string" && x.path.replace(/\.html$/, "").endsWith("/" + slug) && typeof x.score === "number");
+  if (B.cta && B.next) { const n = B.next.find(x => !doneSlug(x)); if (n) B.cta = [B.nextLabel(n), n + ".html"]; }
+  // Compact header: the real counts in one line instead of the big number cards (filler cards dropped).
+  if (B.stats) {
+    const facts = B.stats.filter(st => /data-count/.test(st[0])).map(st => st[0] + " " + (/^(Task|Part|IELTS)\b/.test(st[1]) ? st[1] : st[1].charAt(0).toLowerCase() + st[1].slice(1)));
+    if (facts.length) hero.insertAdjacentHTML("beforeend", '<p class="sec-facts">' + facts.join(' <span aria-hidden="true">·</span> ') + "</p>");
+  }
   if (B.cta) {
     hero.insertAdjacentHTML("beforeend", '<div class="sec-actions"><a class="sec-cta" href="' + B.cta[1] + '">' + B.cta[0] + ' <span aria-hidden="true">→</span></a>' + (B.note ? '<span class="sec-note">' + B.note + "</span>" : "") + "</div>");
     const cta = hero.querySelector(".sec-cta");
     if (page === "vocabulary") cta.addEventListener("click", e => { const t = document.querySelector('.vocab-tabs a[data-tab="quiz"]'); if (t) { e.preventDefault(); t.click(); t.scrollIntoView({ behavior: "smooth", block: "start" }); } });
     if (page === "speaking") cta.addEventListener("click", e => { const m = [...document.querySelectorAll("#mockSection a, #mockSection button, a, button")].find(x => /start a mock/i.test(x.textContent)); if (m) { e.preventDefault(); m.click(); } });
   }
-  if (B.stats) {
-    const row = document.createElement("section");
-    row.className = "sec-stats"; row.setAttribute("aria-label", "In this section");
-    row.innerHTML = B.stats.map(s => '<div class="sec-stat">' + s[0] + "<strong>" + s[1] + "</strong><span>" + s[2] + "</span></div>").join("");
-    hero.after(row);
-  }
+  hero.classList.add("sec-compact");
+  // Vocabulary: no "0 / 0 / 0" counters for a new visitor (shown again once they have learned words).
+  const vo = hero.querySelector(".vocab-overview");
+  if (vo) { const zero = () => [...vo.querySelectorAll(".vocab-stat b, .vocab-stat strong")].every(b => /^\s*0\s*$/.test(b.textContent)); const upd = () => { vo.hidden = zero(); }; upd(); new MutationObserver(upd).observe(vo, { subtree: true, childList: true, characterData: true }); }
+  // A "Done" mark (with the last score) on every test you have finished, on the section pages.
+  const card = a => a.closest(".listening-test-card, .library-card, .passage-card, .resource-card, article") || null;
+  document.querySelectorAll('main a[href$=".html"]').forEach(a => {
+    let path; try { path = new URL(a.href).pathname.replace(/\.html$/, ""); } catch (e) { return; }
+    if (!/\/(listening-test-\d+|full-test-\d+|[a-z-]+)$/.test(path)) return;
+    const last = hist.filter(x => x && typeof x.path === "string" && x.path.replace(/\.html$/, "") === path && typeof x.score === "number").pop();
+    const c = card(a);
+    if (!last || !c || c.querySelector(".sec-done")) return;
+    const spot = c.querySelector(".listening-test-info") || c;
+    spot.insertAdjacentHTML("afterbegin", '<span class="sec-done">✓ Done' + (last.total ? " · " + last.score + "/" + last.total : "") + "</span>");
+  });
 })();
 
 // Exam timers flash in the last 10 minutes and again at 5 minutes, like the real computer-delivered IELTS (10 Dec).

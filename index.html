@@ -152,7 +152,7 @@
       document.getElementById("dashNextTitle").textContent="Continue Full Mock Test "+n;
       document.getElementById("dashNextText").textContent=best.done.map(function(x){return label[x]}).join(", ")+" done"+(typeof b==="number"?" (band "+b.toFixed(1)+")":"")+". "+label[next]+" is next.";
       var btn=document.getElementById("dashNextBtn");btn.href="pages/"+best.t+"-"+next+".html";btn.innerHTML="Continue with "+label[next]+' <span aria-hidden="true">→</span>';
-      document.getElementById("dashNext").classList.add("is-resume");document.getElementById("dashNext").hidden=false;
+      document.getElementById("dashNext").classList.add("is-resume");document.getElementById("dashNext").hidden=false;var pri=document.querySelector(".dash-act-pri");if(pri){pri.href=btn.href;pri.innerHTML="Continue Mock Test "+n+' <span aria-hidden="true">→</span>'}
     }
     // Practice calendar: days with a finished test or quiz, this month.
     var hist=read("englisity-history-v1");if(Array.isArray(hist))hist.forEach(function(x){if(x&&x.at)practised[key(new Date(x.at))]=1});

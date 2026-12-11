@@ -3998,7 +3998,7 @@ html body .sb-scrim[hidden]{display:none!important}
   html body.has-sb .sb-nav a:focus-visible,html body.has-sb .sb-close:focus-visible,html body.has-sb .sb-theme:focus-visible{outline:2px solid var(--c-focus);outline-offset:2px}
   html body.has-sb .sb-foot{margin-top:auto;padding-top:16px;display:grid;gap:10px}
   /* Streak card keeps the sidebar's own look (green in light mode, grey in dark mode); only size and text colour here. */
-  html body.has-sb .sb-streak{padding:12px 14px}
+  html body.has-sb .sb-streak{padding:12px 14px;border-radius:16px}
   html body.has-sb .sb-streak b{display:block;font-size:var(--fs-md)}
   html body.has-sb .sb-streak small{display:block;margin-top:2px;font-size:var(--fs-sm)}
   html:not([data-theme="dark"]) body.has-sb .sb-streak,html:not([data-theme="dark"]) body.has-sb .sb-streak small{color:#fff}
@@ -4014,3 +4014,44 @@ html body .sb-scrim[hidden]{display:none!important}
   html body.has-sb .sb-theme[aria-checked="true"] .sw-tg::after{transform:translateX(16px)}
   html body.has-sb .sb-install{justify-content:center}
 }
+
+/* ===== READABLE TYPE (A3, 11 Dec 2026): nothing under 12 px =====
+   Every label below was measured under 12 px (as small as 9 px) on at least one page or screen size.
+   Secondary labels go to 12 px (--fs-xs); buttons people press in exam bars go to 13–14 px.
+   Only font sizes change here: no layout, no exam logic. */
+html body:not(#_):not(#_):not(#_) :is(
+  .topbar .brand small,.sb-brand small,.sb-label,
+  .question-card > .question-number,p > .para-number,.para-number,
+  .passage-tools > #modeLabel,#modeLabel.mode-label,.mode-label,
+  .question-section > .section-kicker,.mode-card > .mode-kicker,.mode-kicker,.mode-feature,.mode-feature > i,.mode-rec,
+  .ft-passage-label,.ft-box-title,.part-tab > em,
+  .panel > .eyebrow,.eyebrow,.mock-kicker,.vocab-kicker,
+  time > small,.latest-skill,.resource-meta > .tag,.library-card > .tag,.feature-card > .tag,.tag,
+  .listening-hero-meta > span,.listening-count,.listening-card-tags > span,.listening-card-includes > span,
+  .mk-card .top > .new,.mk-card a > div
+){font-size:var(--fs-xs)!important}
+/* Exam bottom bars: question numbers and part tabs are buttons, so a little larger than labels. */
+html body:not(#_):not(#_):not(#_) :is(.qnav-part > .qnav-btn,.nav-numbers > button){font-size:13px!important}
+html body:not(#_):not(#_):not(#_) .section-item > .section-tab{font-size:13px!important}
+html body:not(#_):not(#_):not(#_) .test-meta > #quitTest{font-size:var(--fs-sm)!important}
+
+/* ===== APPEARANCE: LIGHT / DARK / SYSTEM (11 Dec 2026) — in the menu's Settings group, token-based ===== */
+html body .sb-appear{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border:1px solid var(--c-border);border-radius:var(--r-md);background:var(--c-surface-2)}
+html body .sb-appear button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;padding:6px 4px;border:0;border-radius:8px;background:transparent;color:var(--c-text-muted);font:600 var(--fs-xs)/1.1 var(--font-text);cursor:pointer;transition:background-color var(--motion-fast) var(--ease),color var(--motion-fast) var(--ease)}
+html body .sb-appear button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body .sb-appear button:hover{color:var(--c-text)}
+html body .sb-appear button[aria-checked="true"]{background:var(--c-surface);color:var(--c-text);box-shadow:var(--shadow-raised)}
+html[data-theme="dark"] body .sb-appear button[aria-checked="true"]{background:#262626;color:#f1f1f1}
+html body .sb-appear button:focus-visible{outline:2px solid var(--c-focus);outline-offset:1px}
+@media(min-width:1024px){
+  body.has-sb.sb-mini:not(#_) .sb-appear{grid-template-columns:1fr;padding:3px}
+  body.has-sb.sb-mini:not(#_) .sb-appear button{min-height:36px}
+  body.has-sb.sb-mini:not(#_) .sb-appear button span{display:none}
+}
+/* Install the app: offered in the phone/tablet menu's Settings group when the browser allows it. */
+@media(max-width:1023.98px){
+  html body.has-sb:not(#_):not(#_):not(#_) .sb-settings .sb-install{display:flex!important}
+}
+html body:not(#_):not(#_) .sb-appear button{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--c-text-muted)!important}
+html body:not(#_):not(#_) .sb-appear button[aria-checked="true"]{background:var(--c-surface)!important;color:var(--c-text)!important;box-shadow:var(--shadow-raised)!important}
+html[data-theme="dark"] body:not(#_):not(#_) .sb-appear button[aria-checked="true"]{background:#2a2a2a!important;color:#f5f5f5!important;box-shadow:inset 0 0 0 1px #6ee7b7!important}

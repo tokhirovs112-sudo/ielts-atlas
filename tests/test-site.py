@@ -289,15 +289,31 @@ def test_navigation_links(browser, pw):
 def test_dark_mode_and_menu(browser, pw):
     ctx = browser.new_context(**DESKTOP, service_workers="block")
     page, problems = open_page(ctx, "index.html")
-    page.click(".sb-theme" if page.is_visible(".sb-theme") else ".theme-toggle")  # laptops: the sidebar has the theme button
+    page.click('.sb-appear [data-mode="dark"]' if page.is_visible(".sb-appear") else ".theme-toggle")  # laptops: Settings in the sidebar
     page.wait_for_timeout(200)
     check(page.evaluate("document.documentElement.dataset.theme") == "dark", "Dark button does not switch to dark mode")
     page.goto(BASE + "pages/speaking.html")
     page.wait_for_timeout(300)
     check(page.evaluate("document.documentElement.dataset.theme") == "dark", "Dark mode is not remembered on the next page")
-    page.click(".sb-theme" if page.is_visible(".sb-theme") else ".theme-toggle")  # laptops: the sidebar has the theme button
+    page.click('.sb-appear [data-mode="light"]' if page.is_visible(".sb-appear") else ".theme-toggle")
     check(page.evaluate("document.documentElement.dataset.theme") != "dark", "Light button does not switch back")
+    # System: follows the device, saved as "no choice", and changes live when the device changes.
+    page.click('.sb-appear [data-mode="system"]')
+    page.wait_for_timeout(150)
+    check(page.evaluate("localStorage.getItem('englisity-theme')") is None, "System theme is saved as a fixed choice")
+    page.emulate_media(color_scheme="dark")
+    page.wait_for_timeout(200)
+    check(page.evaluate("document.documentElement.dataset.theme") == "dark", "System theme does not follow a dark device")
+    page.emulate_media(color_scheme="light")
+    page.wait_for_timeout(200)
+    check(page.evaluate("document.documentElement.dataset.theme") != "dark", "System theme does not follow a light device")
     no_problems(problems, "dark mode")
+    ctx.close()
+    ctx = browser.new_context(**DESKTOP, color_scheme="dark", service_workers="block")
+    page = ctx.new_page()
+    page.add_init_script("document.addEventListener('DOMContentLoaded',()=>{window.__seen=document.documentElement.dataset.theme},{once:true})")
+    page.goto(BASE + "index.html", wait_until="domcontentloaded")
+    check(page.evaluate("window.__seen") == "dark", "a new visitor whose device is in dark mode does not get dark mode from the start")
     ctx.close()
     # No white flash: in dark mode, the page must already be dark when the browser starts drawing the body.
     ctx = browser.new_context(**DESKTOP, service_workers="block")

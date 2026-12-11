@@ -1,0 +1,70 @@
+/* PREVIEW ONLY: indigo/blue identity on the home page + menu. Not part of the live site.
+   Uses css/tokens.css values under html[data-brand="indigo"]. */
+html[data-brand="indigo"] body:not(#_):not(#_){background:var(--c-bg)!important;color:var(--c-text)}
+html[data-brand="indigo"] body:not(#_):not(#_) :is(h1,h2,h3,strong,.hm-skill b,.latest-text strong){color:var(--c-text)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) main :is(p,small,.muted,.latest-text span:not(.latest-skill)){color:var(--c-text-muted)}
+
+/* Menu */
+html[data-brand="indigo"] body.has-sb:not(#_):not(#_) .sb{background:var(--c-surface)!important;border-right:1px solid var(--c-border)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .sb-brand,html[data-brand="indigo"] body:not(#_):not(#_) .sb-nav a{color:var(--c-text)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .sb-label{color:var(--c-text-muted)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .sb-nav a:hover{background:var(--c-surface-2)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .sb-nav a.on{background:var(--c-primary-soft)!important;color:var(--c-primary-strong)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .sb-streak{background:linear-gradient(135deg,#4f46e5,#2563eb)!important;color:#fff!important;border:0!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .sb-streak :is(b,small){color:#fff!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .topbar{background:var(--c-surface)!important;border-bottom:1px solid var(--c-border)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .topbar :is(.brand,.brand span){color:var(--c-text)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) :is(.menu-toggle,.theme-toggle){background:var(--c-surface)!important;color:var(--c-text)!important;border:1px solid var(--c-border)!important}
+
+/* Banner: solid indigo, one quiet shape, white text */
+html[data-brand="indigo"] body:not(#_):not(#_) .dash-banner{background:linear-gradient(120deg,#4f46e5 0%,#4338ca 60%,#3b4fd8 100%)!important;box-shadow:none!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .dash-banner :is(h1,h2,p,.dash-date,strong){color:#fff!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .dash-banner .dash-date{color:#e0e7ff!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .dash-circ{background:rgba(255,255,255,.07)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .dash-count{background:rgba(15,23,42,.28)!important;color:#fff!important}
+
+/* Cards and buttons */
+html[data-brand="indigo"] body:not(#_):not(#_) :is(.dash-card,.hm-skill,.latest-list){background:var(--c-surface)!important;border-color:var(--c-border)!important;box-shadow:var(--shadow-raised)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .hm-btn{background:var(--c-primary)!important;color:#fff!important;border-color:var(--c-primary)!important;box-shadow:0 6px 16px rgba(79,70,229,.25)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .hm-btn:hover{background:var(--c-primary-strong)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .hm-ico{background:var(--c-primary-soft)!important;color:var(--c-primary)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .hm-ico *{color:var(--c-primary)!important;stroke:currentColor}
+html[data-brand="indigo"] body:not(#_):not(#_) main a:not(.hm-btn):not(.hm-skill),html[data-brand="indigo"] body:not(#_):not(#_) :is(.hm-more-link,.latest-go,time,time *){color:var(--c-link)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .latest-skill{color:var(--c-accent)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) time{background:var(--c-primary-soft)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .today{background:var(--c-primary-soft)!important;border-color:var(--c-primary)!important;color:var(--c-primary-strong)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .dash-winter-goal{background:#eff6ff!important;color:#1e3a8a!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .dash-winter-goal *{color:#1e3a8a!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .site-footer{background:var(--c-surface-2)!important;border-top:1px solid var(--c-border)!important}
+html[data-brand="indigo"] body:not(#_):not(#_) .site-footer :is(a,span,h2,p){color:var(--c-text)!important}
+
+/* Dark: deep navy surfaces, soft indigo for things to press */
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) main :is(p,small,.muted){color:var(--c-text-muted)}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .sb-nav a.on{background:#1e1b4b!important;color:#e0e7ff!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .sb-streak{background:#141726!important;border:1px solid var(--c-border)!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .sb-streak b{color:#a5b4fc!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .dash-banner{background:#141726!important;border:1px solid var(--c-border)!important;box-shadow:inset 0 3px 0 #818cf8!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .dash-banner .dash-date{color:#a5b4fc!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .dash-circ{display:none!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .hm-btn{background:#a5b4fc!important;border-color:#a5b4fc!important;color:#0b0d17!important;box-shadow:none!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .hm-ico{background:#1e1b4b!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .hm-ico *{color:#a5b4fc!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .latest-skill{color:#93c5fd!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) time{background:#1e1b4b!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .today{background:#1e1b4b!important;border-color:#a5b4fc!important;color:#e0e7ff!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .dash-winter-goal{background:#10182e!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .dash-winter-goal *{color:#bfdbfe!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .sb-appear button[aria-checked="true"]{background:#1e1b4b!important;box-shadow:inset 0 0 0 1px #a5b4fc!important;color:#e0e7ff!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .sb-theme .sw-tg{background:#262a3d}
+
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) :is(.dash-card,.hm-skill,.latest-list){background:#141726!important;border-color:#262a3d!important;box-shadow:none!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .dash-card button{background:#10121f!important;border-color:#2e3350!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .dash-count{background:#1e2238!important;color:#e0e7ff!important;border-color:#2e3350!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .dash-banner .dash-date{color:#a5b4fc!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .dash-banner{background:linear-gradient(120deg,#1b1e3a,#141726)!important;box-shadow:inset 0 3px 0 #818cf8!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .dash-winter-goal *{color:#bfdbfe!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .sb{background:#0f1120!important;border-right-color:#262a3d!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .topbar{background:#0f1120!important;border-bottom-color:#262a3d!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) :is(.menu-toggle,.theme-toggle){background:#141726!important;border-color:#2e3350!important;color:#e2e8f0!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .site-footer{background:#0f1120!important;border-top-color:#262a3d!important}
+html[data-brand="indigo"][data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) .site-footer :is(a,span,h2,p){color:#cbd5e1!important}

@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "englisity-pwa-v110";
+const CACHE_NAME = "englisity-pwa-v111";
 const APP_ROOT = new URL(self.registration.scope);
 
 const CORE_FILES = [
@@ -9,10 +9,10 @@ const CORE_FILES = [
   "css/tokens.css?v=20261211-a1",
   "assets/fonts/inter-latin-wght-normal.woff2",
   "css/style.css",
-  "css/design.css?v=20261211-a2",
+  "css/design.css?v=20261211-a3",
   "css/mobile.css?v=20261103-responsive-pwa-2",
-  "js/app.js?v=20261128-refresh",
-  "js/features.js?v=20261211-a2",
+  "js/app.js?v=20261211-a3",
+  "js/features.js?v=20261211-a3",
   "js/resources.js?v=20261130-dollar",
   "js/vocabulary.js?v=20261207-winter",
   "js/article-learning.js?v=20261130-dollar",

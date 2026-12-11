@@ -572,7 +572,11 @@
     "</nav>" +
     '<div class="sb-foot"><div class="sb-streak"><b>' + (streak > 0 ? "🔥 " + streak + "-day streak" : "🔥 Start a streak today") + "</b><small>" + (streak > 0 ? "Practise today to keep it going" : "Finish any test to begin") + '</small></div>' +
     '<div class="sb-settings" role="group" aria-label="Settings"><div class="sb-label">Settings</div>' +
-    '<button class="sb-theme" type="button" role="switch" aria-checked="false"></button></div></div>';
+    '<div class="sb-appear" role="radiogroup" aria-label="Appearance">' +
+    '<button type="button" role="radio" data-mode="light" aria-checked="false" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Light</span></button>' +
+    '<button type="button" role="radio" data-mode="dark" aria-checked="false" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Dark</span></button>' +
+    '<button type="button" role="radio" data-mode="system" aria-checked="false" title="System: follows your device"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>System</span></button>' +
+    '</div></div></div>';
   document.body.insertBefore(aside, document.body.firstChild);
   if (document.documentElement.classList.contains("snowcap")) aside.querySelectorAll('img[src*="englisity-mark.svg"]').forEach(img => { img.src = img.getAttribute("src").replace(/englisity-mark\.svg(\?[^"]*)?$/, "englisity-mark-winter.svg?v=20261207"); });
   document.body.classList.add("has-sb");
@@ -594,12 +598,24 @@
     };
     sync(); setInterval(sync, 400); document.addEventListener("fullscreenchange", sync);
   }
-  const themeBtn = aside.querySelector(".sb-theme");
-  // Dark mode is a switch row like the demo: icon, "Dark mode" + On/Off, and a toggle.
-  const label = () => { const on = document.documentElement.dataset.theme === "dark"; themeBtn.setAttribute("aria-checked", on ? "true" : "false"); themeBtn.innerHTML = '<span class="sw-ic" aria-hidden="true">' + (on ? "☾" : "☀") + '</span><span class="sw-tx"><b>Dark mode</b><small>' + (on ? "On" : "Off") + '</small></span><i class="sw-tg" aria-hidden="true"></i>'; };
+  // Appearance: Light / Dark / System (follows the device). The choice is saved by window.EnglisityTheme (js/app.js).
+  const appear = aside.querySelector(".sb-appear");
+  const currentMode = () => { try { const v = localStorage.getItem("englisity-theme"); return v === "light" || v === "dark" ? v : "system"; } catch (e) { return "system"; } };
+  const label = () => { const m = currentMode(); appear.querySelectorAll("button").forEach(b => { const on = b.dataset.mode === m; b.setAttribute("aria-checked", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; }); };
   label();
-  themeBtn.addEventListener("click", () => { const t = document.querySelector(".topbar .theme-toggle"); if (t) t.click(); setTimeout(label, 30); });
-  new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  appear.addEventListener("click", e => {
+    const b = e.target.closest("button[data-mode]"); if (!b) return;
+    if (window.EnglisityTheme) window.EnglisityTheme.set(b.dataset.mode);
+    label();
+  });
+  appear.addEventListener("keydown", e => {
+    if (!/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return;
+    e.preventDefault();
+    const bs = [...appear.querySelectorAll("button")], i = bs.findIndex(b => b.getAttribute("aria-checked") === "true");
+    const next = bs.at((i + (/Right|Down/.test(e.key) ? 1 : -1) + bs.length) % bs.length);
+    next.click(); next.focus();
+  });
+  document.addEventListener("englisity:theme", label);
   // The "Install Englisity" button lives in the hidden top bar: show a copy in the sidebar while it is offered.
   const syncInstall = () => {
     const orig = topbar.querySelector(".pwa-install-button");

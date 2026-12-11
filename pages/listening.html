@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#f5f7f4">
-  <script>try{if(localStorage.getItem("englisity-theme")==="dark"){document.documentElement.dataset.theme="dark";var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#000000"}}catch(e){}</script><script>(function(d){d.classList.add("pre-paint");var done=function(){d.classList.remove("pre-paint")};document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(done)});setTimeout(done,1500)})(document.documentElement)</script><style>html.pre-paint body{visibility:hidden}</style>
+  <script>try{var t=localStorage.getItem("englisity-theme");if(t==="dark"||(t!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.dataset.theme="dark";var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#000000"}}catch(e){}</script><script>(function(d){d.classList.add("pre-paint");var done=function(){d.classList.remove("pre-paint")};document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(done)});setTimeout(done,1500)})(document.documentElement)</script><style>html.pre-paint body{visibility:hidden}</style>
   <meta name="description" content="Full IELTS Listening practice tests on Englisity.">
   <meta property="og:site_name" content="Englisity">
   <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/englisity-app-icon.png?v=20261117-logo">
   <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../css/tokens.css?v=20261211-a1"><link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/design.css?v=20261211-a2">
+  <link rel="stylesheet" href="../css/design.css?v=20261211-a3">
   <style>
     .test-list { display: grid; gap: 14px; }
     .test-item { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:18px; border:1px solid var(--border, #e1e8e1); border-radius:14px; background:var(--surface, #fff); }
@@ -154,8 +154,8 @@ html[data-theme="dark"] .listening-card-includes{color:#c0c0c0}
   <strong>Englisity</strong>
   <a href="../index.html">Back home ↑</a>
 </footer>
-<script src="../js/app.js?v=20261128-refresh"></script>
-<script src="../js/features.js?v=20261211-a2"></script>
+<script src="../js/app.js?v=20261211-a3"></script>
+<script src="../js/features.js?v=20261211-a3"></script>
 <!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ac91466da98a415b93a1320d7a491246"}'></script>
 </body>
 </html>

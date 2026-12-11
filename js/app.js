@@ -252,12 +252,24 @@
       if (meta) meta.setAttribute("content", dark ? "#000000" : "#f5f7f4");
     };
 
-    const saved = localStorage.getItem("englisity-theme");
-    applyTheme(saved === "dark" ? "dark" : "light");
+    // Theme setting (11 Dec 2026): "light", "dark" or "system" (follow the device). Nothing saved = system.
+    // The top-bar button is a quick switch that saves an explicit light/dark; Settings in the menu offers all three.
+    const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    const readMode = () => { try { const v = localStorage.getItem("englisity-theme"); return v === "light" || v === "dark" ? v : "system"; } catch (e) { return "system"; } };
+    const resolve = mode => mode === "system" ? (mq && mq.matches ? "dark" : "light") : mode;
+    const setMode = mode => {
+      try { if (mode === "system") localStorage.removeItem("englisity-theme"); else localStorage.setItem("englisity-theme", mode); } catch (e) {}
+      applyTheme(resolve(mode));
+      document.dispatchEvent(new CustomEvent("englisity:theme", { detail: { mode } }));
+    };
+    window.EnglisityTheme = { mode: readMode, set: setMode };
+    applyTheme(resolve(readMode()));
+    if (mq) {
+      const follow = () => { if (readMode() === "system") { applyTheme(resolve("system")); document.dispatchEvent(new CustomEvent("englisity:theme", { detail: { mode: "system" } })); } };
+      if (mq.addEventListener) mq.addEventListener("change", follow); else if (mq.addListener) mq.addListener(follow);
+    }
     button.addEventListener("click", () => {
-      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      localStorage.setItem("englisity-theme", next);
-      applyTheme(next);
+      setMode(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
     });
 
     const brand = header.querySelector(".brand");

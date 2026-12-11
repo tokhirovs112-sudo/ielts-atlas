@@ -214,3 +214,11 @@ When editing existing article pages or the shared learning script, preserve this
 - Inter is self-hosted (OFL, `assets/fonts/Inter-LICENSE.txt`), so every device shows the same text font. Latin-ext loads only when such characters appear.
 - The indigo identity is prepared under `html[data-brand="indigo"]` but is NOT switched on anywhere until the owner approves the homepage preview.
 - When bumping `?v=` versions, include `articles/*.html` too (they were left on old design.css/features.js versions until 11 Dec).
+
+## Readable type and System theme (A3, 11 Dec)
+- Nothing under 12 px anywhere (measured on all 58 pages at 390/820/1440 and in running exam screens). Block "READABLE TYPE (A3)" in design.css lists every label that was smaller; exam bar numbers and part tabs are 13 px, the listening Exit button 14 px. New labels: use `var(--fs-xs)` (12) as the floor; important text 14–16.
+- Theme: Light / Dark / System. Nothing saved in `englisity-theme` = System (follows the device, changes live). The head pre-paint script on every page resolves System before the first paint (no flash). `window.EnglisityTheme.set("light"|"dark"|"system")` in `js/app.js`; the top-bar ☾/☀ button is a quick switch that saves an explicit light/dark. The menu's Settings group has the three-way control (`.sb-appear`, radiogroup, arrow keys). Tests in `test_dark_mode_and_menu` (incl. a new visitor on a dark device).
+- Install the app button shows in the phone/tablet menu's Settings group when the browser offers it (still hidden on computers, as before).
+
+## Indigo identity preview (11 Dec, waiting for the owner's approval — NOT live)
+- `docs/brand-preview/` (not served): `skin.css` (home + menu in indigo/blue, light and dark), `mark.svg` / `mark-dark.svg` (logo in indigo), `shoot.py` (Playwright: injects the skin and swaps the logo, then screenshots 1440 and 390). Shown to the owner on 11 Dec. Rollout only after he approves: move the skin into the live CSS using the `--c-*` tokens under `html[data-brand="indigo"]`, set the attribute site-wide, replace logos/app icons/theme-color/manifest.

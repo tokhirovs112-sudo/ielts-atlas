@@ -6,7 +6,7 @@
   const STREAK_KEY = "englisity-quiz-streak-v1";
   // Winter (15 Dec – 10 Jan, or ?winter=1 / ?winter=0): the logo wears a snow cap on every page.
   const WINTER = (() => { const q = (String(location.search || "").match(/[?&]winter=([01])/) || [])[1], d = new Date(), m = d.getMonth(), day = d.getDate(); return q ? q === "1" : (m === 11 && day >= 15) || (m === 0 && day <= 10); })();
-  const snowCap = root => { if (!WINTER) return; (root || document).querySelectorAll('img[src*="englisity-mark.svg"]').forEach(img => { img.src = img.getAttribute("src").replace(/englisity-mark\.svg(\?[^"]*)?$/, "englisity-mark-winter.svg?v=20261207"); }); };
+  const snowCap = root => { if (!WINTER) return; (root || document).querySelectorAll('img[src*="englisity-mark.svg"]').forEach(img => { img.src = img.getAttribute("src").replace(/englisity-mark\.svg(\?[^"]*)?$/, "englisity-mark-winter.svg?v=20261211-logo"); }); };
   if (WINTER) { document.documentElement.classList.add("snowcap"); snowCap(); }
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
   const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
@@ -115,21 +115,21 @@
   const styles = document.createElement("style");
   styles.textContent = `
     .eng-progress{max-width:1160px;margin:18px auto;padding:18px 22px;background:#fff;border:1px solid #e5eaf3;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-    .eng-progress strong{color:#1c352c}.eng-progress small{display:block;color:var(--ink-759287,#759287);margin-top:3px}
+    .eng-progress strong{color:#272f40}.eng-progress small{display:block;color:var(--ink-759287,#818b9f);margin-top:3px}
     .eng-streak-pill{display:inline-flex;align-items:center;padding:8px 11px;border-radius:999px;background:#fff4df;color:#9a5b08;font-size:13px;font-weight:800;white-space:nowrap}
-    .eng-progress a,.eng-progress button{border:1px solid #e0eee9;background:#f7f9fd;color:#3e8c6f;padding:9px 12px;border-radius:9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+    .eng-progress a,.eng-progress button{border:1px solid #e5eaf4;background:#f7f9fd;color:#646cde;padding:9px 12px;border-radius:9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
     .eng-progress-actions{display:flex;gap:8px;flex-wrap:wrap}
     .eng-dashboard{max-width:1160px;margin:0 auto 36px;padding:0 24px}
     .eng-dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
     .eng-stat,.eng-bookmarks{background:#fff;border:1px solid #e5eaf3;border-radius:15px;padding:18px}
-    .eng-stat b{display:block;font-size:24px;color:#1c352c}.eng-stat span,.eng-bookmarks p{color:var(--ink-759287,#759287);font-size:13px}
-    .eng-bookmarks{grid-column:1/-1}.eng-bookmark-list{display:flex;flex-wrap:wrap;gap:9px}.eng-bookmark-list a{padding:8px 11px;border-radius:9px;background:#edf2ff;color:#3e8c6f;font-size:13px;font-weight:700}
-    .eng-save{border:1px solid #e0eee9;background:#fff;color:#3e8c6f;border-radius:8px;padding:7px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin-top:12px}
+    .eng-stat b{display:block;font-size:24px;color:#272f40}.eng-stat span,.eng-bookmarks p{color:var(--ink-759287,#818b9f);font-size:13px}
+    .eng-bookmarks{grid-column:1/-1}.eng-bookmark-list{display:flex;flex-wrap:wrap;gap:9px}.eng-bookmark-list a{padding:8px 11px;border-radius:9px;background:#edf2ff;color:#646cde;font-size:13px;font-weight:700}
+    .eng-save{border:1px solid #e5eaf4;background:#fff;color:#646cde;border-radius:8px;padding:7px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin-top:12px}
     .eng-save.saved{background:#eaf7ef;border-color:#bce4cb;color:#187344}
     .eng-timer{margin-top:16px;padding:14px;border-radius:12px;background:#f6f8fc;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-    .eng-timer output{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:#1c352c;min-width:62px}
-    .eng-timer button{border:1px solid #e0eee9;background:#fff;border-radius:8px;padding:7px 10px;cursor:pointer}
-    .eng-autosave{font-size:12px;color:var(--ink-759287,#759287);margin-top:7px}
+    .eng-timer output{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:#272f40;min-width:62px}
+    .eng-timer button{border:1px solid #e5eaf4;background:#fff;border-radius:8px;padding:7px 10px;cursor:pointer}
+    .eng-autosave{font-size:12px;color:var(--ink-759287,#818b9f);margin-top:7px}
     @media(max-width:650px){.eng-dashboard-grid{grid-template-columns:1fr}.eng-dashboard{padding:0 16px}.eng-progress{margin:14px 12px}}
   `;
   document.head.appendChild(styles);
@@ -344,14 +344,14 @@
       col("Learn",[link(pg+"vocabulary.html","cards","Vocabulary"),link(pg+"articles.html","news","Articles"),link(pg+"podcasts.html","podcast","Podcasts"),link(pg+"progress.html","chart","My progress")])+
       col("Englisity",[link(pg+"about.html","info","About Englisity"),link(pg+"share.html","share","Share your exam questions"),'<a href="'+reportHref()+'" data-report-link>'+icon("flag")+'<span>Report a problem</span></a>'])+
       col("Connect",[link("https://t.me/TokhirovEnglisity","send","Telegram channel",true),link("mailto:tokhirovs112@gmail.com","mail","Contact us")])+
-      '</div><div class="sf-bottom"><a class="sf-brand" href="'+root+'index.html"><img src="'+root+'assets/englisity-mark.svg?v=20261117-logo" alt="" width="28" height="28"><span>Englisity</span></a><span class="sf-copy">© '+new Date().getFullYear()+' Englisity · Free IELTS practice</span></div></div>';
+      '</div><div class="sf-bottom"><a class="sf-brand" href="'+root+'index.html"><img src="'+root+'assets/englisity-mark.svg?v=20261211-logo" alt="" width="28" height="28"><span>Englisity</span></a><span class="sf-copy">© '+new Date().getFullYear()+' Englisity · Free IELTS practice</span></div></div>';
     f.querySelector("[data-report-link]").addEventListener("click",e=>{e.currentTarget.href=reportHref();});
     document.querySelectorAll("footer.footer, footer.home-footer, .eng-site-links").forEach(el=>el.remove());
     const scripts=document.body.querySelector(":scope > script");
     document.body.insertBefore(f,scripts||null);
   }
   const footerStyles=document.createElement("style");
-  footerStyles.textContent=".site-footer{margin-top:48px;background:#e6ede8;border-top:1px solid #d5e0d9;color:#203b31;font-size:15px}.sf-inner{max-width:1180px;margin:0 auto;padding:44px 24px 26px}.sf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.sf-col h2{font-size:16px;font-weight:700;margin:0 0 14px;color:#183b34;letter-spacing:0}.sf-col a{display:flex;align-items:center;gap:10px;padding:7px 0;color:#2b4a3f;text-decoration:none;line-height:1.3}.sf-col a:hover{color:#1f6b55}.sf-col a:hover span{text-decoration:underline}.sf-icon{width:17px;height:17px;flex:none;color:#3d6656}.sf-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:32px;padding-top:22px;border-top:1px solid #d1ddd5}.sf-brand{display:flex;align-items:center;gap:10px;color:#183b34;font-weight:700;font-size:17px;text-decoration:none}.sf-brand img{border-radius:7px}.sf-copy{color:#4d6359;font-size:14px}html[data-theme=\"dark\"] .site-footer{background:#171717;border-color:#242424;color:#dcdcdc}html[data-theme=\"dark\"] .sf-col h2,html[data-theme=\"dark\"] .sf-brand{color:#f2f2f2}html[data-theme=\"dark\"] .sf-col a{color:#cccccc}html[data-theme=\"dark\"] .sf-icon{color:#8fc2ab}html[data-theme=\"dark\"] .sf-bottom{border-color:#242424}html[data-theme=\"dark\"] .sf-copy{color:#aaaaaa}@media(max-width:820px){.sf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}.sf-inner{padding:34px 20px 22px}}@media(max-width:380px){.sf-grid{grid-template-columns:1fr}}@media print{.site-footer{display:none}}";
+  footerStyles.textContent=".site-footer{margin-top:48px;background:#e8ebf1;border-top:1px solid #d8dde6;color:#2c3546;font-size:15px}.sf-inner{max-width:1180px;margin:0 auto;padding:44px 24px 26px}.sf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.sf-col h2{font-size:16px;font-weight:700;margin:0 0 14px;color:#2a2e5c;letter-spacing:0}.sf-col a{display:flex;align-items:center;gap:10px;padding:7px 0;color:#383e6c;text-decoration:none;line-height:1.3}.sf-col a:hover{color:#4a4eb1}.sf-col a:hover span{text-decoration:underline}.sf-icon{width:17px;height:17px;flex:none;color:#4e5594}.sf-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:32px;padding-top:22px;border-top:1px solid #d5dae4}.sf-brand{display:flex;align-items:center;gap:10px;color:#2a2e5c;font-weight:700;font-size:17px;text-decoration:none}.sf-brand img{border-radius:7px}.sf-copy{color:#555d6d;font-size:14px}html[data-theme=\"dark\"] .site-footer{background:#131624;border-color:#202332;color:#dcdcdc}html[data-theme=\"dark\"] .sf-col h2,html[data-theme=\"dark\"] .sf-brand{color:#f2f2f2}html[data-theme=\"dark\"] .sf-col a{color:#cccccc}html[data-theme=\"dark\"] .sf-icon{color:#a2aefe}html[data-theme=\"dark\"] .sf-bottom{border-color:#202332}html[data-theme=\"dark\"] .sf-copy{color:#aaaaaa}@media(max-width:820px){.sf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}.sf-inner{padding:34px 20px 22px}}@media(max-width:380px){.sf-grid{grid-template-columns:1fr}}@media print{.site-footer{display:none}}";
   document.head.appendChild(footerStyles);
 
   // "Spot a mistake? Report it" next to test and quiz results, with this page filled in.
@@ -553,7 +553,7 @@
   aside.id = "sbMenu";
   aside.setAttribute("aria-label", "Main menu");
   aside.innerHTML =
-    '<div class="sb-top"><a class="sb-brand" href="' + prefix + 'index.html"><img src="' + prefix + 'assets/englisity-mark.svg?v=20261117-logo" alt=""><span>Englisity<small>LEARN WITH PURPOSE</small></span></a>' +
+    '<div class="sb-top"><a class="sb-brand" href="' + prefix + 'index.html"><img src="' + prefix + 'assets/englisity-mark.svg?v=20261211-logo" alt=""><span>Englisity<small>LEARN WITH PURPOSE</small></span></a>' +
     '<button class="sb-collapse" type="button" aria-label="Hide menu" title="Hide menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>' +
     '<nav class="sb-nav">' +
     linkFor("Home", prefix + "index.html", "home") +
@@ -578,7 +578,7 @@
     '<button type="button" role="radio" data-mode="system" aria-checked="false" title="System: follows your device"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>System</span></button>' +
     '</div></div></div>';
   document.body.insertBefore(aside, document.body.firstChild);
-  if (document.documentElement.classList.contains("snowcap")) aside.querySelectorAll('img[src*="englisity-mark.svg"]').forEach(img => { img.src = img.getAttribute("src").replace(/englisity-mark\.svg(\?[^"]*)?$/, "englisity-mark-winter.svg?v=20261207"); });
+  if (document.documentElement.classList.contains("snowcap")) aside.querySelectorAll('img[src*="englisity-mark.svg"]').forEach(img => { img.src = img.getAttribute("src").replace(/englisity-mark\.svg(\?[^"]*)?$/, "englisity-mark-winter.svg?v=20261211-logo"); });
   document.body.classList.add("has-sb");
   // "Hide menu" button: the sidebar shrinks to an icon rail; remembered on this device.
   try { if (localStorage.getItem("englisity-sb-mini") === "1") document.body.classList.add("sb-mini"); } catch (e) {}

@@ -1,21 +1,21 @@
 "use strict";
 
-const CACHE_NAME = "englisity-pwa-v111";
+const CACHE_NAME = "englisity-pwa-v113";
 const APP_ROOT = new URL(self.registration.scope);
 
 const CORE_FILES = [
   "./",
   "index.html",
-  "css/tokens.css?v=20261211-a1",
+  "css/tokens.css?v=20261211-brand2",
   "assets/fonts/inter-latin-wght-normal.woff2",
   "css/style.css",
-  "css/design.css?v=20261211-a3",
-  "css/mobile.css?v=20261103-responsive-pwa-2",
-  "js/app.js?v=20261211-a3",
-  "js/features.js?v=20261211-a3",
+  "css/design.css?v=20261211-brand2",
+  "css/mobile.css?v=20261211-brand",
+  "js/app.js?v=20261211-brand",
+  "js/features.js?v=20261211-brand",
   "js/resources.js?v=20261130-dollar",
   "js/vocabulary.js?v=20261207-winter",
-  "js/article-learning.js?v=20261130-dollar",
+  "js/article-learning.js?v=20261211-brand",
   "pages/vocabulary.html",
   "articles/hobbies-mentally-sharp.html",
   "articles/us-dollar.html",
@@ -23,11 +23,11 @@ const CORE_FILES = [
   "js/beatrix-potter.js",
   "js/halley-vi.js",
   "manifest.webmanifest",
-  "assets/englisity-mark.svg?v=20261117-logo",
+  "assets/englisity-mark.svg?v=20261211-logo",
   "assets/englisity-mark-winter.svg?v=20261207",
   "assets/englisity-mark-winter-dark.svg?v=20261207",
   "assets/englisity-mark-dark.svg?v=20261128",
-  "assets/englisity-app-icon.png?v=20261117-logo",
+  "assets/englisity-app-icon.png?v=20261211-logo",
   "pages/reading.html",
   "pages/listening.html",
   "pages/writing.html",
@@ -61,8 +61,8 @@ const CORE_FILES = [
   "pages/progress.html",
   "pages/share.html",
   "js/share.js?v=20261111-visible-1",
-  "js/listening-mini-player.js?v=20261116-mobile-1",
-  "js/word-lookup.js?v=20261125-colours",
+  "js/listening-mini-player.js?v=20261211-brand",
+  "js/word-lookup.js?v=20261211-brand",
   "images/richlands-station-map.webp",
   "pages/life-on-mars.html",
   "pages/beatrix-potter.html",

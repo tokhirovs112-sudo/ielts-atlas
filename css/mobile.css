@@ -185,10 +185,10 @@
     min-height: 44px;
     margin-top: 4px;
     padding: 9px 13px;
-    border: 1px solid rgba(190, 224, 203, .45);
+    border: 1px solid rgba(204,211,254, .45);
     border-radius: 10px;
-    background: #245548;
-    color: #f0f8f2;
+    background: #3d4285;
+    color: #f2f6fd;
     font: inherit;
     font-size: 13px;
     font-weight: 750;
@@ -746,10 +746,10 @@
 }
 
 .pwa-install-button {
-  border: 1px solid #d4e3da;
+  border: 1px solid #d9dfeb;
   border-radius: 9px;
-  background: #edf5ef;
-  color: #285d49;
+  background: #eff3fa;
+  color: #424795;
   padding: 8px 12px;
   font: inherit;
   font-size: 12px;
@@ -765,16 +765,16 @@
 .pwa-install-dialog {
   width: min(420px, calc(100vw - 28px));
   max-width: calc(100vw - 28px);
-  border: 1px solid #dce8df;
+  border: 1px solid #dfe4ef;
   border-radius: 18px;
   padding: 0;
-  color: #263b32;
+  color: #2f3645;
   background: #fff;
-  box-shadow: 0 24px 70px rgba(15, 35, 27, .25);
+  box-shadow: 0 24px 70px rgba(24,30,44, .25);
 }
 
 .pwa-install-dialog::backdrop {
-  background: rgba(10, 25, 20, .58);
+  background: rgba(17,21,31, .58);
   -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
 }
 
@@ -784,7 +784,7 @@
 
 .pwa-install-kicker {
   margin: 0 0 8px;
-  color: #39796a;
+  color: #5961b7;
   font-size: 10px;
   font-weight: 850;
   letter-spacing: .13em;
@@ -792,13 +792,13 @@
 
 .pwa-install-dialog h2 {
   margin: 0 0 9px;
-  color: #25483b;
+  color: #353a6e;
   font-size: 21px;
 }
 
 .pwa-install-dialog-instructions,
 .pwa-install-dialog p:not(.pwa-install-kicker) {
-  color: #61736a;
+  color: #676e7c;
   line-height: 1.6;
 }
 
@@ -813,7 +813,7 @@
   padding: 9px 16px;
   border: 0;
   border-radius: 10px;
-  background: #276c5c;
+  background: #4d52ac;
   color: #fff;
   font: inherit;
   font-weight: 750;

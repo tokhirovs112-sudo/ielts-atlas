@@ -313,21 +313,21 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('resultModal').h
 $('reset').onclick=()=>{if(!confirm('Clear all answers and restart?'))return;clearAll();try{localStorage.removeItem(STORE)}catch(e){}done=false;document.querySelectorAll('.q').forEach(x=>x.classList.remove('good','bad'));results.classList.remove('show');answeredCount();showSection(currentSection);audio.pause();audio.currentTime=0;lastTime=0};
 answeredCount();
 })();
-</script><script src="../js/listening-mini-player.js?v=20261111-1"></script><script src="../js/app.js?v=20261128-refresh"></script><script src="../js/features.js?v=20261210-5"></script></body></html>'''
+</script><script src="../js/listening-mini-player.js?v=20261211-brand"></script><script src="../js/app.js?v=20261211-brand"></script><script src="../js/features.js?v=20261211-brand"></script></body></html>'''
 script = (script.replace("__KEY__", json.dumps(key, ensure_ascii=False))
                 .replace("__PAIRS__", json.dumps(pairs))
                 .replace("__EVIDENCE__", json.dumps(evidence, ensure_ascii=False)))
 
 extra_css = '''<style>
-.notes-fact{margin:6px 0;color:#344b3e;line-height:1.6}
-.notes-subhead{margin:16px 0 6px;color:#285b46;font-size:1rem}
-.part-four-summary h4{margin:18px 0 6px;color:#285b46;font-size:1rem}
+.notes-fact{margin:6px 0;color:#3c4557;line-height:1.6}
+.notes-subhead{margin:16px 0 6px;color:#404592;font-size:1rem}
+.part-four-summary h4{margin:18px 0 6px;color:#404592;font-size:1rem}
 .campus-map-wrap .campus-map{display:block;max-width:100%;height:auto;margin:0 auto}
 .club-table td .q{display:inline-flex;vertical-align:middle;margin:2px 0}
 html[data-theme="dark"] body .notes-fact{color:#e8e8e8!important}
-html[data-theme="dark"] body .part-four-summary h4{color:#a7d9b7!important}
+html[data-theme="dark"] body .part-four-summary h4{color:#a5b4fc!important}
 </style>'''
-head = head.replace("</head>", extra_css + '<style id="choose-letters-list">\n/* "Choose TWO/THREE letters" questions: a simple vertical list, like the real test. */\n.part-three-choice-box{background:transparent!important;border:0!important;padding:4px 0 0!important;box-shadow:none!important}\n.part-three-checkbox-options{display:flex!important;flex-direction:column!important;gap:2px!important}\n.part-three-checkbox-option{display:flex!important;align-items:center!important;gap:12px!important;min-height:44px;padding:8px 6px!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;font-size:1rem!important;line-height:1.45;cursor:pointer}\n.part-three-checkbox-option:hover{background:#f3f7f4!important}\n.part-three-checkbox-option input{flex:none;width:18px!important;height:18px!important;margin:0!important;accent-color:#1f6b55;cursor:pointer}\n.part-three-checkbox-option span{display:flex;gap:12px;align-items:baseline}\n.part-three-checkbox-option b{min-width:14px;color:#1f2f27}\n.part-three-checkbox-option:has(input:disabled){opacity:.55;cursor:not-allowed}\n.part-three-checkbox-option:has(input:checked){background:#eaf4ee!important}\nhtml[data-theme="dark"] .part-three-checkbox-option:hover{background:#242424!important}\nhtml[data-theme="dark"] .part-three-checkbox-option:has(input:checked){background:#2b2b2b!important}\nhtml[data-theme="dark"] .part-three-checkbox-option b{color:#ececec}\n</style>' + "</head>", 1)
+head = head.replace("</head>", extra_css + '<style id="choose-letters-list">\n/* "Choose TWO/THREE letters" questions: a simple vertical list, like the real test. */\n.part-three-choice-box{background:transparent!important;border:0!important;padding:4px 0 0!important;box-shadow:none!important}\n.part-three-checkbox-options{display:flex!important;flex-direction:column!important;gap:2px!important}\n.part-three-checkbox-option{display:flex!important;align-items:center!important;gap:12px!important;min-height:44px;padding:8px 6px!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;font-size:1rem!important;line-height:1.45;cursor:pointer}\n.part-three-checkbox-option:hover{background:#f4f6fa!important}\n.part-three-checkbox-option input{flex:none;width:18px!important;height:18px!important;margin:0!important;accent-color:#4a4eb1;cursor:pointer}\n.part-three-checkbox-option span{display:flex;gap:12px;align-items:baseline}\n.part-three-checkbox-option b{min-width:14px;color:#252b37}\n.part-three-checkbox-option:has(input:disabled){opacity:.55;cursor:not-allowed}\n.part-three-checkbox-option:has(input:checked){background:#edf1f9!important}\nhtml[data-theme="dark"] .part-three-checkbox-option:hover{background:#242424!important}\nhtml[data-theme="dark"] .part-three-checkbox-option:has(input:checked){background:#2b2b2b!important}\nhtml[data-theme="dark"] .part-three-checkbox-option b{color:#ececec}\n</style>' + "</head>", 1)
 
 out = head + "\n" + header + "\n" + body + "\n" + script + "\n"
 open(f"{repo}/pages/listening-test-03.html", "w", encoding="utf-8").write(out)

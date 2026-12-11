@@ -4,38 +4,38 @@ src=open(R+'pages/full-tests.html').read()
 head=src[:src.index('<style>')]
 links=src[src.index('</style>')+8:src.index('</head>')]
 topbar=src[src.index('<body>')+6:src.index('<main class="container">')].replace('<a class="active" href="reading.html">','<a href="reading.html">')
-SCRIPTS='<script src="../js/features.js?v=20261210-5"></script><script src="../js/app.js?v=20261128-refresh"></script><!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "ac91466da98a415b93a1320d7a491246"}\'></script>'
+SCRIPTS='<script src="../js/features.js?v=20261211-brand"></script><script src="../js/app.js?v=20261211-brand"></script><!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "ac91466da98a415b93a1320d7a491246"}\'></script>'
 def page(path,title,desc,css,body,scripts):
     h=head.replace('Full IELTS Reading Test — Englisity',title).replace('pages/full-tests.html',path)
     h=re.sub(r'(<meta name="description" content=")[^"]*',r'\g<1>'+desc,h)
     h=re.sub(r'(<meta property="og:description" content=")[^"]*',r'\g<1>'+desc,h)
     h=re.sub(r'(<meta property="og:title" content=")[^"]*',r'\g<1>'+title,h)
-    extra='<link rel="stylesheet" href="../css/speaking-mock.css?v=20261127-1">' if 'speaking' in path else ''
+    extra='<link rel="stylesheet" href="../css/speaking-mock.css?v=20261211-brand">' if 'speaking' in path else ''
     open(R+path,'w').write(h+'<style>'+css+'</style>'+links+extra+'</head><body>'+topbar+body+scripts+SCRIPTS+'</body></html>')
 CRUMB=lambda here:'<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><a href="mock-tests.html">Full mock tests</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">%s</span></nav>'%here
 
 # ---------------- Writing ----------------
 WCSS='''
-.mw-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0;padding:12px 16px;border:1px solid #e2e9e1;border-radius:16px;background:#fff}
-.mw-tabs{display:flex;gap:6px}.mw-tab{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #e2e9e1;background:#fff;color:#1d3a31;font-weight:800}
-.mw-tab.on{background:#276c5c;border-color:#276c5c;color:#fff}.mw-tab small{font-weight:600;opacity:.85;margin-left:6px}
-.mw-sp{flex:1}.mw-timer{font:800 1.2rem/1 "Manrope","DM Sans",sans-serif;color:#1d3a31;font-variant-numeric:tabular-nums}.mw-timer.low{color:#a33a35}
-.mw-res{margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card,#fff)}.mw-res h3{margin:0 0 8px;font-size:1.02rem}.mw-band{font-size:1.5rem;font-weight:800;margin:6px 0 2px}.mw-band:empty,.mw-how:empty{display:none}.mw-end{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}.mw-again{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font-weight:700}.mw-finish{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:#276c5c;color:#fff;font-weight:800}
-.mw-task{padding:22px;border:1px solid #e2e9e1;border-radius:20px;background:#fff;margin-bottom:22px}
-.mw-task h2{margin:0 0 6px;font-size:1.3rem}.mw-meta{margin:0 0 14px;color:var(--ink-718078,#718078);font-size:.9rem}
-.mw-q{margin:0 0 14px;padding:14px 16px;border-left:4px solid #276c5c;border-radius:10px;background:#f3f8f4;line-height:1.65}
-.mw-chart{display:block;width:100%;max-width:720px;height:auto;margin:6px auto 16px;border:1px solid #e2e9e1;border-radius:12px;background:#fff}
-.mw-task textarea{width:100%;min-height:340px;padding:14px;border:1px solid #cfdcd2;border-radius:14px;font:inherit;font-size:16px;line-height:1.7;resize:vertical;background:#fff;color:#1d3a31}
-.mw-count{margin:8px 2px 0;color:var(--ink-718078,#718078);font-size:.88rem}.mw-count b{color:#1d3a31}
-.mw-summary{padding:22px;border:1px solid #cfe2d5;border-radius:20px;background:#eef6f0;margin-bottom:30px}
-.mw-summary h2{margin:0 0 8px}.mw-next{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#276c5c;color:#fff;font-weight:800;text-decoration:none;margin-top:10px}
+.mw-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0;padding:12px 16px;border:1px solid #e3e7ef;border-radius:16px;background:#fff}
+.mw-tabs{display:flex;gap:6px}.mw-tab{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #e3e7ef;background:#fff;color:#2b3346;font-weight:800}
+.mw-tab.on{background:#4d52ac;border-color:#4d52ac;color:#fff}.mw-tab small{font-weight:600;opacity:.85;margin-left:6px}
+.mw-sp{flex:1}.mw-timer{font:800 1.2rem/1 "Manrope","DM Sans",sans-serif;color:#2b3346;font-variant-numeric:tabular-nums}.mw-timer.low{color:#a33a35}
+.mw-res{margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card,#fff)}.mw-res h3{margin:0 0 8px;font-size:1.02rem}.mw-band{font-size:1.5rem;font-weight:800;margin:6px 0 2px}.mw-band:empty,.mw-how:empty{display:none}.mw-end{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}.mw-again{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font-weight:700}.mw-finish{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:#4d52ac;color:#fff;font-weight:800}
+.mw-task{padding:22px;border:1px solid #e3e7ef;border-radius:20px;background:#fff;margin-bottom:22px}
+.mw-task h2{margin:0 0 6px;font-size:1.3rem}.mw-meta{margin:0 0 14px;color:var(--ink-718078,#767c88);font-size:.9rem}
+.mw-q{margin:0 0 14px;padding:14px 16px;border-left:4px solid #4d52ac;border-radius:10px;background:#f4f7fb;line-height:1.65}
+.mw-chart{display:block;width:100%;max-width:720px;height:auto;margin:6px auto 16px;border:1px solid #e3e7ef;border-radius:12px;background:#fff}
+.mw-task textarea{width:100%;min-height:340px;padding:14px;border:1px solid #d2d8e4;border-radius:14px;font:inherit;font-size:16px;line-height:1.7;resize:vertical;background:#fff;color:#2b3346}
+.mw-count{margin:8px 2px 0;color:var(--ink-718078,#767c88);font-size:.88rem}.mw-count b{color:#2b3346}
+.mw-summary{padding:22px;border:1px solid #d5dded;border-radius:20px;background:#f0f4fb;margin-bottom:30px}
+.mw-summary h2{margin:0 0 8px}.mw-next{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#4d52ac;color:#fff;font-weight:800;text-decoration:none;margin-top:10px}
 html[data-theme="dark"] body .mw-bar,html[data-theme="dark"] body .mw-task{background:#161616!important;border-color:#282828!important}
 html[data-theme="dark"] body .mw-tab:not(.on){background:#161616!important;border-color:#282828!important;color:#f1f1f1!important}
 html[data-theme="dark"] body .mw-timer,html[data-theme="dark"] body .mw-count b{color:#f1f1f1!important}
 html[data-theme="dark"] body .mw-q{background:#1b1b1b!important;color:#eaeaea!important}
 html[data-theme="dark"] body .mw-task textarea{background:#131313!important;border-color:#282828!important;color:#f1f1f1!important}
 html[data-theme="dark"] body .mw-summary{background:#1a1a1a!important;border-color:#282828!important}
-html[data-theme="dark"] body .mw-tab.on,html[data-theme="dark"] body .mw-finish,html[data-theme="dark"] body .mw-next{background:#2f7550!important}
+html[data-theme="dark"] body .mw-tab.on,html[data-theme="dark"] body .mw-finish,html[data-theme="dark"] body .mw-next{background:#5053c7!important}
 @media(max-width:600px){.mw-bar{padding:10px}.mw-tab{padding:0 12px}.mw-task{padding:16px}.mw-task textarea{min-height:280px}}
 '''
 T1Q='The chart below shows the results of a European survey into young people’s expectations for change in five different areas of life in the next 20 years. They were asked if they thought things would improve or get worse.'
@@ -130,7 +130,7 @@ SJS=('<script>window.ENGLISITY_CUSTOM_MOCK='+json.dumps(spk,ensure_ascii=False)+
  'const mark=()=>{const r=(window.EnglisityMock.get("mock-01").speaking)||{};if(!r.at)window.EnglisityMock.save("mock-01","speaking",{band:null})};'
  'new MutationObserver(()=>{if(box.querySelector(".mock-end"))mark()}).observe(box,{childList:true,subtree:true});'
  'document.addEventListener("englisity:speaking-ai",e=>{if(e.detail&&e.detail.mode==="mock")window.EnglisityMock.save("mock-01","speaking",{band:e.detail.overall})});})();</script>')
-page('pages/mock-01-speaking.html','Full Mock Test 1 · Speaking — Englisity','Full IELTS mock test 1, Speaking section: Parts 1, 2 and 3 with an examiner voice and a free AI band estimate.','.mk-break{margin:22px 0 30px;padding:40px 24px;border:1px solid #e2e9e1;border-radius:22px;background:#fff;text-align:center}\n.mk-break .lab{font-size:.78rem;font-weight:800;letter-spacing:.14em;color:#5d6c64}\n.mk-break .big{margin:10px 0;font:800 clamp(3.4rem,10vw,5.5rem)/1 "Manrope","DM Sans",sans-serif;color:#1d3a31;font-variant-numeric:tabular-nums}\n.mk-break p{max-width:520px;margin:0 auto 18px;color:#5d6c64;line-height:1.6}\n.mk-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;font-weight:800;cursor:pointer}.mk-btn.pri{background:#276c5c;color:#fff}\nhtml[data-theme="dark"] body .mk-break{background:#161616!important;border-color:#282828!important}\nhtml[data-theme="dark"] body .mk-break .big{color:#f1f1f1!important}html[data-theme="dark"] body .mk-break p,html[data-theme="dark"] body .mk-break .lab{color:#bcbcbc!important}\nhtml[data-theme="dark"] body .mk-btn.pri{background:#2f7550!important;color:#ffffff!important}\n',sbody,SJS)
+page('pages/mock-01-speaking.html','Full Mock Test 1 · Speaking — Englisity','Full IELTS mock test 1, Speaking section: Parts 1, 2 and 3 with an examiner voice and a free AI band estimate.','.mk-break{margin:22px 0 30px;padding:40px 24px;border:1px solid #e3e7ef;border-radius:22px;background:#fff;text-align:center}\n.mk-break .lab{font-size:.78rem;font-weight:800;letter-spacing:.14em;color:#626874}\n.mk-break .big{margin:10px 0;font:800 clamp(3.4rem,10vw,5.5rem)/1 "Manrope","DM Sans",sans-serif;color:#2b3346;font-variant-numeric:tabular-nums}\n.mk-break p{max-width:520px;margin:0 auto 18px;color:#626874;line-height:1.6}\n.mk-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;font-weight:800;cursor:pointer}.mk-btn.pri{background:#4d52ac;color:#fff}\nhtml[data-theme="dark"] body .mk-break{background:#161616!important;border-color:#282828!important}\nhtml[data-theme="dark"] body .mk-break .big{color:#f1f1f1!important}html[data-theme="dark"] body .mk-break p,html[data-theme="dark"] body .mk-break .lab{color:#bcbcbc!important}\nhtml[data-theme="dark"] body .mk-btn.pri{background:#5053c7!important;color:#ffffff!important}\n',sbody,SJS)
 print('pages ok')
 
 # ---------------- Hub ----------------
@@ -138,7 +138,7 @@ HCSS=open('/home/claude/gen/mock_hub.css').read()+'''
 .mk-grid{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))!important}
 .mk-empty{border-style:dashed;justify-content:center;align-items:center;text-align:center;color:var(--mut);min-height:200px}
 .mk-score .big.none{color:var(--mut)}
-.ft-next-section{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 20px;border-radius:999px;background:#276c5c;color:#fff!important;font-weight:800;text-decoration:none}
+.ft-next-section{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 20px;border-radius:999px;background:#4d52ac;color:#fff!important;font-weight:800;text-decoration:none}
 '''
 hbody=('<main class="container mk"><section class="page-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">Full mock tests</span></nav><div class="eyebrow">IELTS ACADEMIC · FULL MOCK TEST</div><h1>Full mock tests</h1><p>Listening, Reading, Writing and Speaking, like exam day. Marked instantly, with AI feedback for Writing and Speaking. Your progress is saved on this device.</p></section>'
  '<div class="mk-resume" id="mkResume" hidden><span class="i" aria-hidden="true">i</span><div><b id="mkResumeTitle"></b><small id="mkResumeText"></small></div><span class="sp"></span><button class="mk-btn ghost" type="button" id="mkClear">✕ Clear</button><a class="mk-btn pri" id="mkResumeGo" href="#">Resume →</a></div>'

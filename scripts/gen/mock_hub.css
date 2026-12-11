@@ -1,13 +1,13 @@
-.mk{--g:#276c5c;--g2:#1f5548;--ink:#1d3a31;--mut:#5d6c64;--line:#e2e9e1;--soft:#f3f8f4}
-.mk-resume{display:flex;align-items:center;gap:14px;margin:26px 0 18px;padding:16px 20px;border:1px solid #cfe2d5;border-radius:16px;background:#eef6f0}
-.mk-resume .i{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--g);font-weight:800;border:1px solid #cfe2d5}
+.mk{--g:#4d52ac;--g2:#3c4188;--ink:#2b3346;--mut:#626874;--line:#e3e7ef;--soft:#f4f7fb}
+.mk-resume{display:flex;align-items:center;gap:14px;margin:26px 0 18px;padding:16px 20px;border:1px solid #d5dded;border-radius:16px;background:#f0f4fb}
+.mk-resume .i{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--g);font-weight:800;border:1px solid #d5dded}
 .mk-resume b{display:block;color:var(--ink);font-size:1rem}.mk-resume small{color:var(--mut);font-size:.85rem}
 .mk-resume .sp{flex:1}
 .mk-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 18px;border-radius:999px;font-weight:800;font-size:.92rem;text-decoration:none;border:1px solid transparent;cursor:pointer}
 .mk-btn.pri{background:var(--g);color:#fff}.mk-btn.pri:hover{background:var(--g2)}
 .mk-btn.ghost{background:#fff;color:#a33a35;border-color:#efcfcc}
 .mk-btn.line{background:#fff;color:var(--ink);border-color:var(--line);width:100%}
-.mk-score{margin:0 0 22px;padding:34px 24px 30px;border:1px solid var(--line);border-radius:22px;background:#fff;text-align:center;box-shadow:0 12px 35px rgba(35,59,47,.05)}
+.mk-score{margin:0 0 22px;padding:34px 24px 30px;border:1px solid var(--line);border-radius:22px;background:#fff;text-align:center;box-shadow:0 12px 35px rgba(45,53,70,.05)}
 .mk-score .lab{font-size:.78rem;font-weight:800;letter-spacing:.14em;color:var(--mut)}
 .mk-score .big{margin:12px 0 4px;font:800 clamp(3.4rem,10vw,6rem)/1 "Manrope","DM Sans",sans-serif;color:var(--ink);letter-spacing:-.03em}
 .mk-score .conf{font-size:.78rem;font-weight:800;letter-spacing:.12em;color:#b0661a}
@@ -41,7 +41,7 @@ html[data-theme="dark"] .mk-resume{background:#1f1f1f;border-color:#2f2f2f}
 html[data-theme="dark"] .mk-resume .i,html[data-theme="dark"] .mk-btn.ghost,html[data-theme="dark"] .mk-btn.line,html[data-theme="dark"] .mk-chip:not(.on),html[data-theme="dark"] .mk-sel{background:#1a1a1a;border-color:#2f2f2f;color:#f1f1f1}
 html[data-theme="dark"] .mk-btn.ghost{color:#f0a19c}
 html[data-theme="dark"] .mk-score,html[data-theme="dark"] .mk-card{background:#1a1a1a;border-color:#2f2f2f;box-shadow:none}
-html[data-theme="dark"] .mk-btn.pri,html[data-theme="dark"] .mk-chip.on{background:#2f7550;border-color:#464646}
+html[data-theme="dark"] .mk-btn.pri,html[data-theme="dark"] .mk-chip.on{background:#5053c7;border-color:#464646}
 html[data-theme="dark"] .mk-score .parts b,html[data-theme="dark"] .mk-sections .done b{color:#9bd1ad}
 html[data-theme="dark"] .mk-sections .done{background:#272727}
 html[data-theme="dark"] .mk-score .conf{color:#e8c77d}

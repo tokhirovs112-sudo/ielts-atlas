@@ -249,7 +249,7 @@
       button.setAttribute("aria-pressed", String(dark));
       button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", dark ? "#000000" : "#f5f7f4");
+      if (meta) meta.setAttribute("content", dark ? "#0b0d17" : "#f6f7fb");
     };
 
     // Theme setting (11 Dec 2026): "light", "dark" or "system" (follow the device). Nothing saved = system.
@@ -366,7 +366,7 @@
     };
 
     addLink("manifest", new URL("manifest.webmanifest", appRoot).href);
-    addLink("apple-touch-icon", new URL("assets/englisity-app-icon.png?v=20261117-logo", appRoot).href, { sizes: "180x180" });
+    addLink("apple-touch-icon", new URL("assets/englisity-app-icon.png?v=20261211-logo", appRoot).href, { sizes: "180x180" });
 
     if (!document.querySelector('link[data-englisity-mobile-css]')) {
       const mobileStyles = document.createElement("link");
@@ -386,7 +386,7 @@
       meta.content = content;
     };
 
-    ensureMeta("theme-color", "#183b34");
+    ensureMeta("theme-color", "#2a2e5c");
     ensureMeta("mobile-web-app-capable", "yes");
     ensureMeta("apple-mobile-web-app-capable", "yes");
     ensureMeta("apple-mobile-web-app-title", "Englisity");

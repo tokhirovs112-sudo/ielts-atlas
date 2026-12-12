@@ -4107,3 +4107,6 @@ html body:not(#_):not(#_) .sec-compact .sec-actions{margin-top:16px!important}
 html body .sec-done{display:inline-flex;align-self:flex-start;align-items:center;gap:4px;width:max-content;margin-bottom:8px;padding:3px 10px;border-radius:var(--r-pill);background:#eef2ff;color:#3730a3;font:700 var(--fs-xs)/1.4 var(--font-text)}
 html[data-theme="dark"] body .sec-done{background:#1e1b4b;color:#c7d2fe}
 html body:not(#_):not(#_) .sec-compact .listening-hero-meta{display:none!important}
+
+/* ARTICLES: "Talk about it" discussion questions after every article (12 Dec) */
+.article-discuss{margin-top:22px}.article-discuss h2{margin:6px 0 8px}.discuss-note{color:var(--muted);line-height:1.6;margin:0 0 14px}.discuss-list{margin:0;padding-left:22px;display:grid;gap:12px}.discuss-list li{line-height:1.65;padding-left:4px}

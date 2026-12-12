@@ -71,6 +71,27 @@
       ],
       vocab:[["accessible","Easy to reach, use or understand.","Knowing the local language can make a place more accessible."],["assumption","Something accepted as true without proof.","Language can reveal cultural assumptions."],["competence","The ability to do something successfully.","Language skills can support professional competence."],["contested","Disputed or questioned by different people.","Some claims about bilingualism remain contested."],["plateau","A period when progress becomes slower or stops.","Learners may reach a plateau after early progress."],["retrieve","To bring information back from memory or find it again.","Speaking requires learners to retrieve words quickly."]]
     },
+    "sindarov-world-champion.html":{
+      quiz:[
+        ["What did Sindarov achieve on 10 December 2026?", ["He won the FIDE World Cup for the first time", "He became the first player from Uzbekistan to be undisputed world champion", "He qualified for the Candidates Tournament", "He became the youngest grandmaster in history"], 1, "He beat Gukesh 7.5–5.5 in Geneva and became the 19th undisputed world champion, the first from Uzbekistan."],
+        ["Why does the writer mention the 2022 Chess Olympiad?", ["To show that Sindarov was part of a wider generation of successful Uzbek players", "To explain where Sindarov earned his grandmaster title", "To describe Sindarov's first individual world title", "To say that Uzbekistan took part in the Olympiad for the first time"], 0, "Uzbekistan's young team won the open event, so Sindarov's success belongs to a wider movement."],
+        ["What was special about Sindarov's result in the 2026 Candidates Tournament?", ["He won it after a rapid tiebreak", "He lost only one game", "He scored 10 out of 14 and did not lose a game", "He finished second but still qualified"], 2, "He won with 10 points out of 14, finishing unbeaten."],
+        ["What happened in Game Twelve of the championship match?", ["Gukesh won and reduced the gap", "Sindarov won with a queen sacrifice on his 21st birthday", "The players agreed a quick draw", "Sindarov won with a rook sacrifice"], 1, "Game Twelve was played on his twenty-first birthday, and he won it with a striking queen sacrifice. The rook sacrifice was in Game Six."],
+        ["How was Sindarov's title different from Rustam Kasimdzhanov's in 2004?", ["Kasimdzhanov was not from Uzbekistan", "Kasimdzhanov won when the championship was divided, while Sindarov's title is undisputed", "Sindarov's title is not recognised by FIDE", "Kasimdzhanov won the title in Geneva"], 1, "Kasimdzhanov won a FIDE title while the championship was divided; Sindarov is the country's first undisputed world champion."]
+      ],
+      vocab:[
+        ["hesitation", "A moment of uncertainty before making a decision or taking action.", "Her hesitation cost the team an important opportunity."],
+        ["analytical", "Involving careful examination and logical thinking.", "An analytical approach helped him solve the complicated problem."],
+        ["extraordinary", "Very unusual or impressive.", "She demonstrated extraordinary determination throughout the competition."],
+        ["variation", "A different form or version of something.", "The researchers examined several variations of the original experiment."],
+        ["breakthrough", "An important discovery or achievement that represents significant progress.", "Winning the international competition was a major breakthrough in his career."],
+        ["knockout", "A competition format in which participants are eliminated after losing.", "Our team reached the final of the knockout tournament."],
+        ["sustained", "Continuing for a long period without stopping or weakening.", "The project required sustained effort over several months."],
+        ["milestone", "An important event or achievement in someone's development.", "Graduating from university was a major milestone in her life."],
+        ["resilience", "The ability to recover from difficulties and continue making progress.", "His resilience helped him return to competition after a disappointing result."],
+        ["pursue", "To make a determined effort to achieve something.", "She decided to pursue her ambition of becoming a professional athlete."]
+      ]
+    },
     "us-dollar.html":{
       quiz:[
         ["What point does the opening example about Brazil, Saudi Arabia and Japan make?",["Most international trade involves American companies","The dollar is often used even when neither side of a deal is American","These countries plan to stop using the dollar","International trade is becoming less common"],1,"The buyers and sellers may never visit the US and neither side may be American, yet they often use the dollar."],

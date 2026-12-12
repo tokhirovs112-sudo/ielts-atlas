@@ -321,7 +321,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('resultModal').h
 $('reset').onclick=()=>{if(!confirm('Clear all answers and restart?'))return;clearAll();try{localStorage.removeItem(STORE)}catch(e){}done=false;document.querySelectorAll('.q').forEach(x=>x.classList.remove('good','bad'));results.classList.remove('show');answeredCount();showSection(currentSection);audio.pause();audio.currentTime=0;lastTime=0};
 answeredCount();
 })();
-</script><script src="../js/app.js"></script><script src="../js/features.js?v=20261211-sec2"></script></body></html>'''
+</script><script src="../js/app.js"></script><script src="../js/features.js?v=20261212-counts"></script></body></html>'''
 script = (script.replace("__KEY__", json.dumps(key, ensure_ascii=False))
                 .replace("__PAIRS__", json.dumps(pairs))
                 .replace("__EVIDENCE__", json.dumps(evidence, ensure_ascii=False)))

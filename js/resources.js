@@ -1,5 +1,15 @@
 window.ATLAS_RESOURCES = [
   {
+    id: 28,
+    type: "article",
+    title: "Javokhir Sindarov: The New King 🏆",
+    level: "B2",
+    topic: "Sport & Achievement",
+    date: "2026-12-12",
+    description: "At 21, a grandmaster from Tashkent became Uzbekistan’s first undisputed world chess champion. Follow his journey and learn vocabulary for talking about talent, success and resilience.",
+    url: "articles/sindarov-world-champion.html"
+  },
+  {
     id: 27,
     type: "article",
     title: "Why the World Can’t Replace the US Dollar 💵",

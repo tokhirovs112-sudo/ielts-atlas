@@ -233,3 +233,10 @@ When editing existing article pages or the shared learning script, preserve this
 - Question of the day: `js/daily-question.js`, 72 real TFNG / YES-NO-NG questions from 13 passages, one per day from 2026-12-11, shuffled (same passage never within 7 days); then it goes round again in another order. Rebuild notes: scripts/gen/daily-questions/README.md.
 - Full mocks: "How was this test?" is asked once, after all four parts are finished, never between parts (askFeedback in features.js).
 - Podcast and article card titles end with one modern emoji (js/resources.js); article page titles stay plain.
+
+## Articles from the owner (12 Dec)
+- New article: articles/sindarov-world-champion.html (B2, owner's own text, facts checked against FIDE/Chess.com/ChessBase). Added one word ("showed his resilience") so every listed word appears in the text.
+- Discussion questions are NOT quiz questions: they go in a separate "Talk about it" section (`.article-discuss`) after the article.
+- The article's words also go into the Vocabulary section (js/vocabulary.js: new topic in TOPIC_INFO + full entries + a few QUESTIONS with unique wording). Update the data-count numbers in index.html and features.js (articles, vocab-words, vocab-topics).
+- Articles copied from magazines (e.g. Reader's Digest) are not published as-is: owner's own text, permission, or our own retelling with credit.
+- Daily vocabulary quiz: each day uses its own block of 10 words, so two days in a row never share a word.

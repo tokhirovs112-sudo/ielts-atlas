@@ -677,7 +677,7 @@
   const C = (key, n) => '<b data-count="' + key + '">' + n + "</b>";
   const B = {
     reading: { pill: "Reading", cta: ["Start a full Reading test", "full-tests.html"], note: "60 minutes · 40 questions",
-      stats: [[C("reading-passages", 10), "Practice passages", "About 20 minutes each. Every answer is shown in the text."], [C("reading-full", 3), "Full Reading tests", "Three passages and 40 questions, with an estimated band."], [C("mock-tests", 3), "Full mock tests", "Reading as part of a complete exam day."]] },
+      stats: [[C("reading-passages", 12), "Practice passages", "About 20 minutes each. Every answer is shown in the text."], [C("reading-full", 3), "Full Reading tests", "Three passages and 40 questions, with an estimated band."], [C("mock-tests", 3), "Full mock tests", "Reading as part of a complete exam day."]] },
     listening: { pill: "Listening", cta: ["Start Listening Test 5", "listening-test-05.html"], note: "About 30 minutes", next: ["listening-test-05", "listening-test-04", "listening-test-03", "listening-test-02", "listening-test-01"], nextLabel: n => "Start Listening Test " + n.slice(-1),
       stats: [[C("listening-tests", 5), "Full listening tests", "40 questions in 4 parts, marked out of 40."], ["<b>4</b>", "Parts in every test", "From everyday conversations to academic lectures."], [C("mock-tests", 3), "Full mock tests", "Listening as part of a complete exam day."]] },
     writing: { pill: "Writing", cta: ["Choose a writing task", "#taskChooser"], note: "AI gives an estimated band",

@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "englisity-pwa-v121";
+const CACHE_NAME = "englisity-pwa-v122";
 const APP_ROOT = new URL(self.registration.scope);
 
 const CORE_FILES = [
@@ -12,7 +12,7 @@ const CORE_FILES = [
   "css/design.css?v=20261213-qod",
   "css/mobile.css?v=20261211-brand",
   "js/app.js?v=20261211-brand",
-  "js/features.js?v=20261212-counts",
+  "js/features.js?v=20261213-p3",
   "js/resources.js?v=20261212-sindarov",
   "js/daily-question.js?v=20261211-1",
   "js/vocabulary.js?v=20261212-sindarov",
@@ -22,6 +22,8 @@ const CORE_FILES = [
   "articles/hobbies-mentally-sharp.html",
   "articles/us-dollar.html",
   "js/life-on-mars.js",
+  "js/five-senses-data.js?v=20261213-1",
+  "js/science-and-filmmaking-data.js?v=20261213-1",
   "js/beatrix-potter.js",
   "js/halley-vi.js",
   "manifest.webmanifest",
@@ -60,7 +62,7 @@ const CORE_FILES = [
   "assets/emoji/bad.webp",
   "assets/emoji/ok.webp",
   "assets/emoji/great.webp",
-  "js/full-test.js?v=20261210-5",
+  "js/full-test.js?v=20261213-p3",
   "pages/about.html",
   "pages/progress.html",
   "pages/share.html",
@@ -69,6 +71,8 @@ const CORE_FILES = [
   "js/word-lookup.js?v=20261211-brand",
   "images/richlands-station-map.webp",
   "pages/life-on-mars.html",
+  "pages/five-senses.html",
+  "pages/science-and-filmmaking.html",
   "pages/beatrix-potter.html",
   "pages/halley-vi.html"
 ].map(path => new URL(path, APP_ROOT).href);

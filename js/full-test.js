@@ -1,4 +1,5 @@
-// Full IELTS Academic Reading test engine: three passages, 40 questions, 60 minutes.
+// IELTS Academic Reading engine: full tests (three passages, 40 questions, 60 minutes) and, since 13 Dec, single
+// passages on the same exam screen (one part, numbered as in the exam, e.g. 28–40, with their own minutes).
 // Test content comes from window.ENGLISITY_FULL_TEST (see js/full-test-01-data.js).
 (() => {
 "use strict";
@@ -6,12 +7,14 @@ const T = window.ENGLISITY_FULL_TEST;
 const root = document.getElementById("fullTest");
 if (!T || !root) return;
 
-const TOTAL = 40, SECONDS = (T.minutes || 60) * 60;
+let TOTAL = 40, FIRST = 1, LAST = 40;
+const SECONDS = (T.minutes || 60) * 60, MINS = T.minutes || 60;
 const SAVE_KEY = "englisity-reading-" + T.id + "-answers-v1";
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const wordify = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/(&#?\w+;)|([\p{L}]+(?:['’\-][\p{L}]+)*)/gu, (m, ent, w) => ent ? ent : '<span class="vocab-word" data-word="' + w + '">' + w + '</span>');
 const allQuestions = [];
 T.parts.forEach((part, pi) => part.groups.forEach(g => g.questions.forEach(q => { q.part = pi; allQuestions.push(q); })));
+TOTAL = allQuestions.length; FIRST = Math.min(...allQuestions.map(q => q.n)); LAST = Math.max(...allQuestions.map(q => q.n));
 const byNumber = n => allQuestions.find(q => q.n === n);
 const partOf = n => byNumber(n)?.part ?? 0;
 let current = 0, submitted = false, timer = null, startTime = 0, exam = false;
@@ -69,7 +72,7 @@ document.getElementById("questionList").innerHTML = T.parts.map((part, pi) =>
   '<section class="ft-questions" data-part="' + pi + '"' + (pi ? " hidden" : "") + '><h2>' + esc(part.label) + ' · ' + esc(part.range) + '</h2>' +
   '<p class="test-instructions">You should spend about 20 minutes on ' + esc(part.range) + ', which are based on Reading ' + esc(part.label) + '.</p>' +
   part.groups.map(g => renderGroup(g, pi)).join("") +
-  (pi < 2 ? '<button type="button" class="ft-next" data-go="' + (pi + 1) + '">Next: ' + esc(T.parts[pi + 1].label) + ' →</button>' : "") + '</section>').join("");
+  (pi < T.parts.length - 1 ? '<button type="button" class="ft-next" data-go="' + (pi + 1) + '">Next: ' + esc(T.parts[pi + 1].label) + ' →</button>' : "") + '</section>').join("");
 
 // Part tabs and the 1–40 question navigator.
 document.getElementById("partTabs").innerHTML = T.parts.map((part, pi) =>
@@ -94,7 +97,7 @@ qnav.querySelectorAll(".qnav-part").forEach((el, pi) => {
 });
 qnav.insertAdjacentHTML("afterbegin", '<label class="ie-review"><input type="checkbox" id="ieReview"> Review</label>');
 qnav.insertAdjacentHTML("beforeend", '<div class="ie-arrows"><button type="button" class="ie-prev" id="iePrev" aria-label="Previous question">‹</button><button type="button" class="ie-next" id="ieNext" aria-label="Next question">›</button><button type="button" class="ie-finish" id="ieFinish">✓ Finish</button><button type="button" class="ie-retry" id="ieRetry">↻ Try again</button></div>');
-let curN = 1;
+let curN = FIRST;
 const setPartBar = pi => { const qs = allQuestions.filter(q => q.part === pi); document.getElementById("iePart").innerHTML = '<b>' + esc(T.parts[pi].label.replace("Passage", "Part")) + '</b><span>Read the text and answer questions ' + qs[0].n + '–' + qs[qs.length - 1].n + '.</span>'; };
 const setCurrent = n => {
   curN = n;
@@ -103,7 +106,7 @@ const setCurrent = n => {
 };
 root.addEventListener("focusin", e => { const c = e.target.closest(".question-card"); if (c) setCurrent(+String(c.dataset.q).split(" ")[0]); });
 root.addEventListener("click", e => { const c = e.target.closest(".question-card"); if (c && !e.target.closest(".view-in-test")) setCurrent(+String(c.dataset.q).split(" ")[0]); });
-const goTo = n => { n = Math.max(1, Math.min(TOTAL, n)); showPart(partOf(n), n); setCurrent(n); const card = document.getElementById("q" + n); card?.querySelector("input:not([disabled]),select:not([disabled])")?.focus({ preventScroll: true }); };
+const goTo = n => { n = Math.max(FIRST, Math.min(LAST, n)); showPart(partOf(n), n); setCurrent(n); const card = document.getElementById("q" + n); card?.querySelector("input:not([disabled]),select:not([disabled])")?.focus({ preventScroll: true }); };
 document.getElementById("iePrev").addEventListener("click", () => goTo(curN - 1));
 document.getElementById("ieNext").addEventListener("click", () => goTo(curN + 1));
 document.getElementById("ieFinish").addEventListener("click", () => document.getElementById("checkAnswers").click());
@@ -112,8 +115,8 @@ document.getElementById("ieRetry").addEventListener("click", () => document.getE
 if (T.mock && !(window.EnglisityMock && window.EnglisityMock.reviewing(T.mock))) document.body.classList.add("ft-mock-test");
 document.getElementById("ieReview").addEventListener("change", e => root.querySelector('.qnav-btn[data-n="' + curN + '"]')?.classList.toggle("review", e.target.checked));
 document.getElementById("ieSize").addEventListener("click", e => { const on = root.classList.toggle("ie-big"); e.currentTarget.setAttribute("aria-pressed", on ? "true" : "false"); });
-{ const card = document.querySelector("#modeGate .mode-card"); if (card) card.insertAdjacentHTML("beforeend", '<a class="ie-gate-back" href="' + (T.mock ? "mock-tests.html" : "full-tests.html") + '">← Back to ' + (T.mock ? "full mock tests" : "Reading tests") + '</a>'); }
-setPartBar(0); setCurrent(1); qnav.querySelectorAll(".qnav-part").forEach(el => el.classList.toggle("active", el.dataset.part === "0"));
+{ const card = document.querySelector("#modeGate .mode-card"); if (card) card.insertAdjacentHTML("beforeend", '<a class="ie-gate-back" href="' + (T.back || (T.mock ? "mock-tests.html" : "full-tests.html")) + '">← Back to ' + (T.backLabel || (T.mock ? "full mock tests" : "Reading tests")) + '</a>'); }
+setPartBar(0); setCurrent(FIRST); qnav.querySelectorAll(".qnav-part").forEach(el => el.classList.toggle("active", el.dataset.part === "0"));
 
 // ---------- Navigation ----------
 function showPart(pi, focusN) {
@@ -288,9 +291,9 @@ function submit(auto) {
   result.hidden = false;
   if (!REVEAL) result.innerHTML = '<strong>Reading finished</strong>';
   else result.innerHTML = '<strong>Your score: ' + score + ' / ' + TOTAL + '</strong>' +
-    '<div class="ft-band">Estimated band <b>' + bandFor(score) + '</b><small>Academic Reading conversion, as a guide only</small></div>' +
+    (TOTAL === 40 ? '<div class="ft-band">Estimated band <b>' + bandFor(score) + '</b><small>Academic Reading conversion, as a guide only</small></div>' : '') +
     '<div class="ft-breakdown">' + T.parts.map((part, pi) => { const n = allQuestions.filter(q => q.part === pi).length; return '<button type="button" data-go="' + pi + '"><span>' + esc(part.label) + '</span><b>' + perPart[pi] + ' / ' + n + '</b><i style="width:' + Math.round(perPart[pi] / n * 100) + '%"></i></button>'; }).join("") + '</div>' +
-    '<span>Time used: ' + Math.floor(used / 60) + ' min ' + (used % 60) + ' s' + (used > SECONDS ? " (over the 60-minute limit)" : "") + '</span>' +
+    '<span>Time used: ' + Math.floor(used / 60) + ' min ' + (used % 60) + ' s' + (used > SECONDS ? " (over the " + MINS + "-minute limit)" : "") + '</span>' +
     (wrong.length ? '<span>Review these questions: ' + wrong.map(n => '<button type="button" class="ft-review" data-n="' + n + '">' + n + '</button>').join("") + '</span>' : '<span>Perfect score — excellent work!</span>');
   try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
   // Part of a full mock test: save the section result and offer the next section.
@@ -356,7 +359,7 @@ function start(isExam) {
   document.getElementById("modeGate").hidden = true;
   document.body.classList.add(isExam ? "exam-mode" : "practice-mode");
   document.getElementById("modeLabel").textContent = isExam ? "EXAM MODE · SELECT TEXT TO HIGHLIGHT" : "PRACTICE MODE · CLICK A WORD FOR ITS MEANING";
-  document.getElementById("timerHint").textContent = isExam ? "The test submits itself when time runs out." : "Practice mode: you can keep going after 60 minutes.";
+  document.getElementById("timerHint").textContent = isExam ? "The test submits itself when time runs out." : "Practice mode: you can keep going after " + MINS + " minutes.";
   runTimer();
 }
 document.getElementById("practiceModeButton").addEventListener("click", () => start(false));

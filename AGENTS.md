@@ -240,3 +240,7 @@ When editing existing article pages or the shared learning script, preserve this
 - The article's words also go into the Vocabulary section (js/vocabulary.js: new topic in TOPIC_INFO + full entries + a few QUESTIONS with unique wording). Update the data-count numbers in index.html and features.js (articles, vocab-words, vocab-topics).
 - Articles copied from magazines (e.g. Reader's Digest) are not published as-is: owner's own text, permission, or our own retelling with credit.
 - Daily vocabulary quiz: each day uses its own block of 10 words, so two days in a row never share a word.
+
+## Speaking reports list (13 Dec)
+- New reported Speaking questions go in `js/speaking-reports.js` (one entry per report: date, part, topic, q, says for cue cards). The page merges them by itself: new questions join their topic, repeats only get the newer date, the "reported up to" note follows. Guide: `docs/SPEAKING-QUESTIONS.md`. Test: `test_speaking_reports`.
+- No predicted or invented questions: a January–April 2027 list could not be verified in December (the season had not started). Add real reports from early January.

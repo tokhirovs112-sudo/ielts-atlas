@@ -1280,6 +1280,42 @@ def test_new_visitors_and_latest(browser, pw):
     ctx.close()
 
 
+def test_speaking_reports(browser, pw):
+    """New reports in js/speaking-reports.js reach the Speaking page: new questions join (or create) their topic,
+    a question already on the site only gets the newer date, cue cards keep their own points, bad entries are skipped."""
+    fake = """window.ENGLISITY_SPEAKING_REPORTS = [
+      { date: "2027-01-05", part: 1, topic: "Hometown", q: "Where is your hometown?" },
+      { date: "2027-01-06", part: 3, topic: "Zebra test topic", q: ["Is this a test question for Part 3?"] },
+      { date: "2027-01-07", part: 2, topic: "Zebra test cards", q: "Describe a test cue card you answered.",
+        says: ["what it was", "when you saw it", "who was there", "and explain how you felt."] },
+      { part: 2, topic: "Broken", q: "Describe something without a date." }
+    ];"""
+    ctx = browser.new_context(**DESKTOP, service_workers="block")
+    ctx.route("**/js/speaking-reports.js*", lambda route: route.fulfill(status=200, content_type="text/javascript", body=fake))
+    page, problems = open_page(ctx, "pages/speaking.html", 700)
+    info = page.evaluate("""() => { const b = window.EnglisitySpeakingBank, all = p => b.sets[p].flatMap(t => t.questions);
+      const count = (p, q) => all(p).filter(x => x === q).length;
+      return { home: b.reported("Where is your hometown?"), homeCount: count(1, "Where is your hometown?"),
+        p3: b.sets[3].some(t => t.topic === "Zebra test topic" && t.questions.includes("Is this a test question for Part 3?")),
+        p3date: b.reported("Is this a test question for Part 3?"),
+        card: b.sets[2].some(t => t.topic === "Zebra test cards"), broken: all(2).includes("Describe something without a date.") }; }""")
+    check(info["home"] == "January 5" and info["homeCount"] == 1, f"a repeated question should only get the newer date: {info}")
+    check(info["p3"] and info["p3date"] == "January 6", f"a new Part 3 question was not added with its date: {info}")
+    check(info["card"] and not info["broken"], f"new cue card missing or a bad entry was added: {info}")
+    check("January 7" in page.inner_text("#speakingFresh"), "the 'reported up to' note did not move to the newest report")
+    page.click('[data-part="2"]')
+    page.wait_for_timeout(250)
+    page.evaluate("[...document.querySelectorAll('#topicGrid button, .topic-card')].find(b => b.innerText.startsWith('Zebra test cards')).click()")
+    page.wait_for_timeout(150)
+    page.evaluate("document.querySelector('#questionList .question-item button').click()")
+    page.wait_for_timeout(150)
+    prompts = page.evaluate("[...document.querySelectorAll('#cueCardPrompts li')].map(l => l.textContent.trim())")
+    check(prompts == ["what it was", "when you saw it", "who was there", "and explain how you felt."], f"new cue card shows the wrong points: {prompts}")
+    check("January 7" in page.inner_text("#practiceReportedDate"), "new cue card does not show its reported date")
+    no_problems([p for p in problems if "speaking-reports.js: entry 4 skipped" not in p], "speaking reports")
+    ctx.close()
+
+
 def test_ai_writing_check(browser, pw):
     """'Check my writing with AI' sends the open task (with Task 1 chart figures) and shows bands, advice and
     corrections; short answers get a warning first; the daily limit and errors show clear messages."""

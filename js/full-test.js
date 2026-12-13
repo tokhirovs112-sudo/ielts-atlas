@@ -24,10 +24,11 @@ document.getElementById("passageText").innerHTML = T.parts.map((part, pi) =>
   '<section class="ft-passage" data-part="' + pi + '"' + (pi ? " hidden" : "") + '>' +
   '<div class="ft-passage-label">READING ' + esc(part.label.toUpperCase()) + ' · ' + esc(part.range.toUpperCase()) + '</div>' +
   '<h2>' + esc(part.title) + '</h2>' + (part.subtitle ? '<p class="passage-subtitle">' + esc(part.subtitle) + '</p>' : "") +
-  part.paras.map(([id, txt]) => '<p id="para' + pi + id + '" data-label="' + id + '">' + (part.hideLabels ? "" : '<span class="para-number">' + id + '</span>') + wordify(txt) + '</p>').join("") +
+  part.paras.map(([id, txt, kind]) => kind === "h" ? '<h4 class="ft-subhead">' + esc(txt) + '</h4>' : '<p id="para' + pi + id + '" data-label="' + id + '">' + (part.hideLabels ? "" : '<span class="para-number">' + id + '</span>') + wordify(txt) + '</p>').join("") + // ["h1", "HEADING", "h"] = a heading inside the passage
   '</section>').join("");
 
-const kindOf = g => g.kind ? g.kind : g.pick ? "MULTIPLE CHOICE · CHOOSE TWO" : g.summary ? "SUMMARY COMPLETION" : g.box ? "MATCHING" : g.questions[0].type === "mcq" ? "MULTIPLE CHOICE" : "MATCHING INFORMATION";
+const WORDN = ["ZERO", "ONE", "TWO", "THREE", "FOUR", "FIVE"];
+const kindOf = g => g.kind ? g.kind : g.pick ? "MULTIPLE CHOICE · CHOOSE " + WORDN[g.questions.length] : g.summary ? "SUMMARY COMPLETION" : g.box ? "MATCHING" : g.questions[0].type === "mcq" ? "MULTIPLE CHOICE" : "MATCHING INFORMATION";
 function renderControl(q) {
   if (q.type === "text") return '<input class="answer-input" id="a' + q.n + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + q.n + '" aria-label="Answer to question ' + q.n + '">';
   if (q.type === "mcq") return '<div class="answer-options" role="radiogroup" aria-label="Question ' + q.n + '">' + q.opts.map(([l, t]) =>
@@ -43,9 +44,9 @@ function renderQuestion(q) {
 }
 function renderPick(g) {
   const nums = g.questions.map(q => q.n);
-  return '<section class="question-card pick-card" id="q' + nums[0] + '" data-q="' + nums.join(" ") + '"><div class="question-number" data-n="' + nums.join("–") + '">Questions ' + nums.join(" and ") + '</div><p><strong>' + esc(g.pickQ) + '</strong></p><div class="pick-options">' +
+  return '<section class="question-card pick-card" id="q' + nums[0] + '" data-q="' + nums.join(" ") + '"><div class="question-number" data-n="' + (nums.length > 2 ? nums[0] + "–" + nums[nums.length - 1] : nums.join("–")) + '">Questions ' + (nums.length > 2 ? nums[0] + "–" + nums[nums.length - 1] : nums.join(" and ")) + '</div><p><strong>' + esc(g.pickQ) + '</strong></p><div class="pick-options">' +
     g.pickOpts.map(([l, t]) => '<label class="pick-option"><input type="checkbox" class="pick-input" data-group="' + g.pick + '" data-q="' + nums.join(" ") + '" value="' + l + '"><span><b>' + l + '</b> ' + esc(t) + '</span></label>').join("") +
-    '</div><p class="pick-status" id="pickStatus' + g.pick + '">0 of 2 selected</p>' + nums.map(n => '<div class="question-feedback" id="f' + n + '" hidden></div>').join("") + '<span id="q' + nums[1] + '" class="pick-anchor"></span></section>';
+    '</div><p class="pick-status" id="pickStatus' + g.pick + '">0 of ' + nums.length + ' selected</p>' + nums.map(n => '<div class="question-feedback" id="f' + n + '" hidden></div>').join("") + nums.slice(1).map(n => '<span id="q' + n + '" class="pick-anchor"></span>').join("") + '</section>';
 }
 // Drag-and-drop summary (owner, 10 Dec): one summary with numbered gaps and the list of words as tiles. A word can be
 // dragged onto a gap, or tapped and then placed (phones, keyboards). Each gap keeps a hidden <select> holding the letter,
@@ -237,8 +238,9 @@ function restore() {
 function syncPicks() {
   [...new Set(allQuestions.filter(q => q.group).map(q => q.group))].forEach(g => {
     const boxes = [...root.querySelectorAll('.pick-input[data-group="' + g + '"]')], n = boxes.filter(b => b.checked).length;
-    boxes.forEach(b => { if (!submitted) b.disabled = n >= 2 && !b.checked; });
-    document.getElementById("pickStatus" + g).textContent = n + " of 2 selected" + (n === 2 ? " — untick one to change" : "");
+    const max = allQuestions.filter(q => q.group === g).length; // choose TWO or THREE
+    boxes.forEach(b => { if (!submitted) b.disabled = n >= max && !b.checked; });
+    document.getElementById("pickStatus" + g).textContent = n + " of " + max + " selected" + (n === max ? " — untick one to change" : "");
   });
 }
 root.addEventListener("change", e => { if (e.target.closest(".pick-input")) syncPicks(); syncDrag(); updateProgress(); save(); });

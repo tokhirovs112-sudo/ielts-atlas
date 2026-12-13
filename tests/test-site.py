@@ -28,7 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
 PAGES = ["index.html"] + sorted(glob.glob("pages/*.html")) + sorted(glob.glob("articles/*.html"))
-READING_TESTS = ["full-test-01", "full-test-02", "full-test-03", "mock-01-reading", "mock-02-reading", "mock-03-reading", "beatrix-potter", "dolls", "foot-pedal-irrigation", "seeing-in-the-sea", "halley-vi", "herding", "keeping-healthy-at-work", "life-on-mars", "power-from-the-sea", "redwoods", "five-senses", "science-and-filmmaking"]
+READING_TESTS = ["full-test-01", "full-test-02", "full-test-03", "full-test-04", "mock-01-reading", "mock-02-reading", "mock-03-reading", "beatrix-potter", "dolls", "foot-pedal-irrigation", "seeing-in-the-sea", "halley-vi", "herding", "keeping-healthy-at-work", "life-on-mars", "power-from-the-sea", "redwoods", "five-senses", "science-and-filmmaking"]
 LISTENING_TESTS = ["listening-test-01", "listening-test-02", "listening-test-03", "listening-test-04", "listening-test-05", "mock-01-listening", "mock-02-listening", "mock-03-listening"]
 DESKTOP = {"viewport": {"width": 1366, "height": 900}}
 IGNORED_CONSOLE = ("fonts.googleapis", "fonts.gstatic", "ERR_INTERNET_DISCONNECTED", "ERR_NAME_NOT_RESOLVED", "ERR_CONNECTION", "ERR_TUNNEL", "ERR_PROXY", "net::ERR_FAILED", "api.dictionaryapi.dev", "cloudflareinsights")
@@ -1686,7 +1686,7 @@ def test_full_mock_test(browser, pw):
     page.evaluate("EnglisityMock.save('mock-01', 'listening', {score: 30, total: 40, band: EnglisityMock.listeningBand(30)}); EnglisityMock.save('mock-01', 'reading', {score: 27, total: 40, band: EnglisityMock.readingBand(27)}); EnglisityMock.save('mock-01', 'writing', {band: 6}); EnglisityMock.save('mock-01', 'speaking', {band: 6})")
     page.reload()
     page.wait_for_timeout(400)
-    check(page.inner_text("#mkBig").strip() == "6.5" and "FULL TEST" in page.inner_text("#mkConf"), f"overall band for 7/6.5/6/6 should be 6.5, got {page.inner_text('#mkBig')}")
+    check(page.inner_text("#mkBig").strip() == "6.5" and "ALL 4 PARTS DONE" in page.inner_text("#mkConf"), f"overall band for 7/6.5/6/6 should be 6.5, got {page.inner_text('#mkBig')}")
     # Exam-day flow: each section leads into the next by itself; a 10-minute break before Speaking.
     page.goto(BASE + "pages/mock-01-listening.html")
     page.wait_for_timeout(300)

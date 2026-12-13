@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "englisity-pwa-v122";
+const CACHE_NAME = "englisity-pwa-v123";
 const APP_ROOT = new URL(self.registration.scope);
 
 const CORE_FILES = [
@@ -9,10 +9,10 @@ const CORE_FILES = [
   "css/tokens.css?v=20261211-inter",
   "assets/fonts/inter-latin-wght-normal.woff2",
   "css/style.css",
-  "css/design.css?v=20261213-qod",
+  "css/design.css?v=20261213-ft4",
   "css/mobile.css?v=20261211-brand",
   "js/app.js?v=20261211-brand",
-  "js/features.js?v=20261213-p3",
+  "js/features.js?v=20261213-ft4",
   "js/resources.js?v=20261212-sindarov",
   "js/daily-question.js?v=20261211-1",
   "js/vocabulary.js?v=20261212-sindarov",
@@ -51,6 +51,8 @@ const CORE_FILES = [
   "js/full-test-01-data.js?v=20261121-1",
   "pages/full-test-02.html",
   "js/full-test-02-data.js?v=20261123-1",
+  "pages/full-test-04.html",
+  "js/full-test-04-data.js?v=20261213-1",
   "pages/full-test-03.html",
   "js/full-test-03-data.js?v=20261207-1",
   "js/ielts-screen.js?v=20261130-1",
@@ -62,7 +64,7 @@ const CORE_FILES = [
   "assets/emoji/bad.webp",
   "assets/emoji/ok.webp",
   "assets/emoji/great.webp",
-  "js/full-test.js?v=20261213-p3",
+  "js/full-test.js?v=20261213-ft4",
   "pages/about.html",
   "pages/progress.html",
   "pages/share.html",

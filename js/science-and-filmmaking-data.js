@@ -166,7 +166,7 @@ window.ENGLISITY_FULL_TEST = {
         ],
         [
          "B",
-         "It can make a few people seem like a crowd."
+         "Small samples can be combined into a whole garment."
         ],
         [
          "C",
@@ -179,8 +179,8 @@ window.ENGLISITY_FULL_TEST = {
        ],
        "a": "B",
        "para": "5",
-       "e": "in the same way that a small group of actors can be made to look like hundreds of people gathered together",
-       "why": "The pieces of fabric are patched together ‘in the same way that a small group of actors can be made to look like hundreds of people’."
+       "e": "can then be patched together to form an entire garment inside a computer",
+       "why": "Small scanned pieces of fabric are patched together to form an entire garment, the way a few actors can be made to look like a crowd."
       },
       {
        "n": 32,

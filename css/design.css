@@ -4117,3 +4117,7 @@ body:not(#_):not(#_) .dash-opts button:disabled{opacity:1!important;cursor:defau
 body:not(#_):not(#_) .dash-opts button:disabled:not(.right):not(.wrong){opacity:.6!important}
 html[data-theme="dark"] body:not(#_):not(#_) .dash-opts button.right{border-color:#34d399!important;background:#0f2e22!important;color:#bbf7d0!important}
 html[data-theme="dark"] body:not(#_):not(#_) .dash-opts button.wrong{border-color:#f87171!important;background:#3a1518!important;color:#fecaca!important}
+
+/* Headings inside a reading passage (["h1", "TEXT", "h"] in the test data), e.g. Full Reading Test 4 passage 2. */
+#passageText .ft-subhead{margin:22px 0 8px;font:700 13px/1.4 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--c-text,#0f172a)}
+html[data-theme="dark"] #passageText .ft-subhead{color:#e2e8f0}

@@ -244,3 +244,8 @@ When editing existing article pages or the shared learning script, preserve this
 ## Speaking reports list (13 Dec)
 - New reported Speaking questions go in `js/speaking-reports.js` (one entry per report: date, part, topic, q, says for cue cards). The page merges them by itself: new questions join their topic, repeats only get the newer date, the "reported up to" note follows. Guide: `docs/SPEAKING-QUESTIONS.md`. Test: `test_speaking_reports`.
 - No predicted or invented questions: a January–April 2027 list could not be verified in December (the season had not started). Add real reports from early January.
+
+## Writing practice modes, exit question, daily-question colours (13 Dec)
+- Every Writing practice task opens with a start screen (`js/writing-mode.js`, same look as the Reading gate, `#writingModeGate`): Practice mode (clock as a guide, AI check any time, keep writing after time) or Exam mode (no AI button while writing, "Finish" in the exam screen's bottom bar on computers / under the answer on phones; Finish or time up locks the answer and marks it with AI). The clock starts on the choice (`wm:start` event to `js/ielts-practice-write.js`, which sends `wm:timeup`); phones get their own clock (`.wm-clock`); the old optional timer is hidden in writing tasks. Test: `test_writing_modes`; other writing tests click `#wmPractice` first.
+- Leaving a task asks "Your writing in this task will be deleted…" only while a task is open AND has writing (`js/writing-exit.js`). It used to ask on the task list after leaving with the browser's Back button.
+- Question of the day: chosen/right answers no longer fade (disabled buttons kept at full strength); dark mode has dark green/red answer colours.

@@ -1,7 +1,8 @@
 // Computer-delivered IELTS screen for Writing practice (pages/writing.html, ≥900px), like the mock Writing screen
 // (js/ielts-write.js): top bar (Writing practice · time left · Exit), part bar (Task N · title, time and word advice),
 // question + chart on the left, answer box on the right, bottom bar with Task / AI feedback tabs and the AI check.
-// The timer (20 min Task 1, 40 min Task 2) starts when a task opens; after time is up students may keep writing.
+// The timer (20 min Task 1, 40 min Task 2) starts when the student picks Practice or Exam mode (js/writing-mode.js).
+// Practice: keep writing after time is up. Exam: writing-mode.js locks the answer and marks it at time up.
 // AI results show on the left so the essay and the corrections sit side by side. Phones keep the normal page.
 (() => {
   "use strict";
@@ -78,7 +79,7 @@
     const paint = () => {
       const left = Math.max(0, Math.round((end - Date.now()) / 1000));
       if (left > 0) { time.textContent = pad(Math.floor(left / 60)) + ":" + pad(left % 60); timeLabel.textContent = "left"; }
-      else { time.textContent = "Time's up"; timeLabel.textContent = ""; clearInterval(tick); }
+      else { time.textContent = "Time's up"; timeLabel.textContent = ""; if (tick) ws.dispatchEvent(new CustomEvent("wm:timeup")); clearInterval(tick); tick = 0; }
       time.classList.toggle("low", left <= 120);
       part.classList.toggle("over", left === 0);
     };
@@ -86,8 +87,12 @@
     const open = () => {
       part.querySelector("b").textContent = "Task " + T.n + " · " + (ws.querySelector("h2")?.textContent || "");
       part.querySelector("span").textContent = "Spend about " + T.mins + " minutes on this task. Write at least " + T.min + " words.";
-      aiTab.hidden = true; view("task"); renderCount(); start();
+      aiTab.hidden = true; view("task"); renderCount();
+      // The clock starts when the student picks Practice or Exam on the start screen (js/writing-mode.js).
+      clearInterval(tick); time.textContent = pad(T.mins) + ":00"; timeLabel.textContent = "left"; time.classList.remove("low"); part.classList.remove("over");
     };
+    ws.addEventListener("wm:start", start);
+    ws.addEventListener("wm:stop", () => clearInterval(tick));
 
     // Exam screen on computers only; the AI box moves to the left column there and back under the answer on phones.
     let swapped = false, wasOpen = false;

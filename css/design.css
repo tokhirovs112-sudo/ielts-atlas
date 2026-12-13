@@ -4110,3 +4110,10 @@ html body:not(#_):not(#_) .sec-compact .listening-hero-meta{display:none!importa
 
 /* ARTICLES: "Talk about it" discussion questions after every article (12 Dec) */
 .article-discuss{margin-top:22px}.article-discuss h2{margin:6px 0 8px}.discuss-note{color:var(--muted);line-height:1.6;margin:0 0 14px}.discuss-list{margin:0;padding-left:22px;display:grid;gap:12px}.discuss-list li{line-height:1.65;padding-left:4px}
+
+/* QUESTION OF THE DAY: answers stay readable after choosing (13 Dec). Disabled buttons were faded to half
+   strength, and the dark theme kept the light-green "right" background, so the chosen answer was hard to read. */
+body:not(#_):not(#_) .dash-opts button:disabled{opacity:1!important;cursor:default}
+body:not(#_):not(#_) .dash-opts button:disabled:not(.right):not(.wrong){opacity:.6!important}
+html[data-theme="dark"] body:not(#_):not(#_) .dash-opts button.right{border-color:#34d399!important;background:#0f2e22!important;color:#bbf7d0!important}
+html[data-theme="dark"] body:not(#_):not(#_) .dash-opts button.wrong{border-color:#f87171!important;background:#3a1518!important;color:#fecaca!important}

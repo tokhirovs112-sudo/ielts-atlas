@@ -771,18 +771,22 @@ def test_writing(browser, pw):
     tid = ids["t2"][0]
     page.goto(BASE + f"pages/writing.html#task2/{tid}")
     page.wait_for_timeout(400)
+    check(page.is_visible("#writingModeGate #wmPractice") and page.is_visible("#writingModeGate #wmExam"), "laptop: opening a writing task does not ask for Practice or Exam mode")
+    page.click("#wmPractice")
     page.fill("#task2Draft", "Some people think technology helps students learn faster. " * 3)
     page.wait_for_timeout(900)
     check(page.inner_text("#task2Workspace .ie-pcount").startswith("24 words"), f"exam screen word count shows {page.inner_text('#task2Workspace .ie-pcount')!r} for 24 words")
     page.reload()
     page.wait_for_timeout(500)
     check("technology helps" in page.input_value("#task2Draft"), "Task 2 draft typed in the exam screen is lost after reloading the page")
+    page.click("#wmPractice")
     before = page.inner_text("#task2Workspace .ie-wtime b")
     page.wait_for_timeout(2200)
     check(page.inner_text("#task2Workspace .ie-wtime b") != before, f"exam screen timer does not run (stays at {before})")
     # Phones keep the old page: word count, Save draft, optional timer, Clear draft.
     pctx = browser.new_context(**{k: v for k, v in pw.devices["iPhone 13"].items() if k != "default_browser_type"}, service_workers="block")
     pp, pproblems = open_page(pctx, f"pages/writing.html#task2/{tid}", 500)
+    pp.click("#wmPractice")
     pp.fill("#task2Draft", "Some people think technology helps students learn faster. " * 3)
     pp.wait_for_timeout(300)
     check(pp.inner_text("#task2WordCount").strip() == "24", f"phone word count shows {pp.inner_text('#task2WordCount')!r} for 24 words")
@@ -790,12 +794,11 @@ def test_writing(browser, pw):
     pp.reload()
     pp.wait_for_timeout(500)
     check("technology helps" in pp.input_value("#task2Draft"), "phone: Task 2 draft is lost after reloading the page")
-    start = pp.locator("#task2Workspace button", has_text="Start").first
-    timer_text = lambda: pp.evaluate("document.querySelector('#task2Workspace .eng-timer output')?.textContent || ''")
+    pp.click("#wmPractice")
+    timer_text = lambda: pp.evaluate("document.querySelector('#task2Workspace .wm-clock')?.textContent || ''")
     before = timer_text()
-    start.click()
     pp.wait_for_timeout(2200)
-    check(timer_text() != before, f"phone writing timer does not run (stays at {before})")
+    check(before.startswith("Time left") and timer_text() != before, f"phone writing clock does not run ({before!r})")
     pp.get_by_role("button", name="Clear draft").click()
     pp.wait_for_timeout(200)
     check(pp.input_value("#task2Draft") == "", "Clear draft does not clear the essay")
@@ -810,6 +813,49 @@ def test_writing(browser, pw):
     check(shown and all(c == "agree-disagree" for c in shown), "Task 2 type filter shows other essay types")
     no_problems(problems, "writing")
     ctx.close()
+
+
+def test_writing_modes(browser, pw):
+    """Writing tasks start with Practice / Exam mode. Exam: no AI button while writing, Finish locks the answer and marks it.
+    Leaving asks only when something is written (never on the task list after leaving another way)."""
+    for name, dev in (("laptop", DESKTOP), ("phone", {k: v for k, v in pw.devices["iPhone 13"].items() if k != "default_browser_type"})):
+        ctx = browser.new_context(**dev, service_workers="block")
+        marked = []
+        ctx.route("**/api/writing-check", lambda route: (marked.append(1), route.fulfill(status=200, content_type="application/json",
+            body='{"bands":{"TR":6,"CC":6,"LR":6,"GRA":6},"overall":6,"summary":"ok","strengths":[],"improvements":[],"corrections":[]}')))
+        page, problems = open_page(ctx, "pages/writing.html#task2", 500)
+        dialogs = []
+        page.on("dialog", lambda d: dialogs.append(d.message))  # open_page already accepts every dialog
+        page.locator("[data-open-task2-detail]").first.click()
+        page.wait_for_timeout(300)
+        check(page.is_visible("#writingModeGate"), f"{name}: no start screen when a writing task opens")
+        page.click("#wmExam")
+        page.wait_for_timeout(300)
+        visible = lambda sel: page.evaluate("s => [...document.querySelectorAll(s)].some(b => b.offsetParent && b.getBoundingClientRect().height > 0)", sel)
+        check(not visible("#task2Workspace .ai-check-btn, #task2Workspace .ie-pcheck"), f"{name}: exam mode shows the AI check button while writing")
+        check(visible("#task2Workspace .wm-finish"), f"{name}: exam mode has no Finish button")
+        page.fill("#task2Draft", "Some people believe that children today have far more freedom than in the past. " * 20)
+        page.locator("#task2Workspace .wm-finish").filter(visible=True).first.click()
+        page.wait_for_timeout(1500)
+        check(page.evaluate("document.getElementById('task2Draft').readOnly"), f"{name}: Finish does not lock the answer in exam mode")
+        check(marked, f"{name}: Finish does not mark the answer")
+        dialogs.clear()
+        page.evaluate("document.querySelector('#task2Workspace .task-back').click()")
+        page.wait_for_timeout(300)
+        check(len(dialogs) == 1 and "deleted" in dialogs[0], f"{name}: leaving a task with writing in it should ask once: {dialogs}")
+        # Leave with the browser's Back button, then use the task list: no question.
+        page.locator("[data-open-task2-detail]").nth(1).click()
+        page.wait_for_timeout(300)
+        page.click("#wmPractice")
+        check(visible("#task2Workspace .ai-check-btn, #task2Workspace .ie-pcheck") and not visible("#task2Workspace .wm-finish"), f"{name}: practice mode should show the AI button and no Finish button")
+        page.go_back()
+        page.wait_for_timeout(400)
+        dialogs.clear()
+        page.locator("[data-open-task2-detail]").nth(2).click()
+        page.wait_for_timeout(300)
+        check(not dialogs, f"{name}: a 'will be deleted' question appeared on the task list: {dialogs}")
+        no_problems(problems, f"writing modes {name}")
+        ctx.close()
 
 
 def test_vocabulary(browser, pw):
@@ -1331,13 +1377,14 @@ def test_ai_writing_check(browser, pw):
         ctx = browser.new_context(**dev, service_workers="block")
         ctx.route("**/api/writing-check", handle)
         page, problems = open_page(ctx, "pages/writing.html#task2/youth-crime", 600)
+        page.click("#wmPractice")
         wrap = "#task2Workspace [data-ai-check]"
         # Laptops: the exam screen's bottom-bar button (what a student sees); phones: the button under the answer.
         btn = "#task2Workspace .ie-pcheck" if name == "laptop" else wrap + " .ai-check-btn"
         check(page.is_visible(btn), f"{name}: no AI check button on a Task 2 question")
         if name == "laptop":
             check(page.evaluate("document.body.classList.contains('ie-pwrite')") and page.is_visible("#task2Workspace .ie-ptop") and page.is_visible("#task2Workspace .ie-pbar"), "laptop: Writing practice does not use the IELTS exam screen")
-            check(page.inner_text("#task2Workspace .ie-wtime b") in ("40:00", "39:59", "39:58"), "laptop: the 40-minute Task 2 timer does not start when the task opens")
+            check(page.inner_text("#task2Workspace .ie-wtime b") in ("40:00", "39:59", "39:58"), "laptop: the 40-minute Task 2 timer does not start when Practice mode is chosen")
             check(not page.is_visible(wrap + " .ai-check-btn"), "laptop: the old AI button shows inside the exam screen")
         else:
             check(not page.is_visible("#task2Workspace .ie-ptop"), "phone: the exam screen top bar shows on a phone")
@@ -1372,6 +1419,7 @@ def test_ai_writing_check(browser, pw):
         reply["body"] = {"ok": True, "task": 1, "words": 170, "left": 3, "bands": {"TA": 5, "CC": 6, "LR": 6, "GRA": 6}, "overall": 6.0, "summary": "", "strengths": [], "improvements": [], "corrections": []}
         page.goto(BASE + "pages/writing.html#task1/australia-reservoir-levels")
         page.wait_for_timeout(500)
+        page.click("#wmPractice")
         page.fill("#task1Draft", "word " * 170)
         page.click("#task1Workspace .ie-pcheck" if name == "laptop" else "#task1Workspace [data-ai-check] .ai-check-btn")
         page.wait_for_selector("#task1Workspace .ai-overall", timeout=5000)

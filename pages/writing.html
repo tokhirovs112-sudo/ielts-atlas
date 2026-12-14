@@ -389,6 +389,14 @@ html[data-theme="dark"] .mode-card{background:#141726}html[data-theme="dark"] .m
         </select>
       </div>
       <div class="task-library-grid" id="task2TaskGrid">
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="aim-of-science" data-sort-date="2026-12-14">
+          <span class="task-library-card-content">
+            <strong>The most important aim of science</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: December 14</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
         <button class="task-library-card" type="button" data-task2-category="two-part" data-open-task2-detail="youth-unemployment" data-sort-date="2026-11-28">
           <span class="task-library-card-content">
             <strong>Problems caused by youth unemployment</strong>
@@ -1805,6 +1813,11 @@ html[data-theme="dark"] .mode-card{background:#141726}html[data-theme="dark"] .m
     document.querySelectorAll("[data-open-task-detail]").forEach(button => button.addEventListener("click", () => showTaskDetail(button.dataset.openTaskDetail)));
 
     const task2Tasks = {
+      "aim-of-science": {
+        title: "The most important aim of science",
+        question: "The most important aim of science should be to improve people's lives. To what extent do you agree or disagree with this statement?",
+        reported: "December 14"
+      },
       "youth-unemployment": {
         title: "Problems caused by youth unemployment",
         question: "Today, many young people leave school and cannot find a job. What problems does increasing youth unemployment cause for individuals and society?",
@@ -2198,7 +2211,7 @@ html[data-theme="dark"] .mode-card{background:#141726}html[data-theme="dark"] .m
     })();
   </script>
 
-<script src="../js/features.js?v=20261214-w2"></script>
+<script src="../js/features.js?v=20261214-w3"></script>
 <script src="../js/writing-exit.js?v=20261213-1"></script>
 <script src="../js/writing-ai.js?v=20261127-mock"></script>
 <script src="../js/ielts-practice-write.js?v=20261213-1"></script>

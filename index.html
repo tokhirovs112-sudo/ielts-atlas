@@ -22,7 +22,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/englisity-app-icon.png?v=20261211-logo">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><script defer src="js/daily-question.js?v=20261211-1"></script><link rel="stylesheet" href="css/tokens.css?v=20261211-inter"><link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/design.css?v=20261213-ft4">
+  <link rel="stylesheet" href="css/design.css?v=20261216-w1">
 </head>
 <body class="home-page">
   <header class="topbar">
@@ -129,14 +129,20 @@
     var winter=wq?wq==="1":(mo===11&&dm>=15)||(mo===0&&dm<=10);
     var challenge=wq?wq==="1":mo===11||(mo===0&&dm<=10); // New Year challenge: all of December to 10 January
     if(challenge)document.documentElement.classList.add("winter-cal");
-    if(challenge&&mo===11){var cd=32-dm;document.querySelector(".dash-lead").insertAdjacentHTML("afterend",'<p class="dash-count" id="dashCount">❄ '+(cd===1?'Last day of '+now.getFullYear()+'! One more test?':cd+' days until '+(now.getFullYear()+1)+' · One test a day?')+'</p>')}
-    // The snow falls on the first visit of the day only (always with ?winter=1, for previews).
-    var snowToday=true;try{var sk=now.toDateString();snowToday=wq==="1"||localStorage.getItem("englisity-snow-day")!==sk;localStorage.setItem("englisity-snow-day",sk)}catch(e){}
+    // Live countdown to the new year (December), ticking every 20 s; at midnight the greeting turns into "Happy New Year!".
+    if(challenge&&mo===11){
+      document.querySelector(".dash-lead").insertAdjacentHTML("afterend",'<p class="dash-count" id="dashCount" aria-live="off"></p>');
+      var nyY=now.getFullYear()+1,nyT=new Date(nyY,0,1).getTime(),cEl=document.getElementById("dashCount");
+      var tick=function(){var left=nyT-Date.now();if(left<=0){cEl.remove();document.getElementById("dashHello").textContent="Happy New Year!";clearInterval(cTimer);return}
+        var mins=Math.floor(left/6e4),dd=Math.floor(mins/1440),hh=Math.floor(mins%1440/60),mm=mins%60;
+        cEl.innerHTML='<span class="dc-ice" aria-hidden="true">❄</span> '+(dd?'<b>'+dd+'</b> '+(dd===1?'day':'days')+' · ':'')+'<b>'+hh+'</b> h · <b>'+mm+'</b> min <span class="dc-until">until '+nyY+'</span>'};
+      tick();var cTimer=setInterval(tick,20000);
+    }
     if(winter){
       document.documentElement.classList.add("winter");
       var snow='<span class="dash-snow" aria-hidden="true">';
-      for(var f=0;f<18;f++)snow+='<i style="--x:'+(3+f*5.4).toFixed(1)+';--s:'+(3+(f*7)%6)+'px;--d:'+(5+(f*3)%5)+'s;--w:'+((f*1.7)%3).toFixed(1)+'s"'+(f%5===2?' class="fl">❄':'>')+'</i>';
-      if(snowToday)document.querySelector(".dash-banner").insertAdjacentHTML("afterbegin",snow+"</span>");
+      for(var f=0;f<26;f++)snow+='<i style="--x:'+(3+f*5.4).toFixed(1)+';--s:'+(3+(f*7)%6)+'px;--d:'+(5+(f*3)%5)+'s;--w:'+((f*1.7)%3).toFixed(1)+'s"'+(f%5===2?' class="fl">❄':'>')+'</i>';
+      document.querySelector(".dash-banner").insertAdjacentHTML("afterbegin",snow+'</span><span class="dash-hills" aria-hidden="true"></span>');
       if(mo===11&&dm>=25)document.getElementById("dashHello").textContent+=", 2027 is almost here";
       if(mo===0)document.getElementById("dashHello").textContent="Happy New Year!";
     }
@@ -167,6 +173,13 @@
     document.getElementById("calDays").textContent=count;
     if(!count&&!streak){var cal=document.querySelector(".dash-cal");cal.classList.add("dash-cal-new");cal.querySelector(".dash-stats").insertAdjacentHTML("afterend",'<p class="dash-cal-invite"><b>Start your streak today.</b> Finish any test or quiz and it shows up here, day by day.</p>')}
     document.querySelector("#calDays + small").textContent=count===1?"Day practised":"Days practised";
+    // New Year challenge in the banner (December): 10 finished tests or quizzes before the new year.
+    if(challenge&&mo===11){
+      var decStart=new Date(now.getFullYear(),11,1).getTime(),hist=read("englisity-history-v1")||[],done=0;
+      if(Array.isArray(hist))hist.forEach(function(x){if(x&&x.at>=decStart)done++});
+      var GOAL=10,dn=Math.min(done,GOAL);
+      document.querySelector(".dash-actions").insertAdjacentHTML("afterend",'<div class="dash-ny" id="dashNY"><div class="dash-ny-top"><b>❄ New Year challenge</b><span>'+(dn>=GOAL?'Done! '+done+' tests this December 🎉':dn+' of '+GOAL+' tests before '+(now.getFullYear()+1))+'</span></div><div class="dash-ny-bar" role="progressbar" aria-label="New Year challenge" aria-valuemin="0" aria-valuemax="'+GOAL+'" aria-valuenow="'+dn+'"><i style="width:'+(dn/GOAL*100)+'%"></i></div></div>');
+    }
     if(challenge){
       var goal=document.getElementById("winterGoal");
       var BADGES=[[3,"First snowflake"],[7,"Frosty week"],[14,"Snowstorm"],[21,"Blizzard"],[31,"Winter champion"]],nb=null;for(var bi=0;bi<BADGES.length;bi++)if(count<BADGES[bi][0]){nb=BADGES[bi];break}
@@ -204,7 +217,7 @@
   <footer class="home-footer"><p><strong>Englisity</strong> <span>·</span> Learn English with purpose, at your own pace.</p></footer>
   <script src="js/resources.js?v=20261212-sindarov"></script>
   <script src="js/mock-results.js?v=20261210-5"></script><script src="js/app.js?v=20261211-brand"></script>
-  <script src="js/features.js?v=20261214-w3"></script>
+  <script src="js/features.js?v=20261216-w1"></script>
 <!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ac91466da98a415b93a1320d7a491246"}'></script>
 </body>
 </html>

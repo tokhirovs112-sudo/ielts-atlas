@@ -8,6 +8,8 @@
   const WINTER = (() => { const q = (String(location.search || "").match(/[?&]winter=([01])/) || [])[1], d = new Date(), m = d.getMonth(), day = d.getDate(); return q ? q === "1" : (m === 11 && day >= 15) || (m === 0 && day <= 10); })();
   const snowCap = root => { if (!WINTER) return; (root || document).querySelectorAll('img[src*="englisity-mark.svg"]').forEach(img => { img.src = img.getAttribute("src").replace(/englisity-mark\.svg(\?[^"]*)?$/, "englisity-mark-winter.svg?v=20261211-logo"); }); };
   if (WINTER) { document.documentElement.classList.add("snowcap"); snowCap(); }
+  // Winter extras on every page (snow, Snow on/off switch, New Year fireworks): js/winter.js.
+  if (WINTER && FEATURES_SRC) { const ws = document.createElement("script"); ws.src = new URL("winter.js?v=20261216-1", FEATURES_SRC).href; ws.defer = true; document.head.appendChild(ws); }
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
   const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
   const localDateKey = (date = new Date()) => [date.getFullYear(), String(date.getMonth()+1).padStart(2,"0"), String(date.getDate()).padStart(2,"0")].join("-");

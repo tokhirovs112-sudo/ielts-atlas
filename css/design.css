@@ -4121,3 +4121,67 @@ html[data-theme="dark"] body:not(#_):not(#_) .dash-opts button.wrong{border-colo
 /* Headings inside a reading passage (["h1", "TEXT", "h"] in the test data), e.g. Full Reading Test 4 passage 2. */
 #passageText .ft-subhead{margin:22px 0 8px;font:700 13px/1.4 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--c-text,#0f172a)}
 html[data-theme="dark"] #passageText .ft-subhead{color:#e2e8f0}
+/* =====================================================================
+   WINTER, BIGGER (16 Dec, owner: "make it bigger and more noticeable"): night-sky home banner with stars,
+   snowy hills and snow that keeps falling; live countdown; "10 tests before 2027" bar; snow on calm pages
+   (js/winter.js canvas, never on test screens, Snow on/off in Settings); frosty streak card; fireworks.
+   ===================================================================== */
+html.winter body:not(#_):not(#_):not(#_) .dash-banner{
+  background-color:#1b1960!important;
+  background-image:
+    radial-gradient(1.6px 1.6px at 24px 34px,rgba(255,255,255,.9) 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 130px 80px,rgba(255,255,255,.75) 50%,transparent 52%),
+    radial-gradient(1.8px 1.8px at 190px 22px,rgba(255,255,255,.85) 50%,transparent 52%),
+    radial-gradient(1.1px 1.1px at 80px 120px,rgba(255,255,255,.6) 50%,transparent 52%),
+    radial-gradient(1.4px 1.4px at 250px 140px,rgba(255,255,255,.7) 50%,transparent 52%),
+    linear-gradient(165deg,#0f1240 0%,#25226f 52%,#4338ca 100%)!important;
+  background-size:280px 170px,280px 170px,280px 170px,280px 170px,280px 170px,100% 100%!important;
+  padding-bottom:84px!important;border:0!important;box-shadow:none!important}
+html.winter[data-theme="dark"] body:not(#_):not(#_):not(#_) .dash-banner{
+  background-color:#0a0d26!important;
+  background-image:
+    radial-gradient(1.6px 1.6px at 24px 34px,rgba(255,255,255,.9) 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 130px 80px,rgba(255,255,255,.75) 50%,transparent 52%),
+    radial-gradient(1.8px 1.8px at 190px 22px,rgba(255,255,255,.85) 50%,transparent 52%),
+    radial-gradient(1.1px 1.1px at 80px 120px,rgba(255,255,255,.6) 50%,transparent 52%),
+    radial-gradient(1.4px 1.4px at 250px 140px,rgba(255,255,255,.7) 50%,transparent 52%),
+    linear-gradient(165deg,#05071a 0%,#11163f 55%,#252a6c 100%)!important;
+  border:1px solid #23285a!important}
+html.winter .dash-circ{display:none!important}
+html.winter body .dash-banner>.dash-hills{position:absolute!important;z-index:0!important;left:0;right:0;bottom:-1px;height:64px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C150 10 300 12 430 34 S700 58 860 30 S1100 6 1200 26 V64 H0Z' fill='%23c7d2fe' fill-opacity='.45'/%3E%3Cpath d='M0 50 C200 26 360 30 520 46 S820 64 980 42 S1140 30 1200 38 V64 H0Z' fill='%23ffffff'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+html.winter[data-theme="dark"] body .dash-banner>.dash-hills{opacity:.85}
+/* snow inside the banner: every visit, all the time, across the whole banner */
+html.winter body .dash-snow i{animation-iteration-count:infinite!important}
+@media (min-width:900px){html.winter body .dash-snow i{left:calc(var(--x) * 1%)}}
+@media (max-width:899px){html.winter body .dash-snow{opacity:.75}html.winter body:not(#_):not(#_):not(#_) .dash-banner{padding-bottom:60px!important}html.winter body .dash-banner>.dash-hills{height:42px}}
+/* live countdown */
+html.winter-cal body .dash-banner .dash-count{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:16px;font-weight:600}
+html.winter-cal body .dash-banner .dash-count b{font-size:19px;font-variant-numeric:tabular-nums}
+html.winter-cal body .dash-banner .dash-count .dc-until{opacity:.9;font-weight:500}
+html.winter-cal body .dash-banner .dash-count .dc-ice{margin-right:2px}
+/* New Year challenge bar */
+.dash-ny{position:relative;z-index:1;margin-top:18px;max-width:480px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);color:#fff}
+.dash-ny-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:14px}
+.dash-ny-top b{font-weight:700}
+.dash-ny-bar{height:8px;margin-top:8px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden}
+.dash-ny-bar i{display:block;height:100%;min-width:8px;border-radius:999px;background:linear-gradient(90deg,#c7d2fe,#ffffff)}
+@media (max-width:599px){.dash-ny{margin-top:12px;padding:8px 12px}.dash-ny-top{font-size:13px}}
+/* snow over calm pages and fireworks (js/winter.js) */
+.winter-snow{position:fixed;inset:0;z-index:60;pointer-events:none}
+.winter-fireworks{position:fixed;inset:0;z-index:1200;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.winter-snow,.winter-fireworks{display:none}}
+/* frosty streak card in the menu (15 Dec – 10 Jan) */
+html.snowcap body.has-sb:not(#_):not(#_) .sb-streak{position:relative;overflow:hidden;background:linear-gradient(135deg,#1e1b6e,#3b3fb8 60%,#6d78e6)!important;color:#fff!important}
+html.snowcap body.has-sb:not(#_):not(#_) .sb-streak::after{content:"❄";position:absolute;right:10px;top:4px;font-size:34px;line-height:1;opacity:.28;pointer-events:none}
+html.snowcap body.has-sb:not(#_):not(#_) .sb-streak b,html.snowcap body.has-sb:not(#_):not(#_) .sb-streak small{color:#fff!important}
+html.snowcap[data-theme="dark"] body.has-sb:not(#_):not(#_) .sb-streak{background:linear-gradient(135deg,#0d1130,#1d2260 70%,#2e3590)!important;border:1px solid #2c3270!important}
+/* Snow on/off switch in Settings */
+html body .sb-settings .sb-snow{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;margin-top:8px;padding:0 12px;border:1px solid var(--r-line,#e3e7e5);border-radius:12px;background:transparent;color:inherit;font:600 14px/1 Inter,sans-serif;cursor:pointer}
+html body .sb-settings .sb-snow i{margin-left:auto;font-style:normal;font-size:12px;padding:4px 8px;border-radius:999px;background:#eef2ff;color:#3730a3}
+html body .sb-settings .sb-snow[aria-checked="false"] i{background:#f1f5f9;color:#475569}
+html[data-theme="dark"] body .sb-settings .sb-snow{border-color:#2c305f}
+html[data-theme="dark"] body .sb-settings .sb-snow i{background:#1e2350;color:#c7d2fe}
+html[data-theme="dark"] body .sb-settings .sb-snow[aria-checked="false"] i{background:#1a1d2b;color:#cbd5e1}
+body.has-sb.sb-mini:not(#_) .sb-settings .sb-snow{justify-content:center;padding:0}
+body.has-sb.sb-mini:not(#_) .sb-settings .sb-snow i{display:none}

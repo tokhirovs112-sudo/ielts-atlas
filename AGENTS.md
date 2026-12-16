@@ -272,3 +272,6 @@ When editing existing article pages or the shared learning script, preserve this
 - `js/winter.js` (loaded by features.js on winter days): snow canvas over calm pages only (home, section lists, articles, progress; never test pages, exam screens, an open writing task, the speaking mock or the vocabulary quiz; 22/38/55 flakes by screen width; off for reduced motion; paused when the tab is hidden), a "❄ Snow On/Off" switch in the menu's Settings (localStorage `englisity-snow`), fireworks at midnight with the home page open and on the first home visit of 1–3 January (`englisity-fireworks-day`). Frosty streak card in the menu.
 - Test: `test_winter_touches` (countdown, challenge bar, hills, snow every visit, Snow off switch, no snow on a test page).
 - After 10 January everything switches off by date; next winter update the year texts.
+
+## Test lists side by side (16 Dec, owner approved a preview)
+- `pages/listening.html`: the test cards sit in `<div class="lt-grid">`; each card has `.lt-head` (h3 + number badge) at the top; "PRACTICE TEST" tag removed. Passage 1/2/3 lists (`#testGrid`) use the same 3/2/1-column grid. CSS block "TEST LISTS SIDE BY SIDE" in design.css. When adding a listening test, copy an existing card inside `.lt-grid`.

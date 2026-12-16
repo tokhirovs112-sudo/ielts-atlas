@@ -275,3 +275,7 @@ When editing existing article pages or the shared learning script, preserve this
 
 ## Test lists side by side (16 Dec, owner approved a preview)
 - `pages/listening.html`: the test cards sit in `<div class="lt-grid">`; each card has `.lt-head` (h3 + number badge) at the top; "PRACTICE TEST" tag removed. Passage 1/2/3 lists (`#testGrid`) use the same 3/2/1-column grid. CSS block "TEST LISTS SIDE BY SIDE" in design.css. When adding a listening test, copy an existing card inside `.lt-grid`.
+
+## Search engines (16 Dec)
+- `sitemap.xml` (every public page except stats, short URLs without .html, lastmod from git) and `robots.txt` (blocks /api/, /pages/stats, /_move) at the root. Every page has `<link rel="canonical">` and `og:url` with the short englisity.com URL. When adding a page: add its canonical tag and a line in sitemap.xml.
+- The owner was asked to add englisity.com to Google Search Console and Bing Webmaster Tools and submit the sitemap.

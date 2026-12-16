@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /pages/stats
+Disallow: /_move
+
+Sitemap: https://englisity.com/sitemap.xml

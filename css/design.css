@@ -4129,25 +4129,21 @@ html[data-theme="dark"] #passageText .ft-subhead{color:#e2e8f0}
 html.winter body:not(#_):not(#_):not(#_) .dash-banner{
   background-color:#1b1960!important;
   background-image:
-    radial-gradient(1.6px 1.6px at 24px 34px,rgba(255,255,255,.9) 50%,transparent 52%),
-    radial-gradient(1.2px 1.2px at 130px 80px,rgba(255,255,255,.75) 50%,transparent 52%),
-    radial-gradient(1.8px 1.8px at 190px 22px,rgba(255,255,255,.85) 50%,transparent 52%),
-    radial-gradient(1.1px 1.1px at 80px 120px,rgba(255,255,255,.6) 50%,transparent 52%),
-    radial-gradient(1.4px 1.4px at 250px 140px,rgba(255,255,255,.7) 50%,transparent 52%),
     linear-gradient(165deg,#0f1240 0%,#25226f 52%,#4338ca 100%)!important;
-  background-size:280px 170px,280px 170px,280px 170px,280px 170px,280px 170px,100% 100%!important;
   padding-bottom:84px!important;border:0!important;box-shadow:none!important}
 html.winter[data-theme="dark"] body:not(#_):not(#_):not(#_) .dash-banner{
   background-color:#0a0d26!important;
   background-image:
+    linear-gradient(165deg,#05071a 0%,#11163f 55%,#252a6c 100%)!important;
+  border:1px solid #23285a!important}
+html.winter .dash-circ{display:none!important}
+/* stars: drawn on the (decorative) snow layer, so the banner's own colour stays the dark sky */
+html.winter body .dash-banner>.dash-snow{background-image:
     radial-gradient(1.6px 1.6px at 24px 34px,rgba(255,255,255,.9) 50%,transparent 52%),
     radial-gradient(1.2px 1.2px at 130px 80px,rgba(255,255,255,.75) 50%,transparent 52%),
     radial-gradient(1.8px 1.8px at 190px 22px,rgba(255,255,255,.85) 50%,transparent 52%),
     radial-gradient(1.1px 1.1px at 80px 120px,rgba(255,255,255,.6) 50%,transparent 52%),
-    radial-gradient(1.4px 1.4px at 250px 140px,rgba(255,255,255,.7) 50%,transparent 52%),
-    linear-gradient(165deg,#05071a 0%,#11163f 55%,#252a6c 100%)!important;
-  border:1px solid #23285a!important}
-html.winter .dash-circ{display:none!important}
+    radial-gradient(1.4px 1.4px at 250px 140px,rgba(255,255,255,.7) 50%,transparent 52%);background-size:280px 170px}
 html.winter body .dash-banner>.dash-hills{position:absolute!important;z-index:0!important;left:0;right:0;bottom:-1px;height:64px;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C150 10 300 12 430 34 S700 58 860 30 S1100 6 1200 26 V64 H0Z' fill='%23c7d2fe' fill-opacity='.45'/%3E%3Cpath d='M0 50 C200 26 360 30 520 46 S820 64 980 42 S1140 30 1200 38 V64 H0Z' fill='%23ffffff'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
 html.winter[data-theme="dark"] body .dash-banner>.dash-hills{opacity:.85}

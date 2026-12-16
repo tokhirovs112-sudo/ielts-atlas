@@ -8,6 +8,10 @@
 // After that (cookie) and for search engines, link previews and files: a plain 301.
 
 export const NEW_HOST = "englisity.com";
+// Paused 16 Dec 2026: englisity.com was not yet reachable for some visitors (their
+// internet provider still had the brand-new domain cached as "does not exist").
+// Set to true again once englisity.com opens everywhere.
+export const FORWARD_OLD = false;
 const NEW_ORIGIN = "https://" + NEW_HOST;
 const BOT = /bot|crawl|spider|slurp|bing|google|yandex|baidu|duckduck|facebookexternalhit|telegram|whatsapp|preview|curl|wget|python/i;
 
@@ -82,7 +86,7 @@ export function handleMove(request, url) {
   if (url.hostname === NEW_HOST) {
     return url.pathname === "/_move" ? movePage() : null;
   }
-  if (!url.hostname.endsWith(".workers.dev")) return null;
+  if (!url.hostname.endsWith(".workers.dev") || !FORWARD_OLD) return null;
   // The API and audio keep answering on the old address (pages still open there, cached copies).
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/assets/audio/")) return null;
   const path = url.pathname + url.search;

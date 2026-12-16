@@ -1,6 +1,7 @@
 // Tests for worker/index.js: the report/share form endpoint and audio byte ranges.
 // Run: node tests/test-worker.mjs   (no network needed; Telegram is faked)
 import worker from "../worker/index.js";
+import { FORWARD_OLD } from "../worker/move.js";
 
 let failures = 0, passed = 0;
 function check(name, condition, detail = "") {
@@ -250,7 +251,12 @@ globalThis.fetch = realFetch;
   const OLD = "https://englisity.tokhirovs112.workers.dev";
   const go = (u, headers = {}) => worker.fetch(new Request(u, { headers }), env);
   const browser = { Accept: "text/html,application/xhtml+xml", "User-Agent": "Mozilla/5.0 (Linux; Android 14) Chrome/131 Mobile" };
-  let r = await go(OLD + "/pages/writing.html?x=1", browser);
+  let r;
+  if (!FORWARD_OLD) {
+    r = await go(OLD + "/pages/writing.html", browser);
+    check("old address: forwarding paused, page served", r.status === 404 /* fake ASSETS */ && !r.headers.get("Location"));
+  } else {
+  r = await go(OLD + "/pages/writing.html?x=1", browser);
   let body = await r.text();
   check("old address: first browser visit gets the moving page", r.status === 200 && body.includes("\"/_move#to=\"") && body.includes("\"https://englisity.com\"") && body.includes('"/pages/writing.html?x=1"'), String(r.status));
   check("moving page keeps the stats password out of the URL", body.includes('k !== "englisity-stats-pw"'));
@@ -265,6 +271,7 @@ globalThis.fetch = realFetch;
   check("old address: audio still answers", r.status === 206, String(r.status));
   r = await go(OLD + "/api/submit", browser);
   check("old address: API still answers (not redirected)", r.status !== 301, String(r.status));
+  }
   r = await go("https://www.englisity.com/pages/about.html", browser);
   check("www goes to englisity.com", r.status === 301 && r.headers.get("Location") === "https://englisity.com/pages/about.html");
   r = await go("https://englisity.com/_move#to=/x", browser);

@@ -8,10 +8,10 @@
 // After that (cookie) and for search engines, link previews and files: a plain 301.
 
 export const NEW_HOST = "englisity.com";
-// Paused 16 Dec 2026: englisity.com was not yet reachable for some visitors (their
-// internet provider still had the brand-new domain cached as "does not exist").
-// Set to true again once englisity.com opens everywhere.
-export const FORWARD_OLD = false;
+// Briefly paused on 16 Dec 2026 while internet providers caught up with the new domain;
+// back on the same evening after englisity.com opened on Wi-Fi and on mobile data.
+// Set to false to stop forwarding the old address.
+export const FORWARD_OLD = true;
 const NEW_ORIGIN = "https://" + NEW_HOST;
 const BOT = /bot|crawl|spider|slurp|bing|google|yandex|baidu|duckduck|facebookexternalhit|telegram|whatsapp|preview|curl|wget|python/i;
 

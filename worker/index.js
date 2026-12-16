@@ -6,6 +6,7 @@
 // /api/feedback: student ratings after a test (worker/feedback.js).
 // Everything else is served from the static files.
 
+import { handleMove } from "./move.js";
 import { handleTrack, handleStats } from "./stats.js";
 import { handleWritingCheck, dailySelfTest } from "./writing-check.js";
 import { handleSpeakingCheck, speakingSelfTest, speakingTextSelfTests } from "./speaking-check.js";
@@ -155,6 +156,8 @@ async function serveAudio(request, env) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const moved = handleMove(request, url);
+    if (moved) return moved;
     if (url.pathname === "/api/submit") return handleSubmit(request, env);
     if (url.pathname === "/api/track") return handleTrack(request, env);
     if (url.pathname === "/api/stats") return handleStats(request, env);

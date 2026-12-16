@@ -11,7 +11,7 @@ import sys
 import urllib.parse
 import urllib.request
 
-SKIP = ("fonts.googleapis", "fonts.gstatic", "w3.org", "schema.org", "api.dictionaryapi.dev", "workers.dev", "t.me/share")
+SKIP = ("fonts.googleapis", "fonts.gstatic", "w3.org", "schema.org", "api.dictionaryapi.dev", "workers.dev", "englisity.com", "t.me/share")
 files = ["index.html"] + glob.glob("pages/*.html") + glob.glob("articles/*.html") + glob.glob("js/*.js")
 links = set()
 for f in files:

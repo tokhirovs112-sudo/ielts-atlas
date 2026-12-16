@@ -10,7 +10,7 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/assets/audio/*"]
+    "run_worker_first": true  // every request: the Worker forwards the old workers.dev address to englisity.com (worker/move.js)
   },
   "d1_databases": [
     { "binding": "STATS", "database_name": "englisity-stats", "database_id": "584a0d1d-5cef-40f1-8fb9-99ed2f8d0128" }

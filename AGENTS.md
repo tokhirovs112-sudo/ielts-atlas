@@ -1,6 +1,6 @@
 # Working with the owner (read first in a new chat)
 
-- Owner: Tokhirov Saidalokhon, runs Englisity (free IELTS practice). Site: https://englisity.tokhirovs112.workers.dev (Cloudflare Workers, deploys automatically on push to `main`).
+- Owner: Tokhirov Saidalokhon, runs Englisity (free IELTS practice). Site: https://englisity.com since 16 Dec 2026 (old address englisity.tokhirovs112.workers.dev forwards there). Cloudflare Workers, deploys automatically on push to `main`.
 - Standing instructions: improve and fix things directly, commit and push, then tell him plainly what changed (short, no jargon, with screenshots for visual changes). Priority: students and ease of use. Check every page/feature you touch on laptop and phone, light and dark mode.
 - Content: no duplicate questions; fix grammar and say what you changed; if material is missing (e.g. a cut-off text, an answer key) ask for it, never invent it. Keep the site "halal": no copyrighted Cambridge material; check that articles are his own. Don't mention where materials come from (e.g. Telegram channels).
 - Facts that can change (figures, prices, limits) are checked on the web before they go on the site.
@@ -261,3 +261,8 @@ When editing existing article pages or the shared learning script, preserve this
 - Skipped: the housing estate maps (watermark covered tree/grass symbols, can't be restored 1:1), the young people's sectors table and noise pollution chart (picture did not match / no legend). Already on the site, only re-dated: waste production, Shalton, and four Task 2 questions.
 - The owner resent his typed list the same day: 15 new Task 2 questions and Speaking reports added (`js/speaking-reports.js`), Task 1 instructions switched to his wording. Four cue cards came without 'You should say' points (family member to work with, place when bored, a law to change, childhood friend): skipped (every card needs 3+ points); their Part 3 questions were added. 'Person good at learning languages' matches an existing card, so it only got the new date.
 - Pineapple diagram says "ethaline" (should be ethylene); the study-abroad table is total spending and the bars are weekly averages. Both noted in the task's `data` line.
+
+## Own domain englisity.com (16 Dec)
+- Bought by the owner in the same Cloudflare account (auto-renew on). `wrangler.jsonc` has `routes` with `custom_domain: true` for englisity.com and www.englisity.com; `workers_dev` stays on.
+- `worker/move.js` (runs first for every request: `run_worker_first: true`): www → 301 to englisity.com; on the old workers.dev address the API and audio keep answering, files and search engines get a 301 to the same path, and a browser's FIRST page visit gets a tiny page that packs its `englisity-*`/`atlas-*` localStorage (not the stats password or session id) into the URL fragment and opens `englisity.com/_move`, which copies keys in without overwriting and continues to the same page (localStorage belongs to one address, so a plain redirect would have looked like lost progress). A cookie `englisity-moved=1` makes later visits plain 301s. Tests in `tests/test-worker.mjs`.
+- Link previews (`og:url`, `og:image`) point to englisity.com. Students who "installed" the app from the old address may need to add it again from englisity.com.

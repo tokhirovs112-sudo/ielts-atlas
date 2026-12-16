@@ -40,7 +40,7 @@ for src,n,title,sub in items:
     # browser bar
     bar=Image.new("RGBA",(sw,44),"#f1f4f2");bd=ImageDraw.Draw(bar)
     for i,c in enumerate(["#ff5f57","#febc2e","#28c840"]):bd.ellipse((18+i*26,15,32+i*26,29),fill=c)
-    bd.rounded_rectangle((sw//2-260,9,sw//2+260,35),13,fill="white");bd.text((sw//2-235,12),"englisity.tokhirovs112.workers.dev",font=ImageFont.truetype(F+"Inter-Medium.otf",18),fill="#5f6b66")
+    bd.rounded_rectangle((sw//2-260,9,sw//2+260,35),13,fill="white");bd.text((sw//2-235,12),"englisity.com",font=ImageFont.truetype(F+"Inter-Medium.otf",18),fill="#5f6b66")
     frame=Image.new("RGBA",(sw,44+shot.height));frame.paste(bar,(0,0));frame.paste(shot,(0,44))
     frame=rounded(frame,22)
     sh_=Image.new("RGBA",(W,H),(0,0,0,0));sd=ImageDraw.Draw(sh_);sd.rounded_rectangle((90,top+18,90+sw,top+18+frame.height),26,fill=(0,0,0,110));sh_=sh_.filter(ImageFilter.GaussianBlur(22))

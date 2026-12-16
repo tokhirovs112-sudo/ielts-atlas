@@ -245,5 +245,35 @@ globalThis.fetch = realFetch;
   check("Feedback has a daily limit per device", r.status === 429);
 }
 
-console.log(failures ? `Worker tests: ${failures} failed, ${passed} passed.` : `Worker tests passed (${passed} checks): form delivery, spam protection, error messages, audio ranges, AI writing and speaking checks, feedback.`);
+// --- Moving to englisity.com (worker/move.js) ---
+{
+  const OLD = "https://englisity.tokhirovs112.workers.dev";
+  const go = (u, headers = {}) => worker.fetch(new Request(u, { headers }), env);
+  const browser = { Accept: "text/html,application/xhtml+xml", "User-Agent": "Mozilla/5.0 (Linux; Android 14) Chrome/131 Mobile" };
+  let r = await go(OLD + "/pages/writing.html?x=1", browser);
+  let body = await r.text();
+  check("old address: first browser visit gets the moving page", r.status === 200 && body.includes("\"/_move#to=\"") && body.includes("\"https://englisity.com\"") && body.includes('"/pages/writing.html?x=1"'), String(r.status));
+  check("moving page keeps the stats password out of the URL", body.includes('k !== "englisity-stats-pw"'));
+  check("moving page is not indexed", r.headers.get("X-Robots-Tag") === "noindex");
+  r = await go(OLD + "/pages/writing.html?x=1", { ...browser, Cookie: "a=b; englisity-moved=1" });
+  check("old address: after moving, plain 301 to the same page", r.status === 301 && r.headers.get("Location") === "https://englisity.com/pages/writing.html?x=1", r.status + " " + r.headers.get("Location"));
+  r = await go(OLD + "/", { Accept: "text/html", "User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1)" });
+  check("old address: search engines get a 301", r.status === 301 && r.headers.get("Location") === "https://englisity.com/");
+  r = await go(OLD + "/css/design.css?v=1", { Accept: "text/css", "User-Agent": browser["User-Agent"] });
+  check("old address: files get a 301", r.status === 301 && r.headers.get("Location") === "https://englisity.com/css/design.css?v=1");
+  r = await go(OLD + "/assets/audio/mock.mp3", { Range: "bytes=0-9" });
+  check("old address: audio still answers", r.status === 206, String(r.status));
+  r = await go(OLD + "/api/submit", browser);
+  check("old address: API still answers (not redirected)", r.status !== 301, String(r.status));
+  r = await go("https://www.englisity.com/pages/about.html", browser);
+  check("www goes to englisity.com", r.status === 301 && r.headers.get("Location") === "https://englisity.com/pages/about.html");
+  r = await go("https://englisity.com/_move#to=/x", browser);
+  body = await r.text();
+  check("englisity.com/_move copies progress without overwriting", r.status === 200 && body.includes("localStorage.getItem(k) === null") && body.includes("location.replace(to)"));
+  check("englisity.com/_move only continues to a page on the same site", body.includes('t.charAt(0) === "/" && t.charAt(1) !== "/"'));
+  r = await go("https://englisity.com/pages/about.html", browser);
+  check("englisity.com pages are served normally", r.status === 404 /* fake ASSETS */ && !r.headers.get("Location"));
+}
+
+console.log(failures ? `Worker tests: ${failures} failed, ${passed} passed.` : `Worker tests passed (${passed} checks): form delivery, spam protection, error messages, audio ranges, AI writing and speaking checks, feedback, move to englisity.com.`);
 process.exit(failures ? 1 : 0);

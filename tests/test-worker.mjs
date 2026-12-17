@@ -120,6 +120,14 @@ res = await track({ vid: "abcdefgh1234", events: [] }, {}, "https://evil.example
 check("Tracking from other websites is refused", res.status === 403);
 res = await track({ vid: "NOT VALID!", events: [] }, { STATS: {} });
 check("Bad visitor id is refused", res.status === 400);
+{
+  // Every visitor is counted (owner, 17 Dec); automated browsers are stored as device "bot".
+  const rowsSeen = [];
+  const capDb = { prepare: sql => ({ bind: (...v) => { rowsSeen.push({ sql, v }); return { run: async () => ({}), all: async () => ({ results: [] }), first: async () => null }; }, run: async () => ({}), all: async () => ({ results: [] }), first: async () => null }), batch: async b => b.map(() => ({})), exec: async () => ({}) };
+  res = await track({ vid: "abcdefgh1234", sid: "sess12345678", bot: true, events: [{ type: "view", section: "home", path: "/" }] }, { STATS: capDb });
+  const ins = rowsSeen.filter(r => /INSERT INTO events/.test(r.sql));
+  check("Automated visits are recorded and labelled bot", res.status === 204 && ins.length === 1 && ins[0].v[11] === "bot", JSON.stringify(ins.map(r => r.v[11])));
+}
 const stats = (pw, extraEnv = {}) => worker.fetch(new Request(SITE + "/api/stats?days=7", { headers: pw ? { Authorization: "Bearer " + pw } : {} }), { ...env, ...extraEnv });
 res = await stats("x");
 check("Stats page explains a missing password secret", res.status === 503 && /STATS_PASSWORD/.test((await res.json()).detail || ""));

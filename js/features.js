@@ -386,21 +386,23 @@
 
 
   // ---- Private usage statistics (no cookies, no names; owner-only stats page) ----
-  // Sends small anonymous events to /api/track on the live site only. Respects "Do Not Track".
+  // Sends small anonymous events to /api/track on the live site only. Counts every visitor (owner, 17 Dec:
+  // "track everything, even automated programs"): automated browsers are sent with bot:true and shown as
+  // "Automated" on the stats page; only the owner's own devices ("don't count my visits") are left out.
   const NOOP={add(){},start(){},finish(){},view(){}};// (Track.finish is wrapped below to keep a local history)
   const Track=(()=>{try{
     if(typeof navigator==="undefined"||typeof crypto==="undefined"||!crypto.getRandomValues)return NOOP;
     let debug=false;try{debug=localStorage.getItem("englisity-track-debug")==="1";}catch(e){}
     const live=debug||(location.protocol==="https:"&&!/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname));
-    const dnt=navigator.doNotTrack==="1"||window.doNotTrack==="1";
+    const bot=!!navigator.webdriver;
     const slug=page.replace(/\.html$/,"");
     const inArticle=/\/articles\//.test(location.pathname);
     const SECTION_OF={index:"home",reading:"reading","passage-1":"reading","passage-2":"reading","passage-3":"reading","full-tests":"reading",listening:"listening",writing:"writing",speaking:"speaking",vocabulary:"vocabulary",articles:"articles",podcasts:"podcasts",about:"about",share:"share",stats:"stats"};
     const mockPart=(slug.match(/^mock-\d+-(listening|reading|writing|speaking)$/)||[])[1];
     const section=inArticle?"articles":SECTION_OF[slug]||mockPart||(document.getElementById("resizableTest")?"reading":/^listening-test/.test(slug)?"listening":"other");
     let ignored=false;try{ignored=localStorage.getItem("englisity-track-ignore")==="1";}catch(e){}
-    // Not counted: "Do Not Track", automated browsers (bots, link previews) and the owner's own devices.
-    const enabled=live&&!dnt&&!navigator.webdriver&&!ignored&&section!=="stats";
+    // Not counted: the owner's own devices and the stats page itself.
+    const enabled=live&&!ignored&&section!=="stats";
     const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>(b%36).toString(36)).join("");
     let vid="",sid="";
     try{vid=localStorage.getItem("englisity-vid")||"";if(!/^[a-z0-9]{8,40}$/.test(vid)){vid=rid();localStorage.setItem("englisity-vid",vid);}}catch(e){vid=rid();}
@@ -409,21 +411,23 @@
     const testName=(document.title||"").replace(/\s*[—|-]\s*(IELTS Reading|IELTS Listening)?\s*\|?\s*Englisity.*$/i,"").replace(/\s*[—|]\s*IELTS Reading$/i,"").trim();
     function flush(useBeacon){
       if(!enabled||!queue.length)return;
-      const body=JSON.stringify({vid,sid,events:queue.splice(0,25)});
+      const body=JSON.stringify(Object.assign({vid,sid,events:queue.splice(0,25)},bot?{bot:true}:{}));
       const url="/api/track";
       if(useBeacon&&navigator.sendBeacon){navigator.sendBeacon(url,new Blob([body],{type:"application/json"}));}
       else{fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body,keepalive:true}).catch(()=>{});}
       if(queue.length)flush(useBeacon);
     }
     function add(type,extra){if(!enabled)return;queue.push(Object.assign({type,section,path:location.pathname.slice(0,120)},extra||{}));if(queue.length>=10)flush(false);}
-    // Active time: counted in 15-second steps while the page is visible and the student is
-    // reading, scrolling, typing or listening (audio playing). Idle open tabs are not counted.
-    let lastInput=Date.now(),activeSecs=0;
+    // Active time: counted in 15-second steps while the page is visible and the student is busy.
+    // During a test (between start and finish) every visible minute counts: students read a passage for
+    // minutes without touching the screen (17 Dec: a 59-minute reading test was recorded as 9 minutes).
+    // Elsewhere: a touch, scroll, key or playing audio in the last 3 minutes. Hidden tabs are not counted.
+    let lastInput=Date.now(),activeSecs=0,testRunning=false;
     ["pointerdown","keydown","scroll","touchstart","wheel","input"].forEach(ev=>addEventListener(ev,()=>{lastInput=Date.now();},{passive:true,capture:true}));
     setInterval(()=>{
       if(document.visibilityState!=="visible")return;
       const playing=[...document.querySelectorAll("audio,video")].some(a=>!a.paused&&!a.ended);
-      if(playing||Date.now()-lastInput<60000){activeSecs+=15;if(activeSecs>=60){add("active",{seconds:activeSecs});activeSecs=0;}}
+      if(playing||testRunning||Date.now()-lastInput<180000){activeSecs+=15;if(activeSecs>=60){add("active",{seconds:activeSecs});activeSecs=0;}}
     },15000);
     const leave=()=>{if(activeSecs){add("active",{seconds:activeSecs});activeSecs=0;}flush(true);};
     addEventListener("pagehide",leave);
@@ -431,8 +435,8 @@
     setInterval(()=>flush(false),60000);
     return {
       add,
-      start(){add("start",{item:(section==="listening"?"Listening: ":section==="articles"?"Article quiz: ":section==="writing"?"Writing: ":section==="speaking"?"Speaking: ":"Reading: ")+testName});},
-      finish(score,total,name,wrong){add("finish",Object.assign({item:name||((section==="listening"?"Listening: ":section==="articles"?"Article quiz: ":section==="writing"?"Writing: ":section==="speaking"?"Speaking: ":"Reading: ")+testName),score,total},wrong?{wrong}:{}));},
+      start(){testRunning=true;add("start",{item:(section==="listening"?"Listening: ":section==="articles"?"Article quiz: ":section==="writing"?"Writing: ":section==="speaking"?"Speaking: ":"Reading: ")+testName});},
+      finish(score,total,name,wrong){testRunning=false;add("finish",Object.assign({item:name||((section==="listening"?"Listening: ":section==="articles"?"Article quiz: ":section==="writing"?"Writing: ":section==="speaking"?"Speaking: ":"Reading: ")+testName),score,total},wrong?{wrong}:{}));},
       view(){add("view",{ref:document.referrer||""});}
     };
   }catch(e){return NOOP;}})();

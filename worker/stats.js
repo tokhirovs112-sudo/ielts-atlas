@@ -31,8 +31,9 @@ async function ensureSchema(db) {
   schemaReady = true;
 }
 
-function deviceOf(ua) {
+function deviceOf(ua, bot) {
   ua = ua || "";
+  if (bot || /HeadlessChrome|bot\b|crawl|spider|slurp|Lighthouse|PhantomJS|Playwright|Puppeteer/i.test(ua)) return "bot";
   if (/iPad|Tablet/i.test(ua)) return "tablet";
   if (/Mobi|iPhone|Android/i.test(ua)) return "phone";
   return "computer";
@@ -66,7 +67,7 @@ export async function handleTrack(request, env) {
   if (!ID.test(vid) || (sid && !ID.test(sid))) return json({ error: "bad-id" }, 400);
   const events = Array.isArray(data.events) ? data.events.slice(0, 25) : [];
   const now = Date.now(), day = dayOf(now);
-  const device = deviceOf(request.headers.get("User-Agent"));
+  const device = deviceOf(request.headers.get("User-Agent"), data.bot === true);
   const country = clip(request.cf?.country, 2);
   const selfHost = host.split(":")[0];
   const rows = [];

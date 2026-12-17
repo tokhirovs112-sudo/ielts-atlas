@@ -279,3 +279,7 @@ When editing existing article pages or the shared learning script, preserve this
 ## Search engines (16 Dec)
 - `sitemap.xml` (every public page except stats, short URLs without .html, lastmod from git) and `robots.txt` (blocks /api/, /pages/stats, /_move) at the root. Every page has `<link rel="canonical">` and `og:url` with the short englisity.com URL. When adding a page: add its canonical tag and a line in sitemap.xml.
 - The owner was asked to add englisity.com to Google Search Console and Bing Webmaster Tools and submit the sitemap.
+
+## Statistics: count everything, full test time (17 Dec, owner)
+- Owner: "track everything, even automated programs". `js/features.js` no longer skips "Do Not Track" or automated browsers; automated ones send `bot:true` (and headless/bot user agents are detected in `worker/stats.js` `deviceOf`), stored as device `bot`, shown as "Automated" on the stats page. Only the owner's own devices ("don't count my visits") and the stats page are left out. Test in tests/test-worker.mjs.
+- Active time: during a test (between `Track.start` and `Track.finish`) every visible 15 s counts, even without touches (a friend's 59-minute Full Reading Test 4 on a phone had been recorded as ~9 minutes). Elsewhere the idle limit is 3 minutes (was 1). Data before 17 Dec undercounts test time.

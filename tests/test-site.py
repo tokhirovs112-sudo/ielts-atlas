@@ -547,6 +547,23 @@ def test_show_in_passage(browser, pw):
     ctx.close()
 
 
+def test_phone_passage_timer(browser, pw):
+    """Older single passages: the timer stays on screen on phones in practice and exam mode (17 Dec)."""
+    phone = {k: v for k, v in pw.devices["iPhone 13"].items() if k != "default_browser_type"}
+    for slug in ("life-on-mars", "redwoods", "keeping-healthy-at-work"):
+        for mode in ("#practiceModeButton", "#examModeButton"):
+            ctx = browser.new_context(**phone, service_workers="block")
+            page, problems = open_page(ctx, f"pages/{slug}.html")
+            page.click(mode)
+            page.wait_for_timeout(900)
+            for y in (0, 1800):
+                page.evaluate(f"scrollTo(0, {y})")
+                page.wait_for_timeout(150)
+                on = page.evaluate("() => { const d = document.getElementById('timerDisplay'); const r = (d.closest('#readingTimer, .timer') || d).getBoundingClientRect(); return r.height > 10 && r.top >= 0 && r.bottom <= innerHeight; }")
+                check(on, f"{slug} {mode}: the timer is not on screen on a phone (scrolled to {y})")
+            ctx.close()
+
+
 def test_full_reading_test(browser, pw):
     """Full test: part tabs, 1-40 navigator, answers saved after reload, band score."""
     for device in (DESKTOP, {k: v for k, v in pw.devices["iPhone 13"].items() if k != "default_browser_type"}):

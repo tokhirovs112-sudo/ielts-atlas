@@ -41,7 +41,16 @@
   top.className = "ie-top";
   top.innerHTML = '<div class="ie-name"><img src="../assets/englisity-mark.svg" alt="" width="28" height="28"><span></span></div><div class="ie-time"></div><div class="ie-tools"><button type="button" class="ie-size" aria-pressed="false">Aa Text size</button></div>';
   top.querySelector(".ie-name span").textContent = title + " · Reading Part " + part;
-  if (timer) top.querySelector(".ie-time").append(timer);
+  // The timer joins the exam top bar only on computers (≥900px), where that bar is shown; on phones and tablets
+  // it stays in its own place on the page (17 Dec: practice and exam timers were invisible on phones).
+  const timerHome = timer ? { parent: timer.parentNode, next: timer.nextSibling } : null;
+  const placeTimer = () => {
+    if (!timer) return;
+    if (matchMedia("(min-width:900px)").matches) { if (timer.parentNode !== top.querySelector(".ie-time")) top.querySelector(".ie-time").append(timer); }
+    else if (timer.parentNode !== timerHome.parent) timerHome.parent.insertBefore(timer, timerHome.next && timerHome.next.parentNode === timerHome.parent ? timerHome.next : null);
+  };
+  placeTimer();
+  matchMedia("(min-width:900px)").addEventListener?.("change", placeTimer);
   if (exit) top.querySelector(".ie-tools").append(exit);
   else top.querySelector(".ie-tools").insertAdjacentHTML("beforeend", '<button type="button" class="ie-exit">Exit</button>');
   top.querySelector(".ie-exit")?.addEventListener("click", () => { if (history.length > 1) history.back(); else location.href = "reading.html"; });

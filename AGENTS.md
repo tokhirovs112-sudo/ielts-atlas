@@ -283,3 +283,6 @@ When editing existing article pages or the shared learning script, preserve this
 ## Statistics: count everything, full test time (17 Dec, owner)
 - Owner: "track everything, even automated programs". `js/features.js` no longer skips "Do Not Track" or automated browsers; automated ones send `bot:true` (and headless/bot user agents are detected in `worker/stats.js` `deviceOf`), stored as device `bot`, shown as "Automated" on the stats page. Only the owner's own devices ("don't count my visits") and the stats page are left out. Test in tests/test-worker.mjs.
 - Active time: during a test (between `Track.start` and `Track.finish`) every visible 15 s counts, even without touches (a friend's 59-minute Full Reading Test 4 on a phone had been recorded as ~9 minutes). Elsewhere the idle limit is 3 minutes (was 1). Data before 17 Dec undercounts test time.
+
+## Phone timer on older single passages (17 Dec)
+- Owner: no timer in Life on Mars practice mode. On phones every older single passage (`js/ielts-screen.js` pages) lost its timer: it was moved into the exam top bar, which only shows on ≥900px. Now the timer moves there only on computers (and back on resize), and on phones it is a fixed "Time 19:58" pill bottom-left during a test (CSS "PHONE TIMER ON OLDER SINGLE PASSAGES"; covers `#readingTimer` and Redwoods' `.timer`). Test: `test_phone_passage_timer`.

@@ -286,3 +286,6 @@ When editing existing article pages or the shared learning script, preserve this
 
 ## Phone timer on older single passages (17 Dec)
 - Owner: no timer in Life on Mars practice mode. On phones every older single passage (`js/ielts-screen.js` pages) lost its timer: it was moved into the exam top bar, which only shows on ≥900px. Now the timer moves there only on computers (and back on resize), and on phones it is a fixed "Time 19:58" pill bottom-left during a test (CSS "PHONE TIMER ON OLDER SINGLE PASSAGES"; covers `#readingTimer` and Redwoods' `.timer`). Test: `test_phone_passage_timer`.
+
+## Winter banners on every page (20 Dec, owner: "I need consistency")
+- While `html.snowcap` is on (15 Dec – 10 Jan, set by features.js) every section banner (`.page-hero.sec-banner`) has the home banner's night sky, stars (::before) and snowy hills (::after); the old decorative circles on those pseudo-elements are reset. CSS block "WINTER BANNERS ON EVERY PAGE". After 10 January all banners are indigo again together.

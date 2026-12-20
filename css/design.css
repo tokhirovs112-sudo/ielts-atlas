@@ -4214,3 +4214,21 @@ html body #testGrid .library-card[hidden]{display:none!important}
   html[data-theme="dark"] body.passage-test-page:is(.practice-mode,.exam-mode):not(#_):not(#_) :is(#readingTimer,main.test-main .timer){background:#141726!important;border-color:#2c305f!important;color:#e0e7ff!important}
   html[data-theme="dark"] body.passage-test-page:is(.practice-mode,.exam-mode):not(#_):not(#_) #timerDisplay{color:#fff!important}
 }
+/* =====================================================================
+   WINTER BANNERS ON EVERY PAGE (20 Dec, owner: "I need consistency"): section banners get the same night sky,
+   stars and snowy hills as the home banner while html.snowcap is on (15 Dec – 10 Jan); afterwards all banners
+   are indigo again together.
+   ===================================================================== */
+html.snowcap body:not(#_):not(#_):not(#_) .page-hero.sec-banner{box-shadow:none!important;background-color:#1b1960!important;background-image:linear-gradient(165deg,#0f1240 0%,#25226f 52%,#4338ca 100%)!important;padding-bottom:78px!important;border:0!important}
+html.snowcap[data-theme="dark"] body:not(#_):not(#_):not(#_) .page-hero.sec-banner{box-shadow:none!important;background-color:#0a0d26!important;background-image:linear-gradient(165deg,#05071a 0%,#11163f 55%,#252a6c 100%)!important;border:1px solid #23285a!important}
+html.snowcap body:not(#_):not(#_) .page-hero.sec-banner>*{position:relative;z-index:1}
+html.snowcap body:not(#_):not(#_) .page-hero.sec-banner::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;opacity:1!important;transform:none!important;filter:none!important;z-index:0!important;pointer-events:none;background-color:transparent!important;background-size:280px 170px!important;background-image:
+    radial-gradient(1.6px 1.6px at 24px 34px,rgba(255,255,255,.9) 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 130px 80px,rgba(255,255,255,.75) 50%,transparent 52%),
+    radial-gradient(1.8px 1.8px at 190px 22px,rgba(255,255,255,.85) 50%,transparent 52%),
+    radial-gradient(1.1px 1.1px at 80px 120px,rgba(255,255,255,.6) 50%,transparent 52%),
+    radial-gradient(1.4px 1.4px at 250px 140px,rgba(255,255,255,.7) 50%,transparent 52%)!important}
+html.snowcap body:not(#_):not(#_) .page-hero.sec-banner::after{content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:-1px!important;width:auto!important;height:56px!important;border:0!important;border-radius:0!important;box-shadow:none!important;opacity:1;transform:none!important;filter:none!important;z-index:0!important;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C150 10 300 12 430 34 S700 58 860 30 S1100 6 1200 26 V64 H0Z' fill='%23c7d2fe' fill-opacity='.45'/%3E%3Cpath d='M0 50 C200 26 360 30 520 46 S820 64 980 42 S1140 30 1200 38 V64 H0Z' fill='%23ffffff'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat!important}
+html.snowcap[data-theme="dark"] body:not(#_):not(#_) .page-hero.sec-banner::after{opacity:.85}
+@media (max-width:899px){html.snowcap body:not(#_):not(#_):not(#_) .page-hero.sec-banner{padding-bottom:56px!important}html.snowcap body:not(#_):not(#_) .page-hero.sec-banner::after{height:36px!important}}

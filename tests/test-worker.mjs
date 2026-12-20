@@ -216,24 +216,11 @@ globalThis.fetch = realFetch;
   check("Speaking check gives words per minute", b.transcripts[0].wpm === Math.round(b.transcripts[0].words / (20 / 60)));
   check("Speaking prompt includes the question and speaking time", /What do you do in the morning\?/.test(calls[1].input.messages[1].content) && /20 seconds/.test(calls[1].input.messages[1].content));
   calls = [];
-  const shortText = spokenText;
-  spokenText = (shortText + " ").repeat(8).trim();
   r = await speak({ mode: "mock", vid: "speakvid0001", parts: [1, 2, 3].map(p => ({ part: p, questions: ["Q" + p + " question here"], seconds: 200 })) }, 3);
   b = await r.json();
   check("A full mock sends three parts and costs 4 checks", r.status === 200 && calls.filter(c => /whisper/.test(c.model)).length === 3 && b.cost === 4 && b.left === 3, JSON.stringify(b).slice(0, 200));
   r = await speak({ mode: "mock", vid: "speakvid0001", parts: [1, 2, 3].map(p => ({ part: p, questions: ["Q"], seconds: 200 })) }, 3);
   check("A second mock goes over the daily speaking allowance", r.status === 429 && (await r.json()).error === "limit");
-  // A mock where one part caught almost nothing is not marked, and the checks are given back.
-  const db3 = fakeD1(); let n3 = 0;
-  const SAI3 = { async run(model) { if (/whisper/.test(model)) return { text: n3++ === 1 ? "yes" : spokenText }; return SAI.run(model, {}); } };
-  {
-    const fd = new FormData();
-    fd.append("meta", JSON.stringify({ mode: "mock", vid: "speakvid0003", parts: [1, 2, 3].map(p => ({ part: p, questions: ["Q"], seconds: 120 })) }));
-    for (let i = 0; i < 3; i++) fd.append("audio" + i, new Blob([audio], { type: "audio/webm" }), "a.webm");
-    r = await worker.fetch(new Request(SITE + "/api/speaking-check", { method: "POST", headers: { Origin: SITE, "CF-Connecting-IP": "9.9.9.9" }, body: fd }), { ...env, AI: SAI3, STATS: db3 });
-    b = await r.json();
-    check("A mock with an almost silent part gets no band and keeps its checks", r.status === 422 && b.error === "part-too-short" && b.parts.length === 1 && b.parts[0].part === 2 && [...db3.rows.values()].every(n => n === 0), JSON.stringify(b));
-  }
   spokenText = "um";
   const db2 = fakeD1();
   r = await speak({ mode: "answer", vid: "speakvid0002", parts: [{ part: 1, questions: ["Q"], seconds: 10 }] }, 1, SITE, db2);

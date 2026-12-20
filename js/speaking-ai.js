@@ -74,10 +74,6 @@
         try { window.EnglisityTrack && window.EnglisityTrack.finish(Math.round(r.overall * 2), 18, "AI speaking check: " + mode); } catch (e) {}
       } else if (r.error === "limit") message(box, mode === "mock" ? "A full mock uses 4 of your " + (r.limit || 8) + " daily speaking checks, and there are not enough left today. Come back tomorrow, or check single answers in the practice section." : "You have used today's free speaking checks. Come back tomorrow.", "warn");
       else if (r.error === "busy") message(box, "So many students used the AI checker today that it has reached its daily limit. Please try again tomorrow.", "warn");
-      else if (r.error === "part-too-short") {
-        const list = (r.parts || []).map(x => "Part " + x.part + " (" + x.words + (x.words === 1 ? " word" : " words") + " heard" + (x.seconds ? " in " + x.seconds + " seconds" : "") + ")").join(", ");
-        message(box, "We couldn't hear enough of your answer in " + (list || "one part") + ", so we didn't give a band: it would not be fair. Your daily checks were not used. Check that your microphone works and is not muted, then take the mock again.", "warn");
-      }
       else if (r.error === "no-speech") message(box, "The AI could not hear enough English in your recording. Check that your microphone works, speak clearly, and try again.", "warn");
       else if (r.error === "too-long") message(box, "This recording is too long to check. Keep each answer under about 10 minutes.", "warn");
       else if (r.error === "too-short") message(box, "Your recording is too short to check.", "warn");

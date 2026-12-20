@@ -4232,3 +4232,16 @@ html.snowcap body:not(#_):not(#_) .page-hero.sec-banner::after{content:""!import
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C150 10 300 12 430 34 S700 58 860 30 S1100 6 1200 26 V64 H0Z' fill='%23c7d2fe' fill-opacity='.45'/%3E%3Cpath d='M0 50 C200 26 360 30 520 46 S820 64 980 42 S1140 30 1200 38 V64 H0Z' fill='%23ffffff'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat!important}
 html.snowcap[data-theme="dark"] body:not(#_):not(#_) .page-hero.sec-banner::after{opacity:.85}
 @media (max-width:899px){html.snowcap body:not(#_):not(#_):not(#_) .page-hero.sec-banner{padding-bottom:56px!important}html.snowcap body:not(#_):not(#_) .page-hero.sec-banner::after{height:36px!important}}
+/* =====================================================================
+   QUESTION NUMBERS ONLY (20 Dec, owner): labels show "13", not "13 QUESTION 13". The full-test engine writes the number
+   itself (aria-label keeps "Question 13"); older pages are tidied by js/features.js. The old ::before copy is switched off.
+   ===================================================================== */
+html body:not(#_):not(#_):not(#_) #fullTest .question-card .question-number:before{content:none!important}
+@media (min-width:900px){
+  html body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) #fullTest .question-card .question-number{font-size:16.5px!important;font-weight:800!important;letter-spacing:0!important;text-transform:none!important}
+}
+html body:not(#_):not(#_) .question-card .question-number[data-qn]{letter-spacing:0;text-transform:none}
+/* number badge: compact, not a full-width bar (phones and the older passages) */
+html body:not(#_):not(#_) .question-card .question-number[data-qn]{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;min-width:34px;max-width:max-content;padding:3px 10px!important;border-radius:999px!important;font-size:14px!important;font-weight:800!important}
+html body:not(#_):not(#_) #fullTest .question-card .question-number{display:inline-flex;width:auto;max-width:max-content;min-width:34px;justify-content:center;border-radius:999px;font-size:14px;font-weight:800;letter-spacing:0;text-transform:none}
+@media (min-width:900px){html body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .question-card .question-number[data-qn]{background:none!important;padding:0!important;min-width:0;font-size:16px!important}}

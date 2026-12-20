@@ -547,6 +547,21 @@ def test_show_in_passage(browser, pw):
     ctx.close()
 
 
+def test_question_numbers(browser, pw):
+    """Question labels show only the number, e.g. "13", never "13 QUESTION 13" or "Question 13" (owner, 20 Dec)."""
+    import re as _re
+    for vp in ({"width": 1440, "height": 900}, {"width": 390, "height": 844}):
+        for slug, btn in (("full-test-05", "#examModeButton"), ("mock-01-reading", "#practiceModeButton"), ("five-senses", "#examModeButton"), ("life-on-mars", "#practiceModeButton"), ("seeing-in-the-sea", "#examModeButton")):
+            ctx = browser.new_context(viewport=vp, is_mobile=vp["width"] < 600, service_workers="block")
+            page, problems = open_page(ctx, f"pages/{slug}.html")
+            page.click(btn)
+            page.wait_for_timeout(900)
+            labels = page.evaluate("() => [...document.querySelectorAll('.question-card .question-number')].map(el => { const b = getComputedStyle(el, '::before').content; return el.innerText.trim() + ((b !== 'none' && b !== 'normal') ? b : ''); })")
+            bad = [x for x in labels if not _re.fullmatch(r"\d+(–\d+)?\.?", x)]
+            check(labels and not bad, f"{slug} at {vp['width']}px: question labels are not plain numbers: {bad[:3]}")
+            ctx.close()
+
+
 def test_phone_passage_timer(browser, pw):
     """Phones: the reading timer stays on screen and uncovered in practice and exam mode, on older passages and full tests (17/20 Dec)."""
     phone = {k: v for k, v in pw.devices["iPhone 13"].items() if k != "default_browser_type"}

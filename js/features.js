@@ -7,6 +7,20 @@
   // Winter (15 Dec – 10 Jan, or ?winter=1 / ?winter=0): the logo wears a snow cap on every page.
   const WINTER = (() => { const q = (String(location.search || "").match(/[?&]winter=([01])/) || [])[1], d = new Date(), m = d.getMonth(), day = d.getDate(); return q ? q === "1" : (m === 11 && day >= 15) || (m === 0 && day <= 10); })();
   const snowCap = root => { if (!WINTER) return; (root || document).querySelectorAll('img[src*="englisity-mark.svg"]').forEach(img => { img.src = img.getAttribute("src").replace(/englisity-mark\.svg(\?[^"]*)?$/, "englisity-mark-winter.svg?v=20261211-logo"); }); };
+  // Question labels show only the number (owner, 20 Dec): "Question 27" -> "27", "Questions 19 and 20" -> "19–20".
+  // Screen readers still hear "Question 27" (aria-label). Covers every test page, including cards drawn later.
+  const tidyQNums = root => {
+    (root.querySelectorAll ? root : document).querySelectorAll(".question-card .question-number:not([data-qn])").forEach(el => {
+      const m = el.textContent.trim().match(/^Questions?\s+(\d+(?:\s*(?:and|,|–|-|to)\s*\d+)*)\.?$/i);
+      el.dataset.qn = "1";
+      if (!m) return;
+      if (!el.getAttribute("aria-label")) el.setAttribute("aria-label", el.textContent.trim());
+      el.textContent = m[1].replace(/\s*(?:and|to|-)\s*/gi, "–").replace(/\s*,\s*/g, ", ");
+    });
+  };
+  tidyQNums(document);
+  let qnQueued = false;
+  new MutationObserver(() => { if (qnQueued) return; qnQueued = true; requestAnimationFrame(() => { qnQueued = false; tidyQNums(document); }); }).observe(document.body, { childList: true, subtree: true });
   if (WINTER) { document.documentElement.classList.add("snowcap"); snowCap(); }
   // Winter extras on every page (snow, Snow on/off switch, New Year fireworks): js/winter.js.
   if (WINTER && FEATURES_SRC) { const ws = document.createElement("script"); ws.src = new URL("winter.js?v=20261216-1", FEATURES_SRC).href; ws.defer = true; document.head.appendChild(ws); }

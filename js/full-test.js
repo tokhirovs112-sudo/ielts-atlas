@@ -39,7 +39,7 @@ function renderControl(q) {
 function renderQuestion(q) {
   const control = renderControl(q);
   const prompt = q.type === "text" ? esc(q.p).replace("______", control) : esc(q.p);
-  return '<section class="question-card" id="q' + q.n + '" data-q="' + q.n + '"><div class="question-number" data-n="' + q.n + '">Question ' + q.n + '</div><p>' + prompt + '</p>' +
+  return '<section class="question-card" id="q' + q.n + '" data-q="' + q.n + '"><div class="question-number" data-n="' + q.n + '" aria-label="Question ' + q.n + '">' + q.n + '</div><p>' + prompt + '</p>' +
     (q.type !== "text" ? control : "") + '<div class="question-feedback" id="f' + q.n + '" hidden></div></section>';
 }
 function renderPick(g) {

@@ -289,3 +289,7 @@ When editing existing article pages or the shared learning script, preserve this
 
 ## Winter banners on every page (20 Dec, owner: "I need consistency")
 - While `html.snowcap` is on (15 Dec – 10 Jan, set by features.js) every section banner (`.page-hero.sec-banner`) has the home banner's night sky, stars (::before) and snowy hills (::after); the old decorative circles on those pseudo-elements are reset. CSS block "WINTER BANNERS ON EVERY PAGE". After 10 January all banners are indigo again together.
+
+## Full Reading Test 5 (20 Dec)
+- `full-test-05` (`scripts/gen/ft5/build.py`): Health in the Wild, Speaking of Nothing, Changes to the Soviet Union's Working Week; owner's key. Passage 3 headings: owner's sheet marked Paragraph C as the example, but heading vi and Paragraph E had no question, so E is the example (vi) and Q29 (C, iii) is a normal question. Q14–19 "Paragraph 14…19" fixed to A…F; split words joined. Listed in full-tests.html (NEW), counts 5, sitemap, sw, READING_TESTS, home Latest.
+- Fixed a regression from 17 Dec: the phone timer pill CSS matched the full-test engine's `#readingTimer` too and hid its timer behind the Part bar on phones (Full Reading Tests, newer passages, mock Reading) for 3 days. The pill now only applies to `main.test-main:not(#fullTest)`. `test_phone_passage_timer` checks both engines and that nothing covers the timer.

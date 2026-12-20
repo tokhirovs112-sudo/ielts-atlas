@@ -4203,16 +4203,16 @@ html body #testGrid .library-card{margin:0!important;height:100%;display:flex!im
 html body #testGrid .library-card .open{margin-top:auto}
 html body #testGrid .library-card[hidden]{display:none!important}
 /* =====================================================================
-   PHONE TIMER ON OLDER SINGLE PASSAGES (17 Dec): the timer used to be moved into the computer-only exam top bar
+   PHONE TIMER ON OLDER SINGLE PASSAGES (17 Dec; 20 Dec: limited to the old pages, main.test-main:not(#fullTest), because the full-test engine also uses #readingTimer): the timer used to be moved into the computer-only exam top bar
    and vanished on phones. On screens under 900px it now stays a small pill fixed bottom-left during a test
    (clear of the "Questions ↓" button), like the "Time" pill of the newer tests.
    ===================================================================== */
 @media (max-width:899px){
-  body.passage-test-page:is(.practice-mode,.exam-mode):not(#_):not(#_) :is(#readingTimer,main.test-main .timer){position:fixed!important;left:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex!important;align-items:baseline;gap:6px;margin:0!important;padding:9px 16px!important;border-radius:999px!important;background:#fff!important;border:1px solid #d9dce8!important;box-shadow:0 6px 18px rgba(15,23,42,.16)!important;width:auto!important;min-height:0!important;color:#1e1b4b!important;font-size:14px!important}
-  body.passage-test-page:is(.practice-mode,.exam-mode):not(#_):not(#_) #timerDisplay{background:transparent!important;padding:0!important;font-size:18px!important;font-weight:800;font-variant-numeric:tabular-nums;color:#1e1b4b!important}
-  body.passage-test-page:is(.practice-mode,.exam-mode):not(#_):not(#_) .timer-note{display:none!important}
-  html[data-theme="dark"] body.passage-test-page:is(.practice-mode,.exam-mode):not(#_):not(#_) :is(#readingTimer,main.test-main .timer){background:#141726!important;border-color:#2c305f!important;color:#e0e7ff!important}
-  html[data-theme="dark"] body.passage-test-page:is(.practice-mode,.exam-mode):not(#_):not(#_) #timerDisplay{color:#fff!important}
+  body.passage-test-page:is(.practice-mode,.exam-mode):not(#_):not(#_) main.test-main:not(#fullTest) :is(#readingTimer,.timer){position:fixed!important;left:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex!important;align-items:baseline;gap:6px;margin:0!important;padding:9px 16px!important;border-radius:999px!important;background:#fff!important;border:1px solid #d9dce8!important;box-shadow:0 6px 18px rgba(15,23,42,.16)!important;width:auto!important;min-height:0!important;color:#1e1b4b!important;font-size:14px!important}
+  body.passage-test-page:is(.practice-mode,.exam-mode):not(#_):not(#_) main.test-main:not(#fullTest) #timerDisplay{background:transparent!important;padding:0!important;font-size:18px!important;font-weight:800;font-variant-numeric:tabular-nums;color:#1e1b4b!important}
+  body.passage-test-page:is(.practice-mode,.exam-mode):not(#_):not(#_) main.test-main:not(#fullTest) .timer-note{display:none!important}
+  html[data-theme="dark"] body.passage-test-page:is(.practice-mode,.exam-mode):not(#_):not(#_) main.test-main:not(#fullTest) :is(#readingTimer,.timer){background:#141726!important;border-color:#2c305f!important;color:#e0e7ff!important}
+  html[data-theme="dark"] body.passage-test-page:is(.practice-mode,.exam-mode):not(#_):not(#_) main.test-main:not(#fullTest) #timerDisplay{color:#fff!important}
 }
 /* =====================================================================
    WINTER BANNERS ON EVERY PAGE (20 Dec, owner: "I need consistency"): section banners get the same night sky,

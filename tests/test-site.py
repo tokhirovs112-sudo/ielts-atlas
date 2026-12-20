@@ -28,7 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
 PAGES = ["index.html"] + sorted(glob.glob("pages/*.html")) + sorted(glob.glob("articles/*.html"))
-READING_TESTS = ["full-test-01", "full-test-02", "full-test-03", "full-test-04", "mock-01-reading", "mock-02-reading", "mock-03-reading", "beatrix-potter", "dolls", "foot-pedal-irrigation", "seeing-in-the-sea", "halley-vi", "herding", "keeping-healthy-at-work", "life-on-mars", "power-from-the-sea", "redwoods", "five-senses", "science-and-filmmaking"]
+READING_TESTS = ["full-test-01", "full-test-02", "full-test-03", "full-test-04", "full-test-05", "mock-01-reading", "mock-02-reading", "mock-03-reading", "beatrix-potter", "dolls", "foot-pedal-irrigation", "seeing-in-the-sea", "halley-vi", "herding", "keeping-healthy-at-work", "life-on-mars", "power-from-the-sea", "redwoods", "five-senses", "science-and-filmmaking"]
 LISTENING_TESTS = ["listening-test-01", "listening-test-02", "listening-test-03", "listening-test-04", "listening-test-05", "mock-01-listening", "mock-02-listening", "mock-03-listening"]
 DESKTOP = {"viewport": {"width": 1366, "height": 900}}
 IGNORED_CONSOLE = ("fonts.googleapis", "fonts.gstatic", "ERR_INTERNET_DISCONNECTED", "ERR_NAME_NOT_RESOLVED", "ERR_CONNECTION", "ERR_TUNNEL", "ERR_PROXY", "net::ERR_FAILED", "api.dictionaryapi.dev", "cloudflareinsights")
@@ -548,9 +548,10 @@ def test_show_in_passage(browser, pw):
 
 
 def test_phone_passage_timer(browser, pw):
-    """Older single passages: the timer stays on screen on phones in practice and exam mode (17 Dec)."""
+    """Phones: the reading timer stays on screen and uncovered in practice and exam mode, on older passages and full tests (17/20 Dec)."""
     phone = {k: v for k, v in pw.devices["iPhone 13"].items() if k != "default_browser_type"}
-    for slug in ("life-on-mars", "redwoods", "keeping-healthy-at-work"):
+    # Older single passages (pill bottom-left) and the full-test engine (timer in the sticky top bar): on screen and not covered.
+    for slug in ("life-on-mars", "redwoods", "keeping-healthy-at-work", "full-test-05", "five-senses", "mock-01-reading"):
         for mode in ("#practiceModeButton", "#examModeButton"):
             ctx = browser.new_context(**phone, service_workers="block")
             page, problems = open_page(ctx, f"pages/{slug}.html")
@@ -559,7 +560,7 @@ def test_phone_passage_timer(browser, pw):
             for y in (0, 1800):
                 page.evaluate(f"scrollTo(0, {y})")
                 page.wait_for_timeout(150)
-                on = page.evaluate("() => { const d = document.getElementById('timerDisplay'); const r = (d.closest('#readingTimer, .timer') || d).getBoundingClientRect(); return r.height > 10 && r.top >= 0 && r.bottom <= innerHeight; }")
+                on = page.evaluate("() => { const d = document.querySelector('#timerDisplay') || document.querySelector('#readingTimer'); const box = d.closest('#readingTimer, .timer') || d; const r = box.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return r.height > 10 && r.top >= 0 && r.bottom <= innerHeight && !!hit && box.contains(hit); }")
                 check(on, f"{slug} {mode}: the timer is not on screen on a phone (scrolled to {y})")
             ctx.close()
 

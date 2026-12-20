@@ -194,6 +194,18 @@ export async function handleSpeakingCheck(request, env, ctx) {
     await refund();
     return json({ error: "no-speech", transcripts: parts.map(p => ({ part: p.part, text: p.text })) }, 422);
   }
+  // Each part of a full mock must have enough speech to be marked fairly (20 Dec: a 13-minute mock came back as band 4
+  // with "Something didn't work"; a part that recorded silence or cut out gets marked as if the student said nothing).
+  // A part fails when it has fewer words than its minimum, or when someone spoke for 30+ seconds at under 25 words a
+  // minute (normal speech is 100+). Then no band is given and the daily checks are returned.
+  if (mode === "mock") {
+    const MIN = { 1: 20, 2: 30, 3: 20 };
+    const weak = parts.filter(p => p.words < MIN[p.part] || (p.seconds >= 30 && p.words / (p.seconds / 60) < 25));
+    if (weak.length) {
+      await refund();
+      return json({ error: "part-too-short", parts: weak.map(p => ({ part: p.part, words: p.words, seconds: p.seconds })) }, 422);
+    }
+  }
   const { feedback, lastError, provider } = await markSpeaking(env, mode, parts);
   if (!feedback) { await refund(); return json({ error: "ai-failed", detail: lastError }, 502); }
   let left = null;

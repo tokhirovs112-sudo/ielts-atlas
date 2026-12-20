@@ -124,7 +124,7 @@ BREAK=('<section class="mk-break" id="mkBreak" hidden><div class="lab">BREAK</di
 sbody=('<main class="container"><section class="page-hero">'+CRUMB('Speaking')+'<div class="eyebrow">FULL MOCK TEST 1 · SECTION 4 OF 4</div><h1>Speaking</h1><p>Parts 1, 2 and 3, about 11–14 minutes. Turn on “Record my answers” to get an AI band estimate at the end.</p></section>'
  +BREAK+'<section class="panel practice-screen" id="mockSection"></section></main>')
 SJS=('<script>window.ENGLISITY_CUSTOM_MOCK='+json.dumps(spk,ensure_ascii=False)+';</script>'
- '<script src="../js/mock-results.js?v=20261210-5"></script><script src="../js/speaking-ai.js?v=20261127-2"></script><script src="../js/speaking-mock.js?v=20261128-p1"></script>'
+ '<script src="../js/mock-results.js?v=20261210-5"></script><script src="../js/speaking-ai.js?v=20261220-1"></script><script src="../js/speaking-mock.js?v=20261128-p1"></script>'
  '<script>(function(){const box=document.getElementById("mockSection");window.EnglisitySpeakingMock.init(box);window.EnglisitySpeakingMock.show(1);'
  'if(/[?&]break=1\\b/.test(location.search)){const br=document.getElementById("mkBreak"),tm=document.getElementById("mkBreakTime");box.hidden=true;br.hidden=false;let left=600;const end=()=>{clearInterval(t);br.hidden=true;box.hidden=false;history.replaceState(null,"",location.pathname);window.scrollTo(0,0)};const show=()=>{tm.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")};show();const t=setInterval(()=>{left--;if(left<=0)end();else show()},1000);document.getElementById("mkBreakSkip").addEventListener("click",end)}'
  'const mark=()=>{const r=(window.EnglisityMock.get("mock-01").speaking)||{};if(!r.at)window.EnglisityMock.save("mock-01","speaking",{band:null})};'

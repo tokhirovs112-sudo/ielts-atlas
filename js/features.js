@@ -10,7 +10,9 @@
   // Question labels show only the number (owner, 20 Dec): "Question 27" -> "27", "Questions 19 and 20" -> "19–20".
   // Screen readers still hear "Question 27" (aria-label). Covers every test page, including cards drawn later.
   const tidyQNums = root => {
-    (root.querySelectorAll ? root : document).querySelectorAll(".question-card .question-number:not([data-qn])").forEach(el => {
+    const scope = root && root.querySelectorAll ? root : document;
+    if (!scope || typeof scope.querySelectorAll !== "function") return;
+    scope.querySelectorAll(".question-card .question-number:not([data-qn])").forEach(el => {
       const m = el.textContent.trim().match(/^Questions?\s+(\d+(?:\s*(?:and|,|–|-|to)\s*\d+)*)\.?$/i);
       el.dataset.qn = "1";
       if (!m) return;
@@ -20,7 +22,7 @@
   };
   tidyQNums(document);
   let qnQueued = false;
-  new MutationObserver(() => { if (qnQueued) return; qnQueued = true; requestAnimationFrame(() => { qnQueued = false; tidyQNums(document); }); }).observe(document.body, { childList: true, subtree: true });
+  try { new MutationObserver(() => { if (qnQueued) return; qnQueued = true; requestAnimationFrame(() => { qnQueued = false; tidyQNums(document); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   if (WINTER) { document.documentElement.classList.add("snowcap"); snowCap(); }
   // Winter extras on every page (snow, Snow on/off switch, New Year fireworks): js/winter.js.
   if (WINTER && FEATURES_SRC) { const ws = document.createElement("script"); ws.src = new URL("winter.js?v=20261216-1", FEATURES_SRC).href; ws.defer = true; document.head.appendChild(ws); }

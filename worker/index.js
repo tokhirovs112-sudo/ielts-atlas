@@ -7,6 +7,23 @@
 // Everything else is served from the static files.
 
 import { handleMove } from "./move.js";
+
+// Pages: every link in the site ends in ".html", but the assets layer answers "/x.html" with a redirect to "/x".
+// Cached redirect answers made the offline helper show ERR_FAILED on phones (20 Dec), so "/x.html" is now served
+// directly (same page, 200, no redirect). "/x" and "/x/" keep working as before; "/index.html" serves the home page.
+async function servePage(request, env, url) {
+  if (request.method === "GET" || request.method === "HEAD") {
+    const p = url.pathname;
+    if (p.endsWith(".html")) {
+      const clean = new URL(url);
+      clean.pathname = p.endsWith("/index.html") ? p.slice(0, -10) : p.slice(0, -5);
+      const res = await env.ASSETS.fetch(new Request(clean, { method: request.method, headers: request.headers }));
+      if (res.status >= 300 && res.status < 400) return env.ASSETS.fetch(request);
+      return res;
+    }
+  }
+  return env.ASSETS.fetch(request);
+}
 import { handleTrack, handleStats } from "./stats.js";
 import { handleWritingCheck, dailySelfTest } from "./writing-check.js";
 import { handleSpeakingCheck, speakingSelfTest, speakingTextSelfTests } from "./speaking-check.js";
@@ -165,7 +182,7 @@ export default {
     if (url.pathname === "/api/writing-check") return handleWritingCheck(request, env, ctx);
     if (url.pathname === "/api/speaking-check") return handleSpeakingCheck(request, env, ctx);
     if (url.pathname.startsWith("/assets/audio/")) return serveAudio(request, env);
-    return env.ASSETS.fetch(request);
+    return servePage(request, env, url);
   },
   async scheduled(event, env, ctx) {
     ctx.waitUntil(dailySelfTest(env).then(() => speakingSelfTest(env)).then(() => speakingTextSelfTests(env)));

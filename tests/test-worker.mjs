@@ -290,5 +290,19 @@ globalThis.fetch = realFetch;
   check("englisity.com pages are served normally", r.status === 404 /* fake ASSETS */ && !r.headers.get("Location"));
 }
 
+// --- Pages ending in .html are served directly, never as a redirect (worker/index.js servePage, 20 Dec) ---
+{
+  const asked = [];
+  const assetsEnv = { ...env, ASSETS: { fetch: async req => { const u = new URL(req.url); asked.push(u.pathname);
+    if (u.pathname.endsWith(".html")) return new Response(null, { status: 307, headers: { Location: u.pathname.slice(0, -5) } });
+    return new Response("<!doctype html><title>page</title>", { status: 200, headers: { "Content-Type": "text/html" } }); } } };
+  let r = await worker.fetch(new Request("https://englisity.com/pages/reading.html"), assetsEnv);
+  check(".html page is served directly (200, no redirect)", r.status === 200 && !r.headers.get("Location") && asked.at(-1) === "/pages/reading", r.status + " " + asked.join(","));
+  r = await worker.fetch(new Request("https://englisity.com/index.html"), assetsEnv);
+  check("/index.html serves the home page directly", r.status === 200 && asked.at(-1) === "/", asked.at(-1));
+  r = await worker.fetch(new Request("https://englisity.com/pages/reading"), assetsEnv);
+  check("Short page address still works", r.status === 200 && asked.at(-1) === "/pages/reading");
+}
+
 console.log(failures ? `Worker tests: ${failures} failed, ${passed} passed.` : `Worker tests passed (${passed} checks): form delivery, spam protection, error messages, audio ranges, AI writing and speaking checks, feedback, move to englisity.com.`);
 process.exit(failures ? 1 : 0);

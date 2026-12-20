@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "englisity-pwa-v137";
+const CACHE_NAME = "englisity-pwa-v138";
 const APP_ROOT = new URL(self.registration.scope);
 
 const CORE_FILES = [
@@ -82,12 +82,27 @@ const CORE_FILES = [
   "pages/halley-vi.html"
 ].map(path => new URL(path, APP_ROOT).href);
 
+// A response that came through a redirect must never be stored or served for a page visit: Chrome rejects it
+// with ERR_FAILED (20 Dec: phones on englisity.com, where "/x.html" used to redirect to "/x"). clean() copies it
+// into a plain response first.
+const clean = async response => {
+  if (!response || !response.redirected) return response;
+  const body = await response.blob();
+  return new Response(body, { status: response.status, statusText: response.statusText, headers: response.headers });
+};
+const storable = response => response && response.ok && response.type === "basic";
+
 self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE_FILES))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.all(CORE_FILES.map(async file => {
+      try {
+        const response = await fetch(new Request(file, { cache: "reload" }));
+        if (storable(response)) await cache.put(file, await clean(response));
+      } catch (error) { /* one missing file must not stop the whole install */ }
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", event => {
@@ -113,16 +128,16 @@ self.addEventListener("fetch", event => {
     event.respondWith((async () => {
       try {
         const response = await fetch(request);
-        if (response && response.ok) {
+        if (storable(response)) {
           const cache = await caches.open(CACHE_NAME);
-          await cache.put(request, response.clone());
+          await cache.put(request, await clean(response.clone()));
         }
         return response;
       } catch (error) {
         const cachedPage = await caches.match(request);
-        if (cachedPage) return cachedPage;
-        return (await caches.match(APP_ROOT.href)) ||
-          (await caches.match(new URL("index.html", APP_ROOT).href));
+        if (cachedPage) return clean(cachedPage);
+        return clean((await caches.match(APP_ROOT.href)) ||
+          (await caches.match(new URL("index.html", APP_ROOT).href)));
       }
     })());
     return;
@@ -135,13 +150,13 @@ self.addEventListener("fetch", event => {
       const cache = await caches.open(CACHE_NAME);
       try {
         const response = await fetch(request);
-        if (response && response.ok) {
-          await cache.put(request, response.clone());
+        if (storable(response)) {
+          await cache.put(request, await clean(response.clone()));
         }
         return response;
       } catch (error) {
         const cached = await caches.match(request);
-        if (cached) return cached;
+        if (cached) return clean(cached);
         throw error;
       }
     })());

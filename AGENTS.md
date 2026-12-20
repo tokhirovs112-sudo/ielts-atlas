@@ -297,3 +297,7 @@ When editing existing article pages or the shared learning script, preserve this
 ## Question numbers only (20 Dec, owner)
 - Question labels show just the number ("13"), not "13 QUESTION 13" / "Question 13". `js/full-test.js` writes the number (aria-label "Question N"); `js/features.js` `tidyQNums` rewrites any `.question-card .question-number` that says "Question(s) N" on every page, including cards drawn later ("Questions 19 and 20" → "19–20"). The old CSS `::before` copy is off; phones show a small round badge. CSS block "QUESTION NUMBERS ONLY". Test: `test_question_numbers`. New page scripts may keep writing "Question N"; it is tidied automatically.
 - Also fixed: Life on Mars Q27–31 group was labelled "TRUE / FALSE / NOT GIVEN" but is YES / NO / NOT GIVEN.
+
+## ERR_FAILED on phones: no more redirects for .html pages (20 Dec)
+- A visitor's phone showed ERR_FAILED on englisity.com/pages/reading.html. Cause: the assets layer answers "/x.html" with a 307 to "/x"; the service worker precached and stored those redirected responses, and Chrome rejects a redirected response served for a page visit (seen when the network blips, e.g. mobile data / Telegram's browser).
+- Fix: `worker/index.js` `servePage` serves "/x.html" directly from "/x" (200, no redirect; "/index.html" → "/"); `sw.js` never stores redirected/non-basic responses and cleans any it finds (`clean()`, `storable()`), installs file by file (one failure no longer breaks install), cache v138 so old caches are deleted. Worker tests cover it.

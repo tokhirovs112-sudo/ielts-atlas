@@ -26,7 +26,7 @@ async function servePage(request, env, url) {
 }
 import { handleTrack, handleStats } from "./stats.js";
 import { handleWritingCheck, dailySelfTest } from "./writing-check.js";
-import { handleSpeakingCheck, speakingSelfTest, speakingTextSelfTests } from "./speaking-check.js";
+import { handleSpeakingCheck, speakingSelfTest, speakingTextSelfTests, handleAiLeft } from "./speaking-check.js";
 import { handleFeedback } from "./feedback.js";
 
 const LIMITS = { text: 4000, testDate: 20, location: 80, module: 30, section: 40, page: 300, kind: 60, question: 40, name: 60, contact: 100, from: 300 };
@@ -181,6 +181,7 @@ export default {
     if (url.pathname === "/api/feedback") return handleFeedback(request, env);
     if (url.pathname === "/api/writing-check") return handleWritingCheck(request, env, ctx);
     if (url.pathname === "/api/speaking-check") return handleSpeakingCheck(request, env, ctx);
+    if (url.pathname === "/api/ai-left" && request.method === "GET") return handleAiLeft(request, env);
     if (url.pathname.startsWith("/assets/audio/")) return serveAudio(request, env);
     return servePage(request, env, url);
   },

@@ -4245,3 +4245,15 @@ html body:not(#_):not(#_) .question-card .question-number[data-qn]{letter-spacin
 html body:not(#_):not(#_) .question-card .question-number[data-qn]{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;min-width:34px;max-width:max-content;padding:3px 10px!important;border-radius:999px!important;font-size:14px!important;font-weight:800!important}
 html body:not(#_):not(#_) #fullTest .question-card .question-number{display:inline-flex;width:auto;max-width:max-content;min-width:34px;justify-content:center;border-radius:999px;font-size:14px;font-weight:800;letter-spacing:0;text-transform:none}
 @media (min-width:900px){html body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) .ie-screen .question-card .question-number[data-qn]{background:none!important;padding:0!important;min-width:0;font-size:16px!important}}
+
+/* AI CHECKS LEFT (20 Dec): small note under the AI buttons */
+html body .ai-left{display:block;margin:6px 0 0;font-size:.84rem;font-weight:600;color:#4b5263}
+html body .ai-left.ai-left-none{color:#9a3412}
+html[data-theme="dark"] body .ai-left{color:#c3c8d4}
+html[data-theme="dark"] body .ai-left.ai-left-none{color:#fdba74}
+@media (min-width:900px){
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pbar .ai-left-bar{display:flex;align-items:center;margin:0 0 0 auto;padding:0 0 0 12px;font-size:13px}
+  body:not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pbar .ai-left-bar + .ie-pcheck{margin-left:12px}
+}
+html body .ie-pbar .ai-left-bar{display:none}
+@media (min-width:900px){ html body .ie-pbar .ai-left-bar{display:flex} }

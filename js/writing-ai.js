@@ -98,10 +98,11 @@
       const r = await res.json().catch(() => ({}));
       if (res.ok && r.ok) {
         render(box, r);
+        setLeft(r.left);
         try { document.dispatchEvent(new CustomEvent("englisity:writing-ai", { detail: { type, task: task.task, overall: r.overall } })); } catch (e) {}
         try { localStorage.setItem("englisity-ai-check-" + type + "-" + task.id, JSON.stringify({ at: Date.now(), overall: r.overall, bands: r.bands })); } catch (e) {}
         try { window.EnglisityTrack && window.EnglisityTrack.finish(Math.round(r.overall * 2), 18, "AI writing check: Task " + task.task + " " + task.id); } catch (e) {}
-      } else if (r.error === "limit") message(box, "You have used today's " + (r.limit || 5) + " free AI checks. Come back tomorrow, or use the checklist below to review your writing.", "warn");
+      } else if (r.error === "limit") { setLeft(0); message(box, "You have used today's " + (r.limit || 3) + " free AI checks. Come back tomorrow, or use the checklist below to review your writing.", "warn"); }
       else if (r.error === "busy") message(box, "So many students used the AI checker today that it has reached its daily limit. Please try again tomorrow.", "warn");
       else if (r.error === "too-short") message(box, "Write at least 50 words first, then check your answer.", "warn");
       else if (r.error === "too-long") message(box, "Your answer is too long to check (over 900 words).", "warn");
@@ -113,6 +114,29 @@
       button.textContent = label;
     }
   }
+
+  // "N AI checks left today" under every AI button (limit per device per day, set in worker/writing-check.js).
+  let leftNow = null, leftQueued = false;
+  const leftText = () => leftNow > 0 ? leftNow + (leftNow === 1 ? " AI check" : " AI checks") + " left today" : "No AI checks left today. More tomorrow.";
+  function paintLeft() {
+    if (leftNow === null) return;
+    document.querySelectorAll("[data-ai-check] .ai-check-btn").forEach(b => {
+      let p = b.nextElementSibling && b.nextElementSibling.classList.contains("ai-left") ? b.nextElementSibling : null;
+      if (!p) { p = el("span", "ai-left"); b.after(p); }
+      p.textContent = leftText();
+      p.classList.toggle("ai-left-none", leftNow === 0);
+    });
+    // Laptop exam screen: the check button sits in the bottom bar, so the note goes just before it.
+    document.querySelectorAll(".ie-pbar .ie-pcheck").forEach(b => {
+      let p = b.previousElementSibling && b.previousElementSibling.classList.contains("ai-left") ? b.previousElementSibling : null;
+      if (!p) { p = el("span", "ai-left ai-left-bar"); b.before(p); }
+      p.textContent = leftText();
+      p.classList.toggle("ai-left-none", leftNow === 0);
+    });
+  }
+  function setLeft(n) { if (typeof n === "number") { leftNow = n; paintLeft(); } }
+  try { fetch("/api/ai-left?vid=" + visitorId()).then(r => r.json()).then(j => setLeft(j.writing && j.writing.left)).catch(() => {}); } catch (e) {}
+  try { new MutationObserver(() => { if (leftQueued || leftNow === null) return; leftQueued = true; requestAnimationFrame(() => { leftQueued = false; if ([...document.querySelectorAll("[data-ai-check] .ai-check-btn")].some(b => !(b.nextElementSibling && b.nextElementSibling.classList.contains("ai-left"))) || [...document.querySelectorAll(".ie-pbar .ie-pcheck")].some(b => !(b.previousElementSibling && b.previousElementSibling.classList.contains("ai-left")))) paintLeft(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 
   window.EnglisityWritingAI = { check };
   document.querySelectorAll("[data-ai-check]:not([data-ai-manual])").forEach(wrap => {

@@ -142,6 +142,10 @@ function fakeD1() {
     prepare(sql) {
       const st = { args: [], bind(...a) { st.args = a; return st; },
         async run() { return {}; },
+        async all() {
+          const [day, ...ks] = st.args;
+          return { results: ks.filter(k => rows.has(day + "|" + k)).map(k => ({ k, n: rows.get(day + "|" + k) })) };
+        },
         async first() {
           const [day, k, by] = st.args;
           if (/^INSERT INTO ai_usage/.test(sql)) { const n = (rows.get(day + "|" + k) || 0) + by; rows.set(day + "|" + k, n); return { n }; }
@@ -163,7 +167,7 @@ res = await check2({ task: 2, question: q2, essay, vid: "abcdefgh1234" }, { STAT
 let wbody = await res.json();
 check("Essay check returns bands and feedback", res.status === 200 && wbody.bands.TR === 6 && wbody.overall === 6 && wbody.corrections.length === 1, JSON.stringify(wbody));
 check("Essay check uses the free Workers AI model without a key", wbody.provider === "workers-ai" && aiCalls[0].model === "@cf/openai/gpt-oss-120b");
-check("Essay check tells how many checks are left today", wbody.left === 4, String(wbody.left));
+check("Essay check tells how many checks are left today", wbody.left === 2, String(wbody.left));
 check("Essay text goes to the AI as data", /Student's answer:\n<<<\n/.test(aiCalls[0].input.messages[1].content));
 aiReply = JSON.stringify({ bands: { TR: 7, CC: 6, LR: 6, GRA: 6 } });
 res = await check2({ task: 2, question: q2, essay, vid: "abcdefgh1234" }, { STATS: db });
@@ -216,11 +220,19 @@ globalThis.fetch = realFetch;
   check("Speaking check gives words per minute", b.transcripts[0].wpm === Math.round(b.transcripts[0].words / (20 / 60)));
   check("Speaking prompt includes the question and speaking time", /What do you do in the morning\?/.test(calls[1].input.messages[1].content) && /20 seconds/.test(calls[1].input.messages[1].content));
   calls = [];
-  r = await speak({ mode: "mock", vid: "speakvid0001", parts: [1, 2, 3].map(p => ({ part: p, questions: ["Q" + p + " question here"], seconds: 200 })) }, 3);
+  r = await speak({ mode: "mock", vid: "speakvid0005", parts: [1, 2, 3].map(p => ({ part: p, questions: ["Q" + p + " question here"], seconds: 200 })) }, 3);
   b = await r.json();
-  check("A full mock sends three parts and costs 4 checks", r.status === 200 && calls.filter(c => /whisper/.test(c.model)).length === 3 && b.cost === 4 && b.left === 3, JSON.stringify(b).slice(0, 200));
+  check("A full mock sends three parts and costs 4 checks", r.status === 200 && calls.filter(c => /whisper/.test(c.model)).length === 3 && b.cost === 4 && b.left === 0, JSON.stringify(b).slice(0, 200));
   r = await speak({ mode: "mock", vid: "speakvid0001", parts: [1, 2, 3].map(p => ({ part: p, questions: ["Q"], seconds: 200 })) }, 3);
-  check("A second mock goes over the daily speaking allowance", r.status === 429 && (await r.json()).error === "limit");
+  check("A mock after a single answer goes over the daily speaking allowance (4)", r.status === 429 && (await r.json()).error === "limit");
+  // Checks left today (shown under the AI buttons): sdb has one full mock (4) for speakvid0005.
+  {
+    const lr = await worker.fetch(new Request(SITE + "/api/ai-left?vid=speakvid0005"), { ...env, STATS: sdb });
+    const j = await lr.json();
+    check("Checks-left shows speaking used up after a full mock and writing untouched", lr.status === 200 && j.speaking.left === 0 && j.speaking.limit === 4 && j.writing.left === 3 && j.writing.limit === 3, JSON.stringify(j));
+    const fresh = await (await worker.fetch(new Request(SITE + "/api/ai-left?vid=bad id"), { ...env, STATS: sdb })).json();
+    check("Checks-left gives full allowances for an unknown device", fresh.speaking.left === 4 && fresh.writing.left === 3);
+  }
   spokenText = "um";
   const db2 = fakeD1();
   r = await speak({ mode: "answer", vid: "speakvid0002", parts: [{ part: 1, questions: ["Q"], seconds: 10 }] }, 1, SITE, db2);

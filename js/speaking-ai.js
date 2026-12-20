@@ -70,9 +70,10 @@
       const r = await res.json().catch(() => ({}));
       if (res.ok && r.ok) {
         render(box, r);
+        setLeft(r.left);
         try { document.dispatchEvent(new CustomEvent("englisity:speaking-ai", { detail: { mode: r.mode || mode, overall: r.overall } })); } catch (e) {}
         try { window.EnglisityTrack && window.EnglisityTrack.finish(Math.round(r.overall * 2), 18, "AI speaking check: " + mode); } catch (e) {}
-      } else if (r.error === "limit") message(box, mode === "mock" ? "A full mock uses 4 of your " + (r.limit || 8) + " daily speaking checks, and there are not enough left today. Come back tomorrow, or check single answers in the practice section." : "You have used today's free speaking checks. Come back tomorrow.", "warn");
+      } else if (r.error === "limit") { setLeft(0); message(box, mode === "mock" ? "A full mock uses all " + (r.limit || 4) + " of today's AI speaking checks, and some were already used today. Come back tomorrow." : "You have used today's " + (r.limit || 4) + " free AI speaking checks. Come back tomorrow.", "warn"); }
       else if (r.error === "busy") message(box, "So many students used the AI checker today that it has reached its daily limit. Please try again tomorrow.", "warn");
       else if (r.error === "no-speech") message(box, "The AI could not hear enough English in your recording. Check that your microphone works, speak clearly, and try again.", "warn");
       else if (r.error === "too-long") message(box, "This recording is too long to check. Keep each answer under about 10 minutes.", "warn");
@@ -84,5 +85,26 @@
       if (button) { button.disabled = false; button.textContent = label; }
     }
   }
+  // "N AI checks left today" under every speaking AI button (worker/speaking-check.js: 4 a day, a full mock uses 4).
+  let leftNow = null, leftQueued = false;
+  function paintLeft() {
+    if (leftNow === null) return;
+    document.querySelectorAll(".speak-ai .speak-ai-btn").forEach(b => {
+      let p = b.nextElementSibling && b.nextElementSibling.classList.contains("ai-left") ? b.nextElementSibling : null;
+      if (!p) { p = el("span", "ai-left"); b.after(p); }
+      const mock = !b.closest("#practiceAi");
+      let t;
+      if (leftNow === 0) t = "No AI speaking checks left today. More tomorrow.";
+      else if (mock && leftNow < 4) t = "A full mock needs 4 AI checks, and you have " + leftNow + " left today. Come back tomorrow.";
+      else if (mock) t = "A full mock uses all 4 of today's AI speaking checks.";
+      else t = leftNow + (leftNow === 1 ? " AI check" : " AI checks") + " left today";
+      p.textContent = t;
+      p.classList.toggle("ai-left-none", leftNow === 0 || (mock && leftNow < 4));
+    });
+  }
+  function setLeft(n) { if (typeof n === "number") { leftNow = n; paintLeft(); } }
+  try { fetch("/api/ai-left?vid=" + visitorId()).then(r => r.json()).then(j => setLeft(j.speaking && j.speaking.left)).catch(() => {}); } catch (e) {}
+  try { new MutationObserver(() => { if (leftQueued || leftNow === null) return; leftQueued = true; requestAnimationFrame(() => { leftQueued = false; if ([...document.querySelectorAll(".speak-ai .speak-ai-btn")].some(b => !(b.nextElementSibling && b.nextElementSibling.classList.contains("ai-left")))) paintLeft(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+
   window.EnglisitySpeakingAI = { check };
 })();

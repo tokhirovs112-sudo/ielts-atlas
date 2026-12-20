@@ -49,6 +49,18 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
+    def do_GET(self):
+        # The Worker answers /api/ai-left on the real site; here every device has its full daily allowance.
+        if self.path.startswith("/api/ai-left"):
+            body = b'{"writing":{"left":3,"limit":3},"speaking":{"left":4,"limit":4,"mock":4}}'
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        super().do_GET()
+
     def do_POST(self):  # the real site sends forms to the Worker; tests mock it instead
         self.send_response(404)
         self.end_headers()

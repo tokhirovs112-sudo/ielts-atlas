@@ -11,7 +11,7 @@ import { SPEAKING_SAMPLES } from "./speaking-samples.js";
 
 export const SPEAKING_PROMPT_VERSION = "s4"; // s4 (6 Dec): s3 + Pronunciation = nearest band of FC/LR/GRA (set in code), FC includes topic development
 
-const SPEAK = { deviceVoice: 8, ipVoice: 16 };
+export const SPEAK = { deviceVoice: 4, ipVoice: 16 }; // 20 Dec: 4 a day = one full mock or four single answers
 const COST = { answer: 1, mock: 4 };
 const MAX_BYTES = 3 * 1024 * 1024;         // one recording (about 12 minutes at 32 kbps)
 const MAX_TOTAL = 7 * 1024 * 1024;
@@ -236,4 +236,21 @@ export async function speakingSelfTest(env) {
     result.feedback = marked.feedback; result.error = marked.lastError; result.provider = marked.provider;
   }
   try { await env.STATS.prepare("INSERT OR REPLACE INTO ai_selftest (k, ts, result) VALUES (?1, ?2, ?3)").bind(key, Date.now(), JSON.stringify(result)).run(); } catch (e) {}
+}
+
+// GET /api/ai-left?vid=X: how many AI checks this device has left today, shown next to the AI buttons.
+export async function handleAiLeft(request, env) {
+  const vid = new URL(request.url).searchParams.get("vid") || "";
+  const out = { writing: { left: DAILY.device, limit: DAILY.device }, speaking: { left: SPEAK.deviceVoice, limit: SPEAK.deviceVoice, mock: COST.mock } };
+  if (env.STATS && ID.test(vid)) {
+    try {
+      const day = new Date().toISOString().slice(0, 10);
+      const rows = await env.STATS.prepare("SELECT k, n FROM ai_usage WHERE day = ?1 AND k IN (?2, ?3)").bind(day, "vid:" + vid, "voice:" + vid).all();
+      for (const r of (rows && rows.results) || []) {
+        if (r.k === "vid:" + vid) out.writing.left = Math.max(0, DAILY.device - r.n);
+        if (r.k === "voice:" + vid) out.speaking.left = Math.max(0, SPEAK.deviceVoice - r.n);
+      }
+    } catch (e) {}
+  }
+  return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 }

@@ -1319,6 +1319,48 @@ def test_readable_text_light_and_dark(browser, pw):
         ctx.close()
 
 
+
+def test_every_test_follows_theme(browser, pw):
+    """Owner, 21 Dec: every test follows the student's light/dark setting, on computers too. Reading, Listening and
+    Writing exam screens stay dark in dark mode (no switch to light, no big white boxes, readable text), and light
+    mode keeps the white test screen."""
+    white_box = """() => { const out = [], p = s => (s.match(/\\d+(\\.\\d+)?/g) || []).map(Number);
+      for (const el of document.querySelectorAll('body *')) {
+        const r = el.getBoundingClientRect(); if (r.width * r.height < 1200 || el.closest('img, svg, canvas, video, audio, picture, figure, .task-image, mark')) continue;
+        let hid = false; for (let q = el; q; q = q.parentElement) { const c = getComputedStyle(q); if (q.hidden || c.display === 'none' || c.visibility === 'hidden') { hid = true; break; } }
+        if (hid) continue;
+        const [R, G, B, A = 1] = p(getComputedStyle(el).backgroundColor);
+        if (A >= 0.6 && (R * 299 + G * 587 + B * 114) / 1000 > 200 && !el.querySelector('img')) out.push(el.tagName.toLowerCase() + '.' + [...el.classList].slice(0, 2).join('.'));
+      }
+      return [...new Set(out)].slice(0, 5); }"""
+    screens = [("full-test-05", "#practiceModeButton", "main#fullTest"), ("five-senses", "#examModeButton", "main#fullTest"),
+               ("life-on-mars", "#practiceModeButton", "main.ie-screen"), ("redwoods", "#practiceModeButton", "main.ie-screen"),
+               ("listening-test-01", "#practice", "body.ie-listen"), ("mock-02-listening", "#exam", "body.ie-listen"),
+               ("mock-01-writing", None, "body.ie-write"), ("writing.html#task2/climate", "#wmPractice", "body.ie-pwrite")]
+    for theme in ("dark", "light"):
+        ctx = browser.new_context(**DESKTOP, service_workers="block")
+        ctx.add_init_script(f"try {{ localStorage.setItem('englisity-theme', '{theme}'); }} catch (e) {{}}")
+        page = ctx.new_page()
+        problems = watch(page)
+        for slug, start, screen in screens:
+            page.goto(BASE + "pages/" + (slug if "." in slug else slug + ".html"), wait_until="load")
+            page.wait_for_timeout(500)
+            if start:
+                page.click(start)
+                page.wait_for_timeout(500)
+            where = f"laptop {theme} {slug}"
+            check(page.locator(screen).count() > 0, f"{where}: the exam screen ({screen}) did not open")
+            check(page.evaluate("document.documentElement.dataset.theme") == theme, f"{where}: the test switched the page to {page.evaluate('document.documentElement.dataset.theme')} mode")
+            bg = page.evaluate("(() => { const m = (getComputedStyle(document.body).backgroundColor.match(/\\d+/g) || []).map(Number); return (m[0] * 299 + m[1] * 587 + m[2] * 114) / 1000; })()")
+            check(bg < 60 if theme == "dark" else bg > 200, f"{where}: page background does not match the {theme} setting (brightness {bg:.0f})")
+            if theme == "dark":
+                boxes = page.evaluate(white_box)
+                check(not boxes, f"{where}: white boxes {boxes}")
+            bad = page.evaluate(CONTRAST_JS, 4.0)
+            check(not bad, f"{where}: hard to read {bad}")
+        no_problems(problems, f"tests follow theme {theme}")
+        ctx.close()
+
 def test_new_visitors_and_latest(browser, pw):
     """A first visit shows no empty streak or dashboard; the home page lists the latest questions newest first;
     the writing page lists its four newest tasks; speaking says how recent its questions are; 'Save resource' on a

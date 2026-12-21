@@ -97,18 +97,7 @@
   main.addEventListener("change", sync); main.addEventListener("input", sync);
   new MutationObserver(sync).observe(layout || main, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["hidden", "class"] });
   setCur(first); sync();
-  // The test screen is always white: switch a dark page to light while a test runs (computers only), then restore.
-  const wide = matchMedia("(min-width:900px)"), root = document.documentElement;
-  let swapped = false;
-  const theme = () => {
-    const on = wide.matches && /\b(practice|exam)-mode\b/.test(document.body.className);
-    if (on && root.dataset.theme === "dark") { swapped = true; root.dataset.theme = "light"; }
-    else if (!on && swapped) { swapped = false; root.dataset.theme = "dark"; }
-  };
-  new MutationObserver(theme).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  new MutationObserver(() => { if (wide.matches && /\b(practice|exam)-mode\b/.test(document.body.className) && root.dataset.theme === "dark") { swapped = true; root.dataset.theme = "light"; } }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-  wide.addEventListener?.("change", theme);
-  theme();
+  // The test screen follows the student's light/dark setting (21 Dec): no theme switching here.
   return true;
   };
   if (!init()) {

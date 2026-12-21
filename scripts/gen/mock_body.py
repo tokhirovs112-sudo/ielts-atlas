@@ -11,7 +11,7 @@ wbody=('<main class="container"><section class="page-hero">'+CRUMB('Writing')+'<
  '<div class="mw-bar"><div class="mw-tabs"><button class="mw-tab on" type="button" data-task="1">Task 1<small id="mwTab1">0 w</small></button><button class="mw-tab" type="button" data-task="2">Task 2<small id="mwTab2">0 w</small></button></div><span class="mw-sp"></span><span class="mw-timer" id="mwTimer" aria-live="off">60:00</span><button class="mw-finish" type="button" id="mwFinish">Finish writing</button></div>'
  +task(1,20,150,T1Q,T1I,chart)+task(2,40,250,T2Q,T2I)+
  '<section class="mw-summary" id="mwSummary" hidden></section></main>')
-WJS='''<script src="../js/mock-results.js?v=20261210-5"></script><script src="../js/ielts-write.js?v=20261129-1" defer></script><script src="../js/writing-ai.js?v=20261220-2"></script><script>
+WJS='''<script src="../js/mock-results.js?v=20261210-5"></script><script src="../js/ielts-write.js?v=20261221-dm" defer></script><script src="../js/writing-ai.js?v=20261220-2"></script><script>
 (function(){
   const KEY="englisity-mock-01-writing", SECONDS=3600;
   const TASKS={task1:{task:1,id:"mock-01-task1",question:%s,data:%s},task2:{task:2,id:"mock-01-task2",question:%s,data:""}};

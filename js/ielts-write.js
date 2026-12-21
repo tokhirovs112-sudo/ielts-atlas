@@ -38,19 +38,14 @@
   };
   main.querySelectorAll(".mw-task").forEach(t => new MutationObserver(renderPart).observe(t, { attributes: true, attributeFilter: ["hidden"] }));
   renderPart();
-  // The test screen is always white: switch a dark page to light while writing (computers only), then restore.
-  const wide = matchMedia("(min-width:900px)"), root = document.documentElement;
-  let swapped = false;
+  // The test screen follows the student's light/dark setting (21 Dec).
+  const wide = matchMedia("(min-width:900px)");
   const sync = () => {
     const on = !bar.hidden && wide.matches;
     document.body.classList.toggle("ie-write", on);
     document.body.classList.toggle("sb-test", on || document.body.classList.contains("sb-test"));
-    if (on && root.dataset.theme === "dark") { swapped = true; root.dataset.theme = "light"; }
-    else if (!on && swapped) { swapped = false; root.dataset.theme = "dark"; }
   };
   new MutationObserver(sync).observe(bar, { attributes: true, attributeFilter: ["hidden"] });
-  // the theme script may run after this one: keep the test screen light while writing
-  new MutationObserver(() => { if (document.body.classList.contains("ie-write") && root.dataset.theme === "dark") { swapped = true; root.dataset.theme = "light"; } }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   wide.addEventListener?.("change", sync);
   sync();
 })();

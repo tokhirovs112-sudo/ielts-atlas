@@ -6,7 +6,7 @@
 // AI results show on the left so the essay and the corrections sit side by side. Phones keep the normal page.
 (() => {
   "use strict";
-  const wide = matchMedia("(min-width:900px)"), root = document.documentElement;
+  const wide = matchMedia("(min-width:900px)");
   const TASKS = [
     { ws: document.getElementById("task1Workspace"), n: 1, mins: 20, min: 150, box: "#task1TaskInstruction" },
     { ws: document.getElementById("task2Workspace"), n: 2, mins: 40, min: 250, box: "#task2Prompt" }
@@ -95,7 +95,7 @@
     ws.addEventListener("wm:stop", () => clearInterval(tick));
 
     // Exam screen on computers only; the AI box moves to the left column there and back under the answer on phones.
-    let swapped = false, wasOpen = false;
+    let wasOpen = false;
     const sync = () => {
       const visible = !ws.hidden, on = visible && wide.matches;
       if (visible && !wasOpen) open();
@@ -105,14 +105,11 @@
       if (visible || !TASKS.some(t => !t.ws.hidden)) {
         document.body.classList.toggle("ie-pwrite", on);
         document.body.classList.toggle("sb-test", on);
-        if (on && root.dataset.theme === "dark") { swapped = true; root.dataset.theme = "light"; }
-        else if (!on && swapped) { swapped = false; root.dataset.theme = "dark"; }
       }
     };
     new MutationObserver(sync).observe(ws, { attributes: true, attributeFilter: ["hidden"] });
     // Opening another task without leaving the page (Back/Forward) starts it fresh.
     new MutationObserver(() => { if (!ws.hidden) open(); }).observe(draft, { attributes: true, attributeFilter: ["data-task-id"] });
-    new MutationObserver(() => { if (document.body.classList.contains("ie-pwrite") && root.dataset.theme === "dark") { swapped = true; root.dataset.theme = "light"; } }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     wide.addEventListener?.("change", sync);
     sync();
   });

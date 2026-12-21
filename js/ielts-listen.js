@@ -75,14 +75,11 @@
     if (n) inp.placeholder = n;
   });
   // Running = the test area is showing
-  // The test screen is always white: switch a dark page to light while the test runs (computers only), then restore.
-  const wide = matchMedia("(min-width:900px)"), root = document.documentElement;
-  let swapped = false;
+  // The test screen follows the student's light/dark setting (21 Dec).
+  const wide = matchMedia("(min-width:900px)");
   const sync = () => {
     const on = !area.hidden && wide.matches;
     document.body.classList.toggle("ie-listen", on);
-    if (on && root.dataset.theme === "dark") { swapped = true; root.dataset.theme = "light"; }
-    else if (!on && swapped) { swapped = false; root.dataset.theme = "dark"; }
   };
   wide.addEventListener?.("change", sync);
   const gate = document.getElementById("modeScreen");

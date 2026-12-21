@@ -74,7 +74,9 @@
 .pg-skill small{display:block;font-size:12px!important;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .pg-skill b{display:block;font-size:34px!important;line-height:1.05;margin:2px 0}.pg-skill b.none{color:#9ea2aa}
 .pg-skill span{font-size:13px;color:var(--ink-5f7369,#666e7d)}
-.pg-bars{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px;align-content:start}
+.pg-ov-grid>*{min-width:0}
+.pg-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px;align-content:start}
+.pg-bar-grp{display:flex;flex-direction:column;gap:12px;min-width:0}.pg-bar-grp>small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.pg-bar{min-width:0}.pg-bar-empty{flex-wrap:wrap}.pg-bar-empty>span{white-space:nowrap;color:var(--ink-5f7369,#666e7d)}
 .pg-bar-t{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:8px}.pg-bar-t b{white-space:nowrap}.pg-bar-t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pg-bar i{display:block;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--c) var(--w),#ebedf1 var(--w))}
 .pg-bar-empty{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border:1px dashed var(--r-line,#d8dce4);border-radius:14px;font-size:14px}
@@ -198,12 +200,15 @@ document.addEventListener("DOMContentLoaded",function(){
     return '<a class="pg-skill" href="'+SK[s].href+'" data-skill="'+s+'">'+ring(s,est[s])+'<div><small class="pg-k-'+s+'">'+SK[s].name+'</small><b>'+est[s].toFixed(1)+'</b><span>'+(l.length>1?"Average of last "+l.length:"From 1 result")+trend+'</span></div></a>';
   }).join("")+'</div>';
   // Latest results per skill as bars (real results only; nothing is estimated here)
+  // One block per skill (label + up to 2 bars), so a skill's results never split across columns
+  const short=(x,s)=>String(x.item||SK[s].name).replace(/^AI (writing|speaking) check: /i,"AI-marked $1: ").replace(new RegExp("^"+SK[s].name+":\\s*","i"),"").replace(/\s+[—–-]\s+\d+\s+questions?.*$/i,"").replace(/^Full IELTS /i,"Full ");
   const bars='<div class="pg-bars">'+Object.keys(SK).map(s=>{
     const r=rows.filter(x=>x.skill===s).slice(0,2);
-    if(!r.length)return '<div class="pg-bar-empty"><b>'+SK[s].name+'</b><a href="'+SK[s].href+'">'+SK[s].go+' →</a></div>';
-    return r.map(x=>{const pct=typeof x.band==="number"?x.band/9:(x.total?x.score/x.total:0);
+    const lab='<small class="pg-k-'+s+'">'+SK[s].name+'</small>';
+    if(!r.length)return '<div class="pg-bar-grp">'+lab+'<div class="pg-bar-empty"><span>No result yet</span><a href="'+SK[s].href+'">'+SK[s].go+' →</a></div></div>';
+    return '<div class="pg-bar-grp">'+lab+r.map(x=>{const pct=typeof x.band==="number"?x.band/9:(x.total?x.score/x.total:0);
       const val=(x.skill==="writing"||x.skill==="speaking")?(typeof x.band==="number"?"Band "+x.band.toFixed(1):""):(x.total?x.score+"/"+x.total:"")+(typeof x.band==="number"&&x.total?" · "+x.band.toFixed(1):"");
-      return '<div class="pg-bar"><div class="pg-bar-t"><span>'+esc(String(x.item||SK[s].name).replace(/^AI (writing|speaking) check: /i,"AI-marked $1: "))+'</span><b>'+val+'</b></div><i style="--w:'+Math.round(pct*100)+'%;--c:'+COL[s]+'"></i></div>'}).join("");
+      return '<div class="pg-bar"><div class="pg-bar-t"><span title="'+esc(String(x.item||""))+'">'+esc(short(x,s))+'</span><b>'+val+'</b></div><i style="--w:'+Math.round(pct*100)+'%;--c:'+COL[s]+'"></i></div>'}).join("")+'</div>';
   }).join("")+'</div>';
   let head;
   if(overall!=null)head='<p class="pg-est" id="pgOverall">Estimated overall band: <b>'+overall.toFixed(1)+'</b></p>';

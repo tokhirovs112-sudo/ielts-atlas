@@ -2,7 +2,7 @@
 .back-button{border:0;background:#edf3fb;color:#5f66cd;padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:700;margin-bottom:20px}
 .back-button:hover{background:#ecf2ff}
 html[data-theme="dark"] body .back-button{
-      background:#373b4c!important;color:#eaf1ff!important;
+      background:#3b3c3f!important;color:#eaf1ff!important;
     }
 html[data-theme="dark"] body .back-button:hover{background:#5860a7!important}
 .mock-head{display:block;margin:14px 0 16px}
@@ -85,17 +85,17 @@ html[data-theme="dark"] #mockSection .mock-cue .cue li{color:#d8d8d8}
 .mock-review summary{cursor:pointer;font-weight:800;color:#4d52ac}
 .mock-review h4{margin:12px 0 4px;color:#252954}
 .mock-review ol{margin:0;padding-left:20px;line-height:1.6;color:#4a5469}
-html[data-theme="dark"] .mock-banner{background:linear-gradient(120deg,#1b1e2c,#161927);border-color:#303445}
+html[data-theme="dark"] .mock-banner{background:linear-gradient(120deg,#1e1f21,#191a1c);border-color:#343538}
 html[data-theme="dark"] .mock-banner strong,html[data-theme="dark"] .mock-card strong,html[data-theme="dark"] .mock-q,html[data-theme="dark"] .mock-outline b,html[data-theme="dark"] .mock-end h2,html[data-theme="dark"] .mock-times b,html[data-theme="dark"] .mock-review h4,html[data-theme="dark"] .mock-cue .cue strong{color:#f2f2f2}
 html[data-theme="dark"] .mock-banner>span:nth-child(2)>span,html[data-theme="dark"] .mock-card>span,html[data-theme="dark"] .mock-outline span,html[data-theme="dark"] .mock-hint,html[data-theme="dark"] .mock-lead,html[data-theme="dark"] .mock-toggle,html[data-theme="dark"] .mock-check ul,html[data-theme="dark"] .mock-review ol,html[data-theme="dark"] .mock-cue .cue ul,html[data-theme="dark"] .mock-cue .cue span{color:#bfbfbf}
-html[data-theme="dark"] .mock-card,html[data-theme="dark"] .mock-stage,html[data-theme="dark"] .mock-outline li,html[data-theme="dark"] .mock-toggle,html[data-theme="dark"] .mock-recording,html[data-theme="dark"] .mock-check{background:#1c1f2e;border-color:#303445}
-html[data-theme="dark"] .mock-cue .cue{background:#161927;border-color:#bbc4fd}
-html[data-theme="dark"] .mock-cue textarea{background:#161927;border-color:#373b4c;color:#ececec}
-html[data-theme="dark"] .mock-notes-view,html[data-theme="dark"] .mock-times div{background:#272a39;color:#dcdcdc}
-html[data-theme="dark"] .mock-steps span{background:#272a39;color:#aaaaaa}
+html[data-theme="dark"] .mock-card,html[data-theme="dark"] .mock-stage,html[data-theme="dark"] .mock-outline li,html[data-theme="dark"] .mock-toggle,html[data-theme="dark"] .mock-recording,html[data-theme="dark"] .mock-check{background:#1f2023;border-color:#343538}
+html[data-theme="dark"] .mock-cue .cue{background:#191a1c;border-color:#bbc4fd}
+html[data-theme="dark"] .mock-cue textarea{background:#191a1c;border-color:#3b3c3f;color:#ececec}
+html[data-theme="dark"] .mock-notes-view,html[data-theme="dark"] .mock-times div{background:#2a2b2e;color:#dcdcdc}
+html[data-theme="dark"] .mock-steps span{background:#2a2b2e;color:#aaaaaa}
 html[data-theme="dark"] .mock-steps span.on{background:#5557d2;color:#ffffff}
 html[data-theme="dark"] .mock-steps span.done{background:#2e3243;color:#cfeedd}
-html[data-theme="dark"] body #mockSection .mock-secondary{background:#1c1f2e!important;color:#a5b4fc!important;border-color:#8793fd!important}
+html[data-theme="dark"] body #mockSection .mock-secondary{background:#1f2023!important;color:#a5b4fc!important;border-color:#8793fd!important}
 html[data-theme="dark"] body #mockSection .mock-primary{background:#5557d2!important;color:#ffffff!important;border-color:#5557d2!important}
 html[data-theme="dark"] .mock-kicker,html[data-theme="dark"] .mock-label,html[data-theme="dark"] .mock-num,html[data-theme="dark"] .mock-clock{color:#bbc4fd}
 @media(max-width:600px){.mock-banner{flex-wrap:wrap}}

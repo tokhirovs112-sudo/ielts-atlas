@@ -249,7 +249,7 @@
       button.setAttribute("aria-pressed", String(dark));
       button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", dark ? "#0b0d17" : "#f6f7fb");
+      if (meta) meta.setAttribute("content", dark ? "#0d0e10" : "#f6f7fb");
     };
 
     // Theme setting (11 Dec 2026): "light", "dark" or "system" (follow the device). Nothing saved = system.

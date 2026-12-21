@@ -319,3 +319,7 @@ When editing existing article pages or the shared learning script, preserve this
 - Laptop home: no gap above Question of the day; for a new visitor the streak card is a slim strip under the question.
 - My progress for a new student: "Start here" (#pgEmpty, four `.pg-step` links + a labelled Example band overview + full mock button) instead of empty rings; Habits hidden while everything is 0.
 - Test: `test_design_polish`.
+
+## Dark mode: neutral grey (21 Dec, owner approved)
+- Owner felt dark mode was odd (all navy, washed-out lilac buttons, white hills). Now: page, cards, menu and borders are near-neutral charcoal (same lightness as before, so contrast is unchanged); filled buttons are strong indigo #5753e6 with white text; banners keep the navy-purple sky; snowy hills are faint (opacity .18) in dark mode; Listening number tiles are dark.
+- Converted by `scripts/gen/brand/charcoal.py` (only rules whose selector mentions "dark"; right/wrong/known/banner/streak/winter rules keep their surface colours). Run it on any new page copied from an old navy one. New dark styles: use neutral greys, not navy; lilac (#a5b4fc) only for text and links.

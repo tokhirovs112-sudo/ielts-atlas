@@ -4,13 +4,13 @@ src=open(R+'pages/full-tests.html').read()
 head=src[:src.index('<style>')]
 links=src[src.index('</style>')+8:src.index('</head>')]
 topbar=src[src.index('<body>')+6:src.index('<main class="container">')].replace('<a class="active" href="reading.html">','<a href="reading.html">')
-SCRIPTS='<script src="../js/features.js?v=20261221-polish"></script><script src="../js/app.js?v=20261211-brand"></script><!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "ac91466da98a415b93a1320d7a491246"}\'></script>'
+SCRIPTS='<script src="../js/features.js?v=20261221-grey"></script><script src="../js/app.js?v=20261221-grey"></script><!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "ac91466da98a415b93a1320d7a491246"}\'></script>'
 def page(path,title,desc,css,body,scripts):
     h=head.replace('Full IELTS Reading Test — Englisity',title).replace('pages/full-tests.html',path)
     h=re.sub(r'(<meta name="description" content=")[^"]*',r'\g<1>'+desc,h)
     h=re.sub(r'(<meta property="og:description" content=")[^"]*',r'\g<1>'+desc,h)
     h=re.sub(r'(<meta property="og:title" content=")[^"]*',r'\g<1>'+title,h)
-    extra='<link rel="stylesheet" href="../css/speaking-mock.css?v=20261211-brand">' if 'speaking' in path else ''
+    extra='<link rel="stylesheet" href="../css/speaking-mock.css?v=20261221-grey">' if 'speaking' in path else ''
     open(R+path,'w').write(h+'<style>'+css+'</style>'+links+extra+'</head><body>'+topbar+body+scripts+SCRIPTS+'</body></html>')
 CRUMB=lambda here:'<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><a href="mock-tests.html">Full mock tests</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">%s</span></nav>'%here
 

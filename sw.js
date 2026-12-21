@@ -1,23 +1,23 @@
 "use strict";
 
-const CACHE_NAME = "englisity-pwa-v145";
+const CACHE_NAME = "englisity-pwa-v146";
 const APP_ROOT = new URL(self.registration.scope);
 
 const CORE_FILES = [
   "./",
   "index.html",
-  "css/tokens.css?v=20261211-inter",
+  "css/tokens.css?v=20261221-grey",
   "assets/fonts/inter-latin-wght-normal.woff2",
   "css/style.css",
-  "css/design.css?v=20261221-polish",
+  "css/design.css?v=20261221-grey",
   "css/mobile.css?v=20261211-brand",
-  "js/app.js?v=20261211-brand",
-  "js/features.js?v=20261221-polish",
+  "js/app.js?v=20261221-grey",
+  "js/features.js?v=20261221-grey",
   "js/winter.js?v=20261216-1",
   "js/resources.js?v=20261212-sindarov",
   "js/daily-question.js?v=20261211-1",
   "js/vocabulary.js?v=20261212-sindarov",
-  "js/article-learning.js?v=20261212-sindarov",
+  "js/article-learning.js?v=20261221-grey",
   "pages/vocabulary.html",
   "articles/sindarov-world-champion.html",
   "articles/hobbies-mentally-sharp.html",
@@ -72,8 +72,8 @@ const CORE_FILES = [
   "pages/progress.html",
   "pages/share.html",
   "js/share.js?v=20261111-visible-1",
-  "js/listening-mini-player.js?v=20261211-brand",
-  "js/word-lookup.js?v=20261211-brand",
+  "js/listening-mini-player.js?v=20261221-grey",
+  "js/word-lookup.js?v=20261221-grey",
   "images/richlands-station-map.webp",
   "pages/life-on-mars.html",
   "pages/five-senses.html",

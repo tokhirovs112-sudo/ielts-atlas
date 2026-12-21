@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#f6f7fb">
-  <script>try{var t=localStorage.getItem("englisity-theme");if(t==="dark"||(t!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.dataset.theme="dark";var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#090b18"}}catch(e){}</script><script>(function(d){d.classList.add("pre-paint");var done=function(){d.classList.remove("pre-paint")};document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(done)});setTimeout(done,1500)})(document.documentElement)</script><style>html.pre-paint body{visibility:hidden}</style>
+  <script>try{var t=localStorage.getItem("englisity-theme");if(t==="dark"||(t!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.dataset.theme="dark";var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#0b0c0e"}}catch(e){}</script><script>(function(d){d.classList.add("pre-paint");var done=function(){d.classList.remove("pre-paint")};document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(done)});setTimeout(done,1500)})(document.documentElement)</script><style>html.pre-paint body{visibility:hidden}</style>
   <meta name="description" content="Practise IELTS Speaking questions, record your answers and improve your fluency with Englisity.">
   <meta property="og:site_name" content="Englisity">
   <meta property="og:type" content="website">
@@ -19,9 +19,9 @@
   <meta property="og:description" content="Practise IELTS Speaking questions, record your answers and improve your fluency with Englisity.">
   <meta name="twitter:card" content="summary_large_image">
   <title>Speaking Practice | Englisity</title>
-  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../css/tokens.css?v=20261211-inter"><link rel="stylesheet" href="../css/style.css">
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../css/tokens.css?v=20261221-grey"><link rel="stylesheet" href="../css/style.css">
   <script src="../js/resources.js?v=20261212-sindarov" defer></script>
-  <script src="../js/app.js?v=20261211-brand" defer></script>
+  <script src="../js/app.js?v=20261221-grey" defer></script>
   <style>
     .page-hero{background:linear-gradient(125deg,#252e3f,#5259ad);color:#fff;padding:48px 42px;border-radius:22px;margin:28px 0}
     .page-hero .eyebrow{color:#d9dfff;font-size:12px;font-weight:800;letter-spacing:1.5px;margin-bottom:14px}
@@ -110,13 +110,13 @@
 
     /* Speaking practice: recorder and question panels in dark mode */
     html[data-theme="dark"] body .selected-question{
-      background:#212433!important;border-color:#565d97!important;
+      background:#242528!important;border-color:#565d97!important;
     }
     html[data-theme="dark"] body .selected-question small{color:#c8c8c8!important}
     html[data-theme="dark"] body .selected-question strong{color:#f0f5fc!important}
     html[data-theme="dark"] body .recording-studio{
-      background:linear-gradient(145deg,#1d202f 0%,#262938 55%,#1f2231 100%)!important;
-      border-color:#3e4253!important;box-shadow:0 12px 34px rgba(0,0,0,.22)!important;
+      background:linear-gradient(145deg,#202124 0%,#292a2d 55%,#222326 100%)!important;
+      border-color:#424346!important;box-shadow:0 12px 34px rgba(0,0,0,.22)!important;
     }
     html[data-theme="dark"] body .recording-studio-heading h3,
     html[data-theme="dark"] body .record-time{color:#edf4ff!important}
@@ -125,65 +125,65 @@
     html[data-theme="dark"] body .recorder-message{color:#c3c3c3!important}
     html[data-theme="dark"] body .recording-eyebrow{color:#c8d0fe!important}
     html[data-theme="dark"] body .studio-mic-icon{
-      background:#373b4c!important;color:#dce7ff!important;
+      background:#3b3c3f!important;color:#dce7ff!important;
     }
     html[data-theme="dark"] body .recorder-display{
-      background:#161927!important;border-color:#424658!important;
+      background:#191a1c!important;border-color:#46474a!important;
       box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important;
     }
     html[data-theme="dark"] body .record-status{color:#e2ebf6!important}
-    html[data-theme="dark"] body .record-dot{background:#868686;box-shadow:0 0 0 4px #2b2f3f}
+    html[data-theme="dark"] body .record-dot{background:#868686;box-shadow:0 0 0 4px #2f3032}
     html[data-theme="dark"] body .recorder-button{
-      background:#2d3142!important;border-color:#626262!important;color:#e5effb!important;
+      background:#313235!important;border-color:#626262!important;color:#e5effb!important;
     }
-    html[data-theme="dark"] body .recorder-button:hover:not(:disabled){background:#3a3e4f!important}
+    html[data-theme="dark"] body .recorder-button:hover:not(:disabled){background:#3e3f42!important}
     html[data-theme="dark"] body .recorder-button.primary{
       background:#676fde!important;border-color:#8d99ff!important;color:#ffffff!important;
     }
     html[data-theme="dark"] body .recorder-button.primary:hover:not(:disabled){background:#7881fb!important}
     html[data-theme="dark"] body .recorder-button.stop{
-      background:#252837!important;border-color:#80505b!important;color:#ffb9c1!important;
+      background:#28292c!important;border-color:#80505b!important;color:#ffb9c1!important;
     }
-    html[data-theme="dark"] body .recorder-button.stop:hover:not(:disabled){background:#2f3344!important}
+    html[data-theme="dark"] body .recorder-button.stop:hover:not(:disabled){background:#333437!important}
     html[data-theme="dark"] body .recording-playback{
-      background:linear-gradient(145deg,#1e2130,#191c2a)!important;border-color:#44485a!important;
+      background:linear-gradient(145deg,#212225,#1c1d1f)!important;border-color:#48494c!important;
     }
     html[data-theme="dark"] body .playback-heading h3{color:#eaf0fe!important}
-    html[data-theme="dark"] body .playback-check{background:#303445!important;color:#d6dcff!important}
+    html[data-theme="dark"] body .playback-check{background:#343538!important;color:#d6dcff!important}
     html[data-theme="dark"] body .download-recording{color:#d4dbfe!important}
     html[data-theme="dark"] body .timer-panel{
-      background:#1d202f!important;border-color:#424658!important;
+      background:#202124!important;border-color:#46474a!important;
     }
     html[data-theme="dark"] body .timer-display{color:#d5dbfd!important}
     html[data-theme="dark"] body .cue-card{
-      background:#202332!important;border-color:#3f4354!important;
+      background:#232427!important;border-color:#434447!important;
     }
     html[data-theme="dark"] body .cue-card h3{color:#e7f0fb!important}
     html[data-theme="dark"] body .cue-card .cue-intro,
     html[data-theme="dark"] body .cue-card ul,
     html[data-theme="dark"] body .cue-card p{color:#d6d6d6!important}
     html[data-theme="dark"] body .question-item{
-      background:#1e2130!important;border-color:#3b3f50!important;
+      background:#212225!important;border-color:#3f4043!important;
     }
     html[data-theme="dark"] body .question-text{color:#e0eaf5!important}
-    html[data-theme="dark"] body .question-number{background:#373b4c!important;color:#e5e9fe!important}
+    html[data-theme="dark"] body .question-number{background:#3b3c3f!important;color:#e5e9fe!important}
     html[data-theme="dark"] body .question-reported-date{color:#c0c0c0!important}
     html[data-theme="dark"] body .practise-question{
-      background:#373b4c!important;color:#eaf1ff!important;
+      background:#3b3c3f!important;color:#eaf1ff!important;
     }
     html[data-theme="dark"] body .practise-question:hover{background:#5860a7!important}
-    html[data-theme="dark"] body .date-label{background:#373b4c!important;color:#eaf1ff!important}
+    html[data-theme="dark"] body .date-label{background:#3b3c3f!important;color:#eaf1ff!important}
     html[data-theme="dark"] body .topic-button{
-      background:#1e2130!important;border-color:#3b3f50!important;color:#e5eef8!important;
+      background:#212225!important;border-color:#3f4043!important;color:#e5eef8!important;
     }
     html[data-theme="dark"] body .topic-button span{color:#c3c3c3!important}
     html[data-theme="dark"] body .topic-button:hover{border-color:#8892d9!important}
     html[data-theme="dark"] body .back-button{
-      background:#373b4c!important;color:#eaf1ff!important;
+      background:#3b3c3f!important;color:#eaf1ff!important;
     }
     html[data-theme="dark"] body .back-button:hover{background:#5860a7!important}
     html[data-theme="dark"] body .speaking-review-grid>div{
-      background:#191c2a!important;border-color:#3c4051!important;
+      background:#1c1d1f!important;border-color:#404144!important;
     }
     html[data-theme="dark"] body .speaking-review-grid h3{color:#e0e8f9!important}
     html[data-theme="dark"] body .speaking-review-grid label{color:#d8d8d8!important}
@@ -196,20 +196,20 @@
     html[data-theme="dark"] body .panel:has(#questionList),
     html[data-theme="dark"] body .panel:has(#practiceSection),
     html[data-theme="dark"] body #practiceSection{
-      background:#171a28!important;
-      border-color:#323647!important;
+      background:#1a1b1d!important;
+      border-color:#36373a!important;
       color:#e5edf7!important;
       box-shadow:0 8px 26px rgba(0,0,0,.18)!important;
     }
     html[data-theme="dark"] body .part-card{
-      background:#1e2130!important;
-      border-color:#3b3f50!important;
+      background:#212225!important;
+      border-color:#3f4043!important;
       color:#e5eef8!important;
     }
     html[data-theme="dark"] body .part-card h3{color:#f0f5fc!important}
     html[data-theme="dark"] body .part-card p{color:#c3c3c3!important}
     html[data-theme="dark"] body .part-number{
-      background:#373b4c!important;color:#e5e9fe!important;
+      background:#3b3c3f!important;color:#e5e9fe!important;
     }
     html[data-theme="dark"] body .card-link{color:#d5dbfd!important}
     html[data-theme="dark"] body .section-heading h2,
@@ -221,42 +221,42 @@
       color:#c7c7c7!important;
     }
     html[data-theme="dark"] body .recording-studio{
-      background:#1d202f!important;
-      background-image:linear-gradient(145deg,#1d202f 0%,#212433 52%,#1d202f 100%)!important;
-      border:1px solid #424658!important;
+      background:#202124!important;
+      background-image:linear-gradient(145deg,#202124 0%,#242528 52%,#202124 100%)!important;
+      border:1px solid #46474a!important;
       color:#e5edf7!important;
     }
     html[data-theme="dark"] body .recording-studio *{
       text-shadow:none!important;
     }
     html[data-theme="dark"] body .recorder-display{
-      background:#141725!important;
+      background:#17181a!important;
       border:1px solid #575757!important;
     }
     html[data-theme="dark"] body .recording-playback{
-      background:#181b29!important;
+      background:#1b1c1e!important;
       background-image:none!important;
-      border:1px solid #45495b!important;
+      border:1px solid #494a4d!important;
       color:#eaf0fe!important;
     }
     html[data-theme="dark"] body .recording-playback audio{
       color-scheme:dark;
-      background:#1d202f!important;
+      background:#202124!important;
       border-radius:10px;
     }
     html[data-theme="dark"] body .recording-playback[hidden]{display:none!important}
     html[data-theme="dark"] body .cue-card,
     html[data-theme="dark"] body .timer-panel{
-      background:#1d202f!important;
+      background:#202124!important;
       background-image:none!important;
-      border-color:#424658!important;
+      border-color:#46474a!important;
       color:#e2e2e2!important;
     }
     html[data-theme="dark"] body .timer-panel .recorder-button{
-      background:#2d3142!important;color:#e5effb!important;border-color:#626262!important;
+      background:#313235!important;color:#e5effb!important;border-color:#626262!important;
     }
     html[data-theme="dark"] body .selected-question{
-      background:#212433!important;
+      background:#242528!important;
       background-image:none!important;
       border-color:#626262!important;
     }
@@ -325,15 +325,15 @@ html[data-theme="dark"] #mockSection p.mock-q{color:#f2f2f2!important}html[data-
 .mock-recording{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid #e1e6ef;border-radius:12px;margin-bottom:14px}.mock-recording audio{width:100%}.mock-recording a{color:#4d52ac;font-weight:800}
 .mock-check{padding:14px 16px;border-radius:12px;background:#f7fbf8;border:1px solid #e3e7f0;margin-bottom:12px}.mock-check ul{margin:8px 0 0;padding-left:18px;line-height:1.65;color:#4a5469;font-size:14.5px}
 .mock-review{margin-bottom:6px}.mock-review summary{cursor:pointer;font-weight:800;color:#4d52ac}.mock-review h4{margin:12px 0 4px;color:#252954}.mock-review ol{margin:0;padding-left:20px;line-height:1.6;color:#4a5469}
-html[data-theme="dark"] .mock-banner{background:linear-gradient(120deg,#1b1e2c,#161927);border-color:#303445}
+html[data-theme="dark"] .mock-banner{background:linear-gradient(120deg,#1e1f21,#191a1c);border-color:#343538}
 html[data-theme="dark"] .mock-banner strong,html[data-theme="dark"] .mock-card strong,html[data-theme="dark"] .mock-q,html[data-theme="dark"] .mock-outline b,html[data-theme="dark"] .mock-end h2,html[data-theme="dark"] .mock-times b,html[data-theme="dark"] .mock-review h4,html[data-theme="dark"] .mock-cue .cue strong{color:#f2f2f2}
 html[data-theme="dark"] .mock-banner>span:nth-child(2)>span,html[data-theme="dark"] .mock-card>span,html[data-theme="dark"] .mock-outline span,html[data-theme="dark"] .mock-hint,html[data-theme="dark"] .mock-lead,html[data-theme="dark"] .mock-toggle,html[data-theme="dark"] .mock-check ul,html[data-theme="dark"] .mock-review ol,html[data-theme="dark"] .mock-cue .cue ul,html[data-theme="dark"] .mock-cue .cue span{color:#bfbfbf}
-html[data-theme="dark"] .mock-card,html[data-theme="dark"] .mock-stage,html[data-theme="dark"] .mock-outline li,html[data-theme="dark"] .mock-toggle,html[data-theme="dark"] .mock-recording,html[data-theme="dark"] .mock-check{background:#1c1f2e;border-color:#303445}
-html[data-theme="dark"] .mock-cue .cue{background:#161927;border-color:#bbc4fd}
-html[data-theme="dark"] .mock-cue textarea{background:#161927;border-color:#373b4c;color:#ececec}
-html[data-theme="dark"] .mock-notes-view,html[data-theme="dark"] .mock-times div{background:#272a39;color:#dcdcdc}
-html[data-theme="dark"] .mock-steps span{background:#272a39;color:#aaaaaa}html[data-theme="dark"] .mock-steps span.on{background:#5557d2;color:#ffffff}html[data-theme="dark"] .mock-steps span.done{background:#2e3243;color:#cfeedd}
-html[data-theme="dark"] body #mockSection .mock-secondary{background:#1c1f2e!important;color:#a5b4fc!important;border-color:#8793fd!important}
+html[data-theme="dark"] .mock-card,html[data-theme="dark"] .mock-stage,html[data-theme="dark"] .mock-outline li,html[data-theme="dark"] .mock-toggle,html[data-theme="dark"] .mock-recording,html[data-theme="dark"] .mock-check{background:#1f2023;border-color:#343538}
+html[data-theme="dark"] .mock-cue .cue{background:#191a1c;border-color:#bbc4fd}
+html[data-theme="dark"] .mock-cue textarea{background:#191a1c;border-color:#3b3c3f;color:#ececec}
+html[data-theme="dark"] .mock-notes-view,html[data-theme="dark"] .mock-times div{background:#2a2b2e;color:#dcdcdc}
+html[data-theme="dark"] .mock-steps span{background:#2a2b2e;color:#aaaaaa}html[data-theme="dark"] .mock-steps span.on{background:#5557d2;color:#ffffff}html[data-theme="dark"] .mock-steps span.done{background:#2e3243;color:#cfeedd}
+html[data-theme="dark"] body #mockSection .mock-secondary{background:#1f2023!important;color:#a5b4fc!important;border-color:#8793fd!important}
 html[data-theme="dark"] body #mockSection .mock-primary{background:#5557d2!important;color:#ffffff!important;border-color:#5557d2!important}
 html[data-theme="dark"] .mock-kicker,html[data-theme="dark"] .mock-label,html[data-theme="dark"] .mock-num,html[data-theme="dark"] .mock-clock{color:#bbc4fd}
 @media(max-width:600px){.mock-banner{flex-wrap:wrap}.mock-times{grid-template-columns:repeat(2,1fr)}.mock-nav{flex-direction:column-reverse}.mock-nav>*{width:100%}.mock-steps .mock-rec{margin-left:0;width:100%}}
@@ -341,7 +341,7 @@ html[data-theme="dark"] .mock-kicker,html[data-theme="dark"] .mock-label,html[da
   <link rel="icon" type="image/svg+xml" href="../assets/englisity-mark.svg?v=20261211-logo">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/englisity-app-icon.png?v=20261211-logo">
-  <link rel="stylesheet" href="../css/design.css?v=20261221-polish">
+  <link rel="stylesheet" href="../css/design.css?v=20261221-grey">
 <link rel="canonical" href="https://englisity.com/pages/speaking">
 </head>
 <body>
@@ -1890,7 +1890,7 @@ html[data-theme="dark"] .mock-kicker,html[data-theme="dark"] .mock-label,html[da
   });
 })();
 </script>
-<script src="../js/features.js?v=20261221-polish"></script>
+<script src="../js/features.js?v=20261221-grey"></script>
 <!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ac91466da98a415b93a1320d7a491246"}'></script>
 </body>
 </html>

@@ -1847,7 +1847,7 @@ def test_demo_look_pages(browser, pw):
     check(page.locator(".vlib-tile").count() == 1, "the New filter does not hide new words")
     page.goto(BASE + "pages/progress.html")
     page.wait_for_timeout(400)
-    check(page.locator(".pg-ring").count() == 4 and page.is_visible("#pgEmpty"), "My progress: band rings or the empty state are missing")
+    check(page.locator(".pg-step").count() == 4 and page.is_visible("#pgEmpty"), "My progress: the Start here steps for a new student are missing")
     page.goto(BASE + "pages/seeing-in-the-sea.html")
     page.wait_for_timeout(400)
     page.click("#practiceModeButton")
@@ -2043,6 +2043,51 @@ def test_daily_vocab_quiz(browser, pw):
     check(a == a2, "daily quiz changes when opened again on the same day")
     check(not set(a) & set(b), "daily quiz repeats questions from yesterday")
     check("Today’s quiz" in note and "every day" in note, "daily quiz does not say it is today's quiz")
+
+def test_design_polish(browser, pw):
+    """Design polish (21 Dec): short banners on phones, one banner colour, Reading and Listening start screens
+    with Exam first and the same labels, Vocabulary tabs inside a phone screen, Start here on an empty My progress."""
+    phone = {k: v for k, v in pw.devices["iPhone 13"].items() if k != "default_browser_type"}
+    ctx = browser.new_context(**phone, service_workers="block")
+    for path in ("pages/writing.html", "pages/reading.html", "pages/listening.html"):
+        page, problems = open_page(ctx, path, 400)
+        h = page.evaluate("document.querySelector('.page-hero.sec-banner').getBoundingClientRect().height")
+        check(h <= 330, f"phone {path}: the banner is {h:.0f}px tall")
+        check(not page.is_visible(".sec-pill"), f"phone {path}: the small pill repeats the title")
+        no_problems(problems, path)
+        page.close()
+    page, problems = open_page(ctx, "pages/vocabulary.html", 400)
+    overflow = page.evaluate("[...document.querySelectorAll('.vocab-tabs a')].filter(a => a.getBoundingClientRect().right > innerWidth + 1).map(a => a.textContent.trim())")
+    check(not overflow, f"phone: Vocabulary tabs run off the screen: {overflow}")
+    page.close()
+    for path, ex, pr in (("pages/full-test-05.html", "#examModeButton", "#practiceModeButton"), ("pages/listening-test-05.html", "#exam", "#practice")):
+        page, problems = open_page(ctx, path, 400)
+        first = page.evaluate(f"document.querySelector('{ex}').compareDocumentPosition(document.querySelector('{pr}')) & 4")
+        check(first, f"{path}: Exam mode is not the first choice")
+        labels = [page.locator(sel + " strong").first.inner_text().split("\n")[0].strip() for sel in (ex, pr)]
+        check(labels[0].startswith("Exam mode") and labels[1] == "Practice mode", f"{path}: start screen labels {labels}")
+        check(page.locator(ex + " .mode-icon").count() == 1 and page.locator(pr + " .mode-feature").count() == 1, f"{path}: start screen cards have no icon or tag")
+        no_problems(problems, path)
+        page.close()
+    page, problems = open_page(ctx, "pages/progress.html", 400)
+    check(page.is_visible("#pgEmpty") and page.locator(".pg-step").count() == 4 and page.locator(".pg-ring").count() == 0, "new student: My progress shows empty rings instead of Start here")
+    check("Habits" not in page.inner_text("main"), "new student: My progress shows a row of zeros")
+    no_problems(problems, "progress")
+    ctx.close()
+    ctx = browser.new_context(**DESKTOP, service_workers="block")
+    page, problems = open_page(ctx, "index.html?winter=0", 400)
+    home = page.evaluate("getComputedStyle(document.querySelector('.dash-banner')).backgroundImage")
+    page.goto(BASE + "pages/writing.html?winter=0")
+    page.wait_for_timeout(400)
+    sec = page.evaluate("getComputedStyle(document.querySelector('.page-hero.sec-banner')).backgroundImage")
+    check(home == sec and "gradient" in home, f"home and section banners differ: {home[:60]} / {sec[:60]}")
+    page.goto(BASE + "index.html")
+    page.wait_for_timeout(400)
+    gap = page.evaluate("document.querySelector('.dash-row').getBoundingClientRect().top - document.querySelector('#latest').getBoundingClientRect().bottom")
+    check(gap <= 60, f"laptop home: {gap:.0f}px gap above Question of the day")
+    no_problems(problems, "home laptop")
+    ctx.close()
+
 
 def main():
     global BASE

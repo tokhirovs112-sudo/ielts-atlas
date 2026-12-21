@@ -14,7 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/englisity-mark.svg?v=20261211-logo">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/englisity-app-icon.png?v=20261211-logo">
-  <link rel="stylesheet" href="../css/design.css?v=20261221-dm">
+  <link rel="stylesheet" href="../css/design.css?v=20261221-polish">
   <style>
     .pg-wrap{max-width:980px;margin:0 auto;padding:26px 0 44px}
     .pg-hero{margin-bottom:20px}.pg-hero h1{margin:4px 0 6px}.pg-hero p{margin:0;color:var(--ink-5d7166,#69707f)}
@@ -92,6 +92,31 @@ html[data-theme="dark"] .pg-cards li{background:#0d101d!important;border-color:#
 .pg-k-listening{color:#1d4ed8}.pg-k-reading{color:#4643c2}.pg-k-writing{color:#8a4b06}.pg-k-speaking{color:#6d28d9}
 html[data-theme="dark"] .pg-k-listening{color:#93b4fb}html[data-theme="dark"] .pg-k-reading{color:#a5b4fc}html[data-theme="dark"] .pg-k-writing{color:#f5c26b}html[data-theme="dark"] .pg-k-speaking{color:#c4b5fd}
 @media (max-width:560px){#pgSkills.pg-skills{grid-template-columns:1fr!important}}
+/* New student: Start here (21 Dec) */
+.pg-start h2{margin:0 0 6px!important}
+.pg-start-lead{margin:0 0 20px;max-width:640px;font-size:16px;line-height:1.55;color:var(--ink-5f7369,#555d6e)}
+.pg-start-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+.pg-steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:0;list-style:none}
+.pg-step{display:flex;align-items:center;gap:14px;height:100%;padding:16px;border:1px solid var(--r-line,#e1e5ec);border-radius:16px;background:var(--r-card,#fff);color:inherit;text-decoration:none;transition:border-color .15s,background .15s}
+.pg-step:hover,.pg-step:focus-visible{border-color:#818cf8;background:#f5f7ff}
+.pg-step-n{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;font-weight:800;font-size:16px;color:#fff}
+.pg-n-listening{background:#2563eb}.pg-n-reading{background:#4f46e5}.pg-n-writing{background:#b45309}.pg-n-speaking{background:#7c3aed}
+.pg-step-t{flex:1;min-width:0}.pg-step-t small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.pg-step-t b{display:block;margin:2px 0;font-size:16px}.pg-step-t>span{font-size:13px;color:var(--ink-5f7369,#666e7d)}
+.pg-step-go{color:#4f46e5;font-weight:700}
+.pg-example{position:relative;padding:18px;border:1px dashed var(--r-line,#cfd5e1);border-radius:16px}
+.pg-ex-tag{position:absolute;top:12px;right:12px;padding:2px 8px;border-radius:99px;background:#eef2ff;color:#3730a3;font-size:12px;font-weight:700}
+.pg-ex-t{margin:0 0 12px;font-size:14px;font-weight:700}
+.pg-ex-rings{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.pg-ex-rings svg{display:block;width:100%;max-width:52px;margin:0 auto}.pg-ex-rings circle{fill:none;stroke-width:9;stroke-linecap:round}
+.pg-ex-rings b{display:block;margin-top:4px;font-size:15px}.pg-ex-rings small{display:block;font-size:12px;color:var(--ink-5f7369,#666e7d)}
+.pg-ex-all{margin:12px 0 0;font-size:14px}.pg-ex-all b{font-size:20px;margin-left:4px}
+.pg-start-or{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:20px 0 0;font-size:15px}
+.pg-start-or span{font-size:13px;color:var(--ink-5f7369,#666e7d)}
+html[data-theme="dark"] .pg-step:hover,html[data-theme="dark"] .pg-step:focus-visible{background:#1a1e33;border-color:#6366f1}
+html[data-theme="dark"] .pg-step-go{color:#a5b4fc}html[data-theme="dark"] .pg-ex-tag{background:#222556;color:#d7deff}
+html[data-theme="dark"] .pg-start-lead,html[data-theme="dark"] .pg-step-t>span,html[data-theme="dark"] .pg-ex-rings small,html[data-theme="dark"] .pg-start-or span{color:#cbd5e1}
+@media (max-width:900px){.pg-start-grid{grid-template-columns:1fr}.pg-steps{grid-template-columns:1fr}}
 @media print{.sb,.topbar,.footer,.pg-pdf,.pg-open,.pg-clear{display:none!important}}
 </style>
 <link rel="canonical" href="https://englisity.com/pages/progress">
@@ -184,6 +209,13 @@ document.addEventListener("DOMContentLoaded",function(){
   if(overall!=null)head='<p class="pg-est" id="pgOverall">Estimated overall band: <b>'+overall.toFixed(1)+'</b></p>';
   else if(scored.length)head='<p class="pg-est">Estimated overall band: <b class="none">—</b></p><p class="pg-note" id="pgMissing">For an overall band you still need a band in: '+Object.keys(SK).filter(k=>!(k in est)).map(k=>SK[k].name).join(", ")+'. A <a href="mock-tests.html">full mock test</a> gives all four.</p>';
   else head='<p class="pg-est">Estimated overall band: <b class="none">—</b></p>';
+  if(!scored.length){
+    // New student (21 Dec, owner approved): a clear "Start here" instead of four empty rings and dashes.
+    const STEPS=[["listening","A full Listening test","About 30 minutes · 40 questions","listening.html"],["reading","A full Reading test","60 minutes · 40 questions","full-tests.html"],["writing","One essay marked by AI","Task 2 · 40 minutes","writing.html"],["speaking","One answer marked by AI","About 2 minutes","speaking.html"]];
+    const EX={listening:6.5,reading:7,writing:6,speaking:6.5};
+    const mini=(s,v)=>'<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="32" class="pg-ring-bg"/><circle cx="40" cy="40" r="32" stroke="'+COL[s]+'" stroke-dasharray="'+(v/9*2*Math.PI*32).toFixed(1)+' 999" class="pg-ring-fg" transform="rotate(-90 40 40)"/></svg>';
+    html+='<section class="pg-card pg-overview pg-start" id="pgEmpty"><h2>Start here</h2><p class="pg-start-lead">Do one test in each skill. Your band for each skill shows here as soon as you finish, and your overall band once all four are done.</p><div class="pg-start-grid"><ol class="pg-steps">'+STEPS.map((x,n)=>'<li><a class="pg-step" href="'+x[3]+'"><span class="pg-step-n pg-n-'+x[0]+'">'+(n+1)+'</span><span class="pg-step-t"><small class="pg-k-'+x[0]+'">'+SK[x[0]].name+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></span><span class="pg-step-go" aria-hidden="true">→</span></a></li>').join("")+'</ol><div class="pg-example" aria-label="Example of the band overview"><span class="pg-ex-tag">Example</span><p class="pg-ex-t">What you will see here</p><div class="pg-ex-rings">'+Object.keys(EX).map(s=>'<div>'+mini(s,EX[s])+'<b>'+EX[s].toFixed(1)+'</b><small>'+SK[s].name+'</small></div>').join("")+'</div><p class="pg-ex-all">Overall band <b>6.5</b></p></div></div><p class="pg-start-or">Or do all four in one go, like exam day: <a class="pg-btn pri" href="mock-tests.html">Take a full mock test</a> <span>About 2 h 45 min</span></p></section>';
+  } else
   html+='<section class="pg-card pg-overview"><div class="pg-ov-head"><h2>Band overview</h2>'+(scored.length?'<button class="pg-pdf" type="button" onclick="window.print()">Save as PDF</button>':'')+'</div>'+head+'<div class="pg-ov-grid">'+skillsHtml+(scored.length?bars:'<div class="pg-empty" id="pgEmpty"><h3>No results yet</h3><p>Finish a test or get an answer marked by AI, and your scores and estimated bands will show here, so you can see how you improve.</p><div class="pg-btns"><a class="pg-btn pri" href="mock-tests.html">Take a full mock test</a><a class="pg-btn" href="listening.html">Listening test</a><a class="pg-btn" href="reading.html">Reading test</a></div></div>')+'</div>'+(overall!=null?'<p class="pg-note">Writing and Speaking come from AI marking, so treat the overall band as a guide, not an official score.</p>':'')+'</section>';
   if(rows.length){
     const ago=t=>{const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5);return d<=0?"today":d===1?"yesterday":d+" days ago"};
@@ -207,7 +239,7 @@ document.addEventListener("DOMContentLoaded",function(){
     let dots="";for(let d=1;d<=31;d++)dots+='<i class="'+(days.has(d)?"on":"")+(mo===11&&d===dm?" today":"")+'" title="'+d+' December">'+(days.has(d)?"❄":d)+'</i>';
     html+='<section class="pg-card pg-winter" id="winter"><div class="pg-ov-head"><h2>❄ New Year challenge</h2><span class="pg-wcount">'+n+' of 31 days</span></div><p class="pg-note">Practise on as many days of December as you can. Every day with a finished test or quiz adds a snowflake.</p><div class="pg-wdots">'+dots+'</div><div class="pg-badges">'+B.map(b=>{const won=n>=b[0];return '<div class="pg-badge'+(won?' won':'')+'"><span>'+b[1]+'</span><b>'+b[2]+'</b><small>'+(won?'Won!':(b[0]-n)+' more '+(b[0]-n===1?'day':'days'))+'</small></div>'}).join("")+'</div></section>';
   })();
-  html+='<section class="pg-card"><h2>Habits</h2><div class="pg-mini"><div><b>🔥 '+(streak.current||0)+'</b><span>day streak (longest '+(streak.longest||0)+')</span></div><div><b>'+known+'</b><span>words you know · '+learning+' learning</span></div><div><b>'+(vstats.passed||0)+'</b><span>vocabulary quizzes passed</span></div></div></section>';
+  if(rows.length||streak.current||streak.longest||known||learning||vstats.passed)html+='<section class="pg-card"><h2>Habits</h2><div class="pg-mini"><div><b>🔥 '+(streak.current||0)+'</b><span>day streak (longest '+(streak.longest||0)+')</span></div><div><b>'+known+'</b><span>words you know · '+learning+' learning</span></div><div><b>'+(vstats.passed||0)+'</b><span>vocabulary quizzes passed</span></div></div></section>';
   if(saved.length)html+='<section class="pg-card"><h2>Saved resources</h2><div class="pg-saved">'+saved.map(x=>'<a href="'+esc(x.url)+'">'+esc(x.title)+'</a>').join("")+'</div></section>';
   html+='<p class="pg-note">Your progress is kept only in this browser. Clearing browser data, or using another phone or computer, starts it fresh. '+(rows.length?'<button class="pg-clear" type="button" id="pgClear">Clear my results</button>':'')+'</p>';
   $("pgOut").innerHTML=html;
@@ -220,7 +252,7 @@ document.addEventListener("DOMContentLoaded",function(){
     <strong>Englisity</strong>
     <a href="../index.html">Back home ↑</a>
   </footer>
-<script src="../js/features.js?v=20261220-q2"></script>
+<script src="../js/features.js?v=20261221-polish"></script>
 <!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ac91466da98a415b93a1320d7a491246"}'></script>
 </body>
 </html>

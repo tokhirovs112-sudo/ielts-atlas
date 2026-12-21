@@ -702,7 +702,7 @@
       stats: [[C("reading-passages", 12), "Practice passages", "About 20 minutes each. Every answer is shown in the text."], [C("reading-full", 5), "Full Reading tests", "Three passages and 40 questions, with an estimated band."], [C("mock-tests", 3), "Full mock tests", "Reading as part of a complete exam day."]] },
     listening: { pill: "Listening", cta: ["Start Listening Test 5", "listening-test-05.html"], note: "About 30 minutes", next: ["listening-test-05", "listening-test-04", "listening-test-03", "listening-test-02", "listening-test-01"], nextLabel: n => "Start Listening Test " + n.slice(-1),
       stats: [[C("listening-tests", 5), "Full listening tests", "40 questions in 4 parts, marked out of 40."], ["<b>4</b>", "Parts in every test", "From everyday conversations to academic lectures."], [C("mock-tests", 3), "Full mock tests", "Listening as part of a complete exam day."]] },
-    writing: { pill: "Writing", cta: ["Choose a writing task", "#taskChooser"], note: "AI gives an estimated band",
+    writing: { pill: "Writing", cta: ["Browse writing tasks", "#taskChooser"],
       stats: [[C("writing-task1", 37), "Task 1 questions", "Charts, tables, maps and processes from recent exams."], [C("writing-task2", 57), "Task 2 questions", "Recent essay questions, newest first."], ["<b>4</b>", "Marking criteria", "Task response, coherence, vocabulary and grammar."]] },
     speaking: { pill: "Speaking", cta: ["Start a speaking mock test", "#mockSection"], note: "With an examiner voice",
       stats: [[C("speaking-cue", 63), "Part 2 cue cards", "Recent topics with their “You should say” points."], [C("speaking-mocks", 16), "Speaking mock tests", "Parts 1, 2 and 3 in one go, timed like the real exam."], ["<b>3</b>", "Parts to practise", "Record your answers and get AI feedback."]] },
@@ -769,4 +769,40 @@
       host.classList.toggle("ie-low", s !== null && s <= 300);
     });
   }, 500);
+})();
+
+// ---------- Start screens (21 Dec, owner approved): Reading and Listening tests open with the SAME start screen:
+// "Exam mode" first, "Practice mode" second, each with an icon, one line and a short tag. The pages differ in
+// age, so the buttons are tidied here (ids and click handlers stay as they are). ----------
+(() => {
+  const PEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="M14.5 7.5l2 2"/></svg>';
+  const CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>';
+  const tidy = () => {
+    // Reading (full tests, mock Reading, single passages)
+    const ex = document.getElementById("examModeButton"), pr = document.getElementById("practiceModeButton");
+    if (ex && pr && ex.parentNode === pr.parentNode) {
+      if (pr.compareDocumentPosition(ex) & Node.DOCUMENT_POSITION_FOLLOWING) pr.parentNode.insertBefore(ex, pr);
+      const se = ex.querySelector("strong"), sp = pr.querySelector("strong");
+      if (se && /exam mode/i.test(se.textContent)) se.textContent = "Exam mode";
+      if (sp && /practice mode/i.test(sp.textContent)) sp.textContent = "Practice mode";
+    }
+    // Listening (listening tests and mock Listening)
+    const gate = document.getElementById("modeScreen"), le = document.getElementById("exam"), lp = document.getElementById("practice");
+    if (gate && le && lp && le.parentNode === lp.parentNode && !gate.dataset.tidy) {
+      gate.dataset.tidy = "1";
+      gate.classList.add("gate-unified");
+      if (lp.compareDocumentPosition(le) & Node.DOCUMENT_POSITION_FOLLOWING) lp.parentNode.insertBefore(le, lp);
+      const wrap = (b, icon, tag) => {
+        const strong = b.querySelector("strong"), line = b.querySelector(":scope > span");
+        if (!strong || b.querySelector(".mode-icon")) return;
+        b.innerHTML = '<span class="mode-icon">' + icon + '</span><span class="mode-copy"><strong>' + strong.innerHTML + "</strong><span>" + (line ? line.innerHTML : "") + '</span><b class="mode-feature">' + tag + "</b></span>";
+      };
+      wrap(le, CLOCK, "PLAYS ONCE · AUTO-SUBMIT");
+      wrap(lp, PEN, "REPLAY AND SEEK · YOUR OWN PACE");
+      const h2 = [...gate.children].find(x => x.tagName === "H2");
+      if (h2) h2.classList.add("gate-ask");
+    }
+  };
+  tidy();
+  document.addEventListener("DOMContentLoaded", tidy);
 })();

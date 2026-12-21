@@ -4272,3 +4272,86 @@ html body .ie-pbar .ai-left-bar{display:none}
   html[data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_).ie-pwrite .ie-pws:not([hidden]) .ie-pcheck:hover{background:#c7d2fe!important}
   html[data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_).ie-listen .ie-larrows button{background:#262938!important;color:#fff!important}
 }
+/* =====================================================================
+   DESIGN POLISH (21 Dec, owner approved all 7 items)
+   1 smaller banners on phones · 2 one banner colour all year · 3 no repeated labels (the small pill
+   above the title is gone) · 4 one start screen for Reading and Listening (see js/features.js
+   "Start screens") · 5 Vocabulary tabs fit on phones · 6 tidier laptop home · (7 lives in progress.html)
+   ===================================================================== */
+/* 2. One banner colour on every page, all year: the deep navy-to-indigo sky. Winter only adds stars,
+   hills and snow on top of it. */
+html body:not(#_):not(#_):not(#_):not(#_) :is(.dash-banner,.page-hero.sec-banner){background-color:#1b1960!important;background-image:linear-gradient(165deg,#0f1240 0%,#25226f 52%,#4338ca 100%)!important;border:0!important;box-shadow:none!important;color:#fff}
+html[data-theme="dark"] body:not(#_):not(#_):not(#_):not(#_) :is(.dash-banner,.page-hero.sec-banner){background-color:#0a0d26!important;background-image:linear-gradient(165deg,#05071a 0%,#11163f 55%,#252a6c 100%)!important;border:1px solid #23285a!important}
+html body .dash-banner .dash-circ,html body .sec-banner .sec-circ{display:none!important}
+/* 3. The small pill repeated the page title ("Writing" above "IELTS Writing practice"). */
+html body:not(#_):not(#_) .sec-banner .sec-pill{display:none!important}
+html body:not(#_):not(#_):not(#_) .sec-compact h1{margin-top:0!important}
+/* 1. Phones: a short banner, so the tests start on the first screen. */
+@media (max-width:600px){
+  html body:not(#_):not(#_):not(#_):not(#_) .page-hero.sec-banner.sec-compact{padding:18px 18px 20px!important;margin-bottom:16px!important;border-radius:18px!important}
+  html.snowcap body:not(#_):not(#_):not(#_):not(#_) .page-hero.sec-banner.sec-compact{padding-bottom:34px!important}
+  html.snowcap body:not(#_):not(#_):not(#_) .page-hero.sec-banner::after{height:22px!important}
+  html body:not(#_):not(#_):not(#_):not(#_) .sec-compact h1{font-size:23px!important;line-height:1.2!important;margin:0 0 6px!important}
+  html body:not(#_):not(#_):not(#_):not(#_) .sec-compact > p:not(.sec-facts){font-size:14.5px!important;line-height:1.45!important}
+  html body:not(#_):not(#_):not(#_):not(#_) .sec-compact .sec-facts{margin-top:8px!important;font-size:13px!important}
+  html body:not(#_):not(#_):not(#_):not(#_) .sec-compact .sec-actions{margin-top:12px!important}
+  html body:not(#_):not(#_):not(#_):not(#_) .sec-compact .sec-cta{min-height:44px!important;font-size:15px!important}
+  html body:not(#_):not(#_):not(#_):not(#_) .sec-compact .sec-note{display:none!important}
+  html body:not(#_):not(#_):not(#_):not(#_) .sec-compact .breadcrumb{margin-bottom:6px!important;font-size:13px!important}
+  /* home banner */
+  html body:not(#_):not(#_):not(#_):not(#_) .dash-banner{padding:18px 18px 20px!important;border-radius:18px!important}
+  html.winter body:not(#_):not(#_):not(#_):not(#_) .dash-banner{padding-bottom:34px!important}
+  html.winter body .dash-banner>.dash-hills{height:24px!important}
+  html body:not(#_):not(#_):not(#_) .dash-banner .dash-date{font-size:12px}
+  html body:not(#_):not(#_):not(#_) .dash-banner h1{margin-top:6px!important;font-size:28px!important}
+  html body:not(#_):not(#_):not(#_) .dash-banner .dash-lead{margin-top:8px;font-size:14.5px;line-height:1.45}
+  html.winter-cal body:not(#_):not(#_) .dash-banner .dash-count{margin-top:10px;padding:5px 12px;font-size:13.5px}
+  html.winter-cal body:not(#_):not(#_) .dash-banner .dash-count b{font-size:15px}
+  html body:not(#_):not(#_):not(#_) .dash-banner .dash-actions{margin-top:12px;gap:8px}
+  html body:not(#_):not(#_):not(#_) .dash-banner .dash-act{min-height:44px;font-size:15px}
+  html body .dash-ny{margin-top:10px;padding:7px 12px}
+  html body .dash-ny-bar{height:6px;margin-top:6px}
+}
+/* 5. Vocabulary tabs: all six fit on a phone (two rows of three) instead of running off the edge. */
+@media (max-width:760px){
+  html body:not(#_):not(#_):not(#_) .vocab-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;overflow:visible!important}
+  html body:not(#_):not(#_):not(#_) .vocab-tabs a{min-width:0!important;padding:10px 4px!important;font-size:14px!important;white-space:nowrap!important}
+}
+/* 6. Laptop home: no empty gap above Question of the day; for a new visitor the streak card is a slim
+   strip under the question instead of a tall, mostly empty card. */
+@media (min-width:901px){html body:not(#_):not(#_) .home-latest{padding-bottom:0!important}html body .dash-row{margin-top:44px}}
+@media (min-width:700px){
+  html body:not(#_):not(#_) .dash-row:has(.dash-cal-new){grid-template-columns:minmax(0,1fr)!important}
+  html body:not(#_):not(#_) .dash-cal.dash-cal-new{display:flex!important;flex-wrap:wrap;align-items:center;gap:12px 28px;max-width:none!important;padding:18px 24px!important}
+  html body:not(#_):not(#_) .dash-cal.dash-cal-new .dash-cal-invite{flex:1 1 320px;margin:0!important}
+  html body:not(#_):not(#_) .dash-cal.dash-cal-new .dash-winter-goal:not([hidden]){flex:1 1 320px;margin:0!important}
+}
+/* 4. One start screen: Listening uses the Reading look (js/features.js adds the icon, the tag and puts Exam first). */
+html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified h2.gate-ask{display:none!important}
+html body:not(#_):not(#_) #modeScreen.gate-unified .mode-chooser{display:flex!important;flex-direction:column!important;gap:12px!important}
+@media (max-width:899px){
+  html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified{padding:clamp(22px,5vw,32px)!important;border-radius:22px!important}
+  html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified h1{font-size:clamp(22px,6vw,28px)!important;line-height:1.2!important;margin:0 0 6px!important}
+  html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified .muted{font-size:14px!important;line-height:1.6!important;margin:0 0 8px!important}
+  html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified .mode-chooser{margin-top:16px!important}
+  html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified .mode-choice{display:flex!important;gap:12px;align-items:flex-start;min-height:0!important;padding:17px!important;border:1px solid #e1e6ef!important;border-radius:14px!important;background:#fff!important;text-align:left!important;box-shadow:none!important}
+  html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified .mode-choice strong{display:block;font-size:16px!important;margin-bottom:6px}
+  html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified .mode-copy>span{display:block;color:var(--ink-718078,#5b6270)!important;font-size:13px!important;line-height:1.6}
+  html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified .mode-rec{display:inline-block;margin:6px 0 0;font-size:12px}
+  html[data-theme="dark"] body:not(#_):not(#_):not(#_) #modeScreen.gate-unified .mode-choice{background:#1c1f2e!important;border-color:#303445!important}
+  html[data-theme="dark"] body:not(#_):not(#_):not(#_) #modeScreen.gate-unified .mode-copy>span{color:#bfbfbf!important}
+}
+@media (min-width:900px){
+  html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified .mode-icon,html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified .mode-feature{display:none!important}
+  html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified .mode-choice{text-align:center!important}
+  html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified .mode-copy>span{display:block;margin-top:4px}
+  html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified .mode-chooser{margin-top:28px!important}
+  html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified>.eyebrow::before{content:"";display:block;width:80px;height:80px;margin:0 auto 24px;border-radius:20px;background:#2e3243 url("../assets/englisity-mark.svg") center/44px no-repeat}
+  html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_) #modeScreen.gate-unified>.eyebrow::before{background-color:#e5e9ef}
+}
+@media (max-width:899px){
+  html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified .mode-icon{display:grid!important;place-items:center;flex:0 0 36px!important;width:36px;height:36px;font-size:19px!important}
+  html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified .mode-icon svg{width:19px!important;height:19px!important}
+  html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified .eyebrow{margin-bottom:12px!important}
+  html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified::before,html body:not(#_):not(#_):not(#_) #modeScreen.gate-unified::after{display:none!important}
+}

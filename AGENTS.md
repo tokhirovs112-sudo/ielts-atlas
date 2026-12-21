@@ -309,3 +309,13 @@ When editing existing article pages or the shared learning script, preserve this
 - Owner chose: every test follows the student's light/dark setting, on laptops too (before, laptop Reading/Listening/Writing exam screens were forced white while phones followed the setting). The theme swaps in `js/ielts-listen.js`, `ielts-screen.js`, `ielts-write.js`, `ielts-practice-write.js` and the "test screen is always white" CSS are gone.
 - Listening/Writing exam CSS now uses `var(--ie-bg,#fff)`, `--ie-field-line`, `--ie-ph`, `--ie-good/--ie-bad`, `--ie-low`; dark values in the block "DARK MODE IN EVERY TEST" at the end of `css/design.css` (same navy as the Reading screen). Charts and maps stay on white. New exam styles: use these variables, never a fixed #fff. Test: `test_every_test_follows_theme` (laptop, light + dark, 8 screens).
 
+
+## Design polish (21 Dec, owner approved all 7 items)
+- One banner colour all year: every `.dash-banner` and `.page-hero.sec-banner` uses the navy-to-indigo sky (dark mode: deep navy). Winter only adds stars, hills and snow. The small pill above section titles is hidden (it repeated the title). CSS block "DESIGN POLISH" at the end of design.css.
+- Phones (≤600px): short banners (23px title, no CTA note, small hills) so tests show on the first screen.
+- No repeated labels: Writing CTA is "Browse writing tasks" (heading "Choose a writing task" stays); home skills heading is "Choose a skill" (button "Practise one skill" stays).
+- One start screen: `js/features.js` ("Start screens") puts Exam mode first and names the choices "Exam mode" / "Practice mode" on every Reading gate (`#examModeButton`/`#practiceModeButton`), and gives Listening gates (`#modeScreen`, `#exam`/`#practice`) the Reading card look (icon, line, tag; logo tile on laptops). Ids and handlers are unchanged.
+- Vocabulary tabs: 3 × 2 grid on phones (≤760px).
+- Laptop home: no gap above Question of the day; for a new visitor the streak card is a slim strip under the question.
+- My progress for a new student: "Start here" (#pgEmpty, four `.pg-step` links + a labelled Example band overview + full mock button) instead of empty rings; Habits hidden while everything is 0.
+- Test: `test_design_polish`.

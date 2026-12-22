@@ -239,6 +239,8 @@ When editing existing article pages or the shared learning script, preserve this
 - Discussion questions are NOT quiz questions: they go in a separate "Talk about it" section (`.article-discuss`) after the article.
 - The article's words also go into the Vocabulary section (js/vocabulary.js: new topic in TOPIC_INFO + full entries + a few QUESTIONS with unique wording). Update the data-count numbers in index.html and features.js (articles, vocab-words, vocab-topics).
 - Articles copied from magazines (e.g. Reader's Digest) are not published as-is: owner's own text, permission, or our own retelling with credit.
+- 22 Dec: two articles added, `horse-training-science` (C1) and `corpse-flower-livestream` (B2). The owner sent two magazine columns; these are our own articles on the same topics (own structure and wording, no quotes from the columns, a one-line credit under the text), with facts checked on the web. Two new vocabulary topics of 10 words each ("Animals and ethics", "Nature and the internet").
+- Give every hand-written vocabulary question its own wording: "Choose the correct sentence." is already used, and `test_daily_vocab_quiz` fails when two questions in one day share the same text.
 - Daily vocabulary quiz: each day uses its own block of 10 words, so two days in a row never share a word.
 
 ## Speaking reports list (13 Dec)

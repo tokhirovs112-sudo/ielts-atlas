@@ -1,5 +1,25 @@
 window.ATLAS_RESOURCES = [
   {
+    id: 30,
+    type: "article",
+    title: "The Slowest Show on the Internet 🌺",
+    level: "B2",
+    topic: "Nature & the Internet",
+    date: "2026-12-22",
+    description: "In the summer of 2024, hundreds of people went online to watch a giant, foul-smelling flower grow in a farmer’s greenhouse. Why was something so slow so hard to stop watching?",
+    url: "articles/corpse-flower-livestream.html"
+  },
+  {
+    id: 29,
+    type: "article",
+    title: "What Horses Learn When We Get It Wrong 🐎",
+    level: "C1",
+    topic: "Animals & Ethics",
+    date: "2026-12-22",
+    description: "A scandal in Olympic dressage raised an uncomfortable question: how well do riders understand the way horses learn? A look at the science of timing, pressure and reward.",
+    url: "articles/horse-training-science.html"
+  },
+  {
     id: 28,
     type: "article",
     title: "Javokhir Sindarov: The New King 🏆",

@@ -71,6 +71,48 @@
       ],
       vocab:[["accessible","Easy to reach, use or understand.","Knowing the local language can make a place more accessible."],["assumption","Something accepted as true without proof.","Language can reveal cultural assumptions."],["competence","The ability to do something successfully.","Language skills can support professional competence."],["contested","Disputed or questioned by different people.","Some claims about bilingualism remain contested."],["plateau","A period when progress becomes slower or stops.","Learners may reach a plateau after early progress."],["retrieve","To bring information back from memory or find it again.","Speaking requires learners to retrieve words quickly."]]
     },
+    "horse-training-science.html":{
+      quiz:[
+        ["Why does the writer begin with the story of Clever Hans?", ["To prove that horses can learn simple mathematics", "To show that horses pick up signals people do not realise they are giving", "To explain how dressage first became popular", "To argue that animals should not perform in public"], 1, "Hans was responding to tiny, unconscious changes in people’s posture, so horses notice more than we intend to tell them."],
+        ["According to the article, which moment teaches the horse most in traditional riding?", ["When the rider first applies pressure", "When the rider increases the pressure", "When the pressure is released", "When the training session ends"], 2, "The release shows the horse which action made life more comfortable, so timing is essential."],
+        ["What does ‘negative’ mean in the term ‘negative reinforcement’?", ["That something is taken away", "That the method is harmful", "That the horse has made a mistake", "That the training has failed"], 0, "The article explains that ‘negative’ does not mean bad; it means that something, here pressure, has been removed."],
+        ["What did the British survey published in 2017 find?", ["Amateurs knew more than professionals", "Most professionals could define negative reinforcement", "Riders refused to use scientific methods", "Only a third of professionals could define negative reinforcement accurately"], 3, "Professionals knew more than amateurs, but even among them only a third defined the term accurately."],
+        ["What is the writer’s main conclusion?", ["Whips should be banned from every sport", "Penalties matter, but riders also need to be educated", "Top riders should be replaced by scientists", "Traditional experience has no value in training"], 1, "The conclusion says bans have their place, but the sport must also teach its people how horses learn."]
+      ],
+      vocab:[
+        ["outcry", "A strong public expression of anger or protest about something.", "The plan to close the city’s oldest park caused a public outcry."],
+        ["scrutiny", "Careful and detailed examination, often by the public or by officials.", "The company’s safety record came under close scrutiny after the accident."],
+        ["welfare", "The health, safety and happiness of a person, group or animal.", "New laws were introduced to protect the welfare of farm animals."],
+        ["reinforce", "To make a behaviour, idea or feeling stronger.", "Praise from a teacher can reinforce good study habits."],
+        ["cue", "A signal that tells a person or animal to do something.", "When the teacher closed her book, the students took it as a cue to leave."],
+        ["misinterpret", "To understand something in the wrong way.", "It is easy to misinterpret a short text message as rude."],
+        ["entrenched", "So firmly established that it is very difficult to change.", "Entrenched attitudes can slow down social progress."],
+        ["reluctance", "A feeling of not wanting to do something.", "Many people show a reluctance to change their diet, even for health reasons."],
+        ["accountability", "The fact of being responsible for what you do and having to explain it to others.", "Voters expect more accountability from their leaders."],
+        ["humane", "Kind, and causing as little suffering as possible.", "The charity campaigns for more humane treatment of animals."]
+      ]
+    },
+    "corpse-flower-livestream.html":{
+      quiz:[
+        ["What was unusual about the livestream from Milk Barn Farm?", ["It lasted only a few seconds", "Very little happened for most of the time", "It was filmed in Indonesia", "It showed several plants competing"], 1, "The plant simply stood in a greenhouse and grew while the camera ran day and night for about three weeks."],
+        ["Why does the corpse flower smell like rotting meat?", ["To keep animals from eating it", "Because its leaves are dying", "To attract insects that visit dead animals", "Because it grows in dirty water"], 2, "It needs certain beetles and flies that normally visit dead animals, so it copies that smell."],
+        ["What does the plant do in most years?", ["It produces one very large leaf", "It flowers for a day or two", "It makes hundreds of seeds", "It stays completely underground"], 0, "In most years it grows a single huge leaf and stores energy for a future flower."],
+        ["Why did Powazek use a brush on the flower?", ["To clean the inside of the plant", "To make the smell weaker", "To help the flower open faster", "To put pollen from another plant on it"], 3, "There was no second plant on the farm, so he pollinated Fred by hand with pollen from a university’s plant."],
+        ["What does the writer suggest about the internet?", ["It can be calm and bring people together", "It should show only nature videos", "It is always harmful to our attention", "It has made gardening less popular"], 0, "The ending says the internet does not have to be fast and noisy, and that it let strangers share a rare moment."]
+      ],
+      vocab:[
+        ["livestream", "A video that is sent over the internet while the event is happening; to send out such a video.", "Thousands of fans watched the livestream of the concert."],
+        ["pungent", "Having a very strong smell or taste.", "The pungent smell of garlic filled the kitchen."],
+        ["lure", "To attract a person or animal, often by offering something they want.", "Shops use big discounts to lure customers inside."],
+        ["fleeting", "Lasting for only a very short time.", "We caught a fleeting glimpse of the mountains through the clouds."],
+        ["pollinate", "To carry pollen to a plant so that it can produce seeds.", "Bees pollinate many of the fruits and vegetables we eat."],
+        ["endangered", "In danger of disappearing completely from the world.", "The snow leopard is one of the most famous endangered animals in Central Asia."],
+        ["habitat", "The natural place where an animal or plant lives.", "Building new roads can destroy the natural habitat of wild animals."],
+        ["cultivate", "To grow plants or crops; also, to develop a skill or quality.", "Farmers in this region cultivate cotton and wheat."],
+        ["captivate", "To hold someone’s attention completely because something is very interesting or beautiful.", "The storyteller captivated the children with her voice."],
+        ["unfold", "To develop or become clear little by little; also, to open something that is folded.", "We watched the events unfold on television."]
+      ]
+    },
     "sindarov-world-champion.html":{
       quiz:[
         ["What did Sindarov achieve on 10 December 2026?", ["He won the FIDE World Cup for the first time", "He became the first player from Uzbekistan to be undisputed world champion", "He qualified for the Candidates Tournament", "He became the youngest grandmaster in history"], 1, "He beat Gukesh 7.5–5.5 in Geneva and became the 19th undisputed world champion, the first from Uzbekistan."],

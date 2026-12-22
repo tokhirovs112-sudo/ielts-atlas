@@ -1,0 +1,13 @@
+{
+  "name": "englisity-worker",
+  "private": true,
+  "type": "module",
+  "description": "Only for checking the Worker's types (npm run check). The site itself needs no install or build step: Cloudflare reads the .ts files directly.",
+  "scripts": {
+    "check": "tsc --project tsconfig.json"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261217.1",
+    "typescript": "7.1.2"
+  }
+}

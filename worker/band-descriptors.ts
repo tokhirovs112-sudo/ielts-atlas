@@ -1,8 +1,13 @@
-// IELTS band descriptors used by the AI checks (worker/writing-check.js, worker/speaking-check.js).
+// IELTS band descriptors used by the AI checks (worker/writing-check.ts, worker/speaking-check.ts).
 // Text taken from the public IELTS Writing Band Descriptors (updated May 2023) and Speaking Band Descriptors
 // supplied by the site owner (ielts.org). Used only inside the marking instructions; not shown on the site.
 
-const T1_TA = {
+// One criterion: the official text for each band, 1 to 9.
+type BandTable = Record<number, string>;
+// Short key, full name, band texts.
+type Criterion = [key: string, name: string, table: BandTable];
+
+const T1_TA: BandTable = {
   9: "All the requirements of the task are fully and appropriately satisfied. There may be extremely rare lapses in content.",
   8: "The response covers all the requirements of the task appropriately, relevantly and sufficiently. Key features are skilfully selected, and clearly presented, highlighted and illustrated. There may be occasional omissions or lapses in content.",
   7: "The response covers the requirements of the task. The content is relevant and accurate – there may be a few omissions or lapses. The format is appropriate. Key features which are selected are covered and clearly highlighted but could be more fully or more appropriately illustrated or extended. It presents a clear overview, the data are appropriately categorised, and main trends or differences are identified.",
@@ -14,7 +19,7 @@ const T1_TA = {
   1: "Responses of 20 words or fewer are rated at Band 1. The content is wholly unrelated to the task. Any copied rubric must be discounted."
 };
 
-const T2_TR = {
+const T2_TR: BandTable = {
   9: "The prompt is appropriately addressed and explored in depth. A clear and fully developed position is presented which directly answers the question/s. Ideas are relevant, fully extended and well supported. Any lapses in content or support are extremely rare.",
   8: "The prompt is appropriately and sufficiently addressed. A clear and well-developed position is presented in response to the question/s. Ideas are relevant, well extended and supported. There may be occasional omissions or lapses in content.",
   7: "The main parts of the prompt are appropriately addressed. A clear and developed position is presented. Main ideas are extended and supported but there may be a tendency to over-generalise or there may be a lack of focus and precision in supporting ideas/material.",
@@ -26,7 +31,7 @@ const T2_TR = {
   1: "Responses of 20 words or fewer are rated at Band 1. The content is wholly unrelated to the prompt. Any copied rubric must be discounted."
 };
 
-const CC = {
+const CC: BandTable = {
   9: "The message can be followed effortlessly. Cohesion is used in such a way that it very rarely attracts attention. Any lapses in coherence or cohesion are minimal. Paragraphing is skilfully managed.",
   8: "The message can be followed with ease. Information and ideas are logically sequenced, and cohesion is well managed. Occasional lapses in coherence and cohesion may occur. Paragraphing is used sufficiently and appropriately.",
   7: "Information and ideas are logically organised, and there is a clear progression throughout the response. (A few lapses may occur, but these are minor.) A range of cohesive devices including reference and substitution is used flexibly but with some inaccuracies or some over/under use. [Task 2] Paragraphing is generally used effectively to support overall coherence, and the sequencing of ideas within a paragraph is generally logical.",
@@ -38,7 +43,7 @@ const CC = {
   1: "Responses of 20 words or fewer are rated at Band 1. The writing fails to communicate any message and appears to be by a virtual non-writer."
 };
 
-const LR = {
+const LR: BandTable = {
   9: "Full flexibility and precise use are widely evident. A wide range of vocabulary is used accurately and appropriately with very natural and sophisticated control of lexical features. Minor errors in spelling and word formation are extremely rare and have minimal impact on communication.",
   8: "A wide resource is fluently and flexibly used to convey precise meanings. There is skilful use of uncommon and/or idiomatic items when appropriate, despite occasional inaccuracies in word choice and collocation. Occasional errors in spelling and/or word formation may occur, but have minimal impact on communication.",
   7: "The resource is sufficient to allow some flexibility and precision. There is some ability to use less common and/or idiomatic items. An awareness of style and collocation is evident, though inappropriacies occur. There are only a few errors in spelling and/or word formation and they do not detract from overall clarity.",
@@ -50,7 +55,7 @@ const LR = {
   1: "Responses of 20 words or fewer are rated at Band 1. No resource is apparent, except for a few isolated words."
 };
 
-const GRA = {
+const GRA: BandTable = {
   9: "A wide range of structures is used with full flexibility and control. Punctuation and grammar are used appropriately throughout. Minor errors are extremely rare and have minimal impact on communication.",
   8: "A wide range of structures is flexibly and accurately used. The majority of sentences are error-free, and punctuation is well managed. Occasional, non-systematic errors and inappropriacies occur, but have minimal impact on communication.",
   7: "A variety of complex structures is used with some flexibility and accuracy. Grammar and punctuation are generally well controlled, and error-free sentences are frequent. A few errors in grammar may persist, but these do not impede communication.",
@@ -62,7 +67,7 @@ const GRA = {
   1: "Responses of 20 words or fewer are rated at Band 1. No rateable language is evident."
 };
 
-const S_FC = {
+const S_FC: BandTable = {
   9: "Fluent with only very occasional repetition or self-correction. Any hesitation that occurs is used only to prepare the content of the next utterance and not to find words or grammar. Speech is situationally appropriate and cohesive features are fully acceptable. Topic development is fully coherent and appropriately extended.",
   8: "Fluent with only very occasional repetition or self-correction. Hesitation may occasionally be used to find words or grammar, but most will be content related. Topic development is coherent, appropriate and relevant.",
   7: "Able to keep going and readily produce long turns without noticeable effort. Some hesitation, repetition and/or self-correction may occur, often mid-sentence and indicate problems with accessing appropriate language. However, these will not affect coherence. Flexible use of spoken discourse markers, connectives and cohesive features.",
@@ -73,7 +78,7 @@ const S_FC = {
   2: "Lengthy pauses before nearly every word. Isolated words may be recognisable but speech is of virtually no communicative significance.",
   1: "Essentially none. Speech is totally incoherent."
 };
-const S_LR = {
+const S_LR: BandTable = {
   9: "Total flexibility and precise use in all contexts. Sustained use of accurate and idiomatic language.",
   8: "Wide resource, readily and flexibly used to discuss all topics and convey precise meaning. Skilful use of less common and idiomatic items despite occasional inaccuracies in word choice and collocation. Effective use of paraphrase as required.",
   7: "Resource flexibly used to discuss a variety of topics. Some ability to use less common and idiomatic items and an awareness of style and collocation is evident though inappropriacies occur. Effective use of paraphrase as required.",
@@ -84,7 +89,7 @@ const S_LR = {
   2: "Very limited resource. Utterances consist of isolated words or memorised utterances. Little communication possible without the support of mime or gesture.",
   1: "No resource bar a few isolated words. No communication possible."
 };
-const S_GRA = {
+const S_GRA: BandTable = {
   9: "Structures are precise and accurate at all times, apart from 'mistakes' characteristic of native speaker speech.",
   8: "Wide range of structures, flexibly used. The majority of sentences are error free. Occasional inappropriacies and non-systematic errors occur. A few basic errors may persist.",
   7: "A range of structures flexibly used. Error-free sentences are frequent. Both simple and complex sentences are used effectively despite some errors. A few basic errors persist.",
@@ -95,7 +100,7 @@ const S_GRA = {
   2: "No evidence of basic sentence forms.",
   1: "No rateable language unless memorised."
 };
-const S_P = {
+const S_P: BandTable = {
   9: "Uses a full range of phonological features to convey precise and/or subtle meaning. Flexible use of features of connected speech is sustained throughout. Can be effortlessly understood throughout. Accent has no effect on intelligibility.",
   8: "Uses a wide range of phonological features to convey precise and/or subtle meaning. Can sustain appropriate rhythm. Flexible use of stress and intonation across long utterances, despite occasional lapses. Can be easily understood throughout. Accent has minimal effect on intelligibility.",
   7: "Displays all the positive features of band 6, and some, but not all, of the positive features of band 8.",
@@ -108,10 +113,10 @@ const S_P = {
 };
 
 // One criterion as a block of lines, band 9 down to 1. task: 1 or 2 keeps only the matching [Task 2] notes.
-export function criterionText(name, table, task) {
+export function criterionText(name: string, table: BandTable, task?: 1 | 2): string {
   const lines = [name];
   for (let b = 9; b >= 1; b--) {
-    let t = table[b];
+    let t = table[b]!;
     if (task === 1) t = t.replace(/\s*\[Task 2\][^.]*\./g, "");
     else t = t.replace(/\[Task 2\]\s*/g, "");
     lines.push(`  Band ${b}: ${t}`);
@@ -119,11 +124,11 @@ export function criterionText(name, table, task) {
   return lines.join("\n");
 }
 
-export const WRITING = {
+export const WRITING: Record<1 | 2, Criterion[]> = {
   1: [["TA", "Task Achievement", T1_TA], ["CC", "Coherence and Cohesion", CC], ["LR", "Lexical Resource", LR], ["GRA", "Grammatical Range and Accuracy", GRA]],
   2: [["TR", "Task Response", T2_TR], ["CC", "Coherence and Cohesion", CC], ["LR", "Lexical Resource", LR], ["GRA", "Grammatical Range and Accuracy", GRA]]
 };
-export const SPEAKING = [["FC", "Fluency and Coherence", S_FC], ["LR", "Lexical Resource", S_LR], ["GRA", "Grammatical Range and Accuracy", S_GRA], ["P", "Pronunciation", S_P]];
+export const SPEAKING: Criterion[] = [["FC", "Fluency and Coherence", S_FC], ["LR", "Lexical Resource", S_LR], ["GRA", "Grammatical Range and Accuracy", S_GRA], ["P", "Pronunciation", S_P]];
 
 // How examiners apply the descriptors (from the notes on the official descriptors).
 export const HOW_TO_MARK = [

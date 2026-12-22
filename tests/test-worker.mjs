@@ -1,7 +1,7 @@
-// Tests for worker/index.js: the report/share form endpoint and audio byte ranges.
+// Tests for worker/index.ts: the report/share form endpoint and audio byte ranges.
 // Run: node tests/test-worker.mjs   (no network needed; Telegram is faked)
-import worker from "../worker/index.js";
-import { FORWARD_OLD } from "../worker/move.js";
+import worker from "../worker/index.ts";
+import { FORWARD_OLD } from "../worker/move.ts";
 
 let failures = 0, passed = 0;
 function check(name, condition, detail = "") {
@@ -243,7 +243,7 @@ globalThis.fetch = realFetch;
   check("A speaking check without audio is refused", r.status === 400);
 }
 
-// --- Feedback after a test (worker/feedback.js) ---
+// --- Feedback after a test (worker/feedback.ts) ---
 {
   const inserted = []; let countToday = 0;
   const fdb = { batch: async () => [], prepare(sql) { const st = { args: [], bind(...a) { st.args = a; return st; },
@@ -266,7 +266,7 @@ globalThis.fetch = realFetch;
   check("Feedback has a daily limit per device", r.status === 429);
 }
 
-// --- Moving to englisity.com (worker/move.js) ---
+// --- Moving to englisity.com (worker/move.ts) ---
 {
   const OLD = "https://englisity.tokhirovs112.workers.dev";
   const go = (u, headers = {}) => worker.fetch(new Request(u, { headers }), env);
@@ -302,7 +302,7 @@ globalThis.fetch = realFetch;
   check("englisity.com pages are served normally", r.status === 404 /* fake ASSETS */ && !r.headers.get("Location"));
 }
 
-// --- Pages ending in .html are served directly, never as a redirect (worker/index.js servePage, 20 Dec) ---
+// --- Pages ending in .html are served directly, never as a redirect (worker/index.ts servePage, 20 Dec) ---
 {
   const asked = [];
   const assetsEnv = { ...env, ASSETS: { fetch: async req => { const u = new URL(req.url); asked.push(u.pathname);

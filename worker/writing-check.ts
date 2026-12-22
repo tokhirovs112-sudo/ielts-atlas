@@ -1,30 +1,31 @@
 // AI writing check: POST /api/writing-check marks an IELTS Writing Task 1 or Task 2 answer
-// against the official IELTS band descriptors (worker/band-descriptors.js) and returns band estimates with feedback.
+// against the official IELTS band descriptors (worker/band-descriptors.ts) and returns band estimates with feedback.
 //
 // Provider: Claude Haiku 5.5 when the ANTHROPIC_API_KEY secret is set (Cloudflare dashboard),
 // otherwise Cloudflare Workers AI (binding "AI", free daily allowance).
 // Limits (table ai_usage in the STATS database): per device and per network each day, plus a
 // total per day so the free allowance or the bill can't run away. Essays are not stored.
 
-import { SAMPLES, SAMPLE_QUESTION } from "./writing-samples.js";
-import { WRITING, criterionText, HOW_TO_MARK } from "./band-descriptors.js";
+import type { BandFeedback, Bands, Env, Loose, Prompt, WaitUntil } from "./types.ts";
+import { SAMPLES, SAMPLE_QUESTION } from "./writing-samples.ts";
+import { WRITING, criterionText, HOW_TO_MARK } from "./band-descriptors.ts";
 
 export const DAILY = { device: 3, ip: 12, totalFree: 30, totalClaude: 400 }; // 30: the official-descriptor prompt costs about 300 Workers AI neurons a check (free: 10,000 a day)
 export const ID = /^[a-z0-9]{8,40}$/;
 const WORKERS_MODEL = "@cf/openai/gpt-oss-120b";
 const CLAUDE_MODEL = "claude-haiku-5-5";
 
-export const json = (body, status = 200) => new Response(JSON.stringify(body), {
+export const json = (body: unknown, status = 200): Response => new Response(JSON.stringify(body), {
   status,
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
 });
 
-export const countWords = text => (String(text).trim().match(/[A-Za-z0-9’'-]+/g) || []).length;
+export const countWords = (text: string): number => (String(text).trim().match(/[A-Za-z0-9’'-]+/g) || []).length;
 
-// Official IELTS Writing band descriptors (worker/band-descriptors.js), applied the way examiners do.
-export function buildPrompt({ task, question, data, essay, words }) {
+// Official IELTS Writing band descriptors (worker/band-descriptors.ts), applied the way examiners do.
+export function buildPrompt({ task, question, data, essay, words }: { task: 1 | 2; question: string; data: string; essay: string; words: number }): Prompt {
   const crit = WRITING[task === 1 ? 1 : 2];
-  const firstKey = crit[0][0];
+  const firstKey = crit[0]![0];
   const min = task === 1 ? 150 : 250;
   const system = [
     `You are an experienced, certified IELTS examiner marking Academic Writing Task ${task}. Mark ONLY against the official IELTS Writing Task ${task} band descriptors below (whole bands 0-9 for each criterion).`,
@@ -58,12 +59,21 @@ export function buildPrompt({ task, question, data, essay, words }) {
 }
 
 // IELTS overall: mean of the four criteria rounded to the nearest half band (.25 rounds up to .5, .75 up to the next band).
-export function overallBand(bands) {
+export function overallBand(bands: number[]): number {
   const mean = bands.reduce((a, b) => a + b, 0) / bands.length;
   return Math.floor(mean * 2 + 0.5) / 2;
 }
 
-export function textOf(result) {
+// The reply formats of the AI models used here (Workers AI, OpenAI-style and Claude).
+interface AiReply {
+  response?: unknown;
+  output_text?: unknown;
+  choices?: { message?: { content?: unknown } }[];
+  output?: { type?: string; content?: { text?: unknown }[] }[];
+  content?: { type?: string; text?: string }[];
+}
+
+export function textOf(result: AiReply | string | null | undefined): string {
   if (!result) return "";
   if (typeof result === "string") return result;
   if (typeof result.response === "string") return result.response;
@@ -72,7 +82,7 @@ export function textOf(result) {
   const choice = result.choices && result.choices[0];
   if (choice && choice.message && typeof choice.message.content === "string") return choice.message.content;
   if (Array.isArray(result.output)) {
-    const parts = [];
+    const parts: string[] = [];
     for (const item of result.output) {
       if (item && item.type === "message" && Array.isArray(item.content)) {
         for (const c of item.content) if (c && typeof c.text === "string") parts.push(c.text);
@@ -84,77 +94,78 @@ export function textOf(result) {
   return "";
 }
 
-export const clipText = (v, n) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+export const clipText = (v: unknown, n: number): string => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 
 // Corrections that only change punctuation or contractions, or are "more natural" rewrites, are not errors.
-const sameWords = t => String(t).toLowerCase().replace(/[’']/g, "'").replace(/\b(\w+)n't\b/g, "$1 not").replace(/\b(i|you|we|they)'re\b/g, "$1 are").replace(/\b(it|he|she|that|there)'s\b/g, "$1 is").replace(/\bi'm\b/g, "i am").replace(/\b(\w+)'ve\b/g, "$1 have").replace(/\b(\w+)'ll\b/g, "$1 will").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+const sameWords = (t: string) => String(t).toLowerCase().replace(/[’']/g, "'").replace(/\b(\w+)n't\b/g, "$1 not").replace(/\b(i|you|we|they)'re\b/g, "$1 are").replace(/\b(it|he|she|that|there)'s\b/g, "$1 is").replace(/\bi'm\b/g, "i am").replace(/\b(\w+)'ve\b/g, "$1 have").replace(/\b(\w+)'ll\b/g, "$1 will").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
 const STYLE_ONLY = /\b(more natural|more idiomatic|more concise|smoother|flow|punctuation|contraction|style|stylistic|sounds better|more formal|optional)\b/i;
 
-export function parseFeedback(raw, task) {
+export function parseFeedback(raw: string, task: 1 | 2): BandFeedback | null {
   const firstKey = task === 1 ? "TA" : "TR";
   return parseBandFeedback(raw, [firstKey, "CC", "LR", "GRA"], { [firstKey]: ["TA", "TR"] });
 }
 
 // Reads the AI's JSON reply: whole bands 0-9 for each key (aliases allowed), plus cleaned feedback lists.
-export function parseBandFeedback(raw, keyList, aliases = {}) {
+export function parseBandFeedback(raw: string, keyList: string[], aliases: Record<string, string[]> = {}): BandFeedback | null {
   const text = String(raw || "");
   const start = text.indexOf("{"), end = text.lastIndexOf("}");
   if (start < 0 || end <= start) return null;
-  let obj;
+  // What the AI was asked for; every field is cleaned below because it may still be missing or wrong.
+  let obj: { bands?: Loose; reasons?: Loose; summary?: unknown; strengths?: unknown; improvements?: unknown; corrections?: unknown };
   try { obj = JSON.parse(text.slice(start, end + 1)); } catch (e) { return null; }
   const src = obj && obj.bands || {};
-  const band = v => { if (v === null || v === undefined || v === "") return null; const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(9, Math.max(0, n)) : null; };
-  const bands = {};
+  const band = (v: unknown) => { if (v === null || v === undefined || v === "") return null; const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(9, Math.max(0, n)) : null; };
+  const bands: Record<string, number | null> = {};
   for (const k of keyList) bands[k] = band(src[k] ?? (aliases[k] || []).map(a => src[a]).find(v => v !== undefined));
   if (Object.values(bands).some(v => v === null)) return null;
   const keys = new Set(keyList);
-  const reasons = {};
+  const reasons: Record<string, string> = {};
   if (obj.reasons && typeof obj.reasons === "object") for (const k of keyList) if (obj.reasons[k]) reasons[k] = clipText(obj.reasons[k], 400);
   return {
-    bands,
+    bands: bands as Bands, // no gaps: checked above
     reasons,
-    overall: overallBand(Object.values(bands)),
+    overall: overallBand(Object.values(bands as Bands)),
     summary: clipText(obj.summary, 500),
-    strengths: (Array.isArray(obj.strengths) ? obj.strengths : []).map(s => clipText(s, 300)).filter(Boolean).slice(0, 4),
-    improvements: (Array.isArray(obj.improvements) ? obj.improvements : [])
+    strengths: (Array.isArray(obj.strengths) ? obj.strengths as unknown[] : []).map(s => clipText(s, 300)).filter(Boolean).slice(0, 4),
+    improvements: (Array.isArray(obj.improvements) ? obj.improvements as Loose[] : [])
       .map(i => ({ criterion: keys.has(String(i && i.criterion).toUpperCase()) ? String(i.criterion).toUpperCase() : "", advice: clipText(i && (i.advice ?? i.point ?? i), 400) }))
       .filter(i => i.advice).slice(0, 6),
-    corrections: (Array.isArray(obj.corrections) ? obj.corrections : [])
+    corrections: (Array.isArray(obj.corrections) ? obj.corrections as Loose[] : [])
       .map(c => ({ original: clipText(c && c.original, 300), better: clipText(c && c.better, 300), why: clipText(c && c.why, 200) }))
       .filter(c => c.original && c.better && sameWords(c.original) !== sameWords(c.better) && !STYLE_ONLY.test(c.why)).slice(0, 8)
   };
 }
 
-export async function askClaude(env, prompt) {
+export async function askClaude(env: Env, prompt: Prompt): Promise<string> {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
-    headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
+    headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY!, "anthropic-version": "2023-06-01" },
     body: JSON.stringify({ model: env.CLAUDE_MODEL || CLAUDE_MODEL, max_tokens: 3500, system: prompt.system, messages: [{ role: "user", content: prompt.user }] })
   });
   if (!res.ok) throw new Error("claude " + res.status + " " + (await res.text()).slice(0, 200));
-  return textOf(await res.json());
+  return textOf(await res.json<AiReply>());
 }
 
-export async function askWorkersAI(env, prompt) {
-  const result = await env.AI.run(WORKERS_MODEL, {
+export async function askWorkersAI(env: Env, prompt: Prompt): Promise<string> {
+  const result = await env.AI!.run(WORKERS_MODEL, {
     messages: [{ role: "system", content: prompt.system }, { role: "user", content: prompt.user }],
     max_tokens: 6000
   });
-  return textOf(result);
+  return textOf(result as AiReply | string | null);
 }
 
-export async function ensureTable(db) {
+export async function ensureTable(db: D1Database): Promise<void> {
   await db.prepare("CREATE TABLE IF NOT EXISTS ai_usage (day TEXT NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, k))").run();
 }
-export async function bump(db, day, k, by) {
-  const row = await db.prepare("INSERT INTO ai_usage (day, k, n) VALUES (?1, ?2, ?3) ON CONFLICT(day, k) DO UPDATE SET n = n + ?3 RETURNING n").bind(day, k, by).first();
+export async function bump(db: D1Database, day: string, k: string, by: number): Promise<number> {
+  const row = await db.prepare("INSERT INTO ai_usage (day, k, n) VALUES (?1, ?2, ?3) ON CONFLICT(day, k) DO UPDATE SET n = n + ?3 RETURNING n").bind(day, k, by).first<{ n: number }>();
   return row ? row.n : 0;
 }
 
 // Live self-test: marks one of three built-in sample essays (band ~5, ~6.5, ~8). Each result is kept
 // for 6 hours, so the test costs at most a few AI calls a day.
 export const PROMPT_VERSION = "v9"; // v9 (6 Dec): v6 + "length above the minimum is not a band feature" (v7 reference essay and v8 "give 9" rules made writing marks less accurate)
-async function selfTest(request, env, maxAgeHours = 6, ctx = null) {
+async function selfTest(request: Request, env: Env, maxAgeHours = 6, ctx: WaitUntil | null = null): Promise<Response> {
   const params = new URL(request.url).searchParams;
   // ?bg=1: answer at once and finish the marking in the background (result in table ai_selftest).
   if (params.has("bg") && ctx) { ctx.waitUntil(selfTest(new Request(request.url.replace(/[?&]bg=1/, "")), env, maxAgeHours)); return json({ started: true }); }
@@ -176,18 +187,18 @@ async function selfTest(request, env, maxAgeHours = 6, ctx = null) {
   if (env.STATS) {
     try {
       await env.STATS.prepare("CREATE TABLE IF NOT EXISTS ai_selftest (k TEXT PRIMARY KEY, ts INTEGER, result TEXT)").run();
-      const row = await env.STATS.prepare("SELECT ts, result FROM ai_selftest WHERE k = ?1").bind(key).first();
+      const row = await env.STATS.prepare("SELECT ts, result FROM ai_selftest WHERE k = ?1").bind(key).first<{ ts: number; result: string }>();
       if (row && now - row.ts < maxAgeHours * 3600 * 1000) return json({ cached: true, level: sample.level, ...JSON.parse(row.result) });
     } catch (e) {}
   }
   const words = countWords(sample.essay), task = sample.task || 2;
   const prompt = buildPrompt({ task, question: sample.question || SAMPLE_QUESTION, data: sample.data || "", essay: sample.essay, words });
   const started = Date.now();
-  let raw = "", feedback = null, error = "";
+  let raw = "", feedback: BandFeedback | null = null, error = "";
   try {
     raw = useClaude ? await askClaude(env, prompt) : await askWorkersAI(env, prompt);
     feedback = parseFeedback(raw, task);
-  } catch (e) { error = String(e && e.message || e).slice(0, 300); }
+  } catch (e) { error = String(e && (e as Error).message || e).slice(0, 300); }
   const result = { task, provider: useClaude ? "claude" : "workers-ai", ms: Date.now() - started, words, feedback, error, raw: feedback ? undefined : String(raw).slice(0, 800) };
   if (env.STATS) {
     try { await env.STATS.prepare("INSERT OR REPLACE INTO ai_selftest (k, ts, result) VALUES (?1, ?2, ?3)").bind(key, now, JSON.stringify(result)).run(); } catch (e) {}
@@ -195,7 +206,7 @@ async function selfTest(request, env, maxAgeHours = 6, ctx = null) {
   return json({ cached: false, level: sample.level, ...result });
 }
 
-export async function handleWritingCheck(request, env, ctx) {
+export async function handleWritingCheck(request: Request, env: Env, ctx: WaitUntil): Promise<Response> {
   if (request.method === "GET" && new URL(request.url).searchParams.has("selftest")) return selfTest(request, env, 6, ctx);
   if (request.method !== "POST") return json({ error: "method-not-allowed" }, 405);
   const origin = request.headers.get("Origin");
@@ -203,7 +214,7 @@ export async function handleWritingCheck(request, env, ctx) {
   const useClaude = Boolean(env.ANTHROPIC_API_KEY);
   if (!useClaude && !env.AI) return json({ error: "not-configured" }, 503);
 
-  let data;
+  let data: Loose;
   try {
     const raw = await request.text();
     if (raw.length > 20000) return json({ error: "too-large" }, 413);
@@ -220,16 +231,16 @@ export async function handleWritingCheck(request, env, ctx) {
   if (question.length < 20) return json({ error: "bad-question" }, 400);
   if (words < 50) return json({ error: "too-short", words }, 400);
   if (words > 900) return json({ error: "too-long", words }, 400);
-  const vid = ID.test(String(data.vid || "")) ? data.vid : "";
+  const vid = ID.test(String(data.vid || "")) ? data.vid as string : "";
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
 
   const day = new Date().toISOString().slice(0, 10);
   const total = useClaude ? DAILY.totalClaude : DAILY.totalFree;
-  let counted = [];
+  let counted: string[] = [];
   if (env.STATS) {
     try {
       await ensureTable(env.STATS);
-      const keys = [["all", total, "busy"], ["ip:" + ip, DAILY.ip, "limit"]];
+      const keys: [string, number, string][] = [["all", total, "busy"], ["ip:" + ip, DAILY.ip, "limit"]];
       if (vid) keys.push(["vid:" + vid, DAILY.device, "limit"]);
       for (const [k, max, error] of keys) {
         const n = await bump(env.STATS, day, k, 1);
@@ -245,24 +256,24 @@ export async function handleWritingCheck(request, env, ctx) {
   }
 
   const prompt = buildPrompt({ task, question, data: chart, essay, words });
-  let feedback = null, lastError = "";
+  let feedback: BandFeedback | null = null, lastError = "";
   for (let attempt = 0; attempt < 2 && !feedback; attempt++) {
     try {
       const raw = useClaude ? await askClaude(env, prompt) : await askWorkersAI(env, prompt);
       feedback = parseFeedback(raw, task);
       if (!feedback) lastError = "unreadable reply: " + String(raw).slice(0, 160);
     } catch (e) {
-      lastError = String(e && e.message || e).slice(0, 200);
+      lastError = String(e && (e as Error).message || e).slice(0, 200);
     }
   }
   if (!feedback) {
     if (env.STATS) for (const c of counted) { try { await bump(env.STATS, day, c, -1); } catch (e) {} }
     return json({ error: "ai-failed", detail: lastError }, 502);
   }
-  let left = null;
+  let left: number | null = null;
   if (env.STATS && vid) {
     try {
-      const row = await env.STATS.prepare("SELECT n FROM ai_usage WHERE day = ?1 AND k = ?2").bind(day, "vid:" + vid).first();
+      const row = await env.STATS.prepare("SELECT n FROM ai_usage WHERE day = ?1 AND k = ?2").bind(day, "vid:" + vid).first<{ n: number }>();
       left = Math.max(0, DAILY.device - (row ? row.n : 0));
     } catch (e) {}
   }
@@ -271,6 +282,6 @@ export async function handleWritingCheck(request, env, ctx) {
 
 // Daily check (hourly cron in wrangler.jsonc; results kept 20 h): marks every sample essay once a day and keeps the results
 // in ai_selftest, so the marking quality can be watched without sending any request by hand.
-export async function dailySelfTest(env) {
+export async function dailySelfTest(env: Env): Promise<void> {
   for (let i = 0; i < SAMPLES.length; i++) await selfTest(new Request("https://self.test/api/writing-check?selftest=" + i), env, 20);
 }

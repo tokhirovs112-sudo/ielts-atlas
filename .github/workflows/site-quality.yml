@@ -33,6 +33,11 @@ jobs:
           TZ: Asia/Tashkent
       - name: Check local HTML references
         run: python scripts/check-site.py
+      - name: Check the Worker's TypeScript types
+        working-directory: worker
+        run: |
+          npm ci --no-fund --no-audit
+          npm run check
       - name: Test the form and audio Worker
         run: node tests/test-worker.mjs
 

@@ -2,20 +2,21 @@
 // POST /api/track  ← small batches of anonymous events from the site (no names, no IP addresses stored).
 // GET  /api/stats  → totals for the owner's stats page; needs the STATS_PASSWORD secret.
 // Data lives in the D1 database bound as STATS.
-import { feedbackSummary } from "./feedback.js";
+import { feedbackSummary } from "./feedback.ts";
+import type { Env, Loose } from "./types.ts";
 
 const TYPES = new Set(["view", "active", "start", "finish", "open"]);
 const ID = /^[a-z0-9]{8,40}$/;
 const SECTIONS = new Set(["home", "reading", "listening", "writing", "speaking", "vocabulary", "articles", "podcasts", "about", "share", "stats", "other"]);
 
-const json = (body, status = 200) => new Response(JSON.stringify(body), {
+const json = (body: unknown, status = 200): Response => new Response(JSON.stringify(body), {
   status,
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
 });
-const clip = (v, n) => (v == null ? null : String(v).slice(0, n));
-const int = (v, lo, hi) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : null; };
+const clip = (v: unknown, n: number) => (v == null ? null : String(v).slice(0, n));
+const int = (v: unknown, lo: number, hi: number) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : null; };
 // Days follow Uzbekistan time (UTC+5), so "today" matches the owner's calendar.
-const dayOf = ms => new Date(ms + 5 * 3600 * 1000).toISOString().slice(0, 10);
+const dayOf = (ms: number) => new Date(ms + 5 * 3600 * 1000).toISOString().slice(0, 10);
 
 const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, day TEXT NOT NULL, vid TEXT NOT NULL, sid TEXT, type TEXT NOT NULL, section TEXT, path TEXT, item TEXT, score INTEGER, total INTEGER, seconds INTEGER, device TEXT, country TEXT, referrer TEXT, detail TEXT)",
@@ -24,14 +25,14 @@ const SCHEMA = [
   "CREATE INDEX IF NOT EXISTS idx_events_vid ON events(vid)"
 ];
 let schemaReady = false;
-async function ensureSchema(db) {
+async function ensureSchema(db: D1Database): Promise<void> {
   if (schemaReady) return;
   await db.batch(SCHEMA.map(s => db.prepare(s)));
   try { await db.prepare("ALTER TABLE events ADD COLUMN detail TEXT").run(); } catch { /* already there */ }
   schemaReady = true;
 }
 
-function deviceOf(ua, bot) {
+function deviceOf(ua: string | null, bot: boolean) {
   ua = ua || "";
   if (bot || /HeadlessChrome|bot\b|crawl|spider|slurp|Lighthouse|PhantomJS|Playwright|Puppeteer/i.test(ua)) return "bot";
   if (/iPad|Tablet/i.test(ua)) return "tablet";
@@ -39,9 +40,9 @@ function deviceOf(ua, bot) {
   return "computer";
 }
 
-function referrerHost(ref, selfHost) {
+function referrerHost(ref: unknown, selfHost: string) {
   try {
-    const h = new URL(ref).hostname.replace(/^www\./, "");
+    const h = new URL(ref as string).hostname.replace(/^www\./, "");
     if (!h || h === selfHost) return null;
     if (/(^|\.)t\.me$|telegram/.test(h)) return "Telegram";
     if (/instagram/.test(h)) return "Instagram";
@@ -53,7 +54,7 @@ function referrerHost(ref, selfHost) {
   } catch { return null; }
 }
 
-export async function handleTrack(request, env) {
+export async function handleTrack(request: Request, env: Env): Promise<Response> {
   if (request.method !== "POST") return json({ error: "method" }, 405);
   const host = new URL(request.url).host;
   const origin = request.headers.get("Origin");
@@ -61,19 +62,19 @@ export async function handleTrack(request, env) {
   if (!env.STATS) return new Response(null, { status: 204 });
   const raw = await request.text();
   if (raw.length > 8000) return json({ error: "too-large" }, 413);
-  let data;
+  let data: Loose;
   try { data = JSON.parse(raw); } catch { return json({ error: "bad-json" }, 400); }
   const vid = String(data.vid || ""), sid = String(data.sid || "");
   if (!ID.test(vid) || (sid && !ID.test(sid))) return json({ error: "bad-id" }, 400);
-  const events = Array.isArray(data.events) ? data.events.slice(0, 25) : [];
+  const events: Loose[] = Array.isArray(data.events) ? data.events.slice(0, 25) : [];
   const now = Date.now(), day = dayOf(now);
   const device = deviceOf(request.headers.get("User-Agent"), data.bot === true);
   const country = clip(request.cf?.country, 2);
-  const selfHost = host.split(":")[0];
-  const rows = [];
+  const selfHost = host.split(":")[0]!;
+  const rows: unknown[][] = [];
   for (const e of events) {
-    if (!e || !TYPES.has(e.type)) continue;
-    const section = SECTIONS.has(e.section) ? e.section : "other";
+    if (!e || !TYPES.has(e.type as string)) continue;
+    const section = SECTIONS.has(e.section as string) ? e.section : "other";
     rows.push([now, day, vid, sid || null, e.type, section, clip(e.path, 120), clip(e.item, 160),
       e.type === "finish" ? int(e.score, 0, 1000) : null, e.type === "finish" ? int(e.total, 1, 1000) : null,
       e.type === "active" ? int(e.seconds, 1, 120) : null, device, country,
@@ -89,12 +90,27 @@ export async function handleTrack(request, env) {
     if (Math.random() < 0.01) batch.push(env.STATS.prepare("DELETE FROM events WHERE ts < ?").bind(now - 400 * 86400 * 1000));
     await env.STATS.batch(batch);
   } catch (err) {
-    return json({ error: "store-failed", detail: String(err?.message || err).slice(0, 200) }, 500);
+    return json({ error: "store-failed", detail: String((err as Error)?.message || err).slice(0, 200) }, 500);
   }
   return new Response(null, { status: 204 });
 }
 
-function samePassword(a, b) {
+// One row of the statistics queries; each query fills in only the columns it selects.
+interface StatRow {
+  item: string; started: number; finished: number; people: number; avg_score: number | null; total: number | null;
+  detail: string; sid: string; path: string; type: string; seconds: number | null; n: number;
+}
+type StatResult = D1Result<StatRow>;
+type StatResults = [
+  totals: StatResult, today: StatResult, week: StatResult, returning: StatResult, perDay: StatResult, sections: StatResult,
+  starts: StatResult, finishes: StatResult, opens: StatResult, pages: StatResult, devices: StatResult, countries: StatResult,
+  referrers: StatResult, newVisitors: StatResult, liveNow: StatResult, details: StatResult, flow: StatResult,
+  prevTotals: StatResult, prevNew: StatResult, prevReturning: StatResult, testTotals: StatResult, prevTests: StatResult
+];
+interface Visit { sid: string; last: string | null; lastSecs: number; views: number }
+interface PageExit { path: string; views: number; left: number; quick: number }
+
+function samePassword(a: string, b: string) {
   a = String(a || ""); b = String(b || "");
   if (!a || !b || a.length !== b.length) return false;
   let diff = 0;
@@ -102,7 +118,7 @@ function samePassword(a, b) {
   return diff === 0;
 }
 
-export async function handleStats(request, env) {
+export async function handleStats(request: Request, env: Env): Promise<Response> {
   if (request.method !== "GET") return json({ error: "method" }, 405);
   if (!env.STATS_PASSWORD) return json({ error: "not-configured", configured: false, detail: "Add a secret called STATS_PASSWORD in Cloudflare (Worker → Settings → Variables and Secrets)." }, 503);
   if (!env.STATS) return json({ error: "not-configured", detail: "The STATS database is not connected to the Worker." }, 503);
@@ -116,22 +132,22 @@ export async function handleStats(request, env) {
   const all = url.searchParams.get("days") === "all"; // "All time": from the first recorded day
   let days = all ? 0 : int(url.searchParams.get("days"), 1, 365) || 30;
   // The owner's own device can be left out, so testing the site does not hide what students do.
-  const exclude = ID.test(url.searchParams.get("exclude") || "") ? url.searchParams.get("exclude") : "";
+  const exclude = ID.test(url.searchParams.get("exclude") || "") ? url.searchParams.get("exclude")! : "";
   const now = Date.now(), today = dayOf(now);
   const db = env.STATS;
   await ensureSchema(db);
   let from = dayOf(now - (days - 1) * 86400 * 1000);
-  const first = await db.prepare("SELECT MIN(day) AS d FROM events").first("d");
+  const first = await db.prepare("SELECT MIN(day) AS d FROM events").first<string>("d");
   if (all) {
     from = first && first < today ? first : today;
     days = Math.round((Date.parse(today + "T00:00:00Z") - Date.parse(from + "T00:00:00Z")) / 86400000) + 1;
   }
-  const q = (sql, ...args) => db.prepare(sql).bind(...args);
+  const q = (sql: string, ...args: unknown[]) => db.prepare(sql).bind(...args);
   // The period just before this one, the same length, for the "compared with before" arrows.
   const prevFrom = new Date(Date.parse(from + "T00:00:00Z") - days * 86400 * 1000).toISOString().slice(0, 10);
   const prevRange = "day >= ?1 AND day < ?3 AND vid IS NOT ?2";
   const range = "day >= ?1 AND vid IS NOT ?2";
-  const [totals, todayRow, weekRow, returning, perDay, sections, starts, finishes, opens, pages, devices, countries, referrers, newVisitors, liveNow, details, flow, prevTotals, prevNew, prevReturning, testTotals, prevTests] = await db.batch([
+  const [totals, todayRow, weekRow, returning, perDay, sections, starts, finishes, opens, pages, devices, countries, referrers, newVisitors, liveNow, details, flow, prevTotals, prevNew, prevReturning, testTotals, prevTests] = await db.batch<StatRow>([
     q(`SELECT COUNT(DISTINCT vid) AS visitors, COUNT(DISTINCT sid) AS sessions, SUM(type='view') AS views, COALESCE(SUM(seconds),0) AS seconds FROM events WHERE ${range}`, from, exclude),
     q("SELECT COUNT(DISTINCT vid) AS visitors, COALESCE(SUM(seconds),0) AS seconds FROM events WHERE day = ?1 AND vid IS NOT ?2", today, exclude),
     q("SELECT COUNT(DISTINCT vid) AS visitors FROM events WHERE day >= ?1 AND vid IS NOT ?2", dayOf(now - 6 * 86400 * 1000), exclude),
@@ -156,27 +172,27 @@ export async function handleStats(request, env) {
     q(`SELECT COUNT(*) AS n FROM (SELECT vid FROM events WHERE ${prevRange} GROUP BY vid HAVING COUNT(DISTINCT day) > 1)`, prevFrom, exclude, from),
     q(`SELECT SUM(type='start') AS started, SUM(type='finish') AS finished, SUM(type='finish' AND total >= 10 AND score * 10 < total) AS near_empty FROM events WHERE ${range}`, from, exclude),
     q(`SELECT SUM(type='start') AS started, SUM(type='finish') AS finished FROM events WHERE ${prevRange}`, prevFrom, exclude, from)
-  ]);
-  const one = r => (r.results && r.results[0]) || {};
+  ]) as StatResults;
+  const one = (r: StatResult): Partial<StatRow> => (r.results && r.results[0]) || {};
   const finishMap = Object.fromEntries((finishes.results || []).map(r => [r.item, r]));
   const tests = (starts.results || []).map(r => ({ item: r.item, started: r.started, people: r.people, finished: finishMap[r.item]?.finished || 0, avg_score: finishMap[r.item]?.avg_score ?? null, total: finishMap[r.item]?.total ?? null }));
   (finishes.results || []).forEach(r => { if (!tests.some(t => t.item === r.item)) tests.push({ item: r.item, started: 0, people: 0, finished: r.finished, avg_score: r.avg_score, total: r.total }); });
   // Hardest questions: how often each question number was answered wrongly in finished tests.
-  const perTest = {};
+  const perTest: Record<string, { finishes: number; wrong: Record<string, number> }> = {};
   for (const r of details.results || []) {
     const t = perTest[r.item] || (perTest[r.item] = { finishes: 0, wrong: {} });
     t.finishes++;
     for (const n of String(r.detail).split(",").filter(Boolean)) t.wrong[n] = (t.wrong[n] || 0) + 1;
   }
-  const hardest = [];
+  const hardest: { item: string; question: number; wrong: number; finishes: number; rate: number }[] = [];
   for (const [item, t] of Object.entries(perTest)) {
     for (const [n, w] of Object.entries(t.wrong)) hardest.push({ item, question: +n, wrong: w, finishes: t.finishes, rate: Math.round(100 * w / t.finishes) });
   }
   hardest.sort((a, b) => b.rate - a.rate || b.wrong - a.wrong);
   // Where visits end: the last page of each visit, and whether the visitor left it within 15 seconds.
-  const exitMap = {};
+  const exitMap: Record<string, PageExit> = {};
   let visits = 0, quickBounces = 0;
-  const closeVisit = v => {
+  const closeVisit = (v: Visit | null) => {
     if (!v || !v.last) return;
     visits++;
     const e = exitMap[v.last] || (exitMap[v.last] = { path: v.last, views: 0, left: 0, quick: 0 });
@@ -184,7 +200,7 @@ export async function handleStats(request, env) {
     if (v.lastSecs < 15) e.quick++;
     if (v.views === 1 && v.lastSecs < 15) quickBounces++;
   };
-  let cur = null;
+  let cur: Visit | null = null;
   for (const r of flow.results || []) {
     if (!cur || cur.sid !== r.sid) { closeVisit(cur); cur = { sid: r.sid, last: null, lastSecs: 0, views: 0 }; }
     if (r.type === "view") {
@@ -194,8 +210,8 @@ export async function handleStats(request, env) {
     } else if (r.type === "active" && r.path === cur.last) cur.lastSecs += r.seconds || 0;
   }
   closeVisit(cur);
-  let feedback = null;
-  try { feedback = await feedbackSummary(db, from, exclude); } catch (e) { feedback = { error: String(e.message || e).slice(0, 120) }; }
+  let feedback: Awaited<ReturnType<typeof feedbackSummary>> | { error: string } | null = null;
+  try { feedback = await feedbackSummary(db, from, exclude); } catch (e) { feedback = { error: String((e as Error).message || e).slice(0, 120) }; }
   const exits = Object.values(exitMap).filter(e => e.left).sort((a, b) => b.quick - a.quick || b.left - a.left).slice(0, 25);
   return json({
     days, all, from, today, first_day: first || null, excluded: !!exclude, live_now: one(liveNow).n || 0,

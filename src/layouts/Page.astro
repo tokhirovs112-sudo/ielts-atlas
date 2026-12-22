@@ -32,6 +32,10 @@ const {
 
 const root = path.includes("/") ? "../" : "";
 const url = "https://englisity.com/" + (path === "index" ? "" : path);
+const PREFETCH = { prefetch: [{
+  where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/api/*" } }, { not: { href_matches: "/assets/*" } }, { not: { href_matches: "/pages/stats*" } }] },
+  eagerness: "moderate",
+}] };
 const analytics = '{"token": "ac91466da98a415b93a1320d7a491246"}';
 ---
 <!DOCTYPE html>
@@ -69,6 +73,7 @@ const analytics = '{"token": "ac91466da98a415b93a1320d7a491246"}';
   <slot name="head-before-design" />
   <link rel="stylesheet" href={asset(`${root}css/design.css`)}>
   <slot name="head" />
+  <!-- Fetches the next page when a student points at or touches its link, so it opens sooner. It only downloads the page; nothing runs or is counted until the student opens it. --><script is:inline type="speculationrules" set:html={JSON.stringify(PREFETCH)}></script>
   {canonical && <link rel="canonical" href={url}>}
 </head>
 <body class={bodyClass} data-resource-type={resourceType}>

@@ -23,7 +23,29 @@ async function servePage(request: Request, env: Env, url: URL): Promise<Response
       return res;
     }
   }
-  return env.ASSETS.fetch(request);
+  return serveFile(request, env, url);
+}
+
+// Browsers used to ask the server again about every script, stylesheet, picture and font on every page
+// (Cloudflare's default is max-age=0), which made moving between pages slow. Now they keep them:
+// - fonts: 30 days (the files never change)
+// - scripts and styles with ?v=, and pictures: 1 day, then the kept copy is used while a new one is fetched.
+//   A changed file gets a new ?v=, so students get it at once.
+// Pages, sw.js and files without ?v= are still checked every time.
+function keepFor(url: URL): string | null {
+  if (/\.woff2$/i.test(url.pathname)) return "public, max-age=2592000";
+  if (/\.(?:webp|png|jpe?g|svg)$/i.test(url.pathname) || (url.searchParams.has("v") && /\.(?:css|js)$/i.test(url.pathname))) {
+    return "public, max-age=86400, stale-while-revalidate=604800";
+  }
+  return null;
+}
+async function serveFile(request: Request, env: Env, url: URL): Promise<Response> {
+  const res = await env.ASSETS.fetch(request);
+  const keep = keepFor(url);
+  if (!keep || (res.status !== 200 && res.status !== 304)) return res;
+  const kept = new Response(res.body, res);
+  kept.headers.set("Cache-Control", keep);
+  return kept;
 }
 import { handleTrack, handleStats } from "./stats.ts";
 import { handleWritingCheck, dailySelfTest } from "./writing-check.ts";

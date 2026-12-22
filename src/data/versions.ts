@@ -3,6 +3,7 @@
 const VERSIONS: Record<string, string> = {
   "css/design.css": "20261222-gate",
   "css/speaking-mock.css": "20261221-grey",
+  "css/style.css": "20261222-1",
   "css/tokens.css": "20261221-grey",
   "js/app.js": "20261221-grey",
   "js/art-data.js": "20261222-1",

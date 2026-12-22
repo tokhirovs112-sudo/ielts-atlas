@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "englisity-pwa-v153";
+const CACHE_NAME = "englisity-pwa-v154";
 const APP_ROOT = new URL(self.registration.scope);
 
 const CORE_FILES = [
@@ -8,7 +8,7 @@ const CORE_FILES = [
   "index.html",
   "css/tokens.css?v=20261221-grey",
   "assets/fonts/inter-latin-wght-normal.woff2",
-  "css/style.css",
+  "css/style.css?v=20261222-1",
   "css/design.css?v=20261222-gate",
   "css/mobile.css?v=20261211-brand",
   "js/app.js?v=20261221-grey",
@@ -96,12 +96,23 @@ const clean = async response => {
 };
 const storable = response => response && response.ok && response.type === "basic";
 
+// Saves the offline copy after the page has its answer: waiting for the save held back every page and file (22 Dec).
+const keepCopy = (event, response) => {
+  if (!storable(response)) return;
+  const copy = response.clone();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put(event.request, await clean(copy));
+  })().catch(() => { /* storage full: the page itself still works */ }));
+};
+
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     await Promise.all(CORE_FILES.map(async file => {
       try {
-        const response = await fetch(new Request(file, { cache: "reload" }));
+        // "no-cache" still asks the server about every file, but files the browser already has are not downloaded again.
+        const response = await fetch(new Request(file, { cache: "no-cache" }));
         if (storable(response)) await cache.put(file, await clean(response));
       } catch (error) { /* one missing file must not stop the whole install */ }
     }));
@@ -117,6 +128,8 @@ self.addEventListener("activate", event => {
           .filter(key => key.startsWith("englisity-pwa-") && key !== CACHE_NAME)
           .map(key => caches.delete(key))
       ))
+      // The browser asks for the page while this worker is still starting up, instead of after it.
+      .then(() => self.registration.navigationPreload && self.registration.navigationPreload.enable())
       .then(() => self.clients.claim())
   );
 });
@@ -131,11 +144,8 @@ self.addEventListener("fetch", event => {
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       try {
-        const response = await fetch(request);
-        if (storable(response)) {
-          const cache = await caches.open(CACHE_NAME);
-          await cache.put(request, await clean(response.clone()));
-        }
+        const response = (await event.preloadResponse) || await fetch(request);
+        keepCopy(event, response);
         return response;
       } catch (error) {
         const cachedPage = await caches.match(request);
@@ -151,12 +161,9 @@ self.addEventListener("fetch", event => {
     // Prefer fresh assets while online, but keep a cached copy for offline use.
     // Cache-first here can leave installed users stuck on old JavaScript/CSS.
     event.respondWith((async () => {
-      const cache = await caches.open(CACHE_NAME);
       try {
         const response = await fetch(request);
-        if (storable(response)) {
-          await cache.put(request, await clean(response.clone()));
-        }
+        keepCopy(event, response);
         return response;
       } catch (error) {
         const cached = await caches.match(request);

@@ -316,5 +316,23 @@ globalThis.fetch = realFetch;
   check("Short page address still works", r.status === 200 && asked.at(-1) === "/pages/reading");
 }
 
+// --- Browsers keep files between pages, but always check pages, sw.js and files without ?v= (22 Dec) ---
+{
+  const DEFAULT = "public, max-age=0, must-revalidate";
+  let status = 200;
+  const assetsEnv = { ...env, ASSETS: { fetch: async () => new Response(status === 200 ? "file" : null, { status, headers: { "Cache-Control": DEFAULT, ETag: '"a"' } }) } };
+  const cache = async path => (await worker.fetch(new Request("https://englisity.com" + path), assetsEnv)).headers.get("Cache-Control");
+  for (const path of ["/css/design.css?v=1", "/js/app.js?v=1", "/images/task1/a.webp", "/assets/englisity-mark.svg?v=1", "/assets/fonts/inter.woff2"]) {
+    check(`kept by the browser: ${path}`, /max-age=[1-9]/.test(await cache(path)), await cache(path));
+  }
+  for (const path of ["/", "/pages/reading.html", "/pages/reading", "/sw.js", "/js/app.js", "/manifest.webmanifest"]) {
+    check(`always checked: ${path}`, await cache(path) === DEFAULT, await cache(path));
+  }
+  status = 304;
+  check("an unchanged file (304) is kept again", /max-age=[1-9]/.test(await cache("/js/app.js?v=1")));
+  status = 404;
+  check("a missing file is not kept", await cache("/js/app.js?v=1") === DEFAULT);
+}
+
 console.log(failures ? `Worker tests: ${failures} failed, ${passed} passed.` : `Worker tests passed (${passed} checks): form delivery, spam protection, error messages, audio ranges, AI writing and speaking checks, feedback, move to englisity.com.`);
 process.exit(failures ? 1 : 0);

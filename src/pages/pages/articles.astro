@@ -1,0 +1,53 @@
+---
+import Page from "../../layouts/Page.astro";
+import { asset } from "../../data/versions";
+---
+<Page
+  path="pages/articles"
+  title="Articles — Englisity"
+  description="Explore English learning articles for different levels on Englisity."
+  section="Articles"
+  resourceType="article"
+>
+  <main class="container">
+    <section class="page-hero">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">Articles</span></nav>
+      <div class="eyebrow">ARTICLES FOR EVERY LEVEL</div>
+      <h1>Articles</h1>
+      <p>Short articles at three levels to practise reading. Each one has a quiz and flashcards for its new words.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Choose your English level</h2>
+      <p>Find an article that matches your current level.</p>
+      <div class="level-picker">
+        <button class="level-button active" data-level="All levels" type="button">All levels</button>
+        <button class="level-button" data-level="A1–A2" type="button">A1–A2</button>
+        <button class="level-button" data-level="B1–B2" type="button">B1–B2</button>
+        <button class="level-button" data-level="C1–C2" type="button">C1–C2</button>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <input type="search" id="resourceSearch" placeholder="Search articles by title or topic..." aria-label="Search articles">
+      <select id="resourceSort" aria-label="Sort articles">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="title">Title A–Z</option>
+      </select>
+    </div>
+
+    <section id="libraryResources" class="resource-grid" aria-label="Article resources">
+      <p class="empty">Loading articles...</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>Englisity</strong>
+    <a href="../index.html">Back home ↑</a>
+  </footer>
+
+  <script is:inline src={asset("../js/resources.js")}></script>
+  <script is:inline src={asset("../js/app.js")}></script>
+  <script is:inline src={asset("../js/features.js")}></script>
+</Page>

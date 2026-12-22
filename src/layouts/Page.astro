@@ -1,0 +1,80 @@
+---
+// The frame every page shares: page settings, link preview, theme, styles, top bar and visit counter.
+import TopBar from "../components/TopBar.astro";
+import { asset } from "../data/versions";
+
+interface Props {
+  /** Address without .html, e.g. "pages/reading". */
+  path: string;
+  title: string;
+  description?: string;
+  /** Link preview texts, when they differ from the title and description. */
+  previewTitle?: string;
+  previewDescription?: string;
+  /** false: no link preview (private pages such as My progress). */
+  preview?: boolean;
+  canonical?: boolean;
+  robots?: string;
+  /** The highlighted item in the top bar, e.g. "Reading". */
+  section?: string;
+  /** Test pages: remove saved answers unless the page was only reloaded. */
+  freshAnswers?: boolean;
+  /** Centres the top bar in a box (home and Vocabulary). */
+  boxedTopBar?: boolean;
+  bodyClass?: string;
+  resourceType?: string;
+}
+
+const {
+  path, title, description, previewTitle = title, previewDescription = description,
+  preview = true, canonical = true, robots, section, freshAnswers = false, boxedTopBar = false, bodyClass, resourceType,
+} = Astro.props;
+
+const root = path.includes("/") ? "../" : "";
+const url = "https://englisity.com/" + (path === "index" ? "" : path);
+const analytics = '{"token": "ac91466da98a415b93a1320d7a491246"}';
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#f6f7fb">
+  <script is:inline>try{var t=localStorage.getItem("englisity-theme");if(t==="dark"||(t!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.dataset.theme="dark";var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#0b0c0e"}}catch(e){}</script>
+  <script is:inline>(function(d){d.classList.add("pre-paint");var done=function(){d.classList.remove("pre-paint")};document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(done)});setTimeout(done,1500)})(document.documentElement)</script>
+  {freshAnswers && <script is:inline>/* answers are kept only on a page reload; leaving the test starts it fresh ("Save and leave" on reading tests keeps them separately) */(function(){try{var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload")return;var s=location.pathname.split("/").pop().replace(/\.html$/,"");Object.keys(localStorage).forEach(function(k){var m=k.match(/^englisity-reading-(.+)-answers-v1$/);if((m&&s.indexOf(m[1])===0)||k==="englisity-"+s||k==="englisity-"+s+"-ai"||k==="englisity-"+s.replace(/^listening-test-/,"listening-"))localStorage.removeItem(k)})}catch(e){}})()</script>}
+  <style is:inline>html.pre-paint body{visibility:hidden}</style>
+  {description && <meta name="description" content={description}>}
+  {robots && <meta name="robots" content={robots}>}
+  {preview && <Fragment>
+  <meta property="og:site_name" content="Englisity">
+  <meta property="og:type" content={path.startsWith("articles/") ? "article" : "website"}>
+  <meta property="og:title" content={previewTitle}>
+  <meta property="og:url" content={url}>
+  <meta property="og:image" content="https://englisity.com/images/englisity-share.jpg?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Englisity: free IELTS practice with recently reported questions">
+  <meta property="og:description" content={previewDescription}>
+  <meta name="twitter:card" content="summary_large_image">
+  </Fragment>}
+  <title>{title}</title>
+  <link rel="icon" type="image/svg+xml" href={`${root}assets/englisity-mark.svg?v=20261211-logo`}>
+  <link rel="manifest" href={`${root}manifest.webmanifest`}>
+  <link rel="apple-touch-icon" sizes="180x180" href={`${root}assets/englisity-app-icon.png?v=20261211-logo`}>
+  <link rel="preload" href={`${root}assets/fonts/inter-latin-wght-normal.woff2`} as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href={asset(`${root}css/tokens.css`)}>
+  <link rel="stylesheet" href={asset(`${root}css/style.css`)}>
+  <slot name="head-before-design" />
+  <link rel="stylesheet" href={asset(`${root}css/design.css`)}>
+  <slot name="head" />
+  {canonical && <link rel="canonical" href={url}>}
+</head>
+<body class={bodyClass} data-resource-type={resourceType}>
+<slot name="before-header" />
+<TopBar path={path} section={section} boxed={boxedTopBar} />
+<slot />
+<!-- Cloudflare Web Analytics: counts visits, no cookies --><script is:inline type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={analytics}></script>
+</body>
+</html>

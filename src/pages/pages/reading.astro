@@ -1,0 +1,100 @@
+---
+import Page from "../../layouts/Page.astro";
+import { asset } from "../../data/versions";
+---
+<Page
+  path="pages/reading"
+  title="Reading Practice — Englisity"
+  description="Free IELTS Academic Reading practice. Work through Passage 1, 2 and 3 exercises and build useful vocabulary."
+  section="Reading"
+>
+<Fragment slot="head-before-design">
+<script is:inline src={asset("../js/resources.js")} defer></script>
+  <script is:inline src={asset("../js/app.js")} defer></script>
+  <style is:inline>
+    .page-hero {
+      background: linear-gradient(125deg, #252e3f, #5259ad);
+      color: white;
+      padding: 52px 42px;
+      border-radius: 22px;
+      margin: 28px 0;
+    }
+    .page-hero .eyebrow {
+      color: #d9dfff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+    .page-hero h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      line-height: 1.15;
+      margin: 0 0 15px;
+      color: white;
+    }
+    .page-hero p {
+      color: #e6ecf9;
+      max-width: 650px;
+      line-height: 1.7;
+      margin: 0;
+    }
+    .breadcrumb {
+      color: #d9dffe;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .feature-card {
+      text-decoration: none;
+      color: inherit;
+    }
+    .feature-card .card-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: #676fde;
+      font-weight: 700;
+    }
+    @media (max-width: 600px) {
+      .page-hero { padding: 35px 24px; }
+    }
+  </style>
+</Fragment>
+  <main class="container">
+    <section class="page-hero">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">Reading</span></nav>
+      <div class="eyebrow">IELTS READING</div>
+      <h1>IELTS Reading practice</h1>
+      <p>Practise one passage at a time (about 20 minutes) or take a full 60-minute test with three passages. Every answer is shown in the text.</p>
+    </section>
+
+    <section class="panel" id="readingChooser">
+      <div class="practice-intro"><div class="practice-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.2 7.9 4.6 4.5 4.6c-.6 0-1 .4-1 1v11.6c0 .6.4 1 1 1 3.2 0 5.6.6 7.5 2 1.9-1.4 4.3-2 7.5-2 .6 0 1-.4 1-1V5.6c0-.6-.4-1-1-1-3.4 0-5.8.6-7.5 1.9Z"/><path d="M12 6.5v13.1"/><path d="M6.5 8.6c1.4.1 2.6.4 3.6.9M6.5 11.6c1.4.1 2.6.4 3.6.9M13.9 9.5c1-.5 2.2-.8 3.6-.9M13.9 12.5c1-.5 2.2-.8 3.6-.9"/></svg></div><div><h2>Choose how to practise</h2><p>Practise one passage at a time, or take a full three-passage test.</p></div></div>
+      <div class="card-grid">
+        <a class="feature-card reading-choice" href="passage-1.html"><span class="tag">About 20 minutes</span><h3>Passage 1 practice</h3><p>Browse and search individual Passage 1 exercises.</p><span class="card-link">View Passage 1 exercises →</span></a>
+        <a class="feature-card reading-choice" href="passage-2.html"><span class="tag">About 20 minutes</span><h3>Passage 2 practice</h3><p>Browse and search individual Passage 2 exercises.</p><span class="card-link">View Passage 2 exercises →</span></a>
+        <a class="feature-card reading-choice" href="passage-3.html"><span class="tag">About 20 minutes</span><h3>Passage 3 practice</h3><p>Browse and search individual Passage 3 exercises.</p><span class="card-link">View Passage 3 exercises →</span></a>
+        <a class="feature-card reading-choice" href="full-tests.html"><span class="tag">5 tests · 60 minutes</span><h3>Full Reading test</h3><p>All three passages and 40 questions in one 60-minute session, with an estimated band score.</p><span class="card-link">Start a full test →</span></a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>How to practise</h2>
+      <ol class="practice-steps">
+        <li>Read the title and predict the topic.</li>
+        <li>Read once for the main idea.</li>
+        <li>Answer questions without translating every word.</li>
+        <li>Review mistakes and note useful vocabulary.</li>
+      </ol>
+      <div class="notice">
+        Choose practice that matches your current level. Increase difficulty gradually.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>Englisity</strong>
+    <a href="../index.html">Back home ↑</a>
+  </footer>
+<script is:inline src={asset("../js/features.js")}></script>
+
+<script is:inline src={asset("../js/reading-exit.js")}></script>
+</Page>

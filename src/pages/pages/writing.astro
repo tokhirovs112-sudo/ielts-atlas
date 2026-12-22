@@ -1,0 +1,2181 @@
+---
+import Page from "../../layouts/Page.astro";
+import { asset } from "../../data/versions";
+---
+<Page
+  path="pages/writing"
+  title="Writing Practice — Englisity"
+  description="Practise IELTS Writing Task 1 and Task 2 with real-style prompts, timers and drafts saved in your browser."
+  section="Writing"
+>
+<Fragment slot="head-before-design">
+<script is:inline src={asset("../js/resources.js")} defer></script>
+  <script is:inline src={asset("../js/app.js")} defer></script>
+
+  <style is:inline>
+    .page-hero {
+      background: linear-gradient(125deg, #252e3f, #5259ad);
+      color: white;
+      padding: 52px 42px;
+      border-radius: 22px;
+      margin: 28px 0;
+    }
+
+    .page-hero .eyebrow {
+      color: #d9dfff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      line-height: 1.15;
+      margin: 0 0 15px;
+      color: white;
+    }
+
+    .page-hero p {
+      color: #e6ecf9;
+      max-width: 650px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .breadcrumb {
+      color: #d9dffe;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .task-image {
+      display: block;
+      width: 100%;
+      max-width: 750px;
+      height: auto;
+      margin: 24px auto;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .task-instructions {
+      line-height: 1.7;
+      color: #626c81;
+    }
+
+    .task-workspace[hidden] { display: none; }
+
+    .task-back {
+      margin-bottom: 20px;
+      border: 1px solid #dce4ef;
+      background: #f7f9fc;
+      color: #474f62;
+      cursor: pointer;
+    }
+
+    .writing-editor { margin-top: 28px; }
+
+    .writing-editor label {
+      display: block;
+      margin: 18px 0 9px;
+      color: #373f4f;
+    }
+
+    .writing-editor textarea {
+      display: block;
+      width: 100%;
+      min-height: 280px;
+      box-sizing: border-box;
+      padding: 16px;
+      border: 1px solid #dce4ef;
+      border-radius: 12px;
+      background: #fff;
+      color: #353d4c;
+      font: inherit;
+      line-height: 1.7;
+      resize: vertical;
+    }
+
+    .writing-editor .question-input { min-height: 105px; }
+
+    .task-category-filter {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 8px;
+    }
+
+    .task-category-filter label {
+      color: #474f62;
+      font-weight: 700;
+    }
+
+    .task-category-filter select {
+      min-width: 190px;
+      padding: 10px 36px 10px 12px;
+      border: 1px solid #dce4ef;
+      border-radius: 10px;
+      background: #fff;
+      color: #373f4f;
+      font: inherit;
+    }
+
+    .task-sort-filter { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:12px 0 8px; }
+    .task-sort-filter label { color:#474f62; font-weight:700; }
+    .task-sort-filter select { min-width:190px; padding:10px 36px 10px 12px; border:1px solid #dce4ef; border-radius:10px; background:#fff; color:#373f4f; font:inherit; }
+
+    .task-category-tag {
+      display: inline-block;
+      width: fit-content;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #eef3ff;
+      color: #9aa6fd !important;
+      font-size: 0.78rem !important;
+      font-weight: 700;
+    }
+
+    .task-empty-state {
+      padding: 18px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      color: var(--ink-759287,#818b9f);
+      grid-column: 1 / -1;
+    }
+
+    .task-library-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .task-library-card[hidden] {
+      display: none !important;
+    }
+
+    .task-library-card {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+      text-align: left;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      background: #fff;
+      cursor: pointer;
+      font: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .task-library-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(46,54,73, 0.09);
+    }
+
+    .task-library-card img {
+      display: block;
+      width: 100%;
+      height: 175px;
+      object-fit: contain;
+      padding: 12px;
+      box-sizing: border-box;
+      background: #f5f7fb;
+    }
+
+    .task-library-card-content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 17px;
+    }
+
+    .task-library-card-content strong { color: #373f4f; }
+    .task-library-card-content span { color: var(--ink-759287,#818b9f); font-size: 0.9rem; }
+    .task-library-card-content .task-card-link {
+      color: #9aa6fd;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    .word-count-guidance {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #f3f6fc;
+      color: #474f62;
+      line-height: 1.5;
+    }
+
+    .word-count-guidance span { color: var(--ink-759287,#818b9f); font-size: 0.9rem; }
+
+    .word-count-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      color: #626c81;
+      font-size: 0.9rem;
+    }
+
+    .word-count-row .meets-minimum { color: #554bf6; font-weight: 700; }
+    .word-count-row .below-minimum { color: #a15c12; font-weight: 700; }
+
+    .writing-editor textarea:focus {
+      outline: 2px solid rgba(154,166,253, 0.18);
+      border-color: #9aa6fd;
+    }
+
+    @media (max-width: 600px) {
+      .page-hero {
+        padding: 35px 24px;
+      }
+    }
+  
+    .self-review-panel details{padding:14px 0;border-top:1px solid #e2e6ef}
+    .self-review-panel summary{cursor:pointer;color:#363b6c}
+    .self-review-list{display:grid;gap:10px;padding-left:0;list-style:none}
+    .self-review-list label{display:flex;align-items:flex-start;gap:10px;line-height:1.6}
+    .self-review-list input{margin-top:5px;accent-color:#5f66d3;flex-shrink:0}
+.task-also-reported{font-size:14px;color:#656b78;border-left:3px solid #d5ddee;padding-left:12px}
+html[data-theme="dark"] .task-also-reported{color:#bfbfbf;border-color:#3b3c3f}
+
+/* Practice / Exam start screen for writing tasks (js/writing-mode.js): same look as the Reading start screen. */
+.mode-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:rgba(22,28,41,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.mode-gate[hidden]{display:none}
+.mode-card{width:min(700px,100%);padding:clamp(24px,4vw,38px);border-radius:22px;background:#fff}
+.mode-kicker{font-size:10px;letter-spacing:.14em;font-weight:900;color:#6f77ad;margin-bottom:18px}
+.mode-card h1,.wm-gate .mode-card h2{font-size:28px;color:#363b6c;margin:0 0 7px}
+.mode-card>p{color:var(--ink-718078,#767c88);line-height:1.6;font-size:14px}
+.mode-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode-choice{display:flex;gap:12px;min-height:150px;padding:17px;border:1px solid #e1e6ef;border-radius:14px;background:#fff;text-align:left;cursor:pointer}
+.mode-choice:hover{border-color:#8b96e8;box-shadow:0 8px 20px #29483b12}
+.mode-icon{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:10px;background:#eff3fa;color:#5a62b6;font-size:19px}
+.mode-choice strong{display:block;color:#363b6c;font-size:16px;margin-bottom:7px}
+.mode-choice span span{display:block;color:var(--ink-718078,#767c88);font-size:12px;line-height:1.6}
+.mode-feature{display:block;margin-top:12px;color:var(--ink-59816a,#676fb6);font-size:9px;font-weight:900;letter-spacing:.07em}
+
+@media(max-width:600px){.mode-gate{padding:13px;overflow:auto}.mode-card{padding:22px 18px}.mode-card h1,.wm-gate .mode-card h2{font-size:23px}.mode-choices{grid-template-columns:1fr}.mode-choice{min-height:0}}
+.wm-gate .wm-back{display:inline-block;margin-top:16px;background:none;border:0;padding:6px 0;color:var(--c-link,#4338ca);font:600 14px/1.4 Inter,sans-serif;cursor:pointer}
+body.wm-gate-open{overflow:hidden}
+.wm-finish{display:none!important;margin-top:12px}
+body.wm-exam:not(.wm-done) .wm-finish{display:inline-flex!important}
+body:not(#_):not(#_).ie-pwrite.wm-exam:not(.wm-done) .writing-editor .wm-finish{display:none!important}
+body:not(#_):not(#_) .wm-finish-bar{align-self:center;align-items:center;height:44px;margin:0 14px 0 auto;padding:0 24px;border:0;border-radius:6px;background:var(--ie-g,#4f46e5);color:#fff;font:700 15px/1 Inter,sans-serif;cursor:pointer}
+body:not(#_):not(#_) .wm-finish-bar:hover{background:#4341b7}
+body.wm-exam:not(.wm-done) .ai-check-btn,body.wm-exam:not(.wm-done) .ie-pcheck{display:none!important}
+body.wm-exam:not(.wm-done) [data-save-draft],body.wm-exam:not(.wm-done) [data-clear-draft]{display:none!important}
+.wm-clock{margin:0 0 8px;font:700 15px/1.4 Inter,sans-serif;color:var(--c-text,#0f172a)}
+.wm-clock.low{color:#b91c1c}
+html[data-theme="dark"] .wm-clock.low{color:#fca5a5}
+body.wm-done textarea[readonly]{background:var(--c-surface-2,#f8fafc)}
+/* Both modes have their own clock now, so the old optional timer is not shown in writing tasks. */
+#task1Workspace .eng-timer,#task2Workspace .eng-timer{display:none!important}
+body:not(#_):not(#_) .writing-editor .wm-finish{align-items:center;justify-content:center;min-height:48px;width:100%;padding:0 20px;border:0;border-radius:999px;background:var(--c-primary,#4f46e5);color:#fff;font:700 15px/1 Inter,sans-serif;cursor:pointer}
+html[data-theme="dark"] body:not(#_):not(#_) .writing-editor .wm-finish{background:#5753e6;color:#ffffff}
+html[data-theme="dark"] .mode-card{background:#17181b}html[data-theme="dark"] .mode-choice{background:#121315;border-color:#2a2b2e}html[data-theme="dark"] .mode-card h1,html[data-theme="dark"] .wm-gate .mode-card h2,html[data-theme="dark"] .mode-choice strong{color:#e2e8f0}html[data-theme="dark"] .mode-icon{background:#222326;color:#c7d2fe}
+</style>
+</Fragment>
+  <main class="container">
+
+    <!-- HERO SECTION -->
+    <section class="page-hero">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">Writing</span></nav>
+
+      <div class="eyebrow">IELTS WRITING</div>
+
+      <h1>IELTS Writing practice</h1>
+
+      <p>Recent Task 1 and Task 2 questions. Write your answer, then get an estimated band and corrections from AI.</p>
+    </section>
+
+
+    <!-- CHOOSE A WRITING TASK -->
+    <section class="panel" id="taskChooser">
+      <h2>Choose a writing task</h2>
+      <p class="task-instructions">Select a task to open its instructions and writing workspace.</p>
+      <div class="card-grid two">
+        <article class="feature-card">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span>
+          <h3>Academic Task 1</h3>
+          <p>Describe and compare information in charts, tables, maps or processes.</p>
+          <p><strong>Focus:</strong> overview, key features and accurate comparisons.</p>
+          <div class="resource-actions"><button class="small-button primary" type="button" data-open-task="task1">Practise Task 1</button></div>
+        </article>
+        <article class="feature-card">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="M14.5 7.5l2 2"/></svg></span>
+          <h3>Task 2 essay</h3>
+          <p>Develop a clear response to an opinion, discussion, problem or advantage question.</p>
+          <p><strong>Focus:</strong> position, supporting ideas and essay structure.</p>
+          <div class="resource-actions"><button class="small-button primary" type="button" data-open-task="task2">Practise Task 2</button></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- LATEST REPORTED: filled automatically with the four newest task cards (data-sort-date). -->
+    <section class="writing-latest" id="writingLatest" aria-labelledby="writingLatestTitle" hidden>
+      <div class="writing-latest-head"><h2 id="writingLatestTitle">Latest reported questions</h2><a href="share.html?type=questions&amp;section=Writing">Got a new one? Share it →</a></div>
+      <ol class="latest-list" id="writingLatestList"></ol>
+    </section>
+
+    <!-- TASK 1 LIBRARY -->
+    <section class="panel task-workspace" id="task2Library" hidden>
+      <button class="small-button task-back" type="button" data-back-to-tasks>← All writing tasks</button>
+      <h2>Task 2 essay questions</h2>
+      
+      <p class="task-instructions">Choose a question type to practise, then open a question. Each essay has its own saved draft.</p>
+      <div class="task-category-filter">
+        <label for="task2CategoryFilter">Question type</label>
+        <select id="task2CategoryFilter">
+          <option value="all">All question types</option>
+          <option value="agree-disagree">Agree / disagree</option>
+          <option value="advantages-disadvantages">Advantages / disadvantages</option>
+          <option value="positive-negative">Positive / negative development</option>
+          <option value="discuss-both-views">Discuss both views</option>
+          <option value="causes-solutions">Causes and solutions</option>
+          <option value="problems-solutions">Problems and solutions</option>
+          <option value="two-part">Two-part question</option>
+        </select>
+      </div>
+      <div class="task-sort-filter">
+        <label for="task2SortOrder">Sort by</label>
+        <select id="task2SortOrder">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="az">A–Z</option>
+        </select>
+      </div>
+      <div class="task-library-grid" id="task2TaskGrid">
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="aim-of-science" data-sort-date="2026-12-14">
+          <span class="task-library-card-content">
+            <strong>The most important aim of science</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: December 14</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="two-part" data-open-task2-detail="youth-unemployment" data-sort-date="2026-11-28">
+          <span class="task-library-card-content">
+            <strong>Problems caused by youth unemployment</strong>
+            <span class="task-category-tag">Two-part question</span>
+            <span class="task-reported-date">Last reported: November 28</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="positive-negative" data-open-task2-detail="robots-home-work" data-sort-date="2026-11-27">
+          <span class="task-library-card-content">
+            <strong>Robots doing tasks at home and at work</strong>
+            <span class="task-category-tag">Positive / negative development</span>
+            <span class="task-reported-date">Last reported: November 27</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="causes-solutions" data-open-task2-detail="older-workers-compete" data-sort-date="2026-11-27">
+          <span class="task-library-card-content">
+            <strong>Older people competing with younger people for jobs</strong>
+            <span class="task-category-tag">Causes and solutions</span>
+            <span class="task-reported-date">Last reported: November 27</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="positive-negative" data-open-task2-detail="homes-little-outdoor-space" data-sort-date="2026-11-28">
+          <span class="task-library-card-content">
+            <strong>Homes with little or no outdoor space</strong>
+            <span class="task-category-tag">Positive / negative development</span>
+            <span class="task-reported-date">Last reported: November 28</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="discuss-both-views" data-open-task2-detail="hosting-sporting-events" data-sort-date="2026-11-28">
+          <span class="task-library-card-content">
+            <strong>Hosting international sporting events</strong>
+            <span class="task-category-tag">Discuss both views</span>
+            <span class="task-reported-date">Last reported: November 28</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="students-other-activities" data-sort-date="2026-11-29">
+          <span class="task-library-card-content">
+            <strong>Full-time students and activities outside study</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 29</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="pollution-housing-illness" data-sort-date="2026-11-29">
+          <span class="task-library-card-content">
+            <strong>Preventing illness through pollution and housing</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 29</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="two-part" data-open-task2-detail="competitiveness" data-sort-date="2026-11-29">
+          <span class="task-library-card-content">
+            <strong>Competitiveness in society</strong>
+            <span class="task-category-tag">Two-part question</span>
+            <span class="task-reported-date">Last reported: November 29</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="causes-solutions" data-open-task2-detail="richer-but-less-happy" data-sort-date="2026-11-29">
+          <span class="task-library-card-content">
+            <strong>Young people richer and healthier but less happy</strong>
+            <span class="task-category-tag">Causes and solutions</span>
+            <span class="task-reported-date">Last reported: November 29</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="individuals-environment" data-sort-date="2026-11-29">
+          <span class="task-library-card-content">
+            <strong>Can individuals improve the environment?</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 29</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="rich-help-others" data-sort-date="2026-11-29">
+          <span class="task-library-card-content">
+            <strong>Being rich and helping other people</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 29</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="two-part" data-open-task2-detail="students-avoid-science" data-sort-date="2026-12-11">
+          <span class="task-library-card-content">
+            <strong>University students not choosing science</strong>
+            <span class="task-category-tag">Two-part question</span>
+            <span class="task-reported-date">Last reported: December 11</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="discuss-both-views" data-open-task2-detail="protect-wild-animals" data-sort-date="2026-12-13">
+          <span class="task-library-card-content">
+            <strong>Protecting all wild animals or only some species</strong>
+            <span class="task-category-tag">Discuss both views</span>
+            <span class="task-reported-date">Last reported: December 13</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="discuss-both-views" data-open-task2-detail="adults-practical-skills" data-sort-date="2026-12-13">
+          <span class="task-library-card-content">
+            <strong>Learning practical skills alone or with a teacher</strong>
+            <span class="task-category-tag">Discuss both views</span>
+            <span class="task-reported-date">Last reported: December 13</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="causes-solutions" data-open-task2-detail="food-waste" data-sort-date="2026-12-13">
+          <span class="task-library-card-content">
+            <strong>Food waste around the world</strong>
+            <span class="task-category-tag">Causes and solutions</span>
+            <span class="task-reported-date">Last reported: December 13</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="fuel-cost-environment" data-sort-date="2026-11-06">
+          <span class="task-library-card-content">
+            <strong>Raising fuel prices to solve environmental problems</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 6</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="positive-negative" data-open-task2-detail="sport-big-business" data-sort-date="2026-11-06">
+          <span class="task-library-card-content">
+            <strong>Sport as a big business</strong>
+            <span class="task-category-tag">Positive / negative development</span>
+            <span class="task-reported-date">Last reported: November 6</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="positive-negative" data-open-task2-detail="children-more-freedom" data-sort-date="2026-12-04">
+          <span class="task-library-card-content">
+            <strong>Children have more freedom than in the past</strong>
+            <span class="task-category-tag">Positive / negative development</span>
+            <span class="task-reported-date">Last reported: December 4</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="positive-negative" data-open-task2-detail="advertising-new-products" data-sort-date="2026-12-04">
+          <span class="task-library-card-content">
+            <strong>Adverts that say products are ‘new’</strong>
+            <span class="task-category-tag">Positive / negative development</span>
+            <span class="task-reported-date">Last reported: December 4</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="discuss-both-views" data-open-task2-detail="women-police-military" data-sort-date="2026-12-04">
+          <span class="task-library-card-content">
+            <strong>Women in the police and the military</strong>
+            <span class="task-category-tag">Discuss both views</span>
+            <span class="task-reported-date">Last reported: December 4</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="causes-solutions" data-open-task2-detail="harder-study-university" data-sort-date="2026-12-13">
+          <span class="task-library-card-content">
+            <strong>Why studying at university feels harder than school</strong>
+            <span class="task-category-tag">Causes and solutions</span>
+            <span class="task-reported-date">Last reported: December 13</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="advantages-disadvantages" data-open-task2-detail="city-planning-separate-areas" data-sort-date="2026-12-04">
+          <span class="task-library-card-content">
+            <strong>Offices, shops, schools and homes in separate areas</strong>
+            <span class="task-category-tag">Advantages / disadvantages</span>
+            <span class="task-reported-date">Last reported: December 4</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="responsible-tourists" data-sort-date="2026-11-23">
+          <span class="task-library-card-content">
+            <strong>Can anyone be a ‘responsible tourist’?</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 23</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="two-part" data-open-task2-detail="university-demand" data-sort-date="2026-11-23">
+          <span class="task-library-card-content">
+            <strong>More people want to go to university</strong>
+            <span class="task-category-tag">Two-part question</span>
+            <span class="task-reported-date">Last reported: November 23</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="money-and-hard-work" data-sort-date="2026-11-23">
+          <span class="task-library-card-content">
+            <strong>Is money the main reason people work hard?</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 23</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="discuss-both-views" data-open-task2-detail="child-crime-parents" data-sort-date="2026-12-13">
+          <span class="task-library-card-content">
+            <strong>Punish child offenders or their parents?</strong>
+            <span class="task-category-tag">Discuss both views</span>
+            <span class="task-reported-date">Last reported: December 13</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="causes-solutions" data-open-task2-detail="museum" data-sort-date="2026-10-31">
+          <span class="task-library-card-content">
+            <strong>Museums and historical sites</strong>
+            <span class="task-category-tag">Causes and solutions</span>
+            <span class="task-reported-date">Last reported: October 31</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="climate" data-sort-date="2026-11-19">
+          <span class="task-library-card-content">
+            <strong>Living with climate change</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 19</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="discuss-both-views" data-open-task2-detail="family" data-sort-date="2026-10-31">
+          <span class="task-library-card-content">
+            <strong>Research into family history</strong>
+            <span class="task-category-tag">Discuss both views</span>
+            <span class="task-reported-date">Last reported: October 31</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="space-exploration" data-sort-date="2026-11-03">
+          <span class="task-library-card-content">
+            <strong>Space exploration and life on Earth</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 3</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="future-classroom" data-sort-date="2026-11-03">
+          <span class="task-library-card-content">
+            <strong>The future of traditional classrooms</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 3</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="two-part" data-open-task2-detail="food-transport" data-sort-date="2026-11-02">
+          <span class="task-library-card-content">
+            <strong>Food transportation around the world</strong>
+            <span class="task-category-tag">Two-part question</span>
+            <span class="task-reported-date">Last reported: November 2</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="parents-independence" data-sort-date="2026-11-08">
+          <span class="task-library-card-content">
+            <strong>Parents and children's independence</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 8</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="minimum-driving-age" data-sort-date="2026-11-08">
+          <span class="task-library-card-content">
+            <strong>The minimum legal driving age</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 8</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="news-and-daily-life" data-sort-date="2026-11-29">
+          <span class="task-library-card-content">
+            <strong>The relevance of news</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 29</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="university-costs" data-sort-date="2026-11-08">
+          <span class="task-library-card-content">
+            <strong>Who should pay for university education?</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 8</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="youth-sports-investment" data-sort-date="2026-11-08">
+          <span class="task-library-card-content">
+            <strong>Investing in children's sport</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 8</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="discuss-both-views" data-open-task2-detail="imported-and-local-films" data-sort-date="2026-11-08">
+          <span class="task-library-card-content">
+            <strong>Imported or locally made films and TV programmes?</strong>
+            <span class="task-category-tag">Discuss both views</span>
+            <span class="task-reported-date">Last reported: November 8</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="causes-solutions" data-open-task2-detail="imported-local-food" data-sort-date="2026-11-11">
+          <span class="task-library-card-content">
+            <strong>Imported or locally produced food?</strong>
+            <span class="task-category-tag">Causes and solutions</span>
+            <span class="task-reported-date">Last reported: November 11</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="discuss-both-views" data-open-task2-detail="tv-and-children" data-sort-date="2026-11-11">
+          <span class="task-library-card-content">
+            <strong>Television and children&#x27;s development</strong>
+            <span class="task-category-tag">Discuss both views</span>
+            <span class="task-reported-date">Last reported: November 11</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="two-part" data-open-task2-detail="free-time-family" data-sort-date="2026-11-11">
+          <span class="task-library-card-content">
+            <strong>Too little free time for family and friends</strong>
+            <span class="task-category-tag">Two-part question</span>
+            <span class="task-reported-date">Last reported: November 11</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="discuss-both-views" data-open-task2-detail="class-size-language" data-sort-date="2026-11-27">
+          <span class="task-library-card-content">
+            <strong>Class size for language learners</strong>
+            <span class="task-category-tag">Discuss both views</span>
+            <span class="task-reported-date">Last reported: November 27</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="advantages-disadvantages" data-open-task2-detail="car-tv-fridge" data-sort-date="2026-11-11">
+          <span class="task-library-card-content">
+            <strong>Everyone wants a car, a TV and a fridge</strong>
+            <span class="task-category-tag">Advantages / disadvantages</span>
+            <span class="task-reported-date">Last reported: November 11</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="positive-negative" data-open-task2-detail="personal-information-online" data-sort-date="2026-11-11">
+          <span class="task-library-card-content">
+            <strong>Sharing personal information online</strong>
+            <span class="task-category-tag">Positive / negative development</span>
+            <span class="task-reported-date">Last reported: November 11</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="discuss-both-views" data-open-task2-detail="public-libraries" data-sort-date="2026-11-11">
+          <span class="task-library-card-content">
+            <strong>Free public libraries in the internet age</strong>
+            <span class="task-category-tag">Discuss both views</span>
+            <span class="task-reported-date">Last reported: November 11</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="research-funding" data-sort-date="2026-11-11">
+          <span class="task-library-card-content">
+            <strong>Government funding for postgraduate research</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 11</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="young-people-health" data-sort-date="2026-11-11">
+          <span class="task-library-card-content">
+            <strong>Young people&#x27;s health and the government</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 11</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="positive-negative" data-open-task2-detail="living-alone-cities" data-sort-date="2026-11-11">
+          <span class="task-library-card-content">
+            <strong>Living alone or in small families in cities</strong>
+            <span class="task-category-tag">Positive / negative development</span>
+            <span class="task-reported-date">Last reported: November 11</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="two-part" data-open-task2-detail="advertising-influence" data-sort-date="2026-11-12">
+          <span class="task-library-card-content">
+            <strong>Why advertising has less influence today</strong>
+            <span class="task-category-tag">Two-part question</span>
+            <span class="task-reported-date">Last reported: November 12</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="cyclists-road-test" data-sort-date="2026-11-10">
+          <span class="task-library-card-content">
+            <strong>A test for cyclists on public roads</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 10</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="new-or-renovated-buildings" data-sort-date="2026-11-11">
+          <span class="task-library-card-content">
+            <strong>New public buildings or renovating old ones?</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 11</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="positive-negative" data-open-task2-detail="news-from-the-internet" data-sort-date="2026-11-16">
+          <span class="task-library-card-content">
+            <strong>Getting the news from the internet</strong>
+            <span class="task-category-tag">Positive / negative development</span>
+            <span class="task-reported-date">Last reported: November 16</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="two-part" data-open-task2-detail="youth-crime" data-sort-date="2026-11-22">
+          <span class="task-library-card-content">
+            <strong>Rising crime among children and teenagers</strong>
+            <span class="task-category-tag">Two-part question</span>
+            <span class="task-reported-date">Last reported: November 22</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="discuss-both-views" data-open-task2-detail="art-and-talent" data-sort-date="2026-11-20">
+          <span class="task-library-card-content">
+            <strong>Can anyone create art, or only the talented?</strong>
+            <span class="task-category-tag">Discuss both views</span>
+            <span class="task-reported-date">Last reported: November 20</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="agree-disagree" data-open-task2-detail="international-cooperation" data-sort-date="2026-11-21">
+          <span class="task-library-card-content">
+            <strong>Solving world problems through international cooperation</strong>
+            <span class="task-category-tag">Agree / disagree</span>
+            <span class="task-reported-date">Last reported: November 21</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task2-category="positive-negative" data-open-task2-detail="ambition-in-society" data-sort-date="2026-11-16">
+          <span class="task-library-card-content">
+            <strong>Is ambition a positive quality?</strong>
+            <span class="task-category-tag">Positive / negative development</span>
+            <span class="task-reported-date">Last reported: November 16</span>
+            <span class="task-card-link">Open essay question →</span>
+          </span>
+        </button>
+      </div>
+      <div class="share-prompt share-prompt-after"><p><strong>Took IELTS recently?</strong> Share your Task 2 question so other students can practise it.</p><a href="share.html?type=questions&amp;section=Writing%20Task%202">Share your question →</a></div>
+    </section>
+
+    <section class="panel task-workspace" id="task1Library" hidden>
+      <button class="small-button task-back" type="button" data-back-to-tasks>← All writing tasks</button>
+      <h2>Task 1 practice questions</h2>
+      
+      <p class="task-instructions">Choose a chart or diagram type to find a matching practice task.</p>
+      <div class="task-category-filter">
+        <label for="task1CategoryFilter">Task type</label>
+        <select id="task1CategoryFilter">
+          <option value="all">All Task 1 types</option>
+          <option value="table">Table</option>
+          <option value="pie-chart">Pie chart</option>
+          <option value="bar-chart">Bar chart</option>
+          <option value="line-graph">Line graph</option>
+          <option value="map">Map</option>
+          <option value="process">Process diagram</option>
+        </select>
+      </div>
+      <div class="task-sort-filter">
+        <label for="task1SortOrder">Sort by</label>
+        <select id="task1SortOrder">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="az">A–Z</option>
+        </select>
+      </div>
+
+      <div class="task-library-grid" id="task1TaskGrid">
+        <button class="task-library-card" type="button" data-task1-category="pie-chart" data-open-task-detail="forests-timber-2010" data-sort-date="2026-11-28">
+          <img src="../images/task1/forests-timber-2010.webp" alt="Two pie charts showing the share of the world's forests and of the world's timber in North America, South America, Asia/Oceania, Europe, Russia and South Africa in 2010" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>World's forests and timber by region (2010)</strong>
+            <span class="task-category-tag">Pie chart</span>
+            <span>Two pie charts · Last reported: November 28</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="line-graph" data-open-task-detail="gym-visits-europe-1990-2010" data-sort-date="2026-11-27">
+          <img src="../images/task1/gym-visits-europe-1990-2010.webp" alt="Line graph showing the percentage of people aged 18-24, 25-34, 35-44 and 45 and over who visited a gym in 1990, 1994, 1998, 2003, 2008 and 2010" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Percentage of people who visited a gym, by age (1990–2010)</strong>
+            <span class="task-category-tag">Line graph</span>
+            <span>Line graph · Last reported: November 27</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="process" data-open-task-detail="pineapple-process" data-sort-date="2026-11-27">
+          <img src="../images/task1/pineapple-process.webp" alt="Process diagram showing how pineapples are grown, washed and then made into juice, made into canned pineapple, or waxed, packed in crates and exported" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Growing and preparing pineapples and pineapple products</strong>
+            <span class="task-category-tag">Process diagram</span>
+            <span>Process diagram · Last reported: November 27</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="line-graph" data-open-task-detail="car-ownership-uk-1975-2005" data-sort-date="2026-11-28">
+          <img src="../images/task1/car-ownership-uk-1975-2005.webp" alt="Line graph showing households with no car, one car, two cars and three cars in the UK in 1975, 1985, 1995 and 2005" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Car ownership in the UK (1975–2005)</strong>
+            <span class="task-category-tag">Line graph</span>
+            <span>Line graph · Last reported: November 28</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="bar-chart" data-open-task-detail="work-hours-europe-2002" data-sort-date="2026-11-28">
+          <img src="../images/task1/work-hours-europe-2002.webp" alt="Four bar charts showing the percentage of workers in France, Denmark, Sweden and the UK by hours worked per week, from 1-14 hours to over 50 hours" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Weekly working hours in four European countries (2002)</strong>
+            <span class="task-category-tag">Bar chart</span>
+            <span>Four bar charts · Last reported: November 28</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="pie-chart" data-open-task-detail="adult-education-courses" data-sort-date="2026-11-29">
+          <img src="../images/task1/adult-education-courses.webp" alt="Two pie charts comparing the percentage of students taking art, modern languages, local history, music appreciation, cookery, fitness and dance, and IT courses in 1985 and this year" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Adult education courses in 1985 and this year</strong>
+            <span class="task-category-tag">Pie chart</span>
+            <span>Two pie charts · Last reported: November 29</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="table" data-open-task-detail="teacher-salaries-2009" data-sort-date="2026-11-29">
+          <img src="../images/task1/teacher-salaries-2009.webp" alt="Table showing teachers' starting salary, salary after 15 years, maximum salary in US dollars and years taken to reach the top salary in Australia, Denmark, Luxembourg, Korea and Japan" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Teachers' salaries in five countries (2009)</strong>
+            <span class="task-category-tag">Table</span>
+            <span>Table · Last reported: November 29</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="bar-chart" data-open-task-detail="households-cars-1971-2001" data-sort-date="2026-11-29">
+          <img src="../images/task1/households-cars-1971-2001.webp" alt="Bar chart showing households with no car, one car, and two cars or more in 1971, 1981, 1991 and 2001" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Households by number of cars (1971–2001)</strong>
+            <span class="task-category-tag">Bar chart</span>
+            <span>Bar chart · Last reported: November 29</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="line-graph" data-open-task-detail="banana-prices-1994-2004" data-sort-date="2026-11-29">
+          <img src="../images/task1/banana-prices-1994-2004.webp" alt="Line graph showing banana prices in US dollars per kilogram in Japan, France, Germany and the USA every year from 1994 to 2004" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Banana prices in four countries (1994–2004)</strong>
+            <span class="task-category-tag">Line graph</span>
+            <span>Line graph · Last reported: November 29</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="bar-chart" data-open-task-detail="housework-men-women" data-sort-date="2026-11-29">
+          <img src="../images/task1/housework-men-women.webp" alt="Two bar charts comparing the percentage of males and females who do cooking, cleaning, pet care and house repairs, and the average minutes they spend on each" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Housework done by men and women</strong>
+            <span class="task-category-tag">Bar chart</span>
+            <span>Two bar charts · Last reported: November 29</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="line-graph" data-open-task-detail="nitrogen-oxide-vehicles" data-sort-date="2026-12-11">
+          <img src="../images/task1/nitrogen-oxide-vehicles.webp" alt="Line graph showing nitrogen oxide emissions in grams per kilometre from buses, lorries, petrol cars and diesel cars at speeds from 10 to 130 kph" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Nitrogen oxide emissions of four vehicles at different speeds</strong>
+            <span class="task-category-tag">Line graph</span>
+            <span>Line graph · Last reported: December 11</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="line-graph" data-open-task-detail="australian-workforce-1962-2012" data-sort-date="2026-12-13">
+          <img src="../images/task1/australian-workforce-1962-2012.webp" alt="Line graph showing the percentage of the Australian workforce in services, manufacturing, agriculture, construction and mining in 1962, 1972, 1982, 1992, 2002 and 2012" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Australian workforce in five industries (1962–2012)</strong>
+            <span class="task-category-tag">Line graph</span>
+            <span>Line graph · Last reported: December 13</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="table" data-open-task-detail="water-use-four-countries" data-sort-date="2026-12-13">
+          <img src="../images/task1/water-use-four-countries.webp" alt="Table showing the percentage of water used for domestic use, industry and agriculture in Egypt, Saudi Arabia, New Zealand and Canada" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>The use of water in four countries</strong>
+            <span class="task-category-tag">Table</span>
+            <span>Table · Last reported: December 13</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="bar-chart" data-open-task-detail="study-abroad-costs" data-sort-date="2026-12-13">
+          <img src="../images/task1/study-abroad-costs.webp" alt="A table of the total expenditure of studying abroad in countries A, B, C and D in US dollars, and a bar chart of accommodation, tuition and living costs in each country" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Cost of studying abroad in four countries</strong>
+            <span class="task-category-tag">Bar chart</span>
+            <span>Table and bar chart · Last reported: December 13</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="pie-chart" data-open-task-detail="university-library-survey" data-sort-date="2026-11-06">
+          <img src="../images/task1/university-library-survey.webp" alt="Four pie charts showing how postgraduate and undergraduate students rated a university library&#x27;s range of books and its non-printed material as very good, satisfactory or very bad" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Students&#x27; opinions of a university library</strong>
+            <span class="task-category-tag">Pie chart</span>
+            <span>Four pie charts · Last reported: November 6</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="bar-chart" data-open-task-detail="trips-men-women-2007" data-sort-date="2026-11-06">
+          <img src="../images/task1/trips-men-women-2007.webp" alt="Horizontal bar chart showing the number of trips made by men and women in a European country in 2007 for day trips, sports and entertainment, visiting friends, shopping and travelling to work" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Trips made by men and women by purpose (2007)</strong>
+            <span class="task-category-tag">Bar chart</span>
+            <span>Horizontal bar chart · Last reported: November 6</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="bar-chart" data-open-task-detail="retirement-age-2004-2008" data-sort-date="2026-11-06">
+          <img src="../images/task1/retirement-age-2004-2008.webp" alt="Two bar charts showing the average retirement age of men and women in Denmark, France, Germany, Italy, the Netherlands, Sweden and the UK in 2004 and 2008" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Average retirement age of men and women (2004 and 2008)</strong>
+            <span class="task-category-tag">Bar chart</span>
+            <span>Two bar charts · Last reported: November 6</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="line-graph" data-open-task-detail="trains-punctuality-2000-2009" data-sort-date="2026-12-04">
+          <img src="../images/task1/trains-punctuality-2000-2009.webp" alt="Two line graphs: the number of train passengers in millions from 2000 to 2009, and the percentage of trains running on time compared with a target of 95%" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Train passengers and punctuality (2000–2009)</strong>
+            <span class="task-category-tag">Line graph</span>
+            <span>Two line graphs · Last reported: December 4</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="line-graph" data-open-task-detail="japan-population-age-groups" data-sort-date="2026-12-04">
+          <img src="../images/task1/japan-population-age-groups.webp" alt="Line graph showing the percentage of Japan&#x27;s population aged 0–14, 25–64 and 65 and over from 1960 to 2040" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Japan&#x27;s population by age group (1960–2040)</strong>
+            <span class="task-category-tag">Line graph</span>
+            <span>Including a forecast to 2040 · Last reported: December 4</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="bar-chart" data-open-task-detail="drug-company-sales-regions" data-sort-date="2026-12-04">
+          <img src="../images/task1/drug-company-sales-regions.webp" alt="Stacked bar chart showing the percentage of a drug company&#x27;s sales in America, Europe and Asia from 2002 to 2006" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>A drug company&#x27;s sales by region (2002–2006)</strong>
+            <span class="task-category-tag">Bar chart</span>
+            <span>America, Europe and Asia · Last reported: December 4</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="table" data-open-task-detail="urban-residents-survey-1980-2010" data-sort-date="2026-12-04">
+          <img src="../images/task1/urban-residents-survey-1980-2010.webp" alt="Two tables showing the percentage of urban residents who rated education, shops, environment, healthcare, transport and accommodation as good, neither good nor bad, or bad in 1980 and 2010" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Urban residents&#x27; opinions of city life (1980 and 2010)</strong>
+            <span class="task-category-tag">Table</span>
+            <span>Two tables · Last reported: December 4</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="bar-chart" data-open-task-detail="doctors-pay-2004" data-sort-date="2026-12-01">
+          <img src="../images/task1/doctors-pay-2004.webp" alt="Bar chart showing the annual pay, in thousands of US dollars, of doctors and other workers in France, Italy, the Czech Republic, Germany, Finland, Switzerland and the US in 2004" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Annual pay for doctors and other workers (2004)</strong>
+            <span class="task-category-tag">Bar chart</span>
+            <span>Seven countries · Last reported: December 1</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="line-graph" data-open-task-detail="phone-contract-costs" data-sort-date="2026-12-01">
+          <img src="../images/task1/phone-contract-costs.webp" alt="Line graph showing the average monthly contract cost in euros of four mobile phones, Domo, Lex, Sim TX and Alpha, from January to September 2002" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Monthly contract costs of four mobile phones (2002)</strong>
+            <span class="task-category-tag">Line graph</span>
+            <span>January–September 2002 · Last reported: December 1</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="pie-chart" data-open-task-detail="uk-university-reasons" data-sort-date="2026-11-23">
+          <img src="../images/task1/uk-university-reasons.webp" alt="Two pie charts showing the main reasons students chose a particular UK university in 1987 and 2007" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Why students chose a UK university (1987 and 2007)</strong>
+            <span class="task-category-tag">Pie chart</span>
+            <span>1987 and 2007 · Last reported: November 23</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="process" data-open-task-detail="solar-heater" data-sort-date="2026-11-23">
+          <img src="../images/task1/solar-heater.webp" alt="Diagrams showing a box with a transparent top and how it is used as a solar panel to heat air and to heat water" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Structure and uses of a solar heater</strong>
+            <span class="task-category-tag">Process diagram</span>
+            <span>Diagram · Last reported: November 23</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="map" data-open-task-detail="shalton-village" data-sort-date="2026-12-13">
+          <img src="../images/task1/image_2026-11-09_15-50-02.webp" alt="Maps showing Shalton village in 1910 and 2010" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Changes in Shalton village (1910–2010)</strong>
+            <span class="task-category-tag">Map</span>
+            <span>1910 and 2010 · Last reported: December 13</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="bar-chart" data-open-task-detail="journeys-to-school" data-sort-date="2026-11-08">
+          <img src="../images/task1/image_2026-11-09_15-50-03.webp" alt="Bar chart showing journeys to school by walking, bicycle, car and bus across four distance ranges" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Journeys to school by distance</strong>
+            <span class="task-category-tag">Bar chart</span>
+            <span>Four transport modes and distance ranges · Last reported: November 8</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="map" data-open-task-detail="harbour-changes" data-sort-date="2026-11-08">
+          <img src="../images/task1/photo_2026-11-09_15-50-18.webp" alt="Maps showing changes to a harbour between 1960 and now" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Changes to a harbour (1960–now)</strong>
+            <span class="task-category-tag">Map</span>
+            <span>1960 and now · Last reported: November 8</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="bar-chart" data-open-task-detail="australia-reservoir-levels" data-sort-date="2026-11-22">
+          <img src="../images/task1/australia-reservoir-levels.webp" alt="Bar chart showing reservoir water levels as a percentage of maximum in six Australian cities in October 2009 and October 2010" loading="lazy">
+          <span class="task-library-card-content">
+            <strong>Reservoir water levels in six Australian cities</strong>
+            <span class="task-category-tag">Bar chart</span>
+            <span>October 2009 and 2010 · Last reported: November 22</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="bar-chart" data-open-task-detail="dairy-production-2012" data-sort-date="2026-12-04">
+          <img src="../images/task1/dairy-production-2012.webp" alt="Bar charts showing the top three producers of milk, cheese, butter and milk powder in 2012, in metric tons" loading="lazy">
+          <span class="task-library-card-content">
+            <strong>Dairy production: top three producers (2012)</strong>
+            <span class="task-category-tag">Bar chart</span>
+            <span>Milk, cheese, butter and milk powder · Last reported: December 4</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="table" data-open-task-detail="medical-care-europe" data-sort-date="2026-11-20">
+          <img src="../images/task1/medical-care-europe.webp" alt="Table showing physicians and hospital beds per 1,000 people and the average hospital stay in Austria, France and Sweden in 1980, 1990 and 2000" loading="lazy">
+          <span class="task-library-card-content">
+            <strong>Medical care in three European countries (1980–2000)</strong>
+            <span class="task-category-tag">Table</span>
+            <span>Austria, France and Sweden · Last reported: November 20</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="bar-chart" data-open-task-detail="skilled-migrants-australia" data-sort-date="2026-11-21">
+          <img src="../images/task1/skilled-migrants-australia.webp" alt="Bar chart showing the number of accountants, cooks, software engineers and computer programmers who migrated to Australia each year from 2009 to 2012, in thousands" loading="lazy">
+          <span class="task-library-card-content">
+            <strong>Skilled migrants to Australia (2009–2012)</strong>
+            <span class="task-category-tag">Bar chart</span>
+            <span>Four occupations over four years · Last reported: November 21</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="bar-chart" data-open-task-detail="films-five-countries" data-sort-date="2026-11-10">
+          <img src="../images/task1/films-five-countries.webp" alt="Bar chart showing the number of films produced by five countries, A to E, in 2007, 2008 and 2009" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Films produced by five countries (2007–2009)</strong>
+            <span class="task-category-tag">Bar chart</span>
+            <span>Five countries over three years · Last reported: November 10</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="line-graph" data-open-task-detail="household-technology-uk" data-sort-date="2026-11-11">
+          <img src="../images/task1/household-technology-uk.webp" alt="Line graph showing the percentage of UK households with a CD player, telephone, computer, internet and DVD player from 1997 to 2001" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Household technology in the UK (1997–2001)</strong>
+            <span class="task-category-tag">Line graph</span>
+            <span>Five technologies, 1997–2001 · Last reported: November 11</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="table" data-open-task-detail="global-warming-suggestions" data-sort-date="2026-11-11">
+          <img src="../images/task1/global-warming-suggestions.webp" alt="Table ranking the top five suggestions for reducing global warming given by consumers and by researchers" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Ways to reduce global warming: consumers vs researchers</strong>
+            <span class="task-category-tag">Table</span>
+            <span>Top five suggestions ranked by two groups · Last reported: November 11</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="bar-chart" data-open-task-detail="cars-per-1000" data-sort-date="2026-11-03">
+          <img src="../images/task1/cars-per-1000.svg" alt="Bar chart showing cars per 1,000 people in five European countries and the average in 2005, 2009 and 2015" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Cars per 1,000 people in five European countries</strong>
+            <span class="task-category-tag">Bar chart</span>
+            <span>2005, 2009 and 2015 · Last reported: November 3</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+        <button class="task-library-card" type="button" data-task1-category="table" data-open-task-detail="waste-production" data-sort-date="2026-11-27">
+          <img src="../images/task1/image_2026-10-31_16-47-51.webp"
+            alt="Preview of the table showing waste production in six countries" loading="lazy" decoding="async">
+          <span class="task-library-card-content">
+            <strong>Waste production in six countries</strong>
+            <span class="task-category-tag">Table</span>
+            <span>1980, 1990 and 2000 · Last reported: November 27</span>
+            <span class="task-card-link">Open writing task →</span>
+          </span>
+        </button>
+      </div>
+      <div class="share-prompt share-prompt-after"><p><strong>Took IELTS recently?</strong> Describe the Task 1 chart or diagram you got so others can practise it.</p><a href="share.html?type=questions&amp;section=Writing%20Task%201">Share your task →</a></div>
+    </section>
+
+    <!-- SELECTED TASK 1 -->
+    <section class="panel task-workspace" id="task1Workspace" hidden>
+      <button class="small-button task-back" type="button" data-back-to-task-library>← Task 1 library</button>
+      <h2 id="task1TaskTitle">Academic Writing Task 1</h2>
+      <p class="task-instructions" id="task1TaskInstruction"></p>
+      <p class="task-instructions">
+        Summarise the information by selecting and reporting the main features,
+        and make comparisons where relevant.
+      </p>
+      <p id="task1ReportedDate" class="task-instructions" hidden></p>
+      <div class="word-count-guidance">
+        <strong>Write at least 150 words.</strong>
+        <span>Your response should be long enough to cover the main features clearly.</span>
+      </div>
+      <img class="task-image" id="task1TaskImage" alt="" loading="lazy" decoding="async">
+      <div class="writing-editor">
+        <label for="task1Draft"><strong>Your Task 1 response</strong></label>
+        <textarea id="task1Draft" placeholder="Write your introduction, overview and details here..."></textarea>
+        <div class="word-count-row" aria-live="polite">
+          <span>Word count: <strong id="task1WordCount">0</strong></span>
+          <span id="task1WordStatus">150-word minimum</span>
+        </div>
+        <div class="resource-actions">
+          <button class="small-button primary" type="button" data-save-draft="task1">Save draft</button>
+          <button class="small-button" type="button" data-clear-draft="task1">Clear draft</button>
+        </div>
+        <p class="helper" id="task1Status" aria-live="polite"></p>
+        <div class="ai-check" data-ai-check="task1">
+          <button class="small-button ai-check-btn" type="button">✦ Check my writing with AI</button>
+          <p class="ai-check-note">Free AI estimate of your band for each criterion, with corrections. It is not an official IELTS score. Your answer is sent to an AI to be marked and is not saved by Englisity.</p>
+          <div class="ai-result" hidden aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel task-workspace" id="task2Workspace" hidden>
+      <button class="small-button task-back" type="button" data-back-to-task2-library>← Task 2 library</button>
+      <h2 id="task2TaskTitle">Academic Writing Task 2</h2>
+      <p class="task-instructions">Write an essay in response to the question. Support your ideas with explanations and relevant examples.</p>
+      <div class="word-count-guidance">
+        <strong>Write at least 250 words.</strong>
+        <span>Your response should develop a clear position and support it with relevant explanations and examples.</span>
+      </div>
+      <blockquote id="task2Prompt" class="task-instructions"></blockquote>
+      <p id="task2ReportedDate" class="task-instructions" hidden></p>
+      <p id="task2AlsoReported" class="task-instructions task-also-reported" hidden></p>
+      <div class="writing-editor">
+        <label for="task2Draft"><strong>Your essay</strong></label>
+        <textarea id="task2Draft" placeholder="Write your introduction, body paragraphs and conclusion here..."></textarea>
+        <div class="word-count-row" aria-live="polite">
+          <span>Word count: <strong id="task2WordCount">0</strong></span>
+          <span id="task2WordStatus">250-word minimum</span>
+        </div>
+        <div class="resource-actions">
+          <button class="small-button primary" type="button" data-save-draft="task2">Save draft</button>
+          <button class="small-button" type="button" data-clear-draft="task2">Clear draft</button>
+        </div>
+        <p class="helper" id="task2Status" aria-live="polite"></p>
+        <div class="ai-check" data-ai-check="task2">
+          <button class="small-button ai-check-btn" type="button">✦ Check my writing with AI</button>
+          <p class="ai-check-note">Free AI estimate of your band for each criterion, with corrections. It is not an official IELTS score. Your answer is sent to an AI to be marked and is not saved by Englisity.</p>
+          <div class="ai-result" hidden aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="panel self-review-panel" id="writingSelfReview">
+      <h2>Review your writing before you finish</h2>
+      <p class="task-instructions">Use these prompts to check your work. This checklist supports self-review; it does not calculate an IELTS band score.</p>
+      <details>
+        <summary><strong>Academic Task 1 checklist</strong></summary>
+        <ul class="self-review-list">
+          <li><label><input type="checkbox"> I included a clear overview of the main features.</label></li>
+          <li><label><input type="checkbox"> I selected the most important data or stages instead of describing everything.</label></li>
+          <li><label><input type="checkbox"> My comparisons are accurate and supported by the visual information.</label></li>
+          <li><label><input type="checkbox"> My information is grouped logically and I used the correct units and dates.</label></li>
+          <li><label><input type="checkbox"> I checked grammar, spelling and the 150-word minimum.</label></li>
+        </ul>
+      </details>
+      <details>
+        <summary><strong>Task 2 essay checklist</strong></summary>
+        <ul class="self-review-list">
+          <li><label><input type="checkbox"> I answered every part of the question and made my position clear.</label></li>
+          <li><label><input type="checkbox"> Each body paragraph develops a main idea with explanation or an example.</label></li>
+          <li><label><input type="checkbox"> My ideas follow a logical order and linking words sound natural.</label></li>
+          <li><label><input type="checkbox"> My vocabulary is precise and my sentence structures are varied and controlled.</label></li>
+          <li><label><input type="checkbox"> I checked grammar, spelling, punctuation and the 250-word minimum.</label></li>
+        </ul>
+      </details>
+    </section>
+<section class="panel" id="officialGuidance">
+      <h2>Official guidance</h2>
+      <a class="resource-url" href="https://ielts.org/take-a-test/preparation-resources"
+        target="_blank" rel="noopener noreferrer">IELTS preparation resources ↗</a>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <strong>Englisity</strong>
+    <a href="../index.html">Back home ↑</a>
+  </footer>
+
+  <script is:inline>
+    const taskChooser = document.getElementById("taskChooser");
+    const taskLibrary = document.getElementById("task1Library");
+    const task1Workspace = document.getElementById("task1Workspace");
+    const task2Library = document.getElementById("task2Library");
+    const task2Workspace = document.getElementById("task2Workspace");
+    const officialGuidance = document.getElementById("officialGuidance");
+
+    function setupTaskSorting(gridId, sortId) {
+      const grid = document.getElementById(gridId);
+      const sort = document.getElementById(sortId);
+      const cards = [...grid.querySelectorAll(".task-library-card")];
+      function applySort() {
+        const mode = sort.value;
+        const sorted = [...cards].sort((a, b) => {
+          if (mode === "az") {
+            const aTitle = a.querySelector("strong")?.textContent.trim() || "";
+            const bTitle = b.querySelector("strong")?.textContent.trim() || "";
+            return aTitle.localeCompare(bTitle, undefined, { sensitivity: "base" });
+          }
+          const aDate = a.dataset.sortDate || "";
+          const bDate = b.dataset.sortDate || "";
+          if (!aDate && !bDate) return 0;
+          if (!aDate) return 1;
+          if (!bDate) return -1;
+          return mode === "newest" ? bDate.localeCompare(aDate) : aDate.localeCompare(bDate);
+        });
+        sorted.forEach(card => grid.appendChild(card));
+      }
+      sort.addEventListener("change", applySort);
+      applySort();
+    }
+
+    function setupCategoryFilter(selectId, gridId, cardSelector, emptyMessage) {
+      const select = document.getElementById(selectId);
+      const grid = document.getElementById(gridId);
+      const cards = [...grid.querySelectorAll(cardSelector)];
+      const empty = document.createElement("p");
+      empty.className = "task-empty-state";
+      empty.textContent = emptyMessage;
+
+      function filterCards() {
+        const category = select.value;
+        let visible = 0;
+        cards.forEach(card => {
+          const show = category === "all" || card.dataset[selectId === "task1CategoryFilter" ? "task1Category" : "task2Category"] === category;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        empty.hidden = visible > 0;
+        if (!empty.isConnected) grid.appendChild(empty);
+      }
+
+      select.addEventListener("change", filterCards);
+      filterCards();
+    }
+
+    setupCategoryFilter("task1CategoryFilter", "task1TaskGrid", "[data-task1-category]", "No tasks in this category yet. More practice tasks will be added.");
+    setupCategoryFilter("task2CategoryFilter", "task2TaskGrid", "[data-task2-category]", "No questions in this category yet. More essay questions will be added.");
+    setupTaskSorting("task1TaskGrid", "task1SortOrder");
+    setupTaskSorting("task2TaskGrid", "task2SortOrder");
+
+    // Latest reported questions: the four newest cards from both libraries, shown above the task chooser.
+    const writingLatest = document.getElementById("writingLatest");
+    (function buildLatestQuestions() {
+      const list = document.getElementById("writingLatestList");
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const cards = [...document.querySelectorAll(".task-library-card[data-sort-date]")]
+        .filter(card => card.dataset.openTaskDetail || card.dataset.openTask2Detail)
+        .sort((a, b) => b.dataset.sortDate.localeCompare(a.dataset.sortDate));
+      cards.slice(0, 4).forEach(card => {
+        const isTask1 = Boolean(card.dataset.openTaskDetail);
+        const id = isTask1 ? card.dataset.openTaskDetail : card.dataset.openTask2Detail;
+        const [, month, day] = card.dataset.sortDate.split("-").map(Number);
+        const link = document.createElement("a");
+        link.href = "#" + (isTask1 ? "task1/" : "task2/") + encodeURIComponent(id);
+        const time = document.createElement("time");
+        time.dateTime = card.dataset.sortDate;
+        const monthLabel = document.createElement("small");
+        monthLabel.textContent = months[month - 1] || "";
+        time.append(monthLabel, String(day));
+        const text = document.createElement("span");
+        text.className = "latest-text";
+        const kind = document.createElement("span");
+        kind.className = "latest-skill";
+        const tag = card.querySelector(".task-category-tag");
+        kind.textContent = (isTask1 ? "Task 1" : "Task 2") + (tag ? " · " + tag.textContent.trim() : "");
+        const title = document.createElement("strong");
+        title.textContent = (card.querySelector("strong") || card).textContent.trim();
+        text.append(kind, title);
+        const go = document.createElement("span");
+        go.className = "latest-go";
+        go.setAttribute("aria-hidden", "true");
+        go.textContent = "→";
+        link.append(time, text, go);
+        // Open the task exactly like its card does (the router then adds #task1/... to the address).
+        link.addEventListener("click", event => { event.preventDefault(); card.click(); });
+        const item = document.createElement("li");
+        item.append(link);
+        list.append(item);
+      });
+      writingLatest.hidden = !list.children.length || taskChooser.hidden;
+    })();
+
+    function hideAllViews() {
+      [taskChooser, taskLibrary, task1Workspace, task2Library, task2Workspace].forEach(view => view.hidden = true);
+      officialGuidance.hidden = true;
+      writingLatest.hidden = true;
+    }
+
+    function showTaskChooser() {
+      hideAllViews();
+      taskChooser.hidden = false;
+      officialGuidance.hidden = false;
+      writingLatest.hidden = !document.getElementById("writingLatestList").children.length;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showTaskLibrary() {
+      hideAllViews();
+      taskLibrary.hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const task1Tasks = {
+      "forests-timber-2010": {
+        data: "Two pie charts, 2010, percentages. World's forests: South America 26.5%; Russia 24.2%; North America 21.9%; South Africa 13.2%; Asia/Oceania 9.2%; Europe 5%. World's timber: Russia 37.5%; South America 15%; Asia/Oceania 14.3%; North America 12.8%; South Africa 11.2%; Europe 9.2%. Russia has about a quarter of the forests but over a third of the timber; South America and North America have a much bigger share of the forests than of the timber; Europe is smallest in both. (The chart labels the region 'South Africa'.)",
+        title: "World's forests and timber by region (2010)",
+        instruction: "The graphs below show the percentage of the world's forests and the percentage of the world's timber production in different regions of the world.",
+        image: "../images/task1/forests-timber-2010.webp",
+        alt: "Two pie charts showing the share of the world's forests and of the world's timber in North America, South America, Asia/Oceania, Europe, Russia and South Africa in 2010",
+        reported: "November 28"
+      },
+      "gym-visits-europe-1990-2010": {
+        data: "Line graph, percentage of people visiting a gym (values read from the graph), 1990 / 1994 / 1998 / 2003 / 2008 / 2010. 18-24: 12 / 24 / 34.5 / 52 / 45.5 / 48. 25-34: 9.5 / 20 / 31.5 / 56 / 54 / 60. 35-44: 6 / 13.5 / 20 / 29 / 26.5 / 36. 45 and over: 3 / 7 / 13 / 9 / 15 / 12. All groups rose overall; 18-24 was highest until about 2000, then 25-34 overtook it and ended highest at 60%; the 45 and over group stayed lowest (never above 15%).",
+        title: "Percentage of people who visited a gym, by age (1990–2010)",
+        instruction: "The chart below gives information about European people of different age groups who went to the gym once a month or more between 1990 and 2010.",
+        image: "../images/task1/gym-visits-europe-1990-2010.webp",
+        alt: "Line graph showing the percentage of people aged 18-24, 25-34, 35-44 and 45 and over who visited a gym in 1990, 1994, 1998, 2003, 2008 and 2010",
+        reported: "November 27"
+      },
+      "pineapple-process": {
+        data: "Process diagram. Growing: temperature 23-30°C; crowns are planted 26 cm apart; after 7 months the plants are sprayed with 'ethaline' (the picture's spelling; the chemical is ethylene); 5 months later the plant is 30 cm tall and the fruit weighs 2 kg. Preparing: the pineapples are washed, then follow three routes. 1) Smaller fruit: the top is cut off, the fruit is cut/peeled, put through an extractor and made into juice (carton). 2) Medium fruit: the top is cut off, the fruit is peeled and cut into rings and pieces, which are canned. 3) Larger fruit: sprayed with wax, packed in crates and exported by ship. About 12 months from planting to harvest.",
+        title: "Growing and preparing pineapples and pineapple products",
+        instruction: "The diagram below shows the process of growing and preparing pineapples and pineapple products.",
+        image: "../images/task1/pineapple-process.webp",
+        alt: "Process diagram showing how pineapples are grown, washed and then made into juice, made into canned pineapple, or waxed, packed in crates and exported",
+        reported: "November 27"
+      },
+      "car-ownership-uk-1975-2005": {
+        data: "Line graph, car ownership in the UK (axis 0-50; values read from the graph, usually described as the percentage of households), 1975 / 1985 / 1995 / 2005. No car: 43 / 25 / 24 / 22. 1 car: 45 / 38 / 42 / 45. 2 cars: 7 / 14 / 15 / 18. 3 cars: 3 / 5 / 6 / 9. One car was the most common throughout; households without a car fell sharply from 1975 to 1985 and then slowly; two- and three-car households rose steadily.",
+        title: "Car ownership in the UK (1975–2005)",
+        instruction: "The chart below gives information about car ownership in the UK from 1975 to 2005.",
+        image: "../images/task1/car-ownership-uk-1975-2005.webp",
+        alt: "Line graph showing households with no car, one car, two cars and three cars in the UK in 1975, 1985, 1995 and 2005",
+        reported: "November 28"
+      },
+      "work-hours-europe-2002": {
+        data: "Four bar charts, percentage of workers by hours per week (values read from the bars), groups 1-14 / 15-20 / 21-30 / 31-35 / 36-40 / 41-45 / 46-50 / 50+. France: 9 / 15 / 12 / 51 / 36 / 10 / 20 / 9. Denmark: 9 / 10 / 9 / 24 / 70 / 12 / 10 / 10. Sweden: 8 / 19 / 20 / 35 / 80 / 30 / 10 / 8. UK: 8 / 7 / 8 / 10 / 50 / 15 / 19 / 21. 36-40 hours is the most common group in Denmark, Sweden and the UK; in France it is 31-35 hours; the UK has the largest share working more than 45 hours.",
+        title: "Weekly working hours in four European countries (2002)",
+        instruction: "The charts below show the figures for work hours per week in the industrial sector in four European countries in 2002.",
+        image: "../images/task1/work-hours-europe-2002.webp",
+        alt: "Four bar charts showing the percentage of workers in France, Denmark, Sweden and the UK by hours worked per week, from 1-14 hours to over 50 hours",
+        reported: "November 28"
+      },
+      "adult-education-courses": {
+        data: "Two pie charts, percentage of students. 1985: modern languages (French, German, Spanish) 24%; fitness and dance 22%; art 17%; local history 15%; cookery 14%; music appreciation 8%. This year: IT 27%; fitness and dance 22%; cookery 19%; modern languages 17%; art 15%. IT is new and now the most popular; local history and music appreciation are no longer offered; modern languages fell from 24% to 17%; fitness and dance stayed at 22%; cookery rose from 14% to 19%.",
+        title: "Adult education courses in 1985 and this year",
+        instruction: "The pie charts below show the percentage of students at one adult education centre taking various courses offered in 1985 and this year.",
+        image: "../images/task1/adult-education-courses.webp",
+        alt: "Two pie charts comparing the percentage of students taking art, modern languages, local history, music appreciation, cookery, fitness and dance, and IT courses in 1985 and this year",
+        reported: "November 29"
+      },
+      "teacher-salaries-2009": {
+        data: "Table, salary per year in US$: starting / after 15 years / maximum / years to reach the top salary. Australia 34,600 / 48,000 / 48,000 / 9. Denmark 47,000 / 54,000 / 54,000 / 8. Luxembourg 80,000 / 112,000 / 139,000 / 30. Korea 30,500 / 52,600 / 84,500 / 37. Japan 28,000 / 49,000 / 62,400 / 34. Luxembourg pays most at every stage; Australia and Denmark reach their (lower) maximum quickly (9 and 8 years); Korea and Japan start lowest but take 34-37 years to reach much higher maximums.",
+        title: "Teachers' salaries in five countries (2009)",
+        instruction: "The table below shows the salaries of secondary/high school teachers in 2009.",
+        image: "../images/task1/teacher-salaries-2009.webp",
+        alt: "Table showing teachers' starting salary, salary after 15 years, maximum salary in US dollars and years taken to reach the top salary in Australia, Denmark, Luxembourg, Korea and Japan",
+        reported: "November 29"
+      },
+      "households-cars-1971-2001": {
+        data: "Bar chart, percentage of households (values read from the bars), 1971 / 1981 / 1991 / 2001. No car: 47 / 42 / 30 / 28. 1 car: 35 / 31 / 47 / 43. 2 cars and more: 16 / 28 / 21 / 28. No car was the largest group in 1971 and 1981, but one car was the largest in 1991 and 2001; households without a car fell steadily; two or more cars rose overall but dipped in 1991.",
+        title: "Households by number of cars (1971–2001)",
+        instruction: "The bar chart shows changes in the percentage of households with cars in one European country between 1971 and 2001.",
+        image: "../images/task1/households-cars-1971-2001.webp",
+        alt: "Bar chart showing households with no car, one car, and two cars or more in 1971, 1981, 1991 and 2001",
+        reported: "November 29"
+      },
+      "banana-prices-1994-2004": {
+        data: "Line graph, US$ per kilogram (values read from the graph), 1994 / 1995 / 1996 / 1997 / 1998 / 1999 / 2000 / 2001 / 2002 / 2003 / 2004. Japan: 1.90 / 2.90 / 2.00 / 1.90 / 2.00 / 2.20 / 2.10 / 1.60 / 2.10 / 2.10 / 2.50. France: 1.70 / 1.70 / 1.70 / 1.70 / 1.60 / 1.80 / 1.30 / 1.75 / 1.60 / 1.00 / 1.50. Germany: 1.40 / 1.30 / 1.50 / 1.50 / 1.40 / 1.50 / 1.25 / 1.40 / 1.20 / 1.20 / 1.20. USA: 0.80 / 1.20 / 1.20 / 1.05 / 1.20 / 1.10 / 1.10 / 1.10 / 1.10 / 1.10 / 1.10. Japan was the most expensive almost every year (peak 2.90 in 1995, except 2001 when France was higher); the USA was the cheapest, steady at about 1.10 after 1995; France and Germany fluctuated and ended lower than they started.",
+        title: "Banana prices in four countries (1994–2004)",
+        instruction: "The graph below shows the price of bananas in four countries between 1994 and 2004.",
+        image: "../images/task1/banana-prices-1994-2004.webp",
+        alt: "Line graph showing banana prices in US dollars per kilogram in Japan, France, Germany and the USA every year from 1994 to 2004",
+        reported: "November 29"
+      },
+      "housework-men-women": {
+        data: "Two bar charts (values read from the bars). Percentage who do each task, males / females: cooking 60 / 82; cleaning 40 / 63; pet care 22 / 21; house repairs 18 / 8. Average time in minutes, males / females: cooking 60 / 85; cleaning 45 / 68; pet care 20 / 20; house repairs 18 / 5. More women than men cook and clean, and they spend longer on it; pet care is about equal; house repairs is the only task where men lead in both participation and time.",
+        title: "Housework done by men and women",
+        instruction: "The first chart below shows the percentages of women and men in a country involved in some kinds of home tasks (cooking, cleaning, pet caring and repairing the house). The second chart shows the amount of time each gender spent on each task per day.",
+        image: "../images/task1/housework-men-women.webp",
+        alt: "Two bar charts comparing the percentage of males and females who do cooking, cleaning, pet care and house repairs, and the average minutes they spend on each",
+        reported: "November 29"
+      },
+      "nitrogen-oxide-vehicles": {
+        data: "Line graph, nitrogen oxide emission in g/km (values read from the graph) at 10 / 20 / 30 / 40 / 50 / 60 / 70 / 80 / 90 / 100 / 110 / 120 / 130 kph. Buses: 40 / 38 / 34 / 32 / 29 / 26 / 30 / 33 / 34.5 / 35.5 / 38 / 39.5 / 42. Lorries: 32.5 / 30.3 / 28.8 / 26.7 / 24.8 / 22.3 / 20 / 18 / 17.7 / 18.4 / 19.7 / 22.2 / 25. Petrol car: 10.3 / 10.3 / 10 / 9.2 / 9.2 / 9.2 / 9.1 / 9.1 / 9.1 / 9.1 / 9.7 / 10.3 / 10.8. Diesel car: 6.6 / 5.5 / 5.4 / 4.8 at 40 kph and stays at 4.8 to 130 kph. Buses produce the most at every speed (lowest 26 at 60 kph), lorries next (lowest about 17.7 at 90 kph); both fall then rise; petrol cars stay around 9-11 and diesel cars are lowest (about 5).",
+        title: "Nitrogen oxide emissions of four vehicles at different speeds",
+        instruction: "The given graph shows the nitrogen oxide emissions produced by four vehicles.",
+        image: "../images/task1/nitrogen-oxide-vehicles.webp",
+        alt: "Line graph showing nitrogen oxide emissions in grams per kilometre from buses, lorries, petrol cars and diesel cars at speeds from 10 to 130 kph",
+        reported: "December 11"
+      },
+      "australian-workforce-1962-2012": {
+        data: "Line graph, percentage of the workforce (values read from the graph), 1962 / 1972 / 1982 / 1992 / 2002 / 2012. Services: 53 / 58 / 65 / 72 / 76 / 78. Manufacturing: 27 / 25 / 20 / 15 / 12 / 10. Agriculture: 11 / 9 / 8 / 7 / 5 / 3. Construction: about 10 throughout (9.7 rising slightly to 10.5). Mining: 1 / 2 / 2.5 / 2.3 / 1 / 2. Services grew steadily and employed most workers throughout; manufacturing and agriculture declined; construction overtook agriculture around 1970 and manufacturing by 2012; mining stayed the smallest.",
+        title: "Australian workforce in five industries (1962–2012)",
+        instruction: "The graph below shows the percentage of the Australian workforce in five industries between 1962 and 2012.",
+        image: "../images/task1/australian-workforce-1962-2012.webp",
+        alt: "Line graph showing the percentage of the Australian workforce in services, manufacturing, agriculture, construction and mining in 1962, 1972, 1982, 1992, 2002 and 2012",
+        reported: "December 13"
+      },
+      "water-use-four-countries": {
+        data: "Table, percentage of water use: domestic / industry / agriculture. Egypt 8 / 10 / 82. Saudi Arabia 6 / 30 / 64. New Zealand 10 / 46 / 44. Canada 20 / 70 / 10. Agriculture uses most water in Egypt and Saudi Arabia; industry uses most in Canada and New Zealand (where industry and agriculture are almost equal); domestic use is the smallest share everywhere, highest in Canada (20%).",
+        title: "The use of water in four countries",
+        instruction: "The table below shows water use for different purposes in four countries.",
+        image: "../images/task1/water-use-four-countries.webp",
+        alt: "Table showing the percentage of water used for domestic use, industry and agriculture in Egypt, Saudi Arabia, New Zealand and Canada",
+        reported: "December 13"
+      },
+      "study-abroad-costs": {
+        data: "Table, total expenditure of studying abroad in US$: A 875; B 735; C 540; D 435. Bar chart, average spending per week in US$, accommodation / tuition / living cost: A 220 / 358 / 430; B 280 / 320 / 350; C 240 / 250 / 275; D 200 / 235 / 225. Country A is the most expensive and D the cheapest in the table; living cost is the biggest item in A, B and C, tuition in D; accommodation is the smallest item everywhere. (The table is total expenditure; the bars are the average amount spent per week, so they do not add up to the totals. The picture spells 'accomodation'.)",
+        title: "Cost of studying abroad in four countries",
+        instruction: "The table and bar chart below provide a breakdown of the total expenditure and the average amount of money spent by students per week while studying abroad in four countries.",
+        image: "../images/task1/study-abroad-costs.webp",
+        alt: "A table of the total expenditure of studying abroad in countries A, B, C and D in US dollars, and a bar chart of accommodation, tuition and living costs in each country",
+        reported: "December 13"
+      },
+      "university-library-survey": {
+        data: "Four pie charts, percentage of students' ratings of a university library (each chart adds up to 100%). Range of books: postgraduates very good 55%, satisfactory 33%, very bad 12%; undergraduates very good 28%, satisfactory 50%, very bad 22%. Non-printed material (e.g. video, CD/DVD): postgraduates very good 27%, satisfactory 48%, very bad 25%; undergraduates very good 52%, satisfactory 25%, very bad 23%. Postgraduates rate the books more highly; undergraduates rate the non-printed material more highly.",
+        title: "Students' opinions of a university library",
+        instruction: "The charts below show the responses of undergraduate and postgraduate students to a questionnaire about a university library.",
+        image: "../images/task1/university-library-survey.webp",
+        alt: "Four pie charts showing how postgraduate and undergraduate students rated a university library's range of books and its non-printed material as very good, satisfactory or very bad",
+        reported: "November 6"
+      },
+      "trips-men-women-2007": {
+        data: "Horizontal bar chart, number of trips in 2007 (values read from the bars; no unit given). Women / men: day trip 24 / 37; sports and entertainment 132 / 142; visiting friends 206 / 197; shopping 283 / 193; travelling to work 213 / 334. Men make far more trips to work; women make far more shopping trips; day trips are the least common purpose for both.",
+        title: "Trips made by men and women by purpose (2007)",
+        instruction: "The chart below shows the number of trips made by men and women in a European country in 2007, and the purpose of these trips.",
+        image: "../images/task1/trips-men-women-2007.webp",
+        alt: "Horizontal bar chart showing the number of trips made by men and women in a European country in 2007 for day trips, sports and entertainment, visiting friends, shopping and travelling to work",
+        reported: "November 6"
+      },
+      "retirement-age-2004-2008": {
+        data: "Two bar charts, average retirement age in years (values read from the bars), 2004 / 2008. Men: Denmark 62 / 62.5; France 58.7 / 59; Germany 61 / 62; Italy 60 / 60; Netherlands 62.7 / 63; Sweden 63.2 / 63.5; UK 62.7 / 62.9. Women: Denmark 59.9 / 60.5; France 58.8 / 58.7; Germany 60.5 / 61; Italy 60 / 59.4; Netherlands 62 / 62.5; Sweden 63 / 63.5; UK 61 / 61.7. Retirement ages rose in most countries; Sweden is highest and France lowest for both sexes; women's ages fell slightly in France and Italy, and men's stayed the same in Italy.",
+        title: "Average retirement age of men and women (2004 and 2008)",
+        instruction: "The bar charts below show the average retirement age of men and women in seven countries in 2004 and 2008.",
+        image: "../images/task1/retirement-age-2004-2008.webp",
+        alt: "Two bar charts showing the average retirement age of men and women in Denmark, France, Germany, Italy, the Netherlands, Sweden and the UK in 2004 and 2008",
+        reported: "November 6"
+      },
+      "trains-punctuality-2000-2009": {
+        data: "Two line graphs (values read from the lines). 1) Train passengers, millions, 2000–2009: 36.3, 41, 42.3, 36.7, 42, 47.5, 42.3, 42, 40, 42.3 (peak 47.5 in 2005). 2) Percentage of trains running on time, 2000–2009: 92, 93.5, 95, 95.5, 96, 94.7, 92, 93, 97, 97; target 95% every year. Punctuality met or beat the target in 2002–2004 and 2008–2009, and fell below it in 2000–2001 and 2005–2007.",
+        title: "Train passengers and punctuality (2000–2009)",
+        instruction: "The first graph shows the number of train passengers from 2000 to 2009. The second graph shows the percentage of trains running on time compared with the target.",
+        image: "../images/task1/trains-punctuality-2000-2009.webp",
+        alt: "Two line graphs: the number of train passengers in millions from 2000 to 2009, and the percentage of trains running on time compared with a target of 95%",
+        reported: "December 4"
+      },
+      "japan-population-age-groups": {
+        data: "Line graph, percentage of Japan's population by age group (values read from the lines), 1960 / 1970 / 1980 / 1990 / 2000 / 2010 / 2020 / 2030 / 2040: 0–14: 30 / 35 / 28 / 29 / 20 / 18 / 15 / 12 / 10; 25–64: 65 / 70 / 68 / 70 / 68 / 65 / 60 / 55 / 57; 65+: 5 / 5 / 10 / 11 / 15 / 25 / 30 / 30 / 35. The 65+ group overtakes the 0–14 group between 2000 and 2010; later years are a forecast.",
+        title: "Japan's population by age group (1960–2040)",
+        instruction: "The chart below shows Japan’s population by age group from 1960, including a forecast to 2040.",
+        image: "../images/task1/japan-population-age-groups.webp",
+        alt: "Line graph showing the percentage of Japan's population aged 0–14, 25–64 and 65 and over from 1960 to 2040",
+        reported: "December 4"
+      },
+      "drug-company-sales-regions": {
+        data: "Stacked bar chart, percentage of total sales by region (each year adds up to 100%). 2002 / 2003 / 2004 / 2005 / 2006: America 41 / 35 / 27 / 29 / 30; Europe 34 / 35 / 38 / 34 / 30; Asia 25 / 30 / 35 / 37 / 40. Asia rises steadily and is the largest share by 2006; America falls from the largest share in 2002.",
+        title: "A drug company's sales by region (2002–2006)",
+        instruction: "The chart below shows the percentage of a drug company’s total sales, by region, from 2002 to 2006.",
+        image: "../images/task1/drug-company-sales-regions.webp",
+        alt: "Stacked bar chart showing the percentage of a drug company's sales in America, Europe and Asia from 2002 to 2006",
+        reported: "December 4"
+      },
+      "urban-residents-survey-1980-2010": {
+        data: "Two tables, percentage of urban residents, Good / Neither good nor bad / Bad. 1980: Education 82 / 17 / 6; Shops 75 / 11 / 14; Environment 72 / 20 / 8; Healthcare 64 / 24 / 12; Transport system 54 / 31 / 14; Accommodation 56 / 34 / 10. 2010: Education 76 / 13 / 11; Shops 81 / 9 / 10; Environment 64 / 16 / 20; Healthcare 83 / 10 / 7; Transport system 67 / 22 / 11; Accommodation 65 / 17 / 18.",
+        title: "Urban residents' opinions of city life (1980 and 2010)",
+        instruction: "The tables below show the results of a survey of urban residents’ opinions on various aspects of life in 1980 and 2010.",
+        image: "../images/task1/urban-residents-survey-1980-2010.webp",
+        alt: "Two tables showing the percentage of urban residents who rated education, shops, environment, healthcare, transport and accommodation as good, neither good nor bad, or bad in 1980 and 2010",
+        reported: "December 4"
+      },
+      "doctors-pay-2004": {
+        data: "Horizontal bar chart, annual pay in thousands of US dollars, 2004 (values read from the bars). Other workers / doctors: France 30 / 70; Italy 20 / 60; Czech Republic 20 / 63; Germany 20 / 62; Finland 25 / 50; Switzerland 40 / 70; the US 45 / 120. Doctors earn more than other workers in every country; the US pays both groups the most, and Finland pays doctors the least.",
+        title: "Annual pay for doctors and other workers (2004)",
+        instruction: "The graph below shows the annual pay (in thousands of US dollars) for doctors and other workers in seven countries in 2004.",
+        image: "../images/task1/doctors-pay-2004.webp",
+        alt: "Bar chart showing the annual pay, in thousands of US dollars, of doctors and other workers in France, Italy, the Czech Republic, Germany, Finland, Switzerland and the US in 2004",
+        reported: "December 1"
+      },
+      "phone-contract-costs": {
+        data: "Line graph, average cost of a monthly contract in euros (values read from the lines). Jan / Feb / Mar / Apr / May / Jun / Jul / Aug / Sept 2002: Domo 15 / 16 / 17 / 15.5 / 20 / 20 / 25 / 24 / 23; Lex 13 / 10 / 13 / 13 / 14.5 / 13 / 15.5 / 15.5 / 19; Sim TX 9 / 8 / 9.5 / 11 / 11 / 14.5 / 10 / 9 / 8; Alpha 5 / 5 / 6 / 7 / 6 / 5 / 10 / 13 / 25. Domo is the most expensive until August; Alpha overtakes all the others in September.",
+        title: "Monthly contract costs of four mobile phones (2002)",
+        instruction: "The graph below shows the average cost of a monthly contract for four different mobile phones in a European country from January to September 2002.",
+        image: "../images/task1/phone-contract-costs.webp",
+        alt: "Line graph showing the average monthly contract cost in euros of four mobile phones, Domo, Lex, Sim TX and Alpha, from January to September 2002",
+        reported: "December 1"
+      },
+      "uk-university-reasons": {
+        data: "Two pie charts, main reasons students chose a particular UK university (percentages as given). 1987: quality of resources 21%, suitable degree courses 35%, close to parents' home 10%, quality of teaching 15%, good sports and social activities 19%. 2007: quality of resources 17%, suitable degree courses 37%, close to parents' home 22%, quality of teaching 8%, good sports and social activities 6% (the 2007 figures shown add up to 90%).",
+        title: "Why students chose a UK university (1987 and 2007)",
+        instruction: "The pie charts below show the main reasons why students chose to study at a particular UK university in 1987 and 2007.",
+        image: "../images/task1/uk-university-reasons.webp",
+        alt: "Two pie charts showing the main reasons students chose a particular UK university in 1987 and 2007",
+        reported: "November 23"
+      },
+      "solar-heater": {
+        data: "Three diagrams. 1) Box with a transparent top: a box with an inlet pipe on one side and an outlet pipe on the other, covered by a transparent top. 2) Solar panel to heat air: the sun's rays (heat energy) pass through the transparent top into the box; cool air goes in through the inlet and warm air comes out through the outlet. 3) Solar panel to heat water: the same box with a water pipe that winds back and forth inside it under the transparent top; the sun's rays heat it; cool water goes in through the inlet and warm water comes out through the outlet.",
+        title: "Structure and uses of a solar heater",
+        instruction: "The diagrams below illustrate the structure and application of a solar heater.",
+        image: "../images/task1/solar-heater.webp",
+        alt: "Diagrams showing a box with a transparent top and how it is used as a solar panel to heat air and to heat water",
+        reported: "November 23"
+      },
+      "waste-production": {
+        data: "Table, waste production in millions of tonnes. 1980 / 1990 / 2000: Ireland 0.6 / no data / 5; Japan 28 / 32 / 53; Korea no data / 31 / 19; Poland 4 / 5 / 6.6; Portugal 2 / 3 / 5; US 131 / 151 / 192.",
+        title: "Waste production in six countries",
+        instruction: "The table below shows the amount of waste production (in millions of tonnes) in six different countries in 1980, 1990 and 2000.",
+        image: "../images/task1/image_2026-10-31_16-47-51.webp",
+        alt: "Table showing waste production in six countries in 1980, 1990 and 2000",
+        reported: "November 27"
+      },
+      "cars-per-1000": {
+        data: "Bar chart, cars per 1,000 people (values read from the bars). 2005 / 2009 / 2015: Country 1: 300 / 400 / 300; Country 2: 500 / 550 / 530; Country 3: 700 / 600 / 580; Country 4: 700 / 700 / 700; Country 5: 900 / 870 / 980; average of the five: 700 / 680 / 780.",
+        title: "Cars per 1,000 people in five European countries",
+        instruction: "The bar chart shows the number of cars per 1,000 people in five European countries in 2005, 2009 and 2015, compared with the European average.",
+        image: "../images/task1/cars-per-1000.svg",
+        alt: "Bar chart comparing the number of cars per 1,000 people in five European countries and the average in 2005, 2009 and 2015",
+        reported: "November 3"
+      },
+      "shalton-village": {
+        data: "Two maps. 1910: a triangle of land between School Road (west side), London Road (east side) and High Street (south). Inside the triangle: a large house surrounded by trees, a grocer, a house and a baker along High Street. Outside: a butcher on School Road, a school to the south-west, a post office at the north end, one house north of the triangle, two houses south of High Street. 2010: the large house and trees are gone; the triangle now has a small curved road with five houses, a café (where the grocer was), a house and a larger building (where the baker was). The butcher has become a bank; a supermarket with parking has been built on School Road; the school and post office remain; five new houses line the east side of London Road; there are now four houses south of High Street.",
+        title: "Changes in Shalton village (1910–2010)",
+        instruction: "The maps below show Shalton village in 1910 and 2010.",
+        image: "../images/task1/image_2026-11-09_15-50-02.webp",
+        alt: "Maps showing Shalton village in 1910 and 2010",
+        reported: "December 13"
+      },
+      "journeys-to-school": {
+        data: "Bar chart, percentage of journeys to school by distance (approximate). 0-1 mile: walk 90%, bicycle 50%, car 8%, bus 2%. 1-2 miles: walk 60%, bicycle 77%, car 20%, bus 10%. 2-5 miles: walk 25%, bicycle 48%, car 32%, bus 50%. Over 5 miles: walk 0%, bicycle 0%, car 22%, bus 68%.",
+        title: "Journeys to school by distance",
+        instruction: "The bar chart below shows the percentages of journeys to school made by walking, bicycle, car and bus across four distance ranges.",
+        image: "../images/task1/image_2026-11-09_15-50-03.webp",
+        alt: "Bar chart showing journeys to school by four transport modes across four distance ranges",
+        reported: "November 8"
+      },
+      "harbour-changes": {
+        data: "Two maps of a zoo by a harbour. 1960: harbour at the top; enclosures for African animals, Australian animals, birds, a seal show and chimpanzees; a gift shop; a picnic area on the east side; paths between areas. Now: a ferry stop and a new entrance by the harbour; a second entrance at the bottom; 'African animals' area is now 'Wild animals', with a new smaller African animals enclosure; the birds and chimpanzee areas are gone; the seal show and Australian animals remain; the gift shop has moved and is larger; a cable car now runs across the site; the picnic area remains.",
+        title: "Changes to a harbour (1960–now)",
+        instruction: "The maps below show the changes to a harbour between 1960 and now.",
+        image: "../images/task1/photo_2026-11-09_15-50-18.webp",
+        alt: "Maps showing changes to a harbour between 1960 and now",
+        reported: "November 8"
+      },
+      "films-five-countries": {
+        data: "Bar chart, number of films produced by countries A-E (approximate). 2007 / 2008 / 2009: A 87 / 87 / 80; B 50 / 52 / 70; C 8 / 14 / 17; D 15 / 9 / 13; E 9 / 10 / 12.",
+        title: "Films produced by five countries (2007–2009)",
+        instruction: "The chart below shows the number of films produced by five countries in three years.",
+        image: "../images/task1/films-five-countries.webp",
+        alt: "Bar chart showing the number of films produced by five countries, A to E, in 2007, 2008 and 2009",
+        reported: "November 10"
+      },
+      "household-technology-uk": {
+        data: "Line graph, percentage of UK households (approximate). 1997 / 1998 / 1999 / 2000 / 2001: CD player 60 / 70 / 70 / 75 / 80; telephone 20 / 20 / 30 / 40 / 75; computer 40 / 45 / 50 / 55 / 70; internet 10 / 18 / 20 / 30 / 60; DVD player 26 / 15 / 20 / 30 / 50.",
+        title: "Household technology in the UK (1997–2001)",
+        instruction: "The graph below shows the percentage of households with different kinds of technology in the UK from 1997 to 2001.",
+        image: "../images/task1/household-technology-uk.webp",
+        alt: "Line graph showing the percentage of UK households with a CD player, telephone, computer, internet and DVD player from 1997 to 2001",
+        reported: "November 11"
+      },
+      "global-warming-suggestions": {
+        data: "Table, top five suggestions in order of importance. Consumers: 1 recycling, 2 using energy-efficient appliances, 3 driving less, 4 using fuel-efficient cars, 5 eating less beef. Researchers: 1 using fuel-efficient cars, 2 driving less, 3 eating less beef, 4 using energy-efficient appliances, 5 recycling.",
+        title: "Ways to reduce global warming: consumers vs researchers",
+        instruction: "A survey was conducted to explore ways to reduce global warming. The table shows the top five suggestions given by consumers and researchers. The suggestions are placed in order of importance.",
+        image: "../images/task1/global-warming-suggestions.webp",
+        alt: "Table ranking the top five suggestions for reducing global warming given by consumers and by researchers",
+        reported: "November 11"
+      },
+      "australia-reservoir-levels": {
+        data: "Bar chart, reservoir water levels as % of maximum. October 2009 / October 2010: Darwin 45 / 25; Sydney 78 / 81; Melbourne 23 / 40; Brisbane 57 / 57; Perth 40 / 71; Canberra 76 / 99.",
+        title: "Reservoir water levels in six Australian cities",
+        instruction: "The chart below shows the water levels in the reservoirs of six cities in Australia in October 2009 and October 2010.",
+        image: "../images/task1/australia-reservoir-levels.webp",
+        alt: "Bar chart showing reservoir water levels as a percentage of maximum in six Australian cities in October 2009 and October 2010",
+        reported: "November 22"
+      },
+      "dairy-production-2012": {
+        data: "Bar charts, top three producers in 2012, in metric tons (MT). Milk: EU 142,970; India 127,000; United States 90,038. Cheese: EU 7,120; United States 4,925; Brazil 700. Butter: India 4,500; EU 2,040; United States 810. Milk powder: China 1,200; New Zealand 1,110; EU 770.",
+        title: "Dairy production: top three producers (2012)",
+        instruction: "The charts below give information about the world’s top three producers of four different dairy products (milk, cheese, butter and milk powder) in 2012.",
+        image: "../images/task1/dairy-production-2012.webp",
+        alt: "Bar charts showing the top three producers of milk, cheese, butter and milk powder in 2012, in metric tons",
+        reported: "December 4"
+      },
+      "medical-care-europe": {
+        data: "Table. 1980 / 1990 / 2000. Physicians per 1,000 people: Austria 0.8 / 0.9 / 1.0; France 2.4 / 2.2 / 1.3; Sweden 3.6 / 3.0 / 3.8. Hospital beds per 1,000 people: Austria 1.4 / 3.1 / 3.7; France 0.2 / 0.8 / 1.6; Sweden 6.4 / 6.4 / 6.9. Average stay in hospital (days): Austria 18 / 6 / 8; France 9 / 7 / 5; Sweden 23 / 18 / 21.",
+        title: "Medical care in three European countries (1980–2000)",
+        instruction: "The table shows information about medical care in three European countries between 1980 and 2000.",
+        image: "../images/task1/medical-care-europe.webp",
+        alt: "Table showing physicians and hospital beds per 1,000 people and the average hospital stay in Austria, France and Sweden in 1980, 1990 and 2000",
+        reported: "November 20"
+      },
+      "skilled-migrants-australia": {
+        data: "Bar chart, skilled migrants to Australia in thousands of workers. 2009 / 2010 / 2011 / 2012: accountant 20 / 28 / 22 / 21; cook 17 / 15 / 18 / 16; software engineer 19 / 20 / 21 / 17; computer programmer 2 / 4 / 2 / 5.",
+        title: "Skilled migrants to Australia (2009–2012)",
+        instruction: "The bar chart below gives information on the number of workers in different occupations who migrated to Australia between 2009 and 2012.",
+        image: "../images/task1/skilled-migrants-australia.webp",
+        alt: "Bar chart showing the number of accountants, cooks, software engineers and computer programmers who migrated to Australia each year from 2009 to 2012, in thousands",
+        reported: "November 21"
+      }
+    };
+    let currentTask1Id = null;
+    // For the AI check (js/writing-ai.js): the open task's question and, for Task 1, the chart figures.
+    window.EnglisityWriting = {
+      current(type) {
+        if (type === "task1" && currentTask1Id && task1Tasks[currentTask1Id]) { const t = task1Tasks[currentTask1Id]; return { task: 1, id: currentTask1Id, question: t.instruction + " Summarise the information by selecting and reporting the main features, and make comparisons where relevant.", data: t.data || "" }; }
+        if (type === "task2" && currentTask2Id && task2Tasks[currentTask2Id]) return { task: 2, id: currentTask2Id, question: task2Tasks[currentTask2Id].question, data: "" };
+        return null;
+      }
+    };
+
+    function showTaskDetail(taskId) {
+      const task = task1Tasks[taskId];
+      if (!task) return;
+      currentTask1Id = taskId;
+      document.getElementById("task1TaskTitle").textContent = task.title;
+      document.getElementById("task1TaskInstruction").textContent = task.instruction;
+      const image = document.getElementById("task1TaskImage");
+      image.src = task.image;
+      image.alt = task.alt;
+      const reported = document.getElementById("task1ReportedDate");
+      reported.textContent = task.reported ? "Last reported: " + task.reported : "";
+      reported.hidden = !task.reported;
+      const task1DraftBox = document.getElementById("task1Draft");
+      task1DraftBox.dataset.taskId = taskId;
+      const draftKey = "englisity-task1-" + taskId + "-draft";
+      task1DraftBox.value = localStorage.getItem(draftKey) || "";
+      document.querySelector("#task1Workspace .eng-timer-reset")?.click();
+      updateTask1WordCount();
+      document.getElementById("task1Status").textContent = "";
+      hideAllViews();
+      task1Workspace.hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showTask2Library() {
+      hideAllViews();
+      task2Library.hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showTask2Detail(taskId) {
+      const task = task2Tasks[taskId];
+      if (!task) return;
+      currentTask2Id = taskId;
+      document.getElementById("task2TaskTitle").textContent = task.title;
+      document.getElementById("task2Prompt").textContent = task.question;
+      const reportedDate = document.getElementById("task2ReportedDate");
+      reportedDate.textContent = task.reported ? "Last reported: " + task.reported : "";
+      reportedDate.hidden = !task.reported;
+      const alsoBox = document.getElementById("task2AlsoReported");
+      alsoBox.hidden = !task.alsoReported;
+      alsoBox.innerHTML = task.alsoReported ? "<strong>Also reported with this wording:</strong> " + task.alsoReported.replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c])) : "";
+      const draftBox = document.getElementById("task2Draft");
+      draftBox.dataset.taskId = taskId;
+      draftBox.value = localStorage.getItem("englisity-task2-" + taskId + "-draft") || "";
+      updateTask2WordCount();
+      document.getElementById("task2Status").textContent = "";
+      hideAllViews();
+      task2Workspace.hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelector('[data-open-task="task1"]').addEventListener("click", showTaskLibrary);
+    document.querySelector('[data-open-task="task2"]').addEventListener("click", showTask2Library);
+    document.querySelectorAll("[data-open-task2-detail]").forEach(button => {
+      button.addEventListener("click", () => showTask2Detail(button.dataset.openTask2Detail));
+    });
+    document.querySelectorAll("[data-back-to-task2-library]").forEach(button => button.addEventListener("click", showTask2Library));
+    document.querySelectorAll("[data-back-to-tasks]").forEach(button => button.addEventListener("click", showTaskChooser));
+    document.querySelectorAll("[data-back-to-task-library]").forEach(button => button.addEventListener("click", showTaskLibrary));
+    document.querySelectorAll("[data-open-task-detail]").forEach(button => button.addEventListener("click", () => showTaskDetail(button.dataset.openTaskDetail)));
+
+    const task2Tasks = {
+      "aim-of-science": {
+        title: "The most important aim of science",
+        question: "The most important aim of science should be to improve people's lives. To what extent do you agree or disagree with this statement?",
+        reported: "December 14"
+      },
+      "youth-unemployment": {
+        title: "Problems caused by youth unemployment",
+        question: "Today, many young people leave school and cannot find a job. What problems does increasing youth unemployment cause for individuals and society?",
+        reported: "November 28"
+      },
+      "robots-home-work": {
+        title: "Robots doing tasks at home and at work",
+        question: "Nowadays, more tasks at home and at work are being performed by robots. Is this a positive or negative development?",
+        reported: "November 27"
+      },
+      "older-workers-compete": {
+        title: "Older people competing with younger people for jobs",
+        question: "Nowadays, more and more older people who need employment have to compete with younger people for the same jobs. What are the causes of this problem? What solutions can be suggested?",
+        reported: "November 27"
+      },
+      "homes-little-outdoor-space": {
+        title: "Homes with little or no outdoor space",
+        question: "With growing populations in cities, more and more people are living in homes with little or no outdoor space. Do you think this is a positive or negative development?",
+        reported: "November 28"
+      },
+      "hosting-sporting-events": {
+        title: "Hosting international sporting events",
+        question: "International sporting events may create various problems for host countries. Some people believe that hosting these events brings more disadvantages than benefits, while others argue that they have a positive impact on the country. Discuss both views and give your own opinion.",
+        reported: "November 28"
+      },
+      "students-other-activities": {
+        title: "Full-time students and activities outside study",
+        question: "Full-time students should spend a lot of time on studies, but they should be involved in other activities too. To what extent do you agree or disagree?",
+        reported: "November 29"
+      },
+      "pollution-housing-illness": {
+        title: "Preventing illness through pollution and housing",
+        question: "Some people say that to prevent illness and disease, governments should focus more on reducing environmental pollution and housing problems. To what extent do you agree or disagree?",
+        reported: "November 29"
+      },
+      "competitiveness": {
+        title: "Competitiveness in society",
+        question: "Competitiveness is a positive quality for people in most societies. How does competitiveness affect individuals? Is it a positive or negative trend?",
+        reported: "November 29"
+      },
+      "richer-but-less-happy": {
+        title: "Young people richer and healthier but less happy",
+        question: "In some countries, young people have become richer, healthier, and live longer, but they are less happy. What are the causes of this? What can be done to address this situation?",
+        reported: "November 29"
+      },
+      "individuals-environment": {
+        title: "Can individuals improve the environment?",
+        question: "Individuals can do nothing to improve the environment; only governments and large companies can make a difference. To what extent do you agree or disagree?",
+        reported: "November 29"
+      },
+      "rich-help-others": {
+        title: "Being rich and helping other people",
+        question: "Some people think that the most important thing about being rich is that it gives a person the opportunity to help other people. Do you agree or disagree?",
+        reported: "November 29"
+      },
+      "students-avoid-science": {
+        title: "University students not choosing science",
+        question: "Nowadays, many university students around the world choose not to major in science subjects. What are the reasons behind this trend, and what effects does it have on society?",
+        reported: "December 11"
+      },
+      "protect-wild-animals": {
+        title: "Protecting all wild animals or only some species",
+        question: "Some people believe that it is important to protect all wild animals, while others argue that protecting only certain species is sufficient. Discuss both views and give your own opinion.",
+        reported: "December 13"
+      },
+      "adults-practical-skills": {
+        title: "Learning practical skills alone or with a teacher",
+        question: "Some people believe that adults can easily learn practical skills on their own, while others argue that it is better to learn them with the guidance of a teacher. Discuss both views and give your own opinion.",
+        reported: "December 13"
+      },
+      "food-waste": {
+        title: "Food waste around the world",
+        question: "Millions of tons of food are wasted globally every single day. What do you think are the primary causes of this issue, and what solutions can be implemented to address it?",
+        reported: "December 13"
+      },
+      "fuel-cost-environment": {
+        title: "Raising fuel prices to solve environmental problems",
+        question: "The best way to solve environmental problems is to increase the cost of fuel for cars and other vehicles. To what extent do you agree or disagree?",
+        reported: "November 6"
+      },
+      "sport-big-business": {
+        title: "Sport as a big business",
+        question: "Nowadays, sport is a big business, with high earnings for professional athletes and a large number of companies involved financially and in other ways. Is this a positive or negative development?",
+        reported: "November 6"
+      },
+      "children-more-freedom": {
+        title: "Children have more freedom than in the past",
+        question: "In many parts of the world, children are given more freedom today than in the past. Is this a positive or negative development?",
+        reported: "December 4"
+      },
+      "advertising-new-products": {
+        title: "Adverts that say products are ‘new’",
+        question: "In their advertising, businesses nowadays usually emphasise that their products are new in some way. Do you think this is a positive or negative development?",
+        reported: "December 4"
+      },
+      "women-police-military": {
+        title: "Women in the police and the military",
+        question: "Some people believe that women should play an equal role to men in a country’s police force or military, while others think that women are not suitable for these jobs. Discuss both views and give your own opinion.",
+        reported: "December 4"
+      },
+      "harder-study-university": {
+        title: "Why studying at university feels harder than school",
+        question: "Many students find it harder to study at university or college than they did at school. Why is this? What can be done to solve this problem?",
+        reported: "December 13"
+      },
+      "city-planning-separate-areas": {
+        title: "Offices, shops, schools and homes in separate areas",
+        question: "Today, it is increasingly common for city planners to locate offices, shops, schools and homes in widely separated areas. Do the disadvantages of this development outweigh the advantages?",
+        reported: "December 4"
+      },
+      "responsible-tourists": {
+        title: "Can anyone be a ‘responsible tourist’?",
+        question: "In recent years, ‘responsible tourists’ have tried to pay more attention to preserving both the culture and the environment of the places they visit. However, some people believe that it is impossible to be a ‘responsible tourist’. To what extent do you agree or disagree?",
+        reported: "November 23"
+      },
+      "university-demand": {
+        title: "More people want to go to university",
+        question: "Nowadays, more and more people want to study at university, and the number of university places has increased to meet this demand. Why is this happening? Is competition for university places a positive or negative development?",
+        reported: "November 23"
+      },
+      "money-and-hard-work": {
+        title: "Is money the main reason people work hard?",
+        question: "Earning money is the main reason why people work hard. To what extent do you agree or disagree?",
+        reported: "November 23"
+      },
+      "child-crime-parents": {
+        title: "Punish child offenders or their parents?",
+        question: "Some people believe that children who commit crimes should be punished. Others think that their parents should be punished instead. Discuss both views and give your own opinion.",
+        reported: "December 13"
+      },
+      museum: {
+        title: "Museums and historical sites",
+        question: "Many museums and historical sites are mainly visited by tourists but not local people. Why is this the case and what can be done to attract more local people to visit these places?",
+        reported: "October 31"
+      },
+      climate: {
+        title: "Living with climate change",
+        question: "Some people think that instead of preventing climate change, we need to find a way to live with it. To what extent do you agree or disagree?",
+        reported: "November 19"
+      },
+      family: {
+        title: "Research into family history",
+        question: "Some argue people should focus on the present and future generations, while others argue that research on family history is necessary. Discuss both sides and give your opinion.",
+        reported: "October 31"
+      },
+      "space-exploration": {
+        title: "Space exploration and life on Earth",
+        question: "Money is spent on space exploration. It would be better if this money were spent on improving people's lives on Earth. To what extent do you agree or disagree?",
+        reported: "November 3"
+      },
+      "future-classroom": {
+        title: "The future of traditional classrooms",
+        question: "The traditional situation between a teacher and students in a classroom will no longer exist by 2050. To what extent do you agree or disagree?",
+        reported: "November 3"
+      },
+      "food-transport": {
+        title: "Food transportation around the world",
+        question: "Today, food travels thousands of miles from farms to consumers. Why is this? Is it a positive or negative trend?",
+        reported: "November 2"
+      },
+      "parents-independence": {
+        title: "Parents and children's independence",
+        question: "Parents should allow their children to make decisions and act independently. To what extent do you agree or disagree?",
+        reported: "November 8"
+      },
+      "minimum-driving-age": {
+        title: "The minimum legal driving age",
+        question: "Some people think that the best way to improve road safety is to increase the minimum legal age for driving a car or motorbike. To what extent do you agree or disagree?",
+        reported: "November 8"
+      },
+      "news-and-daily-life": {
+        title: "The relevance of news",
+        question: "Some say that news has no connection with most people's lives and it is a waste of time for most of us to read newspapers and watch television news programs. Do you agree or disagree?",
+        reported: "November 29"
+      },
+      "university-costs": {
+        title: "Who should pay for university education?",
+        question: "Students should pay the full cost of their own study because university education benefits individual rather than society. To what extent do you agree or disagree?",
+        reported: "November 8"
+      },
+      "youth-sports-investment": {
+        title: "Investing in children's sport",
+        question: "Many countries spend a lot of money preparing athletes for major competitions such as the Olympic Games or the football World Cup. Some people say it would be better to spend this money encouraging children to take up sport from a young age. To what extent do you agree or disagree?",
+        reported: "November 8"
+      },
+      "imported-and-local-films": {
+        title: "Imported or locally made films and TV programmes?",
+        question: "Some people believe that it is good for a country's culture to show imported films and TV programmes. Other people think it is good to make their own films and TV programmes instead. Discuss both views and give your opinion.",
+        reported: "November 8"
+      },
+      "imported-local-food": {
+        title: "Imported or locally produced food?",
+        question: "In many countries, more and more people choose to buy imported food rather than food produced locally. Why do people buy imported food? What could be done to encourage people to buy local food?",
+        reported: "November 11"
+      },
+      "tv-and-children": {
+        title: "Television and children's development",
+        question: "Some people believe that watching television is bad for children, while others think that it contributes to their future development. Discuss both views and give your opinion.",
+        reported: "November 11"
+      },
+      "free-time-family": {
+        title: "Too little free time for family and friends",
+        question: "Many working people do not have enough free time off work to spend with their families and friends. Why is this the case? What are the effects on family life and society as a whole?",
+        reported: "November 11"
+      },
+      "class-size-language": {
+        title: "Class size for language learners",
+        question: "Some people say that it is better to teach language students in small classes, whereas others think the number of people does not matter. Discuss both sides and give your own opinion.",
+        reported: "November 27"
+      },
+      "car-tv-fridge": {
+        title: "Everyone wants a car, a TV and a fridge",
+        question: "It has been suggested that everyone in the world wants to own a car, a TV and a fridge. Do the disadvantages of such a development outweigh the advantages?",
+        reported: "November 11"
+      },
+      "personal-information-online": {
+        title: "Sharing personal information online",
+        question: "Today, more and more people are putting their private information (such as their address, telephone number and bank card numbers) online to do their daily activities (such as banking, shopping and socialising). Is this a positive or negative development?",
+        reported: "November 11"
+      },
+      "public-libraries": {
+        title: "Free public libraries in the internet age",
+        question: "Some people think that the government should provide free public libraries in every town, while others think that this is a waste of money because people can access information on the internet. Discuss both viewpoints and give your own opinion.",
+        reported: "November 11"
+      },
+      "research-funding": {
+        title: "Government funding for postgraduate research",
+        question: "Money for postgraduate research is limited, so financial support from the government should only be used for scientific research, not for less useful research. To what extent do you agree or disagree?",
+        reported: "November 11"
+      },
+      "young-people-health": {
+        title: "Young people's health and the government",
+        question: "Nowadays, an increasing number of young people are becoming overweight and unhealthy. Some people believe that the government should be responsible for addressing this problem. To what extent do you agree or disagree?",
+        reported: "November 11"
+      },
+      "living-alone-cities": {
+        title: "Living alone or in small families in cities",
+        question: "In many countries today, people living in cities tend to live alone or in small family units rather than in large, extended families. Is this a positive or negative trend?",
+        reported: "November 11"
+      },
+      "advertising-influence": {
+        title: "Why advertising has less influence today",
+        question: "Research indicates that consumers nowadays are less influenced by advertising than they were in the past. What are the reasons for this? Do you think this is a positive or negative development?",
+        reported: "November 12"
+      },
+      "cyclists-road-test": {
+        title: "A test for cyclists on public roads",
+        question: "Some people believe that cyclists should be required to pass a test before they are allowed to ride on public roads. To what extent do you agree or disagree?",
+        reported: "November 10"
+      },
+      "new-or-renovated-buildings": {
+        title: "New public buildings or renovating old ones?",
+        question: "Money should be spent on creating new public buildings, such as museums and town halls, rather than renovating existing ones. To what extent do you agree or disagree?",
+        reported: "November 11"
+      },
+      "news-from-the-internet": {
+        title: "Getting the news from the internet",
+        question: "Many people no longer read newspapers or watch TV news programmes. Instead, they get news about the world from the internet. Is this a positive or negative development?",
+        reported: "November 16"
+      },
+      "international-cooperation": {
+        title: "Solving world problems through international cooperation",
+        question: "Most of the urgent problems facing the world today can only be solved through international cooperation. To what extent do you agree or disagree?",
+        alsoReported: "As we face more and more global problems that affect the entire planet, good relationships between countries are becoming more important than ever before. To what extent do you agree or disagree?",
+        reported: "November 21"
+      },
+      "youth-crime": {
+        title: "Rising crime among children and teenagers",
+        question: "In many parts of the world, children and teenagers are committing more crimes. Why is this happening? How should they be punished?",
+        reported: "November 22"
+      },
+      "art-and-talent": {
+        title: "Can anyone create art, or only the talented?",
+        question: "Some people believe that anyone can create art, such as painting, while others think that only those born with natural talent are capable of doing so. Discuss both views and give your own opinion.",
+        reported: "November 20"
+      },
+      "ambition-in-society": {
+        title: "Is ambition a positive quality?",
+        question: "Some people believe that ambition is a positive quality for people to have in society today. Is ambition a positive or negative characteristic?",
+        reported: "November 16"
+      }
+    };
+    let currentTask2Id = null;
+
+    function updateTask2WordCount() {
+      const words = countWords(document.getElementById("task2Draft").value);
+      document.getElementById("task2WordCount").textContent = words;
+      const status = document.getElementById("task2WordStatus");
+      status.textContent = words >= 250 ? "Minimum reached" : (250 - words) + " more to reach 250";
+      status.className = words >= 250 ? "meets-minimum" : "below-minimum";
+    }
+
+    document.getElementById("task2Draft").addEventListener("input", updateTask2WordCount);
+    document.querySelector('[data-save-draft="task2"]').addEventListener("click", () => {
+      if (!currentTask2Id) return;
+      localStorage.setItem("englisity-task2-" + currentTask2Id + "-draft", document.getElementById("task2Draft").value);
+      if (countWords(document.getElementById("task2Draft").value) >= 250) window.EnglisityProgress?.recordActivity?.();
+      document.getElementById("task2Status").textContent = "Draft saved in this browser.";
+    });
+    document.querySelector('[data-clear-draft="task2"]').addEventListener("click", () => {
+      if (!currentTask2Id || !confirm("Clear your essay draft for this question?")) return;
+      document.getElementById("task2Draft").value = "";
+      localStorage.removeItem("englisity-task2-" + currentTask2Id + "-draft");
+      updateTask2WordCount();
+      document.getElementById("task2Status").textContent = "Draft cleared.";
+    });
+
+    function updateTask1WordCount() {
+      const words = countWords(document.getElementById("task1Draft").value);
+      document.getElementById("task1WordCount").textContent = words;
+      const status = document.getElementById("task1WordStatus");
+      status.textContent = words >= 150 ? "Minimum reached" : (150 - words) + " more to reach 150";
+      status.className = words >= 150 ? "meets-minimum" : "below-minimum";
+    }
+
+    const draftSettings = {
+      task1: { draft: "englisity-task1-draft", textarea: "task1Draft", status: "task1Status", minimum: 150 }
+    };
+
+    function countWords(value) {
+      const trimmed = value.trim();
+      return trimmed ? trimmed.split(/\s+/).length : 0;
+    }
+
+    Object.entries(draftSettings).forEach(([task, settings]) => {
+      const draftBox = document.getElementById(settings.textarea);
+      const count = document.getElementById(task + "WordCount");
+      const status = document.getElementById(task + "WordStatus");
+      draftBox.value = task === "task1" ? "" : (localStorage.getItem(settings.draft) || "");
+
+      function updateWordCount() {
+        if (task === "task1") { updateTask1WordCount(); return; }
+        const words = countWords(draftBox.value);
+        count.textContent = words;
+        status.textContent = words >= settings.minimum
+          ? "Minimum reached"
+          : (settings.minimum - words) + " more to reach " + settings.minimum;
+        status.className = words >= settings.minimum ? "meets-minimum" : "below-minimum";
+      }
+
+      updateWordCount();
+      draftBox.addEventListener("input", updateWordCount);
+
+      document.querySelector('[data-save-draft="' + task + '"]').addEventListener("click", () => {
+        localStorage.setItem(task === "task1" && currentTask1Id ? "englisity-task1-" + currentTask1Id + "-draft" : settings.draft, draftBox.value);
+        if (countWords(draftBox.value) >= settings.minimum) window.EnglisityProgress?.recordActivity?.();
+        document.getElementById(settings.status).textContent = "Draft saved in this browser.";
+      });
+
+      document.querySelector('[data-clear-draft="' + task + '"]').addEventListener("click", () => {
+        if (!confirm("Clear your " + (task === "task1" ? "Task 1" : "Task 2") + " draft?")) return;
+        draftBox.value = "";
+        localStorage.removeItem(task === "task1" && currentTask1Id ? "englisity-task1-" + currentTask1Id + "-draft" : settings.draft);
+        updateWordCount();
+        document.getElementById(settings.status).textContent = "Draft cleared.";
+      });
+    });
+
+    // Remember the open task in the address (#task1/<id>, #task2/<id>) so Back,
+    // reload and shared links return learners to the task they were writing.
+    (() => {
+      const views = [taskChooser, taskLibrary, task1Workspace, task2Library, task2Workspace];
+      let routing = false;
+      const currentHash = () => {
+        if (!task1Workspace.hidden && currentTask1Id) return "#task1/" + currentTask1Id;
+        if (!task2Workspace.hidden && currentTask2Id) return "#task2/" + currentTask2Id;
+        if (!taskLibrary.hidden) return "#task1";
+        if (!task2Library.hidden) return "#task2";
+        return "";
+      };
+      function sync() {
+        if (routing) return;
+        const hash = currentHash();
+        if ((location.hash || "") === hash) return;
+        history.pushState(null, "", hash || location.pathname + location.search);
+      }
+      function route() {
+        routing = true;
+        const [type, id] = decodeURIComponent(location.hash.slice(1)).split("/");
+        if (type === "task1" && id && task1Tasks[id]) showTaskDetail(id);
+        else if (type === "task1") showTaskLibrary();
+        else if (type === "task2" && id && task2Tasks[id]) showTask2Detail(id);
+        else if (type === "task2") showTask2Library();
+        else showTaskChooser();
+        routing = false;
+      }
+      const observer = new MutationObserver(() => queueMicrotask(sync));
+      views.forEach(view => observer.observe(view, { attributes: true, attributeFilter: ["hidden"] }));
+      addEventListener("popstate", route);
+      if (location.hash) route();
+    })();
+  </script>
+
+<script is:inline src={asset("../js/features.js")}></script>
+<script is:inline src={asset("../js/writing-exit.js")}></script>
+<script is:inline src={asset("../js/writing-ai.js")}></script>
+<script is:inline src={asset("../js/ielts-practice-write.js")}></script>
+<script is:inline src={asset("../js/writing-mode.js")}></script>
+</Page>

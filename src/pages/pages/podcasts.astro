@@ -1,0 +1,87 @@
+---
+import Page from "../../layouts/Page.astro";
+import { asset } from "../../data/versions";
+---
+<Page
+  path="pages/podcasts"
+  title="Podcast Library — Englisity"
+  description="English podcasts and videos for A1 to C2 learners, chosen to build listening skills and vocabulary."
+  section="Podcasts"
+  resourceType="podcast"
+>
+<Fragment slot="head-before-design">
+<script is:inline src={asset("../js/resources.js")} defer></script>
+  <script is:inline src={asset("../js/app.js")} defer></script>
+  <style is:inline>
+    .page-hero {
+      background: linear-gradient(125deg, #252e3f, #5259ad);
+      color: white;
+      padding: 52px 42px;
+      border-radius: 22px;
+      margin: 28px 0;
+    }
+    .page-hero .eyebrow {
+      color: #d9dfff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+    .page-hero h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      line-height: 1.15;
+      margin: 0 0 15px;
+      color: white;
+    }
+    .page-hero p {
+      color: #e6ecf9;
+      max-width: 650px;
+      line-height: 1.7;
+      margin: 0;
+    }
+    .breadcrumb {
+      color: #d9dffe;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 600px) {
+      .page-hero { padding: 35px 24px; }
+    }
+  </style>
+</Fragment>
+  <main class="container">
+    <section class="page-hero">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">Podcasts</span></nav>
+      <div class="eyebrow">PODCASTS FOR EVERY LEVEL</div>
+      <h1>Podcasts</h1>
+      <p>Podcasts and videos at three levels to practise listening and pick up new words.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Filter by English level</h2>
+      <div class="level-picker">
+        <button class="level-button active" data-level="All levels">All levels</button>
+        <button class="level-button" data-level="A1–A2">A1–A2</button>
+        <button class="level-button" data-level="B1–B2">B1–B2</button>
+        <button class="level-button" data-level="C1–C2">C1–C2</button>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <input id="resourceSearch" type="search" placeholder="Search podcasts by title or topic" aria-label="Search podcasts">
+      <select id="resourceSort" aria-label="Sort podcasts">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="title">Title A–Z</option>
+      </select>
+    </div>
+
+    <div id="libraryResources" class="resource-grid"></div>
+  </main>
+
+  <footer class="footer">
+    <strong>Englisity</strong>
+    <a href="../index.html">Back home ↑</a>
+  </footer>
+<script is:inline src={asset("../js/features.js")}></script>
+</Page>

@@ -1,0 +1,78 @@
+---
+import Page from "../../layouts/Page.astro";
+import { asset } from "../../data/versions";
+---
+<Page
+  path="articles/climate"
+  title="Are we entering a dangerous new phase of climate change? | Englisity"
+  description="Examining whether extreme weather events and breaching the 1.5°C warming limit signal a dangerous new phase of climate change."
+  section="Articles"
+>
+<Fragment slot="head">
+<style is:inline>
+    .article-page { padding-top: 28px; padding-bottom: 55px; }
+    .article-hero { margin-bottom: 22px; }
+    .article-hero .eyebrow { color: #d9dfff; }
+    .article-hero h1 { max-width: 850px; }
+    .article-info { margin: 14px 0 0; color: #e6ecf9; font-size: 13px; }
+    .article-back { display: inline-block; margin: 0 0 14px; color: var(--blue-dark); font-size: 13px; font-weight: 750; }
+    .article-body { max-width: 900px; margin: 0 auto; padding: clamp(22px, 4vw, 48px); font-size: 16px; line-height: 1.85; overflow-wrap: anywhere; }
+    .article-body h2 { margin: 34px 0 12px; color: var(--navy); font-size: clamp(20px, 3vw, 25px); line-height: 1.4; }
+    .article-body h2:first-child { margin-top: 0; }
+    .article-body p { margin: 16px 0; color: #444b5b; }
+    .article-body p:last-child { margin-bottom: 0; }
+    .article-end { max-width: 900px; margin: 22px auto 0; padding: 20px 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .article-end p { margin: 0; color: var(--muted); font-weight: 700; }
+    @media (max-width: 600px) { .article-page { padding-top: 18px; } .article-hero { padding: 35px 24px; } .article-body { font-size: 15px; line-height: 1.8; } }
+  </style>
+</Fragment>
+    <main class="container article-page">
+
+    <section class="page-hero article-hero">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><a href="../pages/articles.html">Articles</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">Are we entering a dangerous new phase…</span></nav>
+      <div class="eyebrow">B2–C1 · ENVIRONMENT &amp; CLIMATE</div>
+      <h1>Are we entering a dangerous new phase of climate change?</h1>
+      <p class="article-info">Published January 15, 2025 · 4-minute read</p>
+    </section>
+
+    <article class="panel article-body">
+
+      <p>If ever there were a wake-up call, this is it. The fire alarm is ringing – hell, the fire alarm is on fire. The latest data confirms that 2024 was the first year in which the average global temperature was 1.5°C higher than pre-industrial levels, breaking a totemic limit set by the Paris Agreement.</p>
+
+      <p>That this was completely expected makes it no less shocking. In January 2023, we reported that early modelling already suggested 2024 would be the first year to pass this threshold. What is unexpected, though, is just how much we may have breached 1.5°C by, with some datasets indicating the planet has actually shot straight through to 1.6°C.</p>
+
+      <p>It is time to accept the truth: we have broken the climate. From the drought and wind driving California’s unprecedented January wildfires to the flailing and unpredictable jet stream, climate systems are no longer behaving as expected, and the only thing we can say with certainty is that we should expect extreme weather events to become more frequent, stronger and longer-lasting.</p>
+
+      <h2>1.5°C itself doesn’t matter – what counts is every fraction of a degree of warming we can stop</h2>
+
+      <p>The fact that confirmation of the 1.5°C breach comes in the same month that Donald Trump once more takes the mantle of US president is a double whammy. Under Trump, we can expect the US to roll back climate action, encourage fossil fuel development and, in some cases, ban renewable energy.</p>
+
+      <p>Is there any hope to be had? There are silver linings, albeit tarnished ones. Although a year above 1.5°C is a complete and utter global failure, it isn’t a full violation of the Paris Agreement, which looks at temperatures on decade-long timescales. It is also true that, in some sense, the 1.5°C target itself doesn’t matter – what counts is every tiny fraction of a degree we can prevent temperatures rising, not any specific limit.</p>
+
+      <p>And finally, we can find some hope in the fact that the world will eventually take climate change seriously – the only question is how many fires, floods and deaths it will take for us to get there.</p>
+    
+    </article>
+
+    <section class="panel article-discuss" aria-labelledby="discussTitle">
+      <div class="eyebrow">Speaking practice</div>
+      <h2 id="discussTitle">Talk about it 💬</h2>
+      <p class="discuss-note">There are no right or wrong answers. Answer out loud or with a partner, and give reasons and examples, just like in IELTS Speaking Part 3.</p>
+      <ol class="discuss-list">
+        <li>Have you noticed any changes in the weather where you live in recent years?</li>
+        <li>Why do you think it is so difficult for countries to agree on how to reduce emissions?</li>
+        <li>Is climate change mainly the responsibility of governments, businesses or individuals?</li>
+        <li>What small changes could people in your country make to reduce their impact on the environment?</li>
+        <li>Do you feel hopeful or worried about the future of the climate? Why?</li>
+      </ol>
+    </section>
+    <div class="article-end">
+      <p>Finished reading?</p>
+      <button class="button primary" id="finishedReadingBtn" type="button">Start article quiz</button>
+      <a class="button" href="../pages/articles.html">Explore more articles</a>
+    </div>
+  </main>
+
+  <script is:inline src={asset("../js/app.js")}></script>
+  <script is:inline src={asset("../js/features.js")}></script>
+  <script is:inline src={asset("../js/article-learning.js")}></script>
+</Page>

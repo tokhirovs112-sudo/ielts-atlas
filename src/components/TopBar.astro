@@ -1,0 +1,18 @@
+---
+// The top bar of every page. js/features.js builds the side menu from these links.
+interface Props {
+  path: string;
+  section?: string;
+  /** Home and Vocabulary: the bar's content is centred in a box. */
+  boxed?: boolean;
+}
+const { path, section, boxed = false } = Astro.props;
+const root = path.includes("/") ? "../" : "";
+const pages = path.startsWith("pages/") ? "" : `${root}pages/`;
+const links = ["Reading", "Listening", "Writing", "Speaking", "Vocabulary", "Articles", "Podcasts"];
+const linkClass = (name: string) =>
+  [name === section && "active", name === "Vocabulary" && "eng-vocab-nav"].filter(Boolean).join(" ") || undefined;
+const Box = boxed ? "div" : Fragment;
+const boxProps = boxed ? { class: "container nav-container" } : {};
+---
+<header class="topbar"><Box {...boxProps}><a class="brand" href={`${root}index.html`} aria-label={path === "index" ? "Englisity home" : undefined}><img class="brand-mark" src={`${root}assets/englisity-mark.svg?v=20261211-logo`} alt=""><span>Englisity<small>LEARN WITH PURPOSE</small></span></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded={boxed ? "false" : undefined}>☰</button><nav class="nav" id="navigation" aria-label="Main navigation"><a class={linkClass("Home")} aria-current={path === "index" ? "page" : undefined} href={`${root}index.html`}>Home</a>{links.map((name) => <a class={linkClass(name)} href={`${pages}${name.toLowerCase()}.html`}>{name}</a>)}</nav></Box></header>

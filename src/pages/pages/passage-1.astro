@@ -1,0 +1,56 @@
+---
+import Page from "../../layouts/Page.astro";
+import { asset } from "../../data/versions";
+---
+<Page
+  path="pages/passage-1"
+  title="Passage 1 tests — Englisity"
+  description="Browse and search IELTS Academic Reading Passage 1 practice tests on Englisity."
+  section="Reading"
+>
+<Fragment slot="head-before-design">
+<style is:inline>
+.library-hero{margin:28px 0;padding:32px 36px;border-radius:18px;background:linear-gradient(125deg,#252e3f,#5259ad);color:#fff}.library-hero .crumb{font-size:12px;color:#d9dffe}.library-hero h1{margin:10px 0;font-size:32px;color:#fff}.library-hero p{margin:0;color:#e6ecf9}.library-tools{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.library-tools input{flex:1;min-width:220px;padding:12px 14px;border:1px solid #dce4ef;border-radius:10px;font:inherit}.library-card{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;text-decoration:none;color:inherit}.library-card strong{font-size:16px;color:#373f4f}.library-card span{font-size:13px;color:var(--ink-759287,#818b9f)}.library-card .open{color:#555ac8;font-weight:700}.library-empty{padding:22px;border:1px dashed #cbd5e1;border-radius:12px;color:var(--ink-759287,#818b9f)}.library-card[hidden]{display:none}@media(max-width:600px){.library-hero{padding:26px 22px}}
+</style>
+</Fragment>
+<main class="container"><section class="page-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><a href="reading.html">Reading</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">Passage 1 tests</span></nav><div class="eyebrow">IELTS READING · PASSAGE 1</div><h1>Passage 1 tests</h1><p>Find a practice passage, search by title, and open a test when you're ready.</p></section><section class="panel passage-library-panel"><div class="library-tools"><input id="testSearch" type="search" placeholder="Search Passage 1 tests..." aria-label="Search Passage 1 tests"></div><div class="task-library-grid" id="testGrid"><a class="library-card" href="foot-pedal-irrigation.html" data-search="foot pedal irrigation treadle pump bangladesh farming green revolution poverty true false not given diagram short answers"><span class="tag">13 QUESTIONS · 20 MIN</span><strong>Foot Pedal Irrigation</strong><span>TRUE / FALSE / NOT GIVEN, diagram labelling and short answers.</span><span class="open">Start test · 20 minutes →</span></a><a class="library-card" href="dolls.html" data-search="dolls through the ages history toys wax bisque rag dolls celluloid note completion true false not given"><span class="tag">13 QUESTIONS · 20 MIN</span><strong>Dolls Through the Ages</strong><span>Note completion and TRUE / FALSE / NOT GIVEN.</span><span class="open">Start test · 20 minutes →</span></a><a class="library-card" href="keeping-healthy-at-work.html" data-search="keeping healthy at work workplace wellness wellbeing employees new zealand true false not given vaccinations counselling dental sugar survey"><span class="tag">13 QUESTIONS · 20 MIN</span><strong>Keeping Healthy at Work</strong><span>TRUE / FALSE / NOT GIVEN and note completion.</span><span class="open">Start test · 20 minutes →</span></a><a class="library-card" href="herding.html" data-search="herding nomadic semi nomadic transhumance livestock TRUE FALSE NOT GIVEN notes completion"><span class="tag">13 QUESTIONS · 20 MIN</span><strong>Herding</strong><span>TRUE / FALSE / NOT GIVEN and note completion.</span><span class="open">Start test · 20 minutes →</span></a><a class="library-card" href="beatrix-potter.html" data-search="beatrix potter life children's author peter rabbit note completion true false not given"><span class="tag">13 QUESTIONS · 20 MIN</span><strong>The life of Beatrix Potter</strong><span>Note completion and TRUE / FALSE / NOT GIVEN.</span><span class="open">Start test · 20 minutes →</span></a></div><p class="library-empty" id="noResults" hidden>No tests match your search.</p></section><script is:inline>
+(() => {
+  const input = document.getElementById("testSearch");
+  const cards = [...document.querySelectorAll("#testGrid .library-card")];
+  const empty = document.getElementById("noResults");
+  const normalize = value => String(value || "").toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const distance = (a, b, max) => {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev = Array.from({length:b.length + 1}, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const row = [i]; let min = i;
+      for (let j = 1; j <= b.length; j++) {
+        row[j] = Math.min(row[j-1] + 1, prev[j] + 1, prev[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+        min = Math.min(min, row[j]);
+      }
+      if (min > max) return max + 1;
+      prev = row;
+    }
+    return prev[b.length];
+  };
+  const matches = (query, content) => {
+    const terms = normalize(query).split(/\s+/).filter(Boolean);
+    const text = normalize(content);
+    const words = text.split(/\\s+/).filter(Boolean);
+    return terms.every(term => text.includes(term) || words.some(word => {
+      const tolerance = term.length >= 8 ? 2 : term.length >= 4 ? 1 : 0;
+      return word.startsWith(term) || term.startsWith(word) || (tolerance > 0 && distance(term, word, tolerance) <= tolerance);
+    }));
+  };
+  input.addEventListener("input", () => {
+    let shown = 0;
+    cards.forEach(card => {
+      const match = matches(input.value, card.dataset.search + " " + card.textContent);
+      card.hidden = !match;
+      if (match) shown++;
+    });
+    empty.hidden = shown !== 0;
+  });
+})();
+</script></main><script is:inline src={asset("../js/features.js")}></script><script is:inline src={asset("../js/app.js")} defer></script>
+</Page>

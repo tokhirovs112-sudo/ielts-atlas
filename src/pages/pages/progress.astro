@@ -1,0 +1,239 @@
+---
+import Page from "../../layouts/Page.astro";
+import { asset } from "../../data/versions";
+---
+<Page
+  path="pages/progress"
+  title="My progress — Englisity"
+  description="Your IELTS progress on Englisity: test scores, estimated bands for each skill, AI-marked Writing and Speaking, and your streak."
+  preview={false}
+  robots="noindex"
+>
+<Fragment slot="head-before-design">
+<script is:inline src={asset("../js/app.js")} defer></script>
+</Fragment>
+<Fragment slot="head">
+<style is:inline>
+    .pg-wrap{max-width:980px;margin:0 auto;padding:26px 0 44px}
+    .pg-hero{margin-bottom:20px}.pg-hero h1{margin:4px 0 6px}.pg-hero p{margin:0;color:var(--ink-5d7166,#69707f)}
+    .pg-eyebrow{font-size:.78rem;letter-spacing:.14em;font-weight:800;color:#565bc5}
+    .pg-skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}
+    .pg-skill{display:block;padding:18px;border:1px solid #e1e5ee;border-radius:18px;background:#fff;color:inherit;text-decoration:none}
+    .pg-skill small{display:block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#555d6e;text-transform:uppercase}
+    .pg-skill b{display:block;font-size:2rem;line-height:1.15;margin:8px 0 2px;color:#252955}
+    .pg-skill b.none{font-size:1.05rem;color:#4f55b1;margin:14px 0 6px}
+    .pg-skill span{font-size:.86rem;color:#555d6e}
+    .pg-trend{font-weight:800}.pg-trend.up{color:#187344}.pg-trend.down{color:#a1401f}
+    .pg-overall{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 22px;border-radius:18px;background:#4a4eb1;color:#fff;margin:0 0 22px}
+    .pg-overall b{font-size:2.2rem}.pg-overall p{margin:0;max-width:560px;color:#ebf0fb}
+    .pg-card{padding:20px 22px;border:1px solid #e1e5ee;border-radius:18px;background:#fff;margin:0 0 18px}
+    .pg-card h2{margin:0 0 12px;font-size:1.15rem;color:#2c315e}
+    .pg-list{list-style:none;margin:0;padding:0}
+    .pg-list li{display:grid;grid-template-columns:92px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid #eef1f5}
+    .pg-list li:first-child{border-top:0}
+    .pg-list time{font-size:.84rem;color:#555d6e}.pg-list a,.pg-list .nm{color:#2c315e;font-weight:700;text-decoration:none}
+    .pg-list .tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:#f0f2f7;color:#474d7f;font-size:.72rem;font-weight:700}
+    .pg-sc{text-align:right;font-weight:800;color:#252955;white-space:nowrap}.pg-sc small{display:block;font-weight:600;color:#555d6e;font-size:.78rem}
+    .pg-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .pg-mini div{padding:14px;border-radius:14px;background:#f4f8f5}.pg-mini b{display:block;font-size:1.4rem;color:#252955}.pg-mini span{font-size:.85rem;color:#555d6e}
+    .pg-empty{text-align:center;padding:34px 22px}.pg-empty p{color:#555d6e;max-width:520px;margin:8px auto 18px}
+    .pg-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+    .pg-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #d4dbea;background:#f6f9fd;color:#3e4294;font-weight:700;text-decoration:none}
+    .pg-btn.pri{background:#4a4eb1;border-color:#4a4eb1;color:#fff}
+    .pg-note{font-size:.86rem;color:#555d6e}.pg-clear{background:none;border:0;color:#8a3b1f;font:inherit;font-size:.86rem;text-decoration:underline;cursor:pointer;padding:8px 0}
+    .pg-saved{display:flex;flex-wrap:wrap;gap:8px}.pg-saved a{padding:8px 11px;border-radius:9px;background:#edf5f0;color:#22634c;font-size:.88rem;font-weight:700;text-decoration:none}
+    @media(max-width:820px){.pg-skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.pg-wrap{padding:18px 0 34px}.pg-list li{grid-template-columns:1fr auto}.pg-list time{grid-column:1/-1;margin-bottom:-6px}.pg-mini{grid-template-columns:1fr}}
+    html[data-theme="dark"] .pg-skill,html[data-theme="dark"] .pg-card{background:#151618;border-color:#323336}
+    html[data-theme="dark"] .pg-skill b,html[data-theme="dark"] .pg-card h2,html[data-theme="dark"] .pg-list a,html[data-theme="dark"] .pg-list .nm,html[data-theme="dark"] .pg-sc,html[data-theme="dark"] .pg-mini b{color:#ececec}
+    html[data-theme="dark"] .pg-skill small,html[data-theme="dark"] .pg-skill span,html[data-theme="dark"] .pg-list time,html[data-theme="dark"] .pg-sc small,html[data-theme="dark"] .pg-mini span,html[data-theme="dark"] .pg-note,html[data-theme="dark"] .pg-empty p,html[data-theme="dark"] .pg-hero p{color:#cccccc}
+    html[data-theme="dark"] .pg-skill b.none{color:#a5b4fc}
+    html[data-theme="dark"] .pg-eyebrow{color:#a5b4fc}
+    html[data-theme="dark"] .pg-list li{border-color:#27282b}
+    html[data-theme="dark"] .pg-list .tag,html[data-theme="dark"] .pg-mini div,html[data-theme="dark"] .pg-saved a{background:#1f2023;color:#e3e3e3}
+    html[data-theme="dark"] .pg-btn{background:#1f2023;border-color:#3b3c3f;color:#ececec}
+    html[data-theme="dark"] body .pg-btn.pri,html[data-theme="dark"] .pg-overall{background:#3e419c!important;border-color:#2b2c2f!important;color:#ffffff!important}
+    html[data-theme="dark"] .pg-trend.up{color:#8fe0ad}html[data-theme="dark"] .pg-trend.down{color:#ffb39a}
+    html[data-theme="dark"] .pg-clear{color:#ffb39a}
+  </style>
+<style is:inline id="pgLook">
+.pg-overview,.pg-recent{padding:30px!important;border-radius:24px!important}
+.pg-ov-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pg-ov-head h2,.pg-kick{margin:0!important}
+.pg-kick{font-size:12px!important;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-5f7369,#666e7d)!important;margin-bottom:18px!important}
+.pg-pdf{height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--r-line,#e1e5ec);background:var(--r-card,#fff);color:inherit;font:600 14px/1 inherit;cursor:pointer}
+.pg-est{margin:18px 0 10px;font-size:18px}.pg-est b{font-size:36px;margin-left:8px;vertical-align:-4px}.pg-est b.none{color:#9ea2aa}
+.pg-ov-grid{display:grid;grid-template-columns:minmax(240px,300px) 1fr;gap:34px;align-items:start;margin-top:8px}
+#pgSkills.pg-skills{display:flex!important;flex-direction:column;gap:14px;margin:0!important}
+.pg-skill{display:flex!important;align-items:center;gap:16px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;text-decoration:none;color:inherit}
+.pg-skill:hover{transform:none!important}
+.pg-ring{width:78px;height:78px;flex:none;transform:rotate(-90deg)}
+.pg-ring circle{fill:none;stroke-width:8;stroke-linecap:round}.pg-ring-bg{stroke:#ebedf1}
+.pg-skill small{display:block;font-size:12px!important;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.pg-skill b{display:block;font-size:34px!important;line-height:1.05;margin:2px 0}.pg-skill b.none{color:#9ea2aa}
+.pg-skill span{font-size:13px;color:var(--ink-5f7369,#666e7d)}
+.pg-ov-grid>*{min-width:0}
+.pg-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px;align-content:start}
+.pg-bar-grp{display:flex;flex-direction:column;gap:12px;min-width:0}.pg-bar-grp>small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.pg-bar{min-width:0}.pg-bar-empty{flex-wrap:wrap}.pg-bar-empty>span{white-space:nowrap;color:var(--ink-5f7369,#666e7d)}
+.pg-bar-t{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:8px}.pg-bar-t b{white-space:nowrap}.pg-bar-t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-bar i{display:block;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--c) var(--w),#ebedf1 var(--w))}
+.pg-bar-empty{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border:1px dashed var(--r-line,#d8dce4);border-radius:14px;font-size:14px}
+.pg-empty{padding:22px;border:1px dashed var(--r-line,#d8dce4);border-radius:18px;text-align:left}.pg-empty h3{margin:0 0 6px}
+.pg-cards{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:0!important;margin:0!important;list-style:none}
+.pg-cards li{display:flex!important;flex-direction:column;gap:6px;padding:22px!important;border:1px solid var(--r-line,#e4e6eb)!important;border-radius:20px;background:var(--r-card,#fff)}
+.pg-cards h3{margin:0;font-size:20px}.pg-cards time{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-5f7369,#666e7d)}
+.pg-cards .pg-sc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 10px;font-size:15px;text-align:left}
+.pg-band{padding:2px 8px;border-radius:99px;background:#ecf1fc;color:#4645be;font-size:13px;font-weight:700}
+.pg-open{margin-top:auto;display:block;padding:12px;border-radius:12px;background:#4a4ac5;color:#fff!important;text-align:center;font-weight:700;text-decoration:none}
+html[data-theme="dark"] .pg-ring-bg{stroke:#292a2d}html[data-theme="dark"] .pg-bar i{background:linear-gradient(90deg,var(--c) var(--w),#292a2d var(--w))}
+html[data-theme="dark"] .pg-band{background:#2a2c2e;color:#d7deff}html[data-theme="dark"] .pg-open{background:#5753e6;color:#ffffff!important}
+html[data-theme="dark"] .pg-cards li{background:#101113!important;border-color:#292a2d!important}
+@media (max-width:900px){.pg-ov-grid{grid-template-columns:1fr}.pg-bars{grid-template-columns:1fr}#pgSkills.pg-skills{display:grid!important;grid-template-columns:1fr 1fr}.pg-ring{width:58px;height:58px}.pg-skill b{font-size:26px!important}.pg-overview,.pg-recent{padding:20px!important}}
+.pg-k-listening{color:#1d4ed8}.pg-k-reading{color:#4643c2}.pg-k-writing{color:#8a4b06}.pg-k-speaking{color:#6d28d9}
+html[data-theme="dark"] .pg-k-listening{color:#93b4fb}html[data-theme="dark"] .pg-k-reading{color:#a5b4fc}html[data-theme="dark"] .pg-k-writing{color:#f5c26b}html[data-theme="dark"] .pg-k-speaking{color:#c4b5fd}
+@media (max-width:560px){#pgSkills.pg-skills{grid-template-columns:1fr!important}}
+/* New student: Start here (21 Dec) */
+.pg-start h2{margin:0 0 6px!important}
+.pg-start-lead{margin:0 0 20px;max-width:640px;font-size:16px;line-height:1.55;color:var(--ink-5f7369,#555d6e)}
+.pg-start-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+.pg-steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:0;list-style:none}
+.pg-step{display:flex;align-items:center;gap:14px;height:100%;padding:16px;border:1px solid var(--r-line,#e1e5ec);border-radius:16px;background:var(--r-card,#fff);color:inherit;text-decoration:none;transition:border-color .15s,background .15s}
+.pg-step:hover,.pg-step:focus-visible{border-color:#818cf8;background:#f5f7ff}
+.pg-step-n{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;font-weight:800;font-size:16px;color:#fff}
+.pg-n-listening{background:#2563eb}.pg-n-reading{background:#4f46e5}.pg-n-writing{background:#b45309}.pg-n-speaking{background:#7c3aed}
+.pg-step-t{flex:1;min-width:0}.pg-step-t small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.pg-step-t b{display:block;margin:2px 0;font-size:16px}.pg-step-t>span{font-size:13px;color:var(--ink-5f7369,#666e7d)}
+.pg-step-go{color:#4f46e5;font-weight:700}
+.pg-example{position:relative;padding:18px;border:1px dashed var(--r-line,#cfd5e1);border-radius:16px}
+.pg-ex-tag{position:absolute;top:12px;right:12px;padding:2px 8px;border-radius:99px;background:#eef2ff;color:#3730a3;font-size:12px;font-weight:700}
+.pg-ex-t{margin:0 0 12px;font-size:14px;font-weight:700}
+.pg-ex-rings{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.pg-ex-rings svg{display:block;width:100%;max-width:52px;margin:0 auto}.pg-ex-rings circle{fill:none;stroke-width:9;stroke-linecap:round}
+.pg-ex-rings b{display:block;margin-top:4px;font-size:15px}.pg-ex-rings small{display:block;font-size:12px;color:var(--ink-5f7369,#666e7d)}
+.pg-ex-all{margin:12px 0 0;font-size:14px}.pg-ex-all b{font-size:20px;margin-left:4px}
+.pg-start-or{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:20px 0 0;font-size:15px}
+.pg-start-or span{font-size:13px;color:var(--ink-5f7369,#666e7d)}
+html[data-theme="dark"] .pg-step:hover,html[data-theme="dark"] .pg-step:focus-visible{background:#1f2022;border-color:#6366f1}
+html[data-theme="dark"] .pg-step-go{color:#a5b4fc}html[data-theme="dark"] .pg-ex-tag{background:#2a2c2e;color:#d7deff}
+html[data-theme="dark"] .pg-start-lead,html[data-theme="dark"] .pg-step-t>span,html[data-theme="dark"] .pg-ex-rings small,html[data-theme="dark"] .pg-start-or span{color:#cbd5e1}
+@media (max-width:900px){.pg-start-grid{grid-template-columns:1fr}.pg-steps{grid-template-columns:1fr}}
+@media print{.sb,.topbar,.footer,.pg-pdf,.pg-open,.pg-clear{display:none!important}}
+</style>
+</Fragment>
+    <main class="container pg-wrap" id="progressPage">
+    <section class="page-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">My progress</span></nav><h1>My progress</h1><p>Your test scores and estimated bands, saved on this device.</p></section>
+    <div id="pgOut"></div>
+  </main>
+<script is:inline src={asset("../js/mock-results.js")}></script>
+<script is:inline>
+document.addEventListener("DOMContentLoaded",function(){
+  const $=id=>document.getElementById(id);
+  const read=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?f:v}catch(e){return f}};
+  const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const M=window.EnglisityMock;
+  const SK={listening:{name:"Listening",href:"listening.html",go:"Take a Listening test"},reading:{name:"Reading",href:"reading.html",go:"Take a Reading test"},writing:{name:"Writing",href:"writing.html",go:"Get a Writing task marked"},speaking:{name:"Speaking",href:"speaking.html",go:"Get a Speaking answer marked"}};
+  // Every finished test, quiz and AI check is kept in englisity-history-v1 (see js/features.js).
+  let hist=read("englisity-history-v1",[]);if(!Array.isArray(hist))hist=[];
+  function skillOf(h){
+    const n=String(h.item||""),p=String(h.path||"");
+    if(/^AI writing/i.test(n))return "writing";
+    if(/^AI speaking/i.test(n))return "speaking";
+    if(/^Vocabulary/i.test(n))return "vocabulary";
+    if(/listening/i.test(p)||/^Listening/i.test(n))return "listening";
+    if(/^Article quiz/i.test(n))return "articles";
+    return "reading";
+  }
+  function bandOf(h,skill){
+    if(skill==="writing"||skill==="speaking")return h.total===18?h.score/2:null;
+    if(h.total===40&&(skill==="listening"||skill==="reading"))return skill==="listening"?M.listeningBand(h.score):M.readingBand(h.score);
+    return null;
+  }
+  const rows=hist.filter(h=>h&&h.at&&!/^Full mock/i.test(h.item||"")).map(h=>{const s=skillOf(h);return Object.assign({},h,{skill:s,band:bandOf(h,s)})});
+  // Full mock test sections count too.
+  const mocks=M.all?M.all():{};
+  Object.keys(mocks).forEach(t=>Object.keys(mocks[t]||{}).forEach(s=>{const r=mocks[t][s];if(!r||!r.at)return;
+    if(typeof r.band!=="number")return;
+    if(rows.some(x=>x.skill===s&&Math.abs(x.at-r.at)<120000))return;
+    rows.push({at:r.at,item:"Full "+t.replace("mock-","Mock Test ").replace(/ 0(\d)/," $1")+" · "+SK[s].name,path:"/pages/"+t+"-"+s+".html",score:r.score,total:r.total,skill:s,band:r.band,exam:true});
+  }));
+  rows.sort((a,b)=>b.at-a.at);
+  const streak=(window.EnglisityProgress&&window.EnglisityProgress.getStreak)?window.EnglisityProgress.getStreak():read("englisity-quiz-streak-v1",{current:0,longest:0});
+  const words=read("englisity-vocab-learning-v2",{}),vstats=read("englisity-vocab-stats-v1",{});
+  const saved=read("englisity-bookmarks-v1",[]);
+  const date=t=>new Date(t).toLocaleDateString(undefined,{day:"numeric",month:"short"});
+  let html="";
+  const COL={listening:"#3b82f6",reading:"#7076ff",writing:"#e39b2d",speaking:"#8b5cf6"};
+  const TXT={listening:"#1d4ed8",reading:"#4643c2",writing:"#8a4b06",speaking:"#6d28d9"};
+  const est={},bands={};
+  Object.keys(SK).forEach(s=>{const b=rows.filter(r=>r.skill===s&&typeof r.band==="number");bands[s]=b;if(b.length){const l=b.slice(0,3);est[s]=M.roundBand(l.reduce((x,r)=>x+r.band,0)/l.length)}});
+  const ks=Object.keys(est),overall=ks.length===4?M.roundBand(ks.reduce((x,k)=>x+est[k],0)/4):null;
+  const C=2*Math.PI*34;
+  const ring=(s,v)=>'<svg class="pg-ring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="pg-ring-bg"/>'+(v!=null?'<circle cx="40" cy="40" r="34" stroke="'+COL[s]+'" stroke-dasharray="'+(v/9*C).toFixed(1)+' '+C.toFixed(1)+'" class="pg-ring-fg"/>':'<circle cx="40" cy="6" r="4" fill="'+COL[s]+'"/>')+'</svg>';
+  const scored=rows.filter(r=>["listening","reading","writing","speaking"].includes(r.skill));
+  const skillsHtml='<div class="pg-skills" id="pgSkills">'+Object.keys(SK).map(s=>{
+    const b=bands[s],n=rows.filter(r=>r.skill===s).length;
+    if(!b.length)return '<a class="pg-skill" href="'+SK[s].href+'">'+ring(s,null)+'<div><small class="pg-k-'+s+'">'+SK[s].name+'</small><b class="none">—</b><span>'+(n?n+" practised · full tests give a band":SK[s].go+" →")+'</span></div></a>';
+    const l=b.slice(0,3);let trend="";
+    if(b.length>=2){const d=b[0].band-b[1].band;trend=d>0?' · <span class="pg-trend up">▲ +'+d.toFixed(1)+'</span>':d<0?' · <span class="pg-trend down">▼ '+d.toFixed(1)+'</span>':" · same as last time"}
+    return '<a class="pg-skill" href="'+SK[s].href+'" data-skill="'+s+'">'+ring(s,est[s])+'<div><small class="pg-k-'+s+'">'+SK[s].name+'</small><b>'+est[s].toFixed(1)+'</b><span>'+(l.length>1?"Average of last "+l.length:"From 1 result")+trend+'</span></div></a>';
+  }).join("")+'</div>';
+  // Latest results per skill as bars (real results only; nothing is estimated here)
+  // One block per skill (label + up to 2 bars), so a skill's results never split across columns
+  const short=(x,s)=>String(x.item||SK[s].name).replace(/^AI (writing|speaking) check: /i,"AI-marked $1: ").replace(new RegExp("^"+SK[s].name+":\\s*","i"),"").replace(/\s+[—–-]\s+\d+\s+questions?.*$/i,"").replace(/^Full IELTS /i,"Full ");
+  const bars='<div class="pg-bars">'+Object.keys(SK).map(s=>{
+    const r=rows.filter(x=>x.skill===s).slice(0,2);
+    const lab='<small class="pg-k-'+s+'">'+SK[s].name+'</small>';
+    if(!r.length)return '<div class="pg-bar-grp">'+lab+'<div class="pg-bar-empty"><span>No result yet</span><a href="'+SK[s].href+'">'+SK[s].go+' →</a></div></div>';
+    return '<div class="pg-bar-grp">'+lab+r.map(x=>{const pct=typeof x.band==="number"?x.band/9:(x.total?x.score/x.total:0);
+      const val=(x.skill==="writing"||x.skill==="speaking")?(typeof x.band==="number"?"Band "+x.band.toFixed(1):""):(x.total?x.score+"/"+x.total:"")+(typeof x.band==="number"&&x.total?" · "+x.band.toFixed(1):"");
+      return '<div class="pg-bar"><div class="pg-bar-t"><span title="'+esc(String(x.item||""))+'">'+esc(short(x,s))+'</span><b>'+val+'</b></div><i style="--w:'+Math.round(pct*100)+'%;--c:'+COL[s]+'"></i></div>'}).join("")+'</div>';
+  }).join("")+'</div>';
+  let head;
+  if(overall!=null)head='<p class="pg-est" id="pgOverall">Estimated overall band: <b>'+overall.toFixed(1)+'</b></p>';
+  else if(scored.length)head='<p class="pg-est">Estimated overall band: <b class="none">—</b></p><p class="pg-note" id="pgMissing">For an overall band you still need a band in: '+Object.keys(SK).filter(k=>!(k in est)).map(k=>SK[k].name).join(", ")+'. A <a href="mock-tests.html">full mock test</a> gives all four.</p>';
+  else head='<p class="pg-est">Estimated overall band: <b class="none">—</b></p>';
+  if(!scored.length){
+    // New student (21 Dec, owner approved): a clear "Start here" instead of four empty rings and dashes.
+    const STEPS=[["listening","A full Listening test","About 30 minutes · 40 questions","listening.html"],["reading","A full Reading test","60 minutes · 40 questions","full-tests.html"],["writing","One essay marked by AI","Task 2 · 40 minutes","writing.html"],["speaking","One answer marked by AI","About 2 minutes","speaking.html"]];
+    const EX={listening:6.5,reading:7,writing:6,speaking:6.5};
+    const mini=(s,v)=>'<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="32" class="pg-ring-bg"/><circle cx="40" cy="40" r="32" stroke="'+COL[s]+'" stroke-dasharray="'+(v/9*2*Math.PI*32).toFixed(1)+' 999" class="pg-ring-fg" transform="rotate(-90 40 40)"/></svg>';
+    html+='<section class="pg-card pg-overview pg-start" id="pgEmpty"><h2>Start here</h2><p class="pg-start-lead">Do one test in each skill. Your band for each skill shows here as soon as you finish, and your overall band once all four are done.</p><div class="pg-start-grid"><ol class="pg-steps">'+STEPS.map((x,n)=>'<li><a class="pg-step" href="'+x[3]+'"><span class="pg-step-n pg-n-'+x[0]+'">'+(n+1)+'</span><span class="pg-step-t"><small class="pg-k-'+x[0]+'">'+SK[x[0]].name+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></span><span class="pg-step-go" aria-hidden="true">→</span></a></li>').join("")+'</ol><div class="pg-example" aria-label="Example of the band overview"><span class="pg-ex-tag">Example</span><p class="pg-ex-t">What you will see here</p><div class="pg-ex-rings">'+Object.keys(EX).map(s=>'<div>'+mini(s,EX[s])+'<b>'+EX[s].toFixed(1)+'</b><small>'+SK[s].name+'</small></div>').join("")+'</div><p class="pg-ex-all">Overall band <b>6.5</b></p></div></div><p class="pg-start-or">Or do all four in one go, like exam day: <a class="pg-btn pri" href="mock-tests.html">Take a full mock test</a> <span>About 2 h 45 min</span></p></section>';
+  } else
+  html+='<section class="pg-card pg-overview"><div class="pg-ov-head"><h2>Band overview</h2>'+(scored.length?'<button class="pg-pdf" type="button" onclick="window.print()">Save as PDF</button>':'')+'</div>'+head+'<div class="pg-ov-grid">'+skillsHtml+(scored.length?bars:'<div class="pg-empty" id="pgEmpty"><h3>No results yet</h3><p>Finish a test or get an answer marked by AI, and your scores and estimated bands will show here, so you can see how you improve.</p><div class="pg-btns"><a class="pg-btn pri" href="mock-tests.html">Take a full mock test</a><a class="pg-btn" href="listening.html">Listening test</a><a class="pg-btn" href="reading.html">Reading test</a></div></div>')+'</div>'+(overall!=null?'<p class="pg-note">Writing and Speaking come from AI marking, so treat the overall band as a guide, not an official score.</p>':'')+'</section>';
+  if(rows.length){
+    const ago=t=>{const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5);return d<=0?"today":d===1?"yesterday":d+" days ago"};
+    html+='<section class="pg-card pg-recent"><h2 class="pg-kick">Recent tests</h2><ul class="pg-list pg-cards" id="pgRecent">'+rows.slice(0,12).map(r=>{
+      const name=esc(String(r.item||"Test").replace(/^AI (writing|speaking) check: /i,"AI-marked $1: "));
+      const ok=r.path&&/^\/[\w\/.-]+$/.test(r.path);
+      const sk=(SK[r.skill]||{name:r.skill.charAt(0).toUpperCase()+r.skill.slice(1)}).name;
+      const sc=(r.skill==="writing"||r.skill==="speaking")?(typeof r.band==="number"?"Band "+r.band.toFixed(1):""):(r.total?r.score+" / "+r.total:"")+(typeof r.band==="number"?' <span class="pg-band">Band '+r.band.toFixed(1)+'</span>':"");
+      return '<li><h3>'+name+'</h3><time datetime="'+new Date(r.at).toISOString()+'">Completed: '+ago(r.at)+' · '+date(r.at)+'</time><p class="pg-sc"><span>'+esc(sk)+(sc?" · "+sc:"")+'</span>'+(r.exam?'<span class="tag">Exam mode</span>':'')+'</p>'+(ok?'<a class="pg-open" href="'+esc(r.path)+'">Open this test again</a>':'')+'</li>';
+    }).join("")+'</ul></section>';
+  }
+  const known=(words.known||[]).length,learning=(words.saved||[]).length;
+  // Winter badges (all December to 10 January, or ?winter=1): days practised in December.
+  (function(){
+    const q=(location.search.match(/[?&]winter=([01])/)||[])[1],now=new Date(),mo=now.getMonth(),dm=now.getDate();
+    if(!(q?q==="1":mo===11||(mo===0&&dm<=10)))return;
+    const y=mo===11?now.getFullYear():now.getFullYear()-1,k=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    const days=new Set();(read("englisity-history-v1",[])||[]).forEach(x=>{if(x&&x.at){const d=new Date(x.at);if(d.getFullYear()===y&&d.getMonth()===11)days.add(d.getDate())}});
+    const st=read("englisity-quiz-streak-v1",{})||{};if(st.lastActive&&st.lastActive.startsWith(y+"-12-"))days.add(Number(st.lastActive.slice(8)));
+    const n=days.size,B=[[3,"❄️","First snowflake"],[7,"🧣","Frosty week"],[14,"🌨️","Snowstorm"],[21,"⛄","Blizzard"],[31,"🏆","Winter champion"]];
+    let dots="";for(let d=1;d<=31;d++)dots+='<i class="'+(days.has(d)?"on":"")+(mo===11&&d===dm?" today":"")+'" title="'+d+' December">'+(days.has(d)?"❄":d)+'</i>';
+    html+='<section class="pg-card pg-winter" id="winter"><div class="pg-ov-head"><h2>❄ New Year challenge</h2><span class="pg-wcount">'+n+' of 31 days</span></div><p class="pg-note">Practise on as many days of December as you can. Every day with a finished test or quiz adds a snowflake.</p><div class="pg-wdots">'+dots+'</div><div class="pg-badges">'+B.map(b=>{const won=n>=b[0];return '<div class="pg-badge'+(won?' won':'')+'"><span>'+b[1]+'</span><b>'+b[2]+'</b><small>'+(won?'Won!':(b[0]-n)+' more '+(b[0]-n===1?'day':'days'))+'</small></div>'}).join("")+'</div></section>';
+  })();
+  if(rows.length||streak.current||streak.longest||known||learning||vstats.passed)html+='<section class="pg-card"><h2>Habits</h2><div class="pg-mini"><div><b>🔥 '+(streak.current||0)+'</b><span>day streak (longest '+(streak.longest||0)+')</span></div><div><b>'+known+'</b><span>words you know · '+learning+' learning</span></div><div><b>'+(vstats.passed||0)+'</b><span>vocabulary quizzes passed</span></div></div></section>';
+  if(saved.length)html+='<section class="pg-card"><h2>Saved resources</h2><div class="pg-saved">'+saved.map(x=>'<a href="'+esc(x.url)+'">'+esc(x.title)+'</a>').join("")+'</div></section>';
+  html+='<p class="pg-note">Your progress is kept only in this browser. Clearing browser data, or using another phone or computer, starts it fresh. '+(rows.length?'<button class="pg-clear" type="button" id="pgClear">Clear my results</button>':'')+'</p>';
+  $("pgOut").innerHTML=html;
+  const c=$("pgClear");if(c)c.onclick=()=>{if(confirm("Delete all your saved results on this device?")){try{localStorage.removeItem("englisity-history-v1");localStorage.removeItem("englisity-mock-results-v1")}catch(e){}location.reload()}};
+});
+</script>
+
+
+  <footer class="footer">
+    <strong>Englisity</strong>
+    <a href="../index.html">Back home ↑</a>
+  </footer>
+<script is:inline src={asset("../js/features.js")}></script>
+</Page>

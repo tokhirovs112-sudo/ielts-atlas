@@ -1,0 +1,56 @@
+// The version of each script and stylesheet. Change it here whenever the file changes, so students get
+// the new copy; every page picks it up. Then update the same line in public/sw.js.
+const VERSIONS: Record<string, string> = {
+  "css/design.css": "20261222-gate",
+  "css/speaking-mock.css": "20261221-grey",
+  "css/tokens.css": "20261221-grey",
+  "js/app.js": "20261221-grey",
+  "js/art-data.js": "20261222-1",
+  "js/article-learning.js": "20261222-articles",
+  "js/beatrix-potter.js": "20261116-mobile-1",
+  "js/daily-question.js": "20261211-1",
+  "js/dolls.js": "20261120-1",
+  "js/features.js": "20261222-art",
+  "js/five-senses-data.js": "20261222-check",
+  "js/foot-pedal-irrigation.js": "20261120-1",
+  "js/full-test-01-data.js": "20261222-check",
+  "js/full-test-02-data.js": "20261222-check",
+  "js/full-test-03-data.js": "20261222-check",
+  "js/full-test-04-data.js": "20261222-check",
+  "js/full-test-05-data.js": "20261222-check",
+  "js/full-test.js": "20261222-art",
+  "js/halley-vi.js": "20261222-check",
+  "js/herding.js": "20261116-mobile-1",
+  "js/ielts-listen.js": "20261222-check",
+  "js/ielts-practice-write.js": "20261221-dm",
+  "js/ielts-screen.js": "20261221-dm",
+  "js/ielts-write.js": "20261221-dm",
+  "js/keeping-healthy-at-work.js": "20261111-lookup-1",
+  "js/life-on-mars.js": "20261220-1",
+  "js/listening-mini-player.js": "20261221-grey",
+  "js/mock-01-reading-data.js": "20261127-1",
+  "js/mock-02-reading-data.js": "20261128-1",
+  "js/mock-03-reading-data.js": "20261222-check",
+  "js/mock-results.js": "20261210-5",
+  "js/power-from-the-sea.js": "20261222-check",
+  "js/reading-exit.js": "20261221-grey",
+  "js/redwoods.js": "20261222-check",
+  "js/resources.js": "20261222-podcasts2",
+  "js/science-and-filmmaking-data.js": "20261213-1",
+  "js/seeing-in-the-sea.js": "20261121-1",
+  "js/share.js": "20261111-visible-1",
+  "js/speaking-ai.js": "20261220-3",
+  "js/speaking-mock.js": "20261128-p1",
+  "js/speaking-reports.js": "20261214-1",
+  "js/vocabulary.js": "20261222-articles",
+  "js/word-lookup.js": "20261221-grey",
+  "js/writing-ai.js": "20261220-2",
+  "js/writing-exit.js": "20261213-1",
+  "js/writing-mode.js": "20261213-2",
+};
+
+/** Adds the version to a script or stylesheet address, e.g. "../js/app.js" → "../js/app.js?v=…". */
+export function asset(address: string): string {
+  const version = VERSIONS[address.replace(/^(\.\.\/)+/, "")];
+  return version ? `${address}?v=${version}` : address;
+}

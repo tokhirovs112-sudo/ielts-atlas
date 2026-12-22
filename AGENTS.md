@@ -349,7 +349,7 @@ When editing existing article pages or the shared learning script, preserve this
 - Cloudflare runs `npm run build` through `build.command` in `wrangler.jsonc`. If the build fails, nothing is published and the live version stays.
 - `check-site.py`, `test-site.py` and `check-external-links.py` read `dist/`, so build first.
 - `astro` is pinned in the root `package.json`. Do not add `wrangler` there: with it `npm ci` fails (npm 10 lock-file bug), and Cloudflare brings its own. `.node-version` sets Node for Cloudflare and GitHub.
-- The old copy at tokhirovs112-sudo.github.io/ielts-atlas no longer works; the owner confirmed on 22 Dec that nobody uses it.
+- The old copy at tokhirovs112-sudo.github.io/ielts-atlas only shows the README now (`_config.yml` keeps GitHub from failing on the Astro files); the owner confirmed on 22 Dec that nobody uses it.
 - Scripts in `scripts/gen/` and `scripts/audit/` still have the old folder layout inside; change their paths before running one.
 - Pages are `src/pages/**.astro`, one file per address. The frame every page shares (page settings, link preview, theme script, styles, visit counter) is `src/layouts/Page.astro`; the top bar is `src/components/TopBar.astro`. Page titles, descriptions and the highlighted menu item are set at the top of each page file. The canonical tag and `og:url` come from `path`.
 - `?v=` versions live in one place, `src/data/versions.ts`: change the number there, not in the pages, and the same line in `public/sw.js`. In a page, write `src={asset("../js/name.js")}`.

@@ -1,0 +1,3 @@
+# Only for GitHub's own spare copy of this repository (tokhirovs112-sudo.github.io), which now just shows the
+# README with a link to englisity.com. Without this line GitHub tries to read the Astro files and fails.
+exclude: [src, public, scripts, tests, worker, docs, package.json, package-lock.json, astro.config.mjs]

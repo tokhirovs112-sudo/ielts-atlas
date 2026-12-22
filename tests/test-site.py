@@ -28,7 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
 PAGES = ["index.html"] + sorted(glob.glob("pages/*.html")) + sorted(glob.glob("articles/*.html"))
-READING_TESTS = ["full-test-01", "full-test-02", "full-test-03", "full-test-04", "full-test-05", "mock-01-reading", "mock-02-reading", "mock-03-reading", "beatrix-potter", "dolls", "foot-pedal-irrigation", "seeing-in-the-sea", "halley-vi", "herding", "keeping-healthy-at-work", "life-on-mars", "power-from-the-sea", "redwoods", "five-senses", "science-and-filmmaking"]
+READING_TESTS = ["full-test-01", "full-test-02", "full-test-03", "full-test-04", "full-test-05", "mock-01-reading", "mock-02-reading", "mock-03-reading", "beatrix-potter", "dolls", "foot-pedal-irrigation", "seeing-in-the-sea", "halley-vi", "herding", "keeping-healthy-at-work", "life-on-mars", "power-from-the-sea", "redwoods", "five-senses", "science-and-filmmaking", "art"]
 LISTENING_TESTS = ["listening-test-01", "listening-test-02", "listening-test-03", "listening-test-04", "listening-test-05", "mock-01-listening", "mock-02-listening", "mock-03-listening"]
 DESKTOP = {"viewport": {"width": 1366, "height": 900}}
 IGNORED_CONSOLE = ("fonts.googleapis", "fonts.gstatic", "ERR_INTERNET_DISCONNECTED", "ERR_NAME_NOT_RESOLVED", "ERR_CONNECTION", "ERR_TUNNEL", "ERR_PROXY", "net::ERR_FAILED", "api.dictionaryapi.dev", "cloudflareinsights")
@@ -495,6 +495,25 @@ SHOW_ALL_EVIDENCE = r"""async () => {
   }
   return out;
 }"""
+
+
+def test_passage_glossary(browser, pw):
+    """ART: tapping a word in practice mode shows the passage's own meaning first; exam mode has no look-up."""
+    for label, kw in [("computer", {"viewport": {"width": 1366, "height": 900}}), ("phone", {**pw.devices["iPhone 13"]})]:
+        R.current = "passage glossary on a " + label
+        ctx = browser.new_context(**kw)
+        ctx.route("**/api.dictionaryapi.dev/**", lambda r: r.fulfill(status=200, json=[]))
+        page, problems = open_page(ctx, "pages/art.html")
+        choose_practice_mode(page)
+        page.locator("#passageText .vocab-word[data-word='verisimilitude']").click()
+        page.wait_for_timeout(500)
+        text = page.inner_text("#vocabPopup")
+        check("In this passage" in text and "looking real" in text, f"the passage's own meaning is not shown: {text!r}")
+        page.locator("#passageText .vocab-word[data-word='Barnum’s']").click()
+        page.wait_for_timeout(500)
+        check("circus" in page.inner_text("#vocabPopup"), "a name ending in ’s does not show its meaning")
+        no_problems(problems, "ART glossary")
+        ctx.close()
 
 
 def test_drag_summary(browser, pw):

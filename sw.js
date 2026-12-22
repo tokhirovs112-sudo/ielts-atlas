@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "englisity-pwa-v149";
+const CACHE_NAME = "englisity-pwa-v150";
 const APP_ROOT = new URL(self.registration.scope);
 
 const CORE_FILES = [
@@ -12,7 +12,7 @@ const CORE_FILES = [
   "css/design.css?v=20261221-grey",
   "css/mobile.css?v=20261211-brand",
   "js/app.js?v=20261221-grey",
-  "js/features.js?v=20261222-podcasts",
+  "js/features.js?v=20261222-art",
   "js/winter.js?v=20261216-1",
   "js/resources.js?v=20261222-podcasts2",
   "js/daily-question.js?v=20261211-1",
@@ -27,6 +27,7 @@ const CORE_FILES = [
   "js/life-on-mars.js",
   "js/five-senses-data.js?v=20261213-1",
   "js/science-and-filmmaking-data.js?v=20261213-1",
+  "js/art-data.js?v=20261222-1",
   "js/beatrix-potter.js",
   "js/halley-vi.js",
   "manifest.webmanifest",
@@ -69,7 +70,7 @@ const CORE_FILES = [
   "assets/emoji/bad.webp",
   "assets/emoji/ok.webp",
   "assets/emoji/great.webp",
-  "js/full-test.js?v=20261220-q1",
+  "js/full-test.js?v=20261222-art",
   "pages/about.html",
   "pages/progress.html",
   "pages/share.html",
@@ -80,6 +81,7 @@ const CORE_FILES = [
   "pages/life-on-mars.html",
   "pages/five-senses.html",
   "pages/science-and-filmmaking.html",
+  "pages/art.html",
   "pages/beatrix-potter.html",
   "pages/halley-vi.html"
 ].map(path => new URL(path, APP_ROOT).href);

@@ -331,3 +331,7 @@ When editing existing article pages or the shared learning script, preserve this
 - No build step: Cloudflare (`wrangler.jsonc` `main: worker/index.ts`) and Node 22.18+ (`node tests/test-worker.mjs`) read `.ts` directly. Import with the `.ts` ending and use only type syntax that can be stripped (no `enum`, no `namespace`); the type check enforces this.
 - `worker/package.json` is only for the type check and deliberately not in the root, so the Cloudflare deploy installs nothing extra. GitHub's static-checks job runs it on every push.
 - Next, separately: Astro for the pages.
+
+## Passage 2 single test: ART (22 Dec)
+- `pages/art.html` + `js/art-data.js`, built by `scripts/gen/p2-dec22/build.py` from the owner's text, questions and key (he has permission to use the text). Numbered 14–26 like the other Passage 2 tests; text and question fixes are listed in the build script. First Passage 2 single on the `js/full-test.js` engine.
+- `js/full-test.js` data can now have `glossary` (word in lower case → simple meaning). Practice-mode look-up shows it first ("In this passage"), for names and words the online dictionary misses. Test: `test_passage_glossary`.

@@ -108,6 +108,6 @@ s=s.replace('The unsung sense, The women scientists of Bologna, and The Value of
 assert 'unsung' not in s.lower() and 'Bologna' not in s
 s=s.replace('mock-02','mock-03').replace('Mock Test 2','Mock Test 3').replace('MOCK TEST 2','MOCK TEST 3').replace('mock test 2','mock test 3')
 import re
-s=re.sub(r'mock-03-reading-data\.js\?v=[0-9a-z-]+','mock-03-reading-data.js?v=20261206-1',s)
+s=re.sub(r'mock-03-reading-data\.js\?v=[0-9a-z-]+','mock-03-reading-data.js?v=20261222-check',s)
 open(P+'mock-03-reading.html','w').write(s)
 print("reading ok")

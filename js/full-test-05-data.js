@@ -724,7 +724,7 @@ window.ENGLISITY_FULL_TEST = {
       {
        "n": 26,
        "type": "text",
-       "p": "Introverted people found it helpful to be given ______ which they could use to start a conversation.",
+       "p": "People who were less curious found it helpful to be given ______ which they could use to start a conversation.",
        "a": "topics",
        "para": "F",
        "e": "they were supplied with topics that encouraged people to open up",

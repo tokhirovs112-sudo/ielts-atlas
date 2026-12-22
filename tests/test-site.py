@@ -1820,11 +1820,25 @@ def test_full_mock_test(browser, pw):
     page.wait_for_timeout(400)
     check(page.inner_text("#mkBig").strip() == "6.5" and "ALL 4 PARTS DONE" in page.inner_text("#mkConf"), f"overall band for 7/6.5/6/6 should be 6.5, got {page.inner_text('#mkBig')}")
     # Exam-day flow: each section leads into the next by itself; a 10-minute break before Speaking.
+    # The recording ending straight after the click still starts the checking time, and the time follows the clock
+    # (a slowed-down background tab must not get extra minutes).
+    page.goto(BASE + "pages/mock-01-listening.html")
+    page.wait_for_timeout(300)
+    page.evaluate("document.getElementById('exam').click(); document.getElementById('audio').dispatchEvent(new Event('ended'))")
+    page.wait_for_timeout(600)
+    check("Time to check your answers" in page.inner_text(".ie-xplayer"), "the checking time is missed when the recording ends right after the start")
+    page.evaluate("const real = Date.now; Date.now = () => real() + 100000")
+    page.wait_for_timeout(600)
+    left = re.search(r"(\d):(\d\d)", page.inner_text(".ie-xplayer"))
+    check(left and int(left[1]) == 0 and int(left[2]) <= 20, "the checking time does not follow the clock")
     page.goto(BASE + "pages/mock-01-listening.html")
     page.wait_for_timeout(300)
     page.click("#exam")
     page.evaluate("document.getElementById('audio').dispatchEvent(new Event('ended'))")
-    page.wait_for_timeout(1200)
+    try:  # wait for the countdown itself, so a slow computer does not fail the check
+        page.wait_for_function("/Time to check your answers[\\s\\S]*1:5\\d/.test(document.querySelector('.ie-xplayer')?.innerText || '')", timeout=8000)
+    except Exception:
+        pass
     xp = page.inner_text(".ie-xplayer")
     check("Time to check your answers" in xp and "1:5" in xp, "after the recording ends there is no 2-minute checking time")
     check(not page.is_visible("#status") and not page.is_visible(".ie-lstatus") and page.query_selector_all(".ie-xcheck").__len__() == 0, "the checking time is shown more than once, or as a button")

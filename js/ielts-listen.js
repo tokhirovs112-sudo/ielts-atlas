@@ -96,7 +96,7 @@
   const audio = document.getElementById("audio"), examBtn = document.getElementById("exam"), practiceBtn = document.getElementById("practice"), submit = document.getElementById("submit");
   if (!audio || !examBtn || !submit) return;
   const CHECK = 120;
-  let exam = false, player = null, checkTimer = null, checkLeft = 0, finished = false;
+  let exam = false, player = null, checkTimer = null, checkLeft = 0, checkEnds = 0, finished = false;
   const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
   const build = () => {
     player?.remove();
@@ -121,10 +121,12 @@
   const startCheck = () => {
     if (checkTimer || finished) return;
     checkLeft = CHECK;
+    // Count from the clock, not from the number of ticks: phones and background tabs slow timers down.
+    checkEnds = Date.now() + CHECK * 1000;
     checkTimer = setInterval(() => {
-      checkLeft--; update();
+      checkLeft = Math.max(0, Math.ceil((checkEnds - Date.now()) / 1000)); update();
       if (checkLeft <= 0) { clearInterval(checkTimer); checkTimer = null; finished = true; update(); submit.click(); }
-    }, 1000);
+    }, 250);
     update();
   };
   const start = () => {
@@ -138,7 +140,9 @@
     });
   };
   const stop = () => { exam = false; clearInterval(checkTimer); checkTimer = null; player?.remove(); player = null; audio.hidden = false; audio.controls = true; };
-  examBtn.addEventListener("click", () => setTimeout(start, 0));
+  // The page's own click handler (set earlier) has already opened the test, so start at once: a delayed start could
+  // miss the end of the recording or cancel the checking time.
+  examBtn.addEventListener("click", start);
   practiceBtn?.addEventListener("click", () => setTimeout(stop, 0));
   audio.addEventListener("timeupdate", update);
   audio.addEventListener("loadedmetadata", update);

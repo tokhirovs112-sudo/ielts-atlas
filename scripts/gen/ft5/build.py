@@ -74,7 +74,7 @@ part2 = {"title": "Speaking of Nothing", "label": "Passage 2", "range": "Questio
  {"title": "Questions 24–26", "kind": "SENTENCE COMPLETION", "instructions": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.", "questions": [
   {"n": 24, "type": "text", "p": "In a study that took place on a train, volunteers approached people who were regular ______.", "a": "commuters", "para": "D", "e": "whether to talk with other commuters who usually took the same train to work every day", "why": "They talked to ‘other commuters who usually took the same train’."},
   {"n": 25, "type": "text", "p": "In an experiment in an art gallery, people related more to the ______ when they were drawn into a conversation.", "a": "paintings", "para": "E", "e": "the visitors felt happier and more connected to the paintings", "why": "Visitors felt ‘more connected to the paintings’."},
-  {"n": 26, "type": "text", "p": "Introverted people found it helpful to be given ______ which they could use to start a conversation.", "a": "topics", "para": "F", "e": "they were supplied with topics that encouraged people to open up", "why": "They did better when ‘supplied with topics’."},
+  {"n": 26, "type": "text", "p": "People who were less curious found it helpful to be given ______ which they could use to start a conversation.", "a": "topics", "para": "F", "e": "they were supplied with topics that encouraged people to open up", "why": "They did better when ‘supplied with topics’."},
  ]},
 ]}
 
@@ -140,7 +140,7 @@ reps = [
  ("pages/full-test-04", "pages/full-test-05"),
  ('<h1 id="modeTitle">Full Reading Test 4</h1>', '<h1 id="modeTitle">Full Reading Test 5</h1>'),
  ("The Connection Between Culture and Thought, Eco-Resort Management Practices and The Future of the World’s Languages.", names + "."),
- ("full-test-04-data.js?v=20261213-1", "full-test-05-data.js?v=20261220-1"),
+ ("full-test-04-data.js?v=20261222-check", "full-test-05-data.js?v=20261222-check"),
 ]
 s = tpl
 for a, b in reps:

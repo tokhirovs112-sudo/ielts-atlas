@@ -19,7 +19,7 @@ window.ENGLISITY_FULL_TEST = {
     ],
     [
      "C",
-     "In recent years, there has been new research that changed this long-held belief. However, this new research is not the first to explore the idea that culture can change the way we think. Earlier research has provided valuable insight into the question. One of the earliest research projects was carried out in the Soviet Union. This project was designed to find out whether culture would affect people’s way of thought processing. The researchers focused on how living environment and nationality might influence how people think. The experiment led by Bessett aimed to question such awareness of cognitive psychology. Bessett conducted several versions of the experiment to test different cognitive processes."
+     "In recent years, there has been new research that has changed this long-held belief. However, this new research is not the first to explore the idea that culture can change the way we think. Earlier research has provided valuable insight into the question. One of the earliest research projects was carried out in the Soviet Union. This project was designed to find out whether culture would affect the way people think. The researchers focused on how living environment and nationality might influence how people think. The experiment led by Bessett aimed to question this view in cognitive psychology. Bessett conducted several versions of the experiment to test different cognitive processes."
     ],
     [
      "D",
@@ -31,7 +31,7 @@ window.ENGLISITY_FULL_TEST = {
     ],
     [
      "F",
-     "Bessett and Ara devised an experiment to test the thought processing of both oriental and occidental worlds. Test subjects were given an argument: “All animals with fur hibernate. Rabbits have fur. Therefore, rabbits hibernate.” People from the eastern world questioned the argument as not being logical, because in their knowledge some furry animals just don’t hibernate. But the Americans thought the statement was right. They assumed the logical deduction was based on a correct argument, so the conclusion was right since the logic was right."
+     "Bessett and Ara devised an experiment to test the thought processing of people from both the eastern and western worlds. Test subjects were given an argument: “All animals with fur hibernate. Rabbits have fur. Therefore, rabbits hibernate.” People from the eastern world questioned the argument as not being logical, because in their knowledge some furry animals just don’t hibernate. But the Americans thought the statement was right. They assumed the logical deduction was based on a correct argument, so the conclusion was right since the logic was right."
     ],
     [
      "G",
@@ -234,7 +234,7 @@ window.ENGLISITY_FULL_TEST = {
     ],
     [
      "2",
-     "Couran Cove Island Resort is a large integrated ecotourism-based resort located south of Brisbane on the Gold Coast, Queensland, Australia. As the world’s population becomes increasingly urbanised, the demand for tourist attractions which are environmentally friendly, serene and offer amenities of a unique nature has grown rapidly. Couran Cove Resort, which is one such tourist attraction, is located on South Stradbroke Island, occupying approximately 150 hectares of the island. South Stradbroke Island is separated from the mainland by the Broadwater, a stretch of sea 3 kilometres wide. More than a century ago, there was only one Stradbroke Island, and there were at least four Aboriginal tribes living and hunting on the island. Regrettably, most of the original island dwellers were eventually killed by diseases such as tuberculosis, smallpox and influenza by the end of the 19th century. The second ship wrecked on the island in 1894, and the subsequent destruction of the ship (the Cambus Wallace) because it contained dynamite, caused a large crater in the sandhills on Stradbroke Island. Eventually, the ocean broke through the weakened land form and Stradbroke became two islands. Couran Cove Island Resort is built on one of the world’s few naturally-occurring sand islands, which is home to a wide range of plant communities and one of the largest remaining remnants of the rare livistona rainforest left on the Gold Coast. Many mangrove and rainforest areas, and Melaleuca wetlands on South Stradbroke Island (and in Queensland), were cleared, drained or filled for residential, industrial, agricultural or urban development in the first half of the 20th century. Farmers and graziers finally abandoned South Stradbroke Island in 1939 because the vegetation and the soil conditions there were not suitable for agricultural activities."
+     "Couran Cove Island Resort is a large integrated ecotourism-based resort located south of Brisbane on the Gold Coast, Queensland, Australia. As the world’s population becomes increasingly urbanised, the demand for tourist attractions which are environmentally friendly, serene and offer amenities of a unique nature has grown rapidly. Couran Cove Resort, which is one such tourist attraction, is located on South Stradbroke Island, occupying approximately 150 hectares of the island. South Stradbroke Island is separated from the mainland by the Broadwater, a stretch of sea 3 kilometres wide. More than a century ago, there was only one Stradbroke Island, and there were at least four Aboriginal tribes living and hunting on the island. Regrettably, most of the original island dwellers were eventually killed by diseases such as tuberculosis, smallpox and influenza by the end of the 19th century. The second ship to be wrecked on the island, the Cambus Wallace, ran aground in 1894. It was carrying dynamite, and its subsequent destruction caused a large crater in the sandhills on Stradbroke Island. Eventually, the ocean broke through the weakened land form and Stradbroke became two islands. Couran Cove Island Resort is built on one of the world’s few naturally-occurring sand islands, which is home to a wide range of plant communities and one of the largest remaining remnants of the rare livistona rainforest left on the Gold Coast. Many mangrove and rainforest areas, and Melaleuca wetlands on South Stradbroke Island (and in Queensland), were cleared, drained or filled for residential, industrial, agricultural or urban development in the first half of the 20th century. Farmers and graziers finally abandoned South Stradbroke Island in 1939 because the vegetation and the soil conditions there were not suitable for agricultural activities."
     ],
     [
      "h1",
@@ -560,7 +560,7 @@ window.ENGLISITY_FULL_TEST = {
     ],
     [
      "4",
-     "The project suggested itself when Turin was teaching in Nepal. He wanted to study for a PhD in endangered languages and, while discussing it with his professor at Leiden University in the Netherlands, was drawn to a map on his tutor’s wall. The map was full of pins of a variety of colours which represented all the world’s languages that were completely undocumented. At random, Turin chose a “pin” to document. It happened to belong to the Thangmi tribe, an indigenous community in the hills east of Kathmandu, the capital of Nepal. “Many of the choices anthropologists and linguists who work on these traditional field-work projects are quite random,” he admits."
+     "The project suggested itself when Turin was teaching in Nepal. He wanted to study for a PhD in endangered languages and, while discussing it with his professor at Leiden University in the Netherlands, was drawn to a map on his tutor’s wall. The map was full of pins of a variety of colours which represented all the world’s languages that were completely undocumented. At random, Turin chose a “pin” to document. It happened to belong to the Thangmi tribe, an indigenous community in the hills east of Kathmandu, the capital of Nepal. “Many of the choices made by anthropologists and linguists who work on these traditional field-work projects are quite random,” he admits."
     ],
     [
      "5",
@@ -720,7 +720,7 @@ window.ENGLISITY_FULL_TEST = {
        "p": "Turin argued that anthropologists and linguists usually think carefully before selecting an area to research.",
        "a": "FALSE",
        "para": "4",
-       "e": "“Many of the choices anthropologists and linguists who work on these traditional field-work projects are quite random,” he admits.",
+       "e": "“Many of the choices made by anthropologists and linguists who work on these traditional field-work projects are quite random,” he admits.",
        "why": "He says many of their choices are ‘quite random’."
       },
       {

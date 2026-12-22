@@ -338,3 +338,8 @@ When editing existing article pages or the shared learning script, preserve this
 
 ## Start screens: "Practice mode" was invisible (22 Dec)
 - On laptops in light mode the "Practice mode" title was white on white on all 21 Reading and 8 Listening start screens. Fixed in the light start-screen block of design.css (both `#practiceModeButton *` and `#modeScreen .mode-choice strong`). Test: `test_gate_text_visible` measures the contrast on every start screen, laptop and phone, light and dark.
+
+## Full check (22 Dec)
+- Listening exam mode (`js/ielts-listen.js`): it now starts in the same moment as the click (before, a recording that ended at once could be missed) and the 2-minute checking time follows the clock instead of counting ticks, so a slowed-down background tab gets no extra time. The test looked at a fixed 1.2 s, too tight for a slow computer: the likely cause of the on-and-off "no 2-minute checking time" failure on GitHub (never seen directly). It now waits for the countdown itself. Test: `test_full_mock_test`.
+- English fixed (answers unchanged): Full Reading Test 2 Passage 1 (passage and Q1, 2, 4, 5, 7–13), Test 5 Q26, single sentences in Tests 1, 3, 4, Mock 3 Reading, Five Senses, Halley VI, Power from the Sea, Redwoods, and the climate, cancer and AI articles. Data files and build sources were changed together (Mock 3 has only the data file).
+- `pages/about.html` no longer says that "Do Not Track" visitors are not counted (untrue since 17 Dec).

@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "englisity-pwa-v151";
+const CACHE_NAME = "englisity-pwa-v152";
 const APP_ROOT = new URL(self.registration.scope);
 
 const CORE_FILES = [
@@ -25,7 +25,7 @@ const CORE_FILES = [
   "articles/hobbies-mentally-sharp.html",
   "articles/us-dollar.html",
   "js/life-on-mars.js",
-  "js/five-senses-data.js?v=20261213-1",
+  "js/five-senses-data.js?v=20261222-check",
   "js/science-and-filmmaking-data.js?v=20261213-1",
   "js/art-data.js?v=20261222-1",
   "js/beatrix-potter.js",
@@ -52,17 +52,17 @@ const CORE_FILES = [
   "js/speaking-mock.js?v=20261128-p1",
   "js/speaking-reports.js?v=20261214-1",
   "pages/full-test-01.html",
-  "js/full-test-01-data.js?v=20261121-1",
+  "js/full-test-01-data.js?v=20261222-check",
   "pages/full-test-02.html",
-  "js/full-test-02-data.js?v=20261123-1",
+  "js/full-test-02-data.js?v=20261222-check",
   "pages/full-test-05.html",
-  "js/full-test-05-data.js?v=20261220-1",
+  "js/full-test-05-data.js?v=20261222-check",
   "pages/full-test-04.html",
-  "js/full-test-04-data.js?v=20261213-1",
+  "js/full-test-04-data.js?v=20261222-check",
   "pages/full-test-03.html",
-  "js/full-test-03-data.js?v=20261207-1",
+  "js/full-test-03-data.js?v=20261222-check",
   "js/ielts-screen.js?v=20261221-dm",
-  "js/ielts-listen.js?v=20261221-dm",
+  "js/ielts-listen.js?v=20261222-check",
   "js/ielts-write.js?v=20261221-dm",
   "js/ielts-practice-write.js?v=20261221-dm",
   "js/writing-mode.js?v=20261213-2",

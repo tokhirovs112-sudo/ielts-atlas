@@ -3820,7 +3820,7 @@ html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_):has(#fullTest
 html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_) .mode-gate #examModeButton{background:#5253d3!important}
 html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_) .mode-gate #examModeButton *{color:#fff!important}
 html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_) .mode-gate #practiceModeButton{background:#fff!important;border:1px solid #cdd1da!important}
-html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_) .mode-gate #practiceModeButton *{color:#ffffff!important}
+html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_) .mode-gate #practiceModeButton *{color:#191f2d!important}
 html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_) .mode-gate #practiceModeButton span span{color:#4a505c!important}
 }
 @media (min-width:900px){
@@ -3830,7 +3830,7 @@ html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_) .mode-gate #p
   html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen .eyebrow{color:#484bb6!important}
   html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen .muted{color:#4a505c!important}
   html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen .mode-choice{background:#fff!important;border:1px solid #cdd1da!important}
-  html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen .mode-choice strong{color:#ffffff!important}
+  html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen .mode-choice strong{color:#191f2d!important}
   html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen .mode-choice span{color:#4a505c!important}
   html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen #exam{background:#5253d3!important;border:0!important}
   html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_):not(#_).ie-listen-page:not(.ie-listen) #modeScreen #exam :is(strong,span){color:#fff!important}

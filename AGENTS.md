@@ -335,3 +335,6 @@ When editing existing article pages or the shared learning script, preserve this
 ## Passage 2 single test: ART (22 Dec)
 - `pages/art.html` + `js/art-data.js`, built by `scripts/gen/p2-dec22/build.py` from the owner's text, questions and key (he has permission to use the text). Numbered 14–26 like the other Passage 2 tests; text and question fixes are listed in the build script. First Passage 2 single on the `js/full-test.js` engine.
 - `js/full-test.js` data can now have `glossary` (word in lower case → simple meaning). Practice-mode look-up shows it first ("In this passage"), for names and words the online dictionary misses. Test: `test_passage_glossary`.
+
+## Start screens: "Practice mode" was invisible (22 Dec)
+- On laptops in light mode the "Practice mode" title was white on white on all 21 Reading and 8 Listening start screens. Fixed in the light start-screen block of design.css (both `#practiceModeButton *` and `#modeScreen .mode-choice strong`). Test: `test_gate_text_visible` measures the contrast on every start screen, laptop and phone, light and dark.

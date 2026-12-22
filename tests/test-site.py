@@ -497,6 +497,32 @@ SHOW_ALL_EVIDENCE = r"""async () => {
 }"""
 
 
+def test_gate_text_visible(browser, pw):
+    """Start screens: every word on the Exam/Practice choices can be read (22 Dec: "Practice mode" was white on white on laptops)."""
+    slugs = [(s, ".mode-gate .mode-choice") for s in READING_TESTS] + [(s, "#modeScreen .mode-choice") for s in LISTENING_TESTS]
+    for label, kw in [("laptop", {"viewport": {"width": 1366, "height": 800}}), ("phone", {**pw.devices["iPhone 13"]})]:
+        for scheme in ("light", "dark"):
+            ctx = browser.new_context(**kw, color_scheme=scheme)
+            page = ctx.new_page()
+            for slug, sel in slugs:
+                R.current = f"start screen text, {slug}, {label}, {scheme}"
+                page.goto(BASE + f"pages/{slug}.html", wait_until="domcontentloaded")
+                page.wait_for_selector(sel, state="visible")
+                page.wait_for_timeout(250)
+                rows = page.evaluate("""sel => {
+                    const rgb = c => (c.match(/[\\d.]+/g) || []).map(Number);
+                    const lum = c => { const f = c.slice(0, 3).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; };
+                    const bg = el => { for (; el; el = el.parentElement) { const c = rgb(getComputedStyle(el).backgroundColor); if (c.length === 3 || c[3] > .5) return c; } return [255, 255, 255]; };
+                    return [...document.querySelectorAll(sel)].flatMap(b => [...b.querySelectorAll("strong, span, b")]
+                        .filter(e => e.offsetWidth && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+                        .map(e => { const a = lum(rgb(getComputedStyle(e).color)), z = lum(bg(e)); return [e.textContent.trim().slice(0, 30), (Math.max(a, z) + .05) / (Math.min(a, z) + .05)]; }));
+                }""", sel)
+                check(len(rows) >= 2, "no text found on the start screen choices")
+                bad = [f"{t!r} {c:.1f}:1" for t, c in rows if c < 4]
+                check(not bad, "text is hard to see: " + ", ".join(bad))
+            ctx.close()
+
+
 def test_passage_glossary(browser, pw):
     """ART: tapping a word in practice mode shows the passage's own meaning first; exam mode has no look-up."""
     for label, kw in [("computer", {"viewport": {"width": 1366, "height": 900}}), ("phone", {**pw.devices["iPhone 13"]})]:

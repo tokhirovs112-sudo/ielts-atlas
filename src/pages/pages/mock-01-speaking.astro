@@ -1,25 +1,41 @@
 ---
-import Page from "../../layouts/Page.astro";
-import { asset } from "../../data/versions";
+import MockSpeaking from "../../layouts/MockSpeaking.astro";
+
+const part1 = [
+  {
+    topic: "Home",
+    questions: [
+      "Do you live in a house or an apartment?",
+      "Which room is your favourite?",
+      "Is there anything you would like to change about your home?",
+    ],
+  },
+  {
+    topic: "Watches",
+    questions: [
+      "Why do people wear expensive watches?",
+      "Have you ever received a watch as a gift?",
+      "Do you usually wear a watch?",
+      "Do you prefer traditional watches or smartwatches?",
+      "Would you buy an expensive watch in the future?",
+    ],
+  },
+];
+const cue = "Describe a traditional product that is made in your country.";
+const prompts = [
+  "what the product is",
+  "how and where it is made",
+  "who usually buys or uses it",
+  "and explain why this product is important to people in your country.",
+];
+const part3 = [
+  "What is the importance of traditional products?",
+  "What kinds of traditional products are there in your country?",
+  "Is it important to teach young people about traditional products?",
+  "How can traditional products be promoted internationally?",
+  "Do you think traditional products might disappear in the future?",
+  "How can traditional products contribute to a country's economy?",
+  "Do you think young people are interested in buying traditional products nowadays?",
+];
 ---
-<Page
-  path="pages/mock-01-speaking"
-  title="Full Mock Test 1 · Speaking — Englisity"
-  description="Full IELTS mock test 1, Speaking section: Parts 1, 2 and 3 with an examiner voice and a free AI band estimate."
->
-<Fragment slot="head-before-design">
-<style is:inline>.mk-break{margin:22px 0 30px;padding:40px 24px;border:1px solid #e3e7ef;border-radius:22px;background:#fff;text-align:center}
-.mk-break .lab{font-size:.78rem;font-weight:800;letter-spacing:.14em;color:#626874}
-.mk-break .big{margin:10px 0;font:800 clamp(3.4rem,10vw,5.5rem)/1 "Inter","Segoe UI",sans-serif;color:#2b3346;font-variant-numeric:tabular-nums}
-.mk-break p{max-width:520px;margin:0 auto 18px;color:#626874;line-height:1.6}
-.mk-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;font-weight:800;cursor:pointer}.mk-btn.pri{background:#4d52ac;color:#fff}
-html[data-theme="dark"] body .mk-break{background:#151618!important;border-color:#27282b!important}
-html[data-theme="dark"] body .mk-break .big{color:#f1f1f1!important}html[data-theme="dark"] body .mk-break p,html[data-theme="dark"] body .mk-break .lab{color:#bcbcbc!important}
-html[data-theme="dark"] body .mk-btn.pri{background:#5053c7!important;color:#ffffff!important}
-</style>
-</Fragment>
-<Fragment slot="head">
-<link rel="stylesheet" href={asset("../css/speaking-mock.css")}>
-</Fragment>
-<main class="container"><section class="page-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><a href="mock-tests.html">Full mock tests</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">Speaking</span></nav><div class="eyebrow">FULL MOCK TEST 1 · SECTION 4 OF 4</div><h1>Speaking</h1><p>Parts 1, 2 and 3, about 11–14 minutes. Turn on “Record my answers” to get an AI band estimate at the end.</p></section><section class="mk-break" id="mkBreak" hidden><div class="lab">BREAK</div><div class="big" id="mkBreakTime">10:00</div><p>Rest, drink some water and get ready to speak. In the real exam, Speaking is often on a different day or after a break.</p><button type="button" class="mk-btn pri" id="mkBreakSkip">I’m ready — start Speaking</button></section><section class="panel practice-screen" id="mockSection"></section></main><script is:inline>window.ENGLISITY_CUSTOM_MOCK={"back": "mock-tests.html", "backLabel": "Full mock tests", "doneLabel": "See my full mock result", "doneKey": "englisity-mock-01-speaking-done", "part1": [{"topic": "Home", "questions": ["Do you live in a house or an apartment?", "Which room is your favourite?", "Is there anything you would like to change about your home?"]}, {"topic": "Watches", "questions": ["Why do people wear expensive watches?", "Have you ever received a watch as a gift?", "Do you usually wear a watch?", "Do you prefer traditional watches or smartwatches?", "Would you buy an expensive watch in the future?"]}], "cue": "Describe a traditional product that is made in your country.", "prompts": ["what the product is", "how and where it is made", "who usually buys or uses it", "and explain why this product is important to people in your country."], "part3": ["What is the importance of traditional products?", "What kinds of traditional products are there in your country?", "Is it important to teach young people about traditional products?", "How can traditional products be promoted internationally?", "Do you think traditional products might disappear in the future?", "How can traditional products contribute to a country's economy?", "Do you think young people are interested in buying traditional products nowadays?"]};</script><script is:inline src={asset("../js/mock-results.js")}></script><script is:inline src={asset("../js/speaking-ai.js")}></script><script is:inline src={asset("../js/speaking-mock.js")}></script><script is:inline>(function(){const box=document.getElementById("mockSection");window.EnglisitySpeakingMock.init(box);window.EnglisitySpeakingMock.show(1);if(/[?&]break=1\b/.test(location.search)){const br=document.getElementById("mkBreak"),tm=document.getElementById("mkBreakTime");box.hidden=true;br.hidden=false;let left=600;const end=()=>{clearInterval(t);br.hidden=true;box.hidden=false;history.replaceState(null,"",location.pathname);window.scrollTo(0,0)};const show=()=>{tm.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")};show();const t=setInterval(()=>{left--;if(left<=0)end();else show()},1000);document.getElementById("mkBreakSkip").addEventListener("click",end)}const mark=()=>{const r=(window.EnglisityMock.get("mock-01").speaking)||{};if(!r.at)window.EnglisityMock.save("mock-01","speaking",{band:null})};new MutationObserver(()=>{if(box.querySelector(".mock-end"))mark()}).observe(box,{childList:true,subtree:true});document.addEventListener("englisity:speaking-ai",e=>{if(e.detail&&e.detail.mode==="mock")window.EnglisityMock.save("mock-01","speaking",{band:e.detail.overall})});})();</script><script is:inline src={asset("../js/features.js")}></script><script is:inline src={asset("../js/app.js")}></script>
-</Page>
+<MockSpeaking number={1} part1={part1} cue={cue} prompts={prompts} part3={part3} />

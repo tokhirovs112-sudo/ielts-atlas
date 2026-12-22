@@ -1,0 +1,68 @@
+---
+// Section 3 of a full mock test: two Writing tasks in 60 minutes, marked by AI afterwards.
+import Page from "./Page.astro";
+import { asset } from "../data/versions";
+import engine from "../scripts/mock-writing.js?raw";
+
+interface Props {
+  /** Mock test number: 1, 2, 3… */
+  number: number;
+  description: string;
+  task1: {
+    question: string;
+    /** The figures in the chart, in words, so the AI can check the numbers. */
+    data: string;
+    /** File name in public/images/mock. */
+    chart: string;
+    /** What the chart shows, for students who cannot see it. */
+    chartText: string;
+    width: number;
+    height: number;
+  };
+  task2: { question: string };
+}
+
+const { number, description, task1, task2 } = Astro.props;
+const mock = `mock-${String(number).padStart(2, "0")}`;
+const TASK1_ADVICE = "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.";
+const TASK2_ADVICE = "Give reasons for your answer and include any relevant examples from your own knowledge or experience.";
+const tasks = {
+  task1: { task: 1, id: `${mock}-task1`, question: `${task1.question} ${TASK1_ADVICE}`, data: task1.data },
+  task2: { task: 2, id: `${mock}-task2`, question: `${task2.question} ${TASK2_ADVICE}`, data: "" },
+};
+const json = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c");
+const script = `
+(function(){
+  const MOCK=${json(mock)}, KEY=${json(`englisity-${mock}-writing`)}, SECONDS=3600;
+  const TASKS=${json(tasks)};
+${engine}})();
+`;
+---
+<Page path={`pages/${mock}-writing`} title={`Full Mock Test ${number} · Writing — Englisity`} description={description} freshAnswers>
+<Fragment slot="head-before-design">
+<style is:inline>
+.mw-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0;padding:12px 16px;border:1px solid #e3e7ef;border-radius:16px;background:#fff}
+.mw-tabs{display:flex;gap:6px}.mw-tab{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #e3e7ef;background:#fff;color:#2b3346;font-weight:800}
+.mw-tab.on{background:#4d52ac;border-color:#4d52ac;color:#fff}.mw-tab small{font-weight:600;opacity:.85;margin-left:6px}
+.mw-sp{flex:1}.mw-timer{font:800 1.2rem/1 "Inter","Segoe UI",sans-serif;color:#2b3346;font-variant-numeric:tabular-nums}.mw-timer.low{color:#a33a35}
+.mw-res{margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card,#fff)}.mw-res h3{margin:0 0 8px;font-size:1.02rem}.mw-band{font-size:1.5rem;font-weight:800;margin:6px 0 2px}.mw-band:empty,.mw-how:empty{display:none}.mw-end{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}.mw-again{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font-weight:700}.mw-finish{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:#4d52ac;color:#fff;font-weight:800}
+.mw-task{padding:22px;border:1px solid #e3e7ef;border-radius:20px;background:#fff;margin-bottom:22px}
+.mw-task h2{margin:0 0 6px;font-size:1.3rem}.mw-meta{margin:0 0 14px;color:var(--ink-718078,#767c88);font-size:.9rem}
+.mw-q{margin:0 0 14px;padding:14px 16px;border-left:4px solid #4d52ac;border-radius:10px;background:#f4f7fb;line-height:1.65}
+.mw-chart{display:block;width:100%;max-width:720px;height:auto;margin:6px auto 16px;border:1px solid #e3e7ef;border-radius:12px;background:#fff}
+.mw-task textarea{width:100%;min-height:340px;padding:14px;border:1px solid #d2d8e4;border-radius:14px;font:inherit;font-size:16px;line-height:1.7;resize:vertical;background:#fff;color:#2b3346}
+.mw-count{margin:8px 2px 0;color:var(--ink-718078,#767c88);font-size:.88rem}.mw-count b{color:#2b3346}
+.mw-summary{padding:22px;border:1px solid #d5dded;border-radius:20px;background:#f0f4fb;margin-bottom:30px}
+.mw-summary h2{margin:0 0 8px}.mw-next{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#4d52ac;color:#fff;font-weight:800;text-decoration:none;margin-top:10px}
+html[data-theme="dark"] body .mw-bar,html[data-theme="dark"] body .mw-task{background:#151618!important;border-color:#27282b!important}
+html[data-theme="dark"] body .mw-tab:not(.on){background:#151618!important;border-color:#27282b!important;color:#f1f1f1!important}
+html[data-theme="dark"] body .mw-timer,html[data-theme="dark"] body .mw-count b{color:#f1f1f1!important}
+html[data-theme="dark"] body .mw-q{background:#1a1b1d!important;color:#eaeaea!important}
+html[data-theme="dark"] body .mw-task textarea{background:#121315!important;border-color:#27282b!important;color:#f1f1f1!important}
+html[data-theme="dark"] body .mw-summary{background:#191a1c!important;border-color:#27282b!important}
+html[data-theme="dark"] body .mw-tab.on,html[data-theme="dark"] body .mw-finish,html[data-theme="dark"] body .mw-next{background:#5053c7!important}
+@media(max-width:600px){.mw-bar{padding:10px}.mw-tab{padding:0 12px}.mw-task{padding:16px}.mw-task textarea{min-height:280px}}
+</style>
+</Fragment>
+<main class="container"><section class="page-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><a href="mock-tests.html">Full mock tests</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">Writing</span></nav><div class="eyebrow">FULL MOCK TEST {number} · SECTION 3 OF 4</div><h1>Writing</h1><p>Two tasks in 60 minutes, like the real exam. Your writing is saved on this device as you type. When you finish, both tasks are marked by AI and you get your estimated band.</p></section><div class="mw-bar"><div class="mw-tabs"><button class="mw-tab on" type="button" data-task="1">Task 1<small id="mwTab1">0 w</small></button><button class="mw-tab" type="button" data-task="2">Task 2<small id="mwTab2">0 w</small></button></div><span class="mw-sp"></span><span class="mw-timer" id="mwTimer" aria-live="off">60:00</span><button class="mw-finish" type="button" id="mwFinish">Finish writing</button></div><section class="mw-task writing-editor" id="mwTask1"><h2>Writing Task 1</h2><p class="mw-meta">Spend about 20 minutes on this task. Write at least 150 words.</p><div class="mw-q"><p>{task1.question}</p><p>{TASK1_ADVICE}</p></div><img class="mw-chart" src={`../images/mock/${task1.chart}`} alt={task1.chartText} width={task1.width} height={task1.height}><label class="sr-only" for="task1Draft">Your answer to Task 1</label><textarea id="task1Draft" spellcheck="false" placeholder="Write your answer here…"></textarea><p class="mw-count" id="mwCount1"><b>0</b> words</p></section><section class="mw-task writing-editor" id="mwTask2" hidden><h2>Writing Task 2</h2><p class="mw-meta">Spend about 40 minutes on this task. Write at least 250 words.</p><div class="mw-q"><p>{task2.question}</p><p>{TASK2_ADVICE}</p></div><label class="sr-only" for="task2Draft">Your answer to Task 2</label><textarea id="task2Draft" spellcheck="false" placeholder="Write your answer here…"></textarea><p class="mw-count" id="mwCount2"><b>0</b> words</p></section><section class="mw-summary" id="mwSummary" hidden></section></main><script is:inline src={asset("../js/mock-results.js")}></script><script is:inline src={asset("../js/ielts-write.js")} defer></script><script is:inline src={asset("../js/writing-ai.js")}></script><script is:inline set:html={script}></script><script is:inline src={asset("../js/features.js")}></script><script is:inline src={asset("../js/app.js")}></script>
+</Page>

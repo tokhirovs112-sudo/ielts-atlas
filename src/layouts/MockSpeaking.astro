@@ -1,0 +1,43 @@
+---
+// Section 4 of a full mock test: Speaking Parts 1-3 with the examiner voice (js/speaking-mock.js).
+import Page from "./Page.astro";
+import { asset } from "../data/versions";
+import engine from "../scripts/mock-speaking.js?raw";
+
+interface Props {
+  /** Mock test number: 1, 2, 3… */
+  number: number;
+  part1: { topic: string; questions: string[] }[];
+  /** Part 2 cue card and its "You should say" points. */
+  cue: string;
+  prompts: string[];
+  part3: string[];
+}
+
+const { number, part1, cue, prompts, part3 } = Astro.props;
+const mock = `mock-${String(number).padStart(2, "0")}`;
+const json = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c");
+const test = `window.ENGLISITY_CUSTOM_MOCK=${json({
+  back: "mock-tests.html", backLabel: "Full mock tests", doneLabel: "See my full mock result",
+  doneKey: `englisity-${mock}-speaking-done`, n: number, part1, cue, prompts, part3,
+})};`;
+const flow = `(function(){const NUMBER=${number}, MOCK=${json(mock)};
+${engine}})();`;
+---
+<Page path={`pages/${mock}-speaking`} title={`Full Mock Test ${number} · Speaking — Englisity`} description={`Full IELTS mock test ${number}, Speaking section: Parts 1, 2 and 3 with an examiner voice and a free AI band estimate.`}>
+<Fragment slot="head-before-design">
+<style is:inline>.mk-break{margin:22px 0 30px;padding:40px 24px;border:1px solid #e3e7ef;border-radius:22px;background:#fff;text-align:center}
+.mk-break .lab{font-size:.78rem;font-weight:800;letter-spacing:.14em;color:#626874}
+.mk-break .big{margin:10px 0;font:800 clamp(3.4rem,10vw,5.5rem)/1 "Inter","Segoe UI",sans-serif;color:#2b3346;font-variant-numeric:tabular-nums}
+.mk-break p{max-width:520px;margin:0 auto 18px;color:#626874;line-height:1.6}
+.mk-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;font-weight:800;cursor:pointer}.mk-btn.pri{background:#4d52ac;color:#fff}
+html[data-theme="dark"] body .mk-break{background:#151618!important;border-color:#27282b!important}
+html[data-theme="dark"] body .mk-break .big{color:#f1f1f1!important}html[data-theme="dark"] body .mk-break p,html[data-theme="dark"] body .mk-break .lab{color:#bcbcbc!important}
+html[data-theme="dark"] body .mk-btn.pri{background:#5053c7!important;color:#ffffff!important}
+</style>
+</Fragment>
+<Fragment slot="head">
+<link rel="stylesheet" href={asset("../css/speaking-mock.css")}>
+</Fragment>
+<main class="container"><section class="page-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><a href="mock-tests.html">Full mock tests</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">Speaking</span></nav><div class="eyebrow">FULL MOCK TEST {number} · SECTION 4 OF 4</div><h1>Speaking</h1><p>Parts 1, 2 and 3, about 11–14 minutes. Turn on “Record my answers” to get an AI band estimate at the end.</p></section><section class="mk-break" id="mkBreak" hidden><div class="lab">BREAK</div><div class="big" id="mkBreakTime">10:00</div><p>Rest, drink some water and get ready to speak. In the real exam, Speaking is often on a different day or after a break.</p><button type="button" class="mk-btn pri" id="mkBreakSkip">I’m ready — start Speaking</button></section><section class="panel practice-screen" id="mockSection"></section></main><script is:inline set:html={test}></script><script is:inline src={asset("../js/mock-results.js")}></script><script is:inline src={asset("../js/speaking-ai.js")}></script><script is:inline src={asset("../js/speaking-mock.js")}></script><script is:inline set:html={flow}></script><script is:inline src={asset("../js/features.js")}></script><script is:inline src={asset("../js/app.js")}></script>
+</Page>

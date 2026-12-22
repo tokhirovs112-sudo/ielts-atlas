@@ -1,12 +1,14 @@
 // Essays written for Englisity at known levels, used by the live self-test (GET /api/writing-check?selftest=N)
 // to check that the AI marks realistically: 0-2 Task 2 at about 5, 7 and 8; 3-5 Task 1 (doctors' pay chart)
 // at about 5.5, 6.5 and 7.5; 6 a typical Task 2 at about 6; 7-8 the owner's Task 2 essays at about 8.5 (food imports, parenting courses). Items without "task" are Task 2 on SAMPLE_QUESTION.
+import type { WritingSample } from "./types.ts";
+
 export const SAMPLE_QUESTION = "In many parts of the world, children and teenagers are committing more crimes. Why is this the case? What can be done to solve this problem?";
 
 export const T1_QUESTION = 'The graph below shows the annual pay (in thousands of US dollars) for doctors and other workers in seven countries in 2004. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.';
 export const T1_DATA = 'Horizontal bar chart, annual pay in thousands of US dollars, 2004 (values read from the bars). Other workers / doctors: France 30 / 70; Italy 20 / 60; Czech Republic 20 / 63; Germany 20 / 62; Finland 25 / 50; Switzerland 40 / 70; the US 45 / 120.';
 
-export const SAMPLES = [
+export const SAMPLES: WritingSample[] = [
   {
     level: "about 5",
     essay: `Nowadays, crime of young people is become very big problem in many country. In this essay I will explain the reasons and give some solutions.

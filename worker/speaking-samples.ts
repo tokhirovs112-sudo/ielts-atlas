@@ -1,6 +1,8 @@
 // Speaking answers with known levels, used by the speaking self-test (GET /api/speaking-check?selftest=N),
 // marked from the transcript (no audio). 0-1 from the owner, 6 Dec (about band 8-9); 2 accurate but simple (about 6.5); 3 weak (about 5.5).
-export const SPEAKING_SAMPLES = [
+import type { SpeakingSample } from "./types.ts";
+
+export const SPEAKING_SAMPLES: SpeakingSample[] = [
   {
     level: "about 8.5-9 (owner's sample)", part: 2, seconds: 125,
     questions: ["Describe a problem you faced with technology."],

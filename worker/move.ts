@@ -15,12 +15,12 @@ export const FORWARD_OLD = true;
 const NEW_ORIGIN = "https://" + NEW_HOST;
 const BOT = /bot|crawl|spider|slurp|bing|google|yandex|baidu|duckduck|facebookexternalhit|telegram|whatsapp|preview|curl|wget|python/i;
 
-const html = body => new Response(body, {
+const html = (body: string): Response => new Response(body, {
   headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" }
 });
 
 // Old page: collect englisity-*/atlas-* keys and go to the new address.
-function oldPage(path) {
+function oldPage(path: string): Response {
   const target = NEW_ORIGIN + path;
   return html(`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -49,7 +49,7 @@ function oldPage(path) {
 }
 
 // New address: copy the keys in (never overwriting what is already there), then continue.
-function movePage() {
+function movePage(): Response {
   return html(`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
@@ -79,7 +79,7 @@ function movePage() {
 }
 
 // Returns a Response when the request must be redirected, otherwise null.
-export function handleMove(request, url) {
+export function handleMove(request: Request, url: URL): Response | null {
   if (url.hostname === "www." + NEW_HOST) {
     return Response.redirect(NEW_ORIGIN + url.pathname + url.search, 301);
   }

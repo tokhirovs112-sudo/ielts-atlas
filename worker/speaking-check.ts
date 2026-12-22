@@ -1,23 +1,25 @@
 // AI speaking check: POST /api/speaking-check (multipart form) with one recorded answer, or the
 // three parts of a full mock test. Each recording is turned into text with Whisper (Workers AI),
-// then marked against the official IELTS Speaking band descriptors (worker/band-descriptors.js) (Fluency and Coherence, Lexical
+// then marked against the official IELTS Speaking band descriptors (worker/band-descriptors.ts) (Fluency and Coherence, Lexical
 // Resource, Grammatical Range and Accuracy, Pronunciation). Recordings are never stored.
 //
 // Daily limits share the "all" pool with the writing check (cost points: one answer = 1,
 // a full mock = 4), plus a speaking allowance per device and per network.
-import { DAILY, ID, json, countWords, clipText, askClaude, askWorkersAI, ensureTable, bump, overallBand, parseBandFeedback } from "./writing-check.js";
-import { SPEAKING, criterionText, HOW_TO_MARK, SPEAKING_REFERENCE } from "./band-descriptors.js";
-import { SPEAKING_SAMPLES } from "./speaking-samples.js";
+import type { BandFeedback, Env, SpeakingPart, WaitUntil } from "./types.ts";
+import { DAILY, ID, json, countWords, clipText, askClaude, askWorkersAI, ensureTable, bump, overallBand, parseBandFeedback } from "./writing-check.ts";
+import { SPEAKING, criterionText, HOW_TO_MARK, SPEAKING_REFERENCE } from "./band-descriptors.ts";
+import { SPEAKING_SAMPLES } from "./speaking-samples.ts";
 
 export const SPEAKING_PROMPT_VERSION = "s4"; // s4 (6 Dec): s3 + Pronunciation = nearest band of FC/LR/GRA (set in code), FC includes topic development
 
 export const SPEAK = { deviceVoice: 4, ipVoice: 16 }; // 20 Dec: 4 a day = one full mock or four single answers
-const COST = { answer: 1, mock: 4 };
+type Mode = "answer" | "mock";
+const COST: Record<Mode, number> = { answer: 1, mock: 4 };
 const MAX_BYTES = 3 * 1024 * 1024;         // one recording (about 12 minutes at 32 kbps)
 const MAX_TOTAL = 7 * 1024 * 1024;
 const WHISPER = "@cf/openai/whisper-large-v3-turbo";
 
-function buildSpeakingPrompt(mode, parts) {
+function buildSpeakingPrompt(mode: Mode, parts: SpeakingPart[]) {
   const system = [
     "You are an experienced, certified IELTS Speaking examiner. Mark ONLY against the official IELTS Speaking band descriptors below (whole bands 0-9 for each criterion). A candidate is rated on their average performance across all parts.",
     "",
@@ -54,23 +56,23 @@ function buildSpeakingPrompt(mode, parts) {
   return { system, user };
 }
 
-function toBase64(buffer) {
+function toBase64(buffer: ArrayBuffer) {
   const bytes = new Uint8Array(buffer);
   let s = "";
-  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000) as unknown as number[]);
   return btoa(s);
 }
 
-export async function transcribe(env, buffer) {
-  const r = await env.AI.run(WHISPER, { audio: toBase64(buffer), language: "en", vad_filter: true });
+export async function transcribe(env: Env, buffer: ArrayBuffer): Promise<string> {
+  const r = await env.AI!.run(WHISPER, { audio: toBase64(buffer), language: "en", vad_filter: true }) as { text?: string; segments?: { text: string }[] } | null;
   const text = r && (typeof r.text === "string" ? r.text : Array.isArray(r.segments) ? r.segments.map(s => s.text).join(" ") : "");
   return clipText(text, 12000);
 }
 
-export async function markSpeaking(env, mode, parts) {
+export async function markSpeaking(env: Env, mode: Mode, parts: SpeakingPart[]) {
   const useClaude = Boolean(env.ANTHROPIC_API_KEY);
   const prompt = buildSpeakingPrompt(mode, parts);
-  let feedback = null, lastError = "";
+  let feedback: BandFeedback | null = null, lastError = "";
   for (let attempt = 0; attempt < 2 && !feedback; attempt++) {
     try {
       const raw = useClaude ? await askClaude(env, prompt) : await askWorkersAI(env, prompt);
@@ -78,7 +80,7 @@ export async function markSpeaking(env, mode, parts) {
       // Pronunciation cannot be heard: use the other three bands (nearest whole band) unless the AI found signs of
       // unclear speech (it then gives P at least 2 bands lower than that).
       if (feedback && feedback.bands) {
-        const b = feedback.bands, est = Math.round((b.FC + b.LR + b.GRA) / 3);
+        const b = feedback.bands as Record<"FC" | "LR" | "GRA" | "P", number>, est = Math.round((b.FC + b.LR + b.GRA) / 3);
         if (!(b.P <= est - 2) && b.P !== est) {
           b.P = est;
           if (feedback.reasons) feedback.reasons.P = "Band " + est + ": estimated from the other three criteria, because only the transcript is available; no signs of unclear speech in it.";
@@ -86,14 +88,14 @@ export async function markSpeaking(env, mode, parts) {
         }
       }
       if (!feedback) lastError = "unreadable reply: " + String(raw).slice(0, 160);
-    } catch (e) { lastError = String(e && e.message || e).slice(0, 200); }
+    } catch (e) { lastError = String(e && (e as Error).message || e).slice(0, 200); }
   }
   return { feedback, lastError, provider: useClaude ? "claude" : "workers-ai" };
 }
 
 // Text self-test: GET /api/speaking-check?selftest=N marks SPEAKING_SAMPLES[N] from its transcript (no audio);
 // result in ai_selftest, key speaking:<version>:N:<provider>, kept maxAgeHours. ?stream=1 keeps slow clients connected.
-async function speakingTextSelfTest(request, env, ctx, maxAgeHours = 6) {
+async function speakingTextSelfTest(request: Request, env: Env, ctx: WaitUntil | null, maxAgeHours = 6): Promise<Response> {
   const params = new URL(request.url).searchParams;
   if (params.has("stream")) {
     const { readable, writable } = new TransformStream(), w = writable.getWriter(), enc = new TextEncoder();
@@ -111,7 +113,7 @@ async function speakingTextSelfTest(request, env, ctx, maxAgeHours = 6) {
   if (env.STATS) {
     try {
       await env.STATS.prepare("CREATE TABLE IF NOT EXISTS ai_selftest (k TEXT PRIMARY KEY, ts INTEGER, result TEXT)").run();
-      const row = await env.STATS.prepare("SELECT ts, result FROM ai_selftest WHERE k = ?1").bind(key).first();
+      const row = await env.STATS.prepare("SELECT ts, result FROM ai_selftest WHERE k = ?1").bind(key).first<{ ts: number; result: string }>();
       if (row && Date.now() - row.ts < maxAgeHours * 3600 * 1000) return json({ cached: true, ...JSON.parse(row.result) });
     } catch (e) {}
   }
@@ -122,11 +124,11 @@ async function speakingTextSelfTest(request, env, ctx, maxAgeHours = 6) {
   return json(result);
 }
 
-export async function speakingTextSelfTests(env) {
+export async function speakingTextSelfTests(env: Env): Promise<void> {
   for (let i = 0; i < SPEAKING_SAMPLES.length; i++) await speakingTextSelfTest(new Request("https://self.test/api/speaking-check?selftest=" + i), env, null, 20);
 }
 
-export async function handleSpeakingCheck(request, env, ctx) {
+export async function handleSpeakingCheck(request: Request, env: Env, ctx: WaitUntil): Promise<Response> {
   if (request.method === "GET" && new URL(request.url).searchParams.has("selftest")) return speakingTextSelfTest(request, env, ctx);
   if (request.method !== "POST") return json({ error: "method-not-allowed" }, 405);
   const origin = request.headers.get("Origin");
@@ -135,7 +137,7 @@ export async function handleSpeakingCheck(request, env, ctx) {
   const size = Number(request.headers.get("Content-Length") || 0);
   if (size > MAX_TOTAL + 64 * 1024) return json({ error: "too-large" }, 413);
 
-  let form, meta;
+  let form: FormData, meta: { mode?: unknown; vid?: unknown; parts?: unknown };
   try {
     form = await request.formData();
     meta = JSON.parse(String(form.get("meta") || "{}"));
@@ -143,23 +145,23 @@ export async function handleSpeakingCheck(request, env, ctx) {
     return json({ error: "bad-request" }, 400);
   }
   const mode = meta.mode === "mock" ? "mock" : "answer";
-  const metaParts = (Array.isArray(meta.parts) ? meta.parts : []).slice(0, 3);
-  const files = metaParts.map((_, i) => form.get("audio" + i));
+  const metaParts: { part?: unknown; questions?: unknown; seconds?: unknown }[] = (Array.isArray(meta.parts) ? meta.parts : []).slice(0, 3);
+  const files = metaParts.map((_, i) => form.get("audio" + i) as File);
   if (!metaParts.length || files.some(f => !f || typeof f.arrayBuffer !== "function")) return json({ error: "no-audio" }, 400);
   let total = 0;
   for (const f of files) { total += f.size; if (f.size > MAX_BYTES) return json({ error: "too-long" }, 413); if (f.size < 2000) return json({ error: "too-short" }, 400); }
   if (total > MAX_TOTAL) return json({ error: "too-long" }, 413);
 
-  const vid = ID.test(String(meta.vid || "")) ? meta.vid : "";
+  const vid = ID.test(String(meta.vid || "")) ? meta.vid as string : "";
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   const useClaude = Boolean(env.ANTHROPIC_API_KEY);
   const day = new Date().toISOString().slice(0, 10);
   const cost = COST[mode];
-  let counted = [];
+  let counted: string[] = [];
   if (env.STATS) {
     try {
       await ensureTable(env.STATS);
-      const keys = [["all", useClaude ? DAILY.totalClaude : DAILY.totalFree, "busy"], ["voiceip:" + ip, SPEAK.ipVoice, "limit"]];
+      const keys: [string, number, string][] = [["all", useClaude ? DAILY.totalClaude : DAILY.totalFree, "busy"], ["voiceip:" + ip, SPEAK.ipVoice, "limit"]];
       if (vid) keys.push(["voice:" + vid, SPEAK.deviceVoice, "limit"]);
       for (const [k, max, error] of keys) {
         const n = await bump(env.STATS, day, k, cost);
@@ -173,11 +175,11 @@ export async function handleSpeakingCheck(request, env, ctx) {
   }
   const refund = async () => { if (env.STATS) for (const c of counted) { try { await bump(env.STATS, day, c, -cost); } catch (e) {} } };
 
-  const parts = [];
+  const parts: SpeakingPart[] = [];
   try {
     for (let i = 0; i < metaParts.length; i++) {
-      const m = metaParts[i];
-      const text = await transcribe(env, await files[i].arrayBuffer());
+      const m = metaParts[i]!;
+      const text = await transcribe(env, await files[i]!.arrayBuffer());
       parts.push({
         part: [1, 2, 3].includes(Number(m.part)) ? Number(m.part) : 1,
         questions: (Array.isArray(m.questions) ? m.questions : []).map(q => clipText(q, 300)).filter(Boolean).slice(0, 14),
@@ -187,7 +189,7 @@ export async function handleSpeakingCheck(request, env, ctx) {
     }
   } catch (e) {
     await refund();
-    return json({ error: "transcribe-failed", detail: String(e && e.message || e).slice(0, 200) }, 502);
+    return json({ error: "transcribe-failed", detail: String(e && (e as Error).message || e).slice(0, 200) }, 502);
   }
   const spoken = parts.reduce((a, p) => a + p.words, 0);
   if (spoken < 15) {
@@ -196,10 +198,10 @@ export async function handleSpeakingCheck(request, env, ctx) {
   }
   const { feedback, lastError, provider } = await markSpeaking(env, mode, parts);
   if (!feedback) { await refund(); return json({ error: "ai-failed", detail: lastError }, 502); }
-  let left = null;
+  let left: number | null = null;
   if (env.STATS && vid) {
     try {
-      const row = await env.STATS.prepare("SELECT n FROM ai_usage WHERE day = ?1 AND k = ?2").bind(day, "voice:" + vid).first();
+      const row = await env.STATS.prepare("SELECT n FROM ai_usage WHERE day = ?1 AND k = ?2").bind(day, "voice:" + vid).first<{ n: number }>();
       left = Math.max(0, SPEAK.deviceVoice - (row ? row.n : 0));
     } catch (e) {}
   }
@@ -212,22 +214,22 @@ export async function handleSpeakingCheck(request, env, ctx) {
 
 // Daily self-test (called from the cron with the writing self-test): transcribes two short sample
 // recordings (WebM from Android/Chrome, M4A from iPhone) and marks the WebM one.
-export async function speakingSelfTest(env) {
+export async function speakingSelfTest(env: Env): Promise<void> {
   if (!env.STATS || !env.AI || !env.ASSETS) return;
   const key = "speaking-selftest";
   try {
     await env.STATS.prepare("CREATE TABLE IF NOT EXISTS ai_selftest (k TEXT PRIMARY KEY, ts INTEGER, result TEXT)").run();
-    const row = await env.STATS.prepare("SELECT ts FROM ai_selftest WHERE k = ?1").bind(key).first();
+    const row = await env.STATS.prepare("SELECT ts FROM ai_selftest WHERE k = ?1").bind(key).first<{ ts: number }>();
     if (row && Date.now() - row.ts < 20 * 3600 * 1000) return;
   } catch (e) { return; }
-  const result = { formats: {} };
-  for (const [name, path] of [["webm", "/assets/audio/selftest/answer.webm"], ["m4a", "/assets/audio/selftest/answer.m4a"]]) {
+  const result: { formats: Record<string, { ok: boolean; ms?: number; text?: string; error?: string }>; feedback?: BandFeedback | null; error?: string; provider?: string } = { formats: {} };
+  for (const [name, path] of [["webm", "/assets/audio/selftest/answer.webm"], ["m4a", "/assets/audio/selftest/answer.m4a"]] as const) {
     const started = Date.now();
     try {
       const res = await env.ASSETS.fetch(new Request("https://self.test" + path));
       const text = await transcribe(env, await res.arrayBuffer());
       result.formats[name] = { ok: true, ms: Date.now() - started, text };
-    } catch (e) { result.formats[name] = { ok: false, error: String(e && e.message || e).slice(0, 300) }; }
+    } catch (e) { result.formats[name] = { ok: false, error: String(e && (e as Error).message || e).slice(0, 300) }; }
   }
   const sample = result.formats.webm && result.formats.webm.text;
   if (sample) {
@@ -239,13 +241,13 @@ export async function speakingSelfTest(env) {
 }
 
 // GET /api/ai-left?vid=X: how many AI checks this device has left today, shown next to the AI buttons.
-export async function handleAiLeft(request, env) {
+export async function handleAiLeft(request: Request, env: Env): Promise<Response> {
   const vid = new URL(request.url).searchParams.get("vid") || "";
   const out = { writing: { left: DAILY.device, limit: DAILY.device }, speaking: { left: SPEAK.deviceVoice, limit: SPEAK.deviceVoice, mock: COST.mock } };
   if (env.STATS && ID.test(vid)) {
     try {
       const day = new Date().toISOString().slice(0, 10);
-      const rows = await env.STATS.prepare("SELECT k, n FROM ai_usage WHERE day = ?1 AND k IN (?2, ?3)").bind(day, "vid:" + vid, "voice:" + vid).all();
+      const rows = await env.STATS.prepare("SELECT k, n FROM ai_usage WHERE day = ?1 AND k IN (?2, ?3)").bind(day, "vid:" + vid, "voice:" + vid).all<{ k: string; n: number }>();
       for (const r of (rows && rows.results) || []) {
         if (r.k === "vid:" + vid) out.writing.left = Math.max(0, DAILY.device - r.n);
         if (r.k === "voice:" + vid) out.speaking.left = Math.max(0, SPEAK.deviceVoice - r.n);

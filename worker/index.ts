@@ -1,17 +1,18 @@
 // Englisity Worker: serves the static site and receives form messages.
 // POST /api/submit → forwards to Telegram (secrets: TELEGRAM_BOT_TOKEN,
 // TELEGRAM_CHAT_ID). /api/track and /api/stats: private usage statistics
-// (see worker/stats.js). /api/writing-check: AI essay marking (worker/writing-check.js).
-// /api/speaking-check: AI marking of recorded speaking answers (worker/speaking-check.js).
-// /api/feedback: student ratings after a test (worker/feedback.js).
+// (see worker/stats.ts). /api/writing-check: AI essay marking (worker/writing-check.ts).
+// /api/speaking-check: AI marking of recorded speaking answers (worker/speaking-check.ts).
+// /api/feedback: student ratings after a test (worker/feedback.ts).
 // Everything else is served from the static files.
 
-import { handleMove } from "./move.js";
+import { handleMove } from "./move.ts";
+import type { Env, Loose } from "./types.ts";
 
 // Pages: every link in the site ends in ".html", but the assets layer answers "/x.html" with a redirect to "/x".
 // Cached redirect answers made the offline helper show ERR_FAILED on phones (20 Dec), so "/x.html" is now served
 // directly (same page, 200, no redirect). "/x" and "/x/" keep working as before; "/index.html" serves the home page.
-async function servePage(request, env, url) {
+async function servePage(request: Request, env: Env, url: URL): Promise<Response> {
   if (request.method === "GET" || request.method === "HEAD") {
     const p = url.pathname;
     if (p.endsWith(".html")) {
@@ -24,28 +25,28 @@ async function servePage(request, env, url) {
   }
   return env.ASSETS.fetch(request);
 }
-import { handleTrack, handleStats } from "./stats.js";
-import { handleWritingCheck, dailySelfTest } from "./writing-check.js";
-import { handleSpeakingCheck, speakingSelfTest, speakingTextSelfTests, handleAiLeft } from "./speaking-check.js";
-import { handleFeedback } from "./feedback.js";
+import { handleTrack, handleStats } from "./stats.ts";
+import { handleWritingCheck, dailySelfTest } from "./writing-check.ts";
+import { handleSpeakingCheck, speakingSelfTest, speakingTextSelfTests, handleAiLeft } from "./speaking-check.ts";
+import { handleFeedback } from "./feedback.ts";
 
 const LIMITS = { text: 4000, testDate: 20, location: 80, module: 30, section: 40, page: 300, kind: 60, question: 40, name: 60, contact: 100, from: 300 };
-const LABELS = { testDate: "Test date", location: "Location", module: "Test type", section: "Part", page: "Page", kind: "Problem", question: "Question", name: "Name", contact: "Contact" };
+const LABELS: Partial<Record<keyof typeof LIMITS, string>> = { testDate: "Test date", location: "Location", module: "Test type", section: "Part", page: "Page", kind: "Problem", question: "Question", name: "Name", contact: "Contact" };
 
-const json = (body, status = 200) => new Response(JSON.stringify(body), {
+const json = (body: unknown, status = 200): Response => new Response(JSON.stringify(body), {
   status,
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
 });
-const escapeHtml = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const escapeHtml = (s: string) => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c] as string));
 
-async function handleSubmit(request, env) {
+async function handleSubmit(request: Request, env: Env): Promise<Response> {
   if (request.method !== "POST") return json({ error: "method-not-allowed" }, 405);
 
   // Only accept forms sent from this site.
   const origin = request.headers.get("Origin");
   if (origin && new URL(origin).host !== new URL(request.url).host) return json({ error: "forbidden" }, 403);
 
-  let data;
+  let data: Loose;
   try {
     const raw = await request.text();
     if (raw.length > 20000) return json({ error: "too-large" }, 413);
@@ -62,25 +63,25 @@ async function handleSubmit(request, env) {
   const type = data.type === "report" ? "report" : data.type === "questions" ? "questions" : null;
   if (!type) return json({ error: "bad-type" }, 400);
 
-  const clean = {};
-  for (const [key, max] of Object.entries(LIMITS)) {
+  const clean = {} as Record<keyof typeof LIMITS, string>;
+  for (const [key, max] of Object.entries(LIMITS) as [keyof typeof LIMITS, number][]) {
     clean[key] = String(data[key] ?? "").replace(/\u0000/g, "").trim().slice(0, max);
   }
   if (clean.text.length < 10) return json({ error: "too-short" }, 400);
 
   if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
-    const missing = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"].filter(k => !env[k]).join(", ");
+    const missing = ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"].filter(k => !env[k as keyof Env]).join(", ");
     return json({ error: "not-configured", detail: "Missing setting: " + missing }, 503);
   }
 
   const title = type === "report" ? "⚑ <b>Problem report</b>" : "✎ <b>New exam questions</b>";
   const lines = [title];
-  for (const [key, label] of Object.entries(LABELS)) {
+  for (const [key, label] of Object.entries(LABELS) as [keyof typeof LIMITS, string][]) {
     if (clean[key]) lines.push(`<b>${label}:</b> ${escapeHtml(clean[key])}`);
   }
   if (clean.from && clean.from !== clean.page) lines.push(`<b>Sent from:</b> ${escapeHtml(clean.from)}`);
   lines.push("", escapeHtml(clean.text));
-  const country = request.cf && request.cf.country ? request.cf.country : "";
+  const country = request.cf && request.cf.country ? request.cf.country as string : "";
   if (country) lines.push("", `<i>Country (approx.): ${escapeHtml(country)}</i>`);
   let message = lines.join("\n");
   if (message.length > 4000) message = message.slice(0, 3990) + "…";
@@ -94,7 +95,7 @@ async function handleSubmit(request, env) {
     });
     if (!res.ok) {
       // Pass on Telegram's reason (e.g. "chat not found", "Unauthorized") so problems are easy to fix.
-      const info = await res.json().catch(() => ({}));
+      const info = await res.json<{ description?: string }>().catch((): { description?: string } => ({}));
       return json({ error: "delivery-failed", detail: String(info.description || "Telegram HTTP " + res.status).slice(0, 200) }, 502);
     }
   } catch (e) {
@@ -106,7 +107,7 @@ async function handleSubmit(request, env) {
 // Audio needs HTTP Range support: players request parts of the file to seek,
 // and Safari on iPhone will not play audio without it. Static assets return
 // whole files only, so the Worker serves the requested byte range itself.
-async function serveAudio(request, env) {
+async function serveAudio(request: Request, env: Env): Promise<Response> {
   if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
   let asset = await env.ASSETS.fetch(new Request(request.url, { method: "GET" }));
   if (!asset.ok || !asset.body) return asset;
@@ -129,27 +130,27 @@ async function serveAudio(request, env) {
   const match = range && /^bytes=(\d*)-(\d*)$/.exec(range.trim());
   if (!match || (!match[1] && !match[2])) {
     headers.set("Content-Length", String(size));
-    if (request.method === "HEAD") { asset.body.cancel(); return new Response(null, { status: 200, headers }); }
+    if (request.method === "HEAD") { asset.body!.cancel(); return new Response(null, { status: 200, headers }); }
     return new Response(asset.body, { status: 200, headers });
   }
 
-  let start, end;
+  let start: number, end: number;
   if (match[1] === "") { start = Math.max(0, size - Number(match[2])); end = size - 1; }      // bytes=-500
   else { start = Number(match[1]); end = match[2] === "" ? size - 1 : Math.min(Number(match[2]), size - 1); }
   if (!(start <= end) || start >= size) {
-    asset.body.cancel();
+    asset.body!.cancel();
     headers.set("Content-Range", `bytes */${size}`);
     return new Response(null, { status: 416, headers });
   }
   const length = end - start + 1;
   headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
   headers.set("Content-Length", String(length));
-  if (request.method === "HEAD") { asset.body.cancel(); return new Response(null, { status: 206, headers }); }
+  if (request.method === "HEAD") { asset.body!.cancel(); return new Response(null, { status: 206, headers }); }
 
   // Stream only the requested bytes; stop reading once the range is complete.
-  const reader = asset.body.getReader();
+  const reader = asset.body!.getReader();
   let position = 0;
-  const sliced = new ReadableStream({
+  const sliced = new ReadableStream<Uint8Array>({
     async pull(controller) {
       while (true) {
         const { done, value } = await reader.read();
@@ -171,7 +172,7 @@ async function serveAudio(request, env) {
 }
 
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request, env, ctx): Promise<Response> {
     const url = new URL(request.url);
     const moved = handleMove(request, url);
     if (moved) return moved;
@@ -185,7 +186,7 @@ export default {
     if (url.pathname.startsWith("/assets/audio/")) return serveAudio(request, env);
     return servePage(request, env, url);
   },
-  async scheduled(event, env, ctx) {
+  async scheduled(event, env, ctx): Promise<void> {
     ctx.waitUntil(dailySelfTest(env).then(() => speakingSelfTest(env)).then(() => speakingTextSelfTests(env)));
   }
-};
+} satisfies ExportedHandler<Env>;

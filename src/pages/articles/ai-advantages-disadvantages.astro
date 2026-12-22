@@ -1,12 +1,16 @@
 ---
-import Page from "../../layouts/Page.astro";
-import { asset } from "../../data/versions";
+import Article from "../../layouts/Article.astro";
 ---
-<Page
+<Article
   path="articles/ai-advantages-disadvantages"
   title="Advantages and Disadvantages of Artificial Intelligence | Englisity"
   description="Discover the opportunities and risks of artificial intelligence, from healthcare and education to employment, privacy and human creativity."
-  section="Articles"
+  crumb="Advantages and Disadvantages of…"
+  label="B2–C1 · TECHNOLOGY & SOCIETY"
+  heading="Advantages and Disadvantages of Artificial Intelligence"
+  subtitle="AI can explain a difficult chapter in seconds, help doctors examine medical images and transform entire industries. But what do we risk when we begin to trust it too much?"
+  info="Published November 5, 2026 · 8-minute read"
+  footer
 >
 <Fragment slot="head">
 <style is:inline>
@@ -15,14 +19,6 @@ import { asset } from "../../data/versions";
     @media(max-width:600px){.article-page{padding-top:18px}.article-hero{padding:34px 23px}.article-body{font-size:15px;line-height:1.85}.article-body p.opening{font-size:16px}.article-body .pullquote{font-size:18px;padding:18px}}
   </style>
 </Fragment>
-  <main class="container article-page">
-    <section class="page-hero article-hero">
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><a href="../pages/articles.html">Articles</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">Advantages and Disadvantages of…</span></nav>
-      <div class="eyebrow">B2–C1 · TECHNOLOGY &amp; SOCIETY</div>
-      <h1>Advantages and Disadvantages of Artificial Intelligence</h1>
-      <p class="hero-subtitle">AI can explain a difficult chapter in seconds, help doctors examine medical images and transform entire industries. But what do we risk when we begin to trust it too much?</p>
-      <p class="article-info">Published November 5, 2026 · 8-minute read</p>
-    </section>
     <article class="panel article-body">
       <p class="opening">A student opens a laptop at midnight, uploads a difficult chapter and asks a machine to explain it in simpler language. Within seconds, the answer appears, complete with examples, definitions and a summary. A few years ago, the same task might have taken an entire evening in a library. Elsewhere, a doctor uses an AI system to examine medical images, a company automates customer enquiries, and a filmmaker experiments with computer-generated scenes. At the same time, a worker worries that an algorithm may replace their job, an artist discovers that their work has been used to train a system without permission, and a student wonders whether relying on automated answers is gradually weakening their ability to think independently.</p>
       <p>Artificial intelligence has become both a remarkable tool and a source of anxiety. Its influence is expanding so quickly that society is still learning how to distinguish genuine progress from promises that may never be fulfilled.</p>
@@ -70,14 +66,4 @@ import { asset } from "../../data/versions";
         <li>What is one task you would never want to give to an AI? Why?</li>
       </ol>
     </section>
-    <div class="article-end">
-      <p>Finished reading?</p>
-      <button class="button primary" id="finishedReadingBtn" type="button">Start article quiz</button>
-      <a class="button" href="../pages/articles.html">Explore more articles</a>
-    </div>
-  </main>
-  <footer class="footer"><strong>Englisity</strong><a href="../pages/articles.html">Back to Articles ↑</a></footer>
-  <script is:inline src={asset("../js/app.js")}></script>
-  <script is:inline src={asset("../js/features.js")}></script>
-  <script is:inline src={asset("../js/article-learning.js")}></script>
-</Page>
+</Article>

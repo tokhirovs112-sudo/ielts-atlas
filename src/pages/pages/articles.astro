@@ -1,5 +1,6 @@
 ---
 import Page from "../../layouts/Page.astro";
+import Footer from "../../components/Footer.astro";
 import { asset } from "../../data/versions";
 ---
 <Page
@@ -42,10 +43,7 @@ import { asset } from "../../data/versions";
     </section>
   </main>
 
-  <footer class="footer">
-    <strong>Englisity</strong>
-    <a href="../index.html">Back home ↑</a>
-  </footer>
+  <Footer />
 
   <script is:inline src={asset("../js/resources.js")}></script>
   <script is:inline src={asset("../js/app.js")}></script>

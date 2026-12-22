@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Lightweight static checks for Englisity's local HTML asset references."""
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -31,6 +32,16 @@ def local_target(source: Path, raw: str):
     return (source.parent / target).resolve()
 
 
+def version_errors(html_files):
+    """The offline copy (sw.js) must ask for the same ?v= versions as the pages."""
+    used = {}
+    for file in html_files:
+        for name, version in re.findall(r'(?:src|href)="(?:\.\./)*((?:js|css)/[\w.-]+)\?v=([^"]+)"', file.read_text(encoding="utf-8")):
+            used.setdefault(name, set()).add(version)
+    listed = re.findall(r'"((?:js|css)/[\w.-]+)\?v=([^"]+)"', (ROOT / "sw.js").read_text(encoding="utf-8"))
+    return [f"sw.js: {name}?v={version}, but the pages use {', '.join(sorted(used[name]))}" for name, version in listed if name in used and version not in used[name]]
+
+
 def main():
     html_files = sorted(ROOT.rglob("*.html"))
     if not html_files:
@@ -53,8 +64,10 @@ def main():
                     rel_target = target
                 errors.append(f"{rel_source}: {tag}[{attr}] points to missing file: {raw} (resolved: {rel_target})")
 
+    errors += version_errors(html_files)
+
     if errors:
-        print("Broken local references found:")
+        print("Problems found:")
         for error in errors:
             print(f" - {error}")
         raise SystemExit(1)

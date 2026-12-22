@@ -1,5 +1,6 @@
 ---
 import Page from "../../layouts/Page.astro";
+import Footer from "../../components/Footer.astro";
 import { asset } from "../../data/versions";
 ---
 <Page
@@ -488,10 +489,7 @@ html[data-theme="dark"] .mock-kicker,html[data-theme="dark"] .mock-label,html[da
   </section>
 </main>
 
-<footer class="footer">
-  <strong>Englisity</strong>
-  <a href="../index.html">Back home ↑</a>
-</footer>
+<Footer />
 
 <script is:inline src={asset("../js/speaking-mock.js")}></script>
 <script is:inline src={asset("../js/speaking-ai.js")}></script>

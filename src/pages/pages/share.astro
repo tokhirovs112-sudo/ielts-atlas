@@ -1,5 +1,6 @@
 ---
 import Page from "../../layouts/Page.astro";
+import Footer from "../../components/Footer.astro";
 import { asset } from "../../data/versions";
 ---
 <Page
@@ -149,10 +150,7 @@ import { asset } from "../../data/versions";
     <p class="share-privacy">Messages go privately to the Englisity team on Telegram. Your name and contact are optional and are only used to thank you or reply. Shared questions are checked before they are added to the site.</p>
   </main>
 
-  <footer class="footer">
-    <strong>Englisity</strong>
-    <a href="about.html">About Englisity</a>
-  </footer>
+  <Footer href="about.html" label="About Englisity" />
 <script is:inline src={asset("../js/share.js")}></script>
 <script is:inline src={asset("../js/features.js")}></script>
 </Page>

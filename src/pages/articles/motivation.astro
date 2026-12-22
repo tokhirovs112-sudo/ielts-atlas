@@ -1,40 +1,15 @@
 ---
-import Page from "../../layouts/Page.astro";
-import { asset } from "../../data/versions";
+import Article from "../../layouts/Article.astro";
 ---
-<Page
+<Article
   path="articles/motivation"
   title="What You Should Do When You Have Zero Motivation | Englisity"
   description="Discover practical ways to work with low motivation, reduce procrastination and build sustainable routines."
-  section="Articles"
+  crumb="What You Should Do When You Have Zero…"
+  label="B1–B2 · PERSONAL DEVELOPMENT"
+  heading="What You Should Do When You Have Zero Motivation"
+  info="Published October 21, 2026 · 7-minute read"
 >
-<Fragment slot="head">
-<style is:inline>
-    .article-page { padding-top: 28px; padding-bottom: 55px; }
-    .article-hero { margin-bottom: 22px; }
-    .article-hero .eyebrow { color: #d9dfff; }
-    .article-hero h1 { max-width: 850px; }
-    .article-info { margin: 14px 0 0; color: #e6ecf9; font-size: 13px; }
-    .article-back { display: inline-block; margin: 0 0 14px; color: var(--blue-dark); font-size: 13px; font-weight: 750; }
-    .article-body { max-width: 900px; margin: 0 auto; padding: clamp(22px, 4vw, 48px); font-size: 16px; line-height: 1.85; overflow-wrap: anywhere; }
-    .article-body h2 { margin: 34px 0 12px; color: var(--navy); font-size: clamp(20px, 3vw, 25px); line-height: 1.4; }
-    .article-body h2:first-child { margin-top: 0; }
-    .article-body p { margin: 16px 0; color: #444b5b; }
-    .article-body p:last-child { margin-bottom: 0; }
-    .article-end { max-width: 900px; margin: 22px auto 0; padding: 20px 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-    .article-end p { margin: 0; color: var(--muted); font-weight: 700; }
-    @media (max-width: 600px) { .article-page { padding-top: 18px; } .article-hero { padding: 35px 24px; } .article-body { font-size: 15px; line-height: 1.8; } }
-  </style>
-</Fragment>
-    <main class="container article-page">
-
-    <section class="page-hero article-hero">
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><a href="../pages/articles.html">Articles</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">What You Should Do When You Have Zero…</span></nav>
-      <div class="eyebrow">B1–B2 · PERSONAL DEVELOPMENT</div>
-      <h1>What You Should Do When You Have Zero Motivation</h1>
-      <p class="article-info">Published October 21, 2026 · 7-minute read</p>
-    </section>
-
     <article class="panel article-body">
 
       <p>You open your laptop, place a notebook beside it, and tell yourself that you are finally going to get some work done. The document is ready, the deadline is approaching, and you know exactly what needs to be done. Yet, instead of beginning, you check your messages, make another cup of coffee, rearrange a few things on your desk and somehow end up watching videos you had no intention of seeing. An hour later, the work remains untouched, and the frustration of wasting time has made starting even harder.</p>
@@ -105,14 +80,4 @@ import { asset } from "../../data/versions";
         <li>Do you think social media makes it easier or harder to stay focused on your goals?</li>
       </ol>
     </section>
-    <div class="article-end">
-      <p>Finished reading?</p>
-      <button class="button primary" id="finishedReadingBtn" type="button">Start article quiz</button>
-      <a class="button" href="../pages/articles.html">Explore more articles</a>
-    </div>
-  </main>
-
-  <script is:inline src={asset("../js/app.js")}></script>
-  <script is:inline src={asset("../js/features.js")}></script>
-  <script is:inline src={asset("../js/article-learning.js")}></script>
-</Page>
+</Article>

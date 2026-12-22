@@ -1,5 +1,6 @@
 ---
 import Page from "../../layouts/Page.astro";
+import Footer from "../../components/Footer.astro";
 import { asset } from "../../data/versions";
 ---
 <Page
@@ -1275,10 +1276,7 @@ html[data-theme="dark"] .mode-card{background:#17181b}html[data-theme="dark"] .m
 
   </main>
 
-  <footer class="footer">
-    <strong>Englisity</strong>
-    <a href="../index.html">Back home ↑</a>
-  </footer>
+  <Footer />
 
   <script is:inline>
     const taskChooser = document.getElementById("taskChooser");

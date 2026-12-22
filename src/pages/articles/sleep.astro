@@ -1,40 +1,15 @@
 ---
-import Page from "../../layouts/Page.astro";
-import { asset } from "../../data/versions";
+import Article from "../../layouts/Article.astro";
 ---
-<Page
+<Article
   path="articles/sleep"
   title="Why Do We Need to Sleep? | Englisity"
   description="Discover why sleep is essential for physical energy, brain function, and emotional health, along with tips for better sleep."
-  section="Articles"
+  crumb="Why Do We Need to Sleep?"
+  label="A2–B1 · HEALTH & WELLNESS"
+  heading="Why Do We Need to Sleep?"
+  info="Published October 23, 2026 · 3-minute read"
 >
-<Fragment slot="head">
-<style is:inline>
-    .article-page { padding-top: 28px; padding-bottom: 55px; }
-    .article-hero { margin-bottom: 22px; }
-    .article-hero .eyebrow { color: #d9dfff; }
-    .article-hero h1 { max-width: 850px; }
-    .article-info { margin: 14px 0 0; color: #e6ecf9; font-size: 13px; }
-    .article-back { display: inline-block; margin: 0 0 14px; color: var(--blue-dark); font-size: 13px; font-weight: 750; }
-    .article-body { max-width: 900px; margin: 0 auto; padding: clamp(22px, 4vw, 48px); font-size: 16px; line-height: 1.85; overflow-wrap: anywhere; }
-    .article-body h2 { margin: 34px 0 12px; color: var(--navy); font-size: clamp(20px, 3vw, 25px); line-height: 1.4; }
-    .article-body h2:first-child { margin-top: 0; }
-    .article-body p { margin: 16px 0; color: #444b5b; }
-    .article-body p:last-child { margin-bottom: 0; }
-    .article-end { max-width: 900px; margin: 22px auto 0; padding: 20px 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-    .article-end p { margin: 0; color: var(--muted); font-weight: 700; }
-    @media (max-width: 600px) { .article-page { padding-top: 18px; } .article-hero { padding: 35px 24px; } .article-body { font-size: 15px; line-height: 1.8; } }
-  </style>
-</Fragment>
-    <main class="container article-page">
-
-    <section class="page-hero article-hero">
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><a href="../pages/articles.html">Articles</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">Why Do We Need to Sleep?</span></nav>
-      <div class="eyebrow">A2–B1 · HEALTH &amp; WELLNESS</div>
-      <h1>Why Do We Need to Sleep?</h1>
-      <p class="article-info">Published October 23, 2026 · 3-minute read</p>
-    </section>
-
     <article class="panel article-body">
 
       <p>Sleep is very important for our health. Every night, we go to bed and close our eyes. But why do we need to sleep?</p>
@@ -67,14 +42,4 @@ import { asset } from "../../data/versions";
         <li>What advice would you give to a friend who can't sleep?</li>
       </ol>
     </section>
-    <div class="article-end">
-      <p>Finished reading?</p>
-      <button class="button primary" id="finishedReadingBtn" type="button">Start article quiz</button>
-      <a class="button" href="../pages/articles.html">Explore more articles</a>
-    </div>
-  </main>
-
-  <script is:inline src={asset("../js/app.js")}></script>
-  <script is:inline src={asset("../js/features.js")}></script>
-  <script is:inline src={asset("../js/article-learning.js")}></script>
-</Page>
+</Article>

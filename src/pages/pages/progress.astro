@@ -1,5 +1,6 @@
 ---
 import Page from "../../layouts/Page.astro";
+import Footer from "../../components/Footer.astro";
 import { asset } from "../../data/versions";
 ---
 <Page
@@ -231,9 +232,6 @@ document.addEventListener("DOMContentLoaded",function(){
 </script>
 
 
-  <footer class="footer">
-    <strong>Englisity</strong>
-    <a href="../index.html">Back home ↑</a>
-  </footer>
+  <Footer />
 <script is:inline src={asset("../js/features.js")}></script>
 </Page>

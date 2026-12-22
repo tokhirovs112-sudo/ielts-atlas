@@ -1,5 +1,6 @@
 ---
 import Page from "../../layouts/Page.astro";
+import Footer from "../../components/Footer.astro";
 import { asset } from "../../data/versions";
 ---
 <Page
@@ -84,7 +85,7 @@ body.passage-test-page .eng-progress{display:none!important}
 <div class="resize-divider" id="resizeDivider" role="separator" aria-label="Resize passage and questions panels" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0"></div>
 <div class="test-column"><section class="panel"><div class="reading-timer" id="readingTimer" role="timer"><span>Time</span><strong id="timerDisplay">20:00</strong><span class="timer-note" id="timerNote">remaining</span></div><h2>Questions 1–13</h2><p class="test-instructions">Complete the notes and decide whether statements 7–13 are TRUE, FALSE or NOT GIVEN.</p><div class="notice">Questions 1–6: Choose ONE WORD ONLY from the passage for each answer.</div><div id="questionList"></div>
 <div class="test-actions"><button type="button" class="primary-action" id="checkAnswers">Submit answers</button><button type="button" id="resetTest">Try again</button></div><div class="test-result" id="testResult" hidden></div></section></div></div>
-</main><footer class="footer"><strong>Englisity</strong><a href="reading.html">Back to Reading ↑</a></footer>
+</main><Footer href="reading.html" label="Back to Reading ↑" />
 <script is:inline src={asset("../js/app.js")}></script><script is:inline src={asset("../js/features.js")}></script><script is:inline src={asset("../js/word-lookup.js")}></script><script is:inline src={asset("../js/beatrix-potter.js")}></script>
 <script is:inline>
 (() => {

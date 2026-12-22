@@ -1,5 +1,6 @@
 ---
 import Page from "../../layouts/Page.astro";
+import Footer from "../../components/Footer.astro";
 import { asset } from "../../data/versions";
 ---
 <Page
@@ -201,6 +202,6 @@ html[data-theme="dark"] .vocab-item .item-meta{color:#a5b4fc!important}
 <section class="vocab-panel" id="wordBank"><div class="vocab-kicker">All words</div><h2>My words</h2><p>Every word is <strong>New</strong>, <strong>Learning</strong> or <strong>Memorized</strong>. Tap “Start learning” on words you want to practise, or “I know it” on words you already know. Search or filter to find any word.</p><div class="vocab-toolbar"><input class="vocab-search" id="wordSearch" type="search" placeholder="Search words or meanings…" aria-label="Search vocabulary"><span class="study-status" id="wordCountLabel" aria-live="polite"></span></div><div class="vocab-filters" role="group" aria-label="Filter vocabulary"></div><div class="vocab-list" id="wordList"></div></section>
 </div>
 </main>
-<footer class="footer"><strong>Englisity</strong><a href="../index.html">Back home ↑</a></footer>
+<Footer />
 <script is:inline src={asset("../js/app.js")}></script><script is:inline src={asset("../js/features.js")}></script><script is:inline src={asset("../js/vocabulary.js")}></script>
 </Page>

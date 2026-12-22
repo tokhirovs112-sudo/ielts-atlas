@@ -1,26 +1,21 @@
 ---
-import Page from "../../layouts/Page.astro";
-import { asset } from "../../data/versions";
+import Article from "../../layouts/Article.astro";
 ---
-<Page
+<Article
   path="articles/beyond-words"
   title="Beyond Words: The Power of Learning a Language | Englisity"
   description="Discover how learning another language can deepen cultural understanding, widen opportunities and change the way you participate in the world."
-  section="Articles"
+  crumb="Beyond Words: The Power of Learning a…"
+  label="C1 · LANGUAGE & CULTURE"
+  heading="Beyond Words: The Power of Learning a Language"
+  subtitle="A new language is more than a skill to list on a CV. It can change how you connect with people, understand a place and find your way through the world."
+  info="Published November 4, 2026 · 9-minute read"
 >
 <Fragment slot="head">
 <style is:inline>
     .article-page{padding:28px 0 56px}.article-back{display:inline-block;margin:0 0 15px;color:var(--blue-dark);font-size:13px;font-weight:750}.article-hero{position:relative;overflow:hidden;margin-bottom:22px;background:linear-gradient(125deg,#2a2e5e 0%,#3f448c 58%,#5e66be 100%);color:#fff}.article-hero:after{content:"言";position:absolute;right:7%;top:-28px;font-family:serif;font-size:clamp(150px,23vw,280px);line-height:1;color:#fff;opacity:.075;pointer-events:none}.article-hero .breadcrumb,.article-hero .article-info{color:#d6e9ee}.article-hero .eyebrow{color:#cfd6fe;letter-spacing:.16em}.article-hero h1{max-width:760px;font-size:clamp(34px,6vw,58px);line-height:1.06;letter-spacing:-.035em}.article-hero .hero-subtitle{max-width:650px;color:#e2eff2;font-size:17px;line-height:1.65}.article-info{margin-top:16px;font-size:13px}.article-body{max-width:900px;margin:0 auto;padding:clamp(22px,4.5vw,52px);font-size:16px;line-height:1.9;overflow-wrap:anywhere}.article-body p{margin:0 0 19px;color:#444b5b}.article-body .opening{font-size:18px;line-height:1.85;color:#394255}.article-body h2{margin:43px 0 14px;padding-top:4px;color:#33386e;font-size:clamp(22px,3vw,28px);line-height:1.3;letter-spacing:-.02em}.article-body h2:before{content:"";display:block;width:38px;height:3px;margin-bottom:13px;border-radius:4px;background:#848fef}.article-body .pullquote{margin:30px 0;padding:23px 26px;border-left:4px solid #7b85df;border-radius:0 14px 14px 0;background:linear-gradient(110deg,#f1f5fb,#f7fafb);color:#373c75;font-family:Georgia,serif;font-size:20px;line-height:1.6}article.article-body blockquote.pullquote,article.article-body blockquote.pullquote *{color:#373c75!important}article.article-body blockquote.pullquote{background:#f1f5fb!important;background-image:linear-gradient(110deg,#f1f5fb,#f7fafb)!important;border-left-color:#7b85df!important}.article-body .closing{margin-top:28px;padding-top:24px;border-top:1px solid #e3eaf0;font-weight:600;color:#373c6f}.article-end{max-width:900px;margin:22px auto 0;padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.article-end p{margin:0;color:var(--muted);font-weight:700}@media(max-width:600px){.article-page{padding-top:18px}.article-hero{padding:34px 23px}.article-body{font-size:15px;line-height:1.85}.article-body .opening{font-size:16px}.article-body .pullquote{font-size:18px;padding:18px}}
   </style>
 </Fragment>
-  <main class="container article-page">
-    <section class="page-hero article-hero">
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><a href="../pages/articles.html">Articles</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">Beyond Words: The Power of Learning a…</span></nav>
-      <div class="eyebrow">C1 · LANGUAGE &amp; CULTURE</div>
-      <h1>Beyond Words: The Power of Learning a Language</h1>
-      <p class="hero-subtitle">A new language is more than a skill to list on a CV. It can change how you connect with people, understand a place and find your way through the world.</p>
-      <p class="article-info">Published November 4, 2026 · 9-minute read</p>
-    </section>
     <article class="panel article-body">
       <p class="opening">A man stands at a railway station in a country he has never visited before. The departure board seems determined to confuse him. He recognises the name of the city he wants to reach, but the announcement overhead is too fast, and the words on the screen offer little reassurance. Eventually, he approaches a stranger and tries asking a question in the local language. His grammar is imperfect and his pronunciation uncertain. He has to repeat himself. The stranger understands, points towards the correct platform and adds something that makes them both smile.</p>
       <p>Nothing extraordinary has happened. No international agreement has been signed, no scientific discovery has been made and no life-changing speech has been delivered. Yet, for a moment, a place that felt unfamiliar has become a little more accessible because one person made the effort to speak another person's language.</p>
@@ -70,13 +65,4 @@ import { asset } from "../../data/versions";
         <li>Should schools start teaching foreign languages to children at a very young age?</li>
       </ol>
     </section>
-    <div class="article-end">
-      <p>Finished reading?</p>
-      <button class="button primary" id="finishedReadingBtn" type="button">Start article quiz</button>
-      <a class="button" href="../pages/articles.html">Explore more articles</a>
-    </div>
-  </main>
-  <script is:inline src={asset("../js/app.js")}></script>
-  <script is:inline src={asset("../js/features.js")}></script>
-  <script is:inline src={asset("../js/article-learning.js")}></script>
-</Page>
+</Article>

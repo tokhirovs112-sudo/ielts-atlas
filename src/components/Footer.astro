@@ -1,0 +1,11 @@
+---
+interface Props {
+  href?: string;
+  label?: string;
+}
+const { href = "../index.html", label = "Back home ↑" } = Astro.props;
+---
+<footer class="footer">
+  <strong>Englisity</strong>
+  <a href={href}>{label}</a>
+</footer>

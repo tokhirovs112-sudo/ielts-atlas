@@ -1,12 +1,14 @@
 ---
-import Page from "../../layouts/Page.astro";
-import { asset } from "../../data/versions";
+import Article from "../../layouts/Article.astro";
 ---
-<Page
+<Article
   path="articles/better-nap"
   title="The Art of a Better Nap | Englisity"
   description="Six practical ways to make a daytime nap more refreshing, from choosing the right time to creating a calm sleep environment."
-  section="Articles"
+  crumb="The Art of a Better Nap"
+  label="B2 · SLEEP & WELL-BEING"
+  heading="The Art of a Better Nap"
+  info="Published November 4, 2026 · 6-minute read"
 >
 <Fragment slot="head">
 <style is:inline>
@@ -19,13 +21,6 @@ import { asset } from "../../data/versions";
     html[data-theme="dark"] .article-back{color:#bec7ff!important}
   </style>
 </Fragment>
-  <main class="container article-page">
-    <section class="page-hero article-hero">
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><a href="../pages/articles.html">Articles</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">The Art of a Better Nap</span></nav>
-      <div class="eyebrow">B2 · SLEEP & WELL-BEING</div>
-      <h1>The Art of a Better Nap</h1>
-      <p class="article-info">Published November 4, 2026 · 6-minute read</p>
-    </section>
     <article class="panel article-body">
       <p>There is a particular pleasure in closing your eyes in the middle of a busy day and waking up with the feeling that the world has become a little clearer. A well-timed nap can offer a welcome pause, helping some people feel more alert and ready to concentrate. Yet daytime sleep does not always leave us refreshed. Sometimes we wake up groggy; sometimes we lie there for ages without falling asleep; and sometimes an afternoon nap makes bedtime surprisingly difficult.</p>
       <p>The difference often comes down to how and when we rest. A nap is not simply a shorter version of a full night's sleep. It works best when it fits around your usual sleep schedule and takes place in an environment that allows you to relax. These six ideas can help you make that small break more restorative.</p>
@@ -71,13 +66,4 @@ import { asset } from "../../data/versions";
         <li>Is napping a sign of a healthy lifestyle or of not sleeping enough at night?</li>
       </ol>
     </section>
-    <div class="article-end">
-      <p>Finished reading?</p>
-      <button class="button primary" id="finishedReadingBtn" type="button">Start article quiz</button>
-      <a class="button" href="../pages/articles.html">Explore more articles</a>
-    </div>
-  </main>
-  <script is:inline src={asset("../js/app.js")}></script>
-  <script is:inline src={asset("../js/features.js")}></script>
-  <script is:inline src={asset("../js/article-learning.js")}></script>
-</Page>
+</Article>

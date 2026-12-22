@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "dist"  # the built site: run "npm run build" first
 SKIP_SCHEMES = {"http", "https", "mailto", "tel", "data", "javascript", "blob"}
 
 
@@ -33,6 +33,8 @@ def local_target(source: Path, raw: str):
 
 def main():
     html_files = sorted(ROOT.rglob("*.html"))
+    if not html_files:
+        raise SystemExit('No built pages found. Run "npm run build" first.')
     errors = []
     checked = 0
     for file in html_files:

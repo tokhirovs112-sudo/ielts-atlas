@@ -2,7 +2,7 @@
 
 **Englisity** is a free, browser-based English-learning platform built to help learners practise IELTS skills, develop vocabulary, and discover useful reading and listening resources.
 
-🌐 **Live site:** https://tokhirovs112-sudo.github.io/ielts-atlas/
+🌐 **Live site:** https://englisity.com
 
 ## What you can do
 
@@ -18,17 +18,18 @@ The platform is a work in progress. Some areas and planned features may not yet 
 ## Built with
 
 - HTML, CSS, and vanilla JavaScript
-- GitHub Pages for hosting
+- Astro, which builds the pages in `src/` and the files in `public/` into `dist/`
+- Cloudflare Workers for hosting, with a small TypeScript server in `worker/`
 - Browser storage for selected local progress and saved work
 - A service worker and web app manifest for installable/offline-support features
 
-No build step or package installation is required for the static site.
+The site must be built before it can be opened or tested: `npm ci && npm run build`.
 
 ## Run locally
 
 1. Clone or download this repository.
-2. Serve the repository folder using a local static web server.
-3. Open the local site URL in a browser.
+2. Run `npm ci`, then `npm run dev`.
+3. Open the address it prints in a browser.
 
 A local server is recommended because service workers and some browser features do not behave the same when pages are opened directly from a file URL.
 
@@ -43,8 +44,9 @@ The repository includes automated checks for JavaScript syntax, daily-streak beh
 To run the checks locally, use Node.js and Python 3:
 
 ```bash
-for file in js/*.js; do node --check "$file"; done
-node --check sw.js
+npm ci && npm run build
+for file in public/js/*.js; do node --check "$file"; done
+node --check public/sw.js
 TZ=Asia/Tashkent node scripts/test-streak.js
 python scripts/check-site.py
 ```

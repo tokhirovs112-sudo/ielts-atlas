@@ -6,12 +6,14 @@ so it can be replaced. Run locally with: python tests/check-external-links.py
 """
 import glob
 import json
+import os
 import re
 import sys
 import urllib.parse
 import urllib.request
 
 SKIP = ("fonts.googleapis", "fonts.gstatic", "w3.org", "schema.org", "api.dictionaryapi.dev", "workers.dev", "englisity.com", "t.me/share")
+os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dist"))  # the built site
 files = ["index.html"] + glob.glob("pages/*.html") + glob.glob("articles/*.html") + glob.glob("js/*.js")
 links = set()
 for f in files:

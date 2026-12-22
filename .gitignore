@@ -6,3 +6,7 @@ __pycache__/
 
 # Materials being prepared for a test (not published until the test is built)
 content-staging/
+
+# Astro build output and cache
+dist/
+.astro/

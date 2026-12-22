@@ -4,6 +4,7 @@
 Opens every page in a real browser (laptop and phone sizes) and uses each
 feature the way a student would. Run from the repository root:
 
+    npm ci && npm run build               # the tests open the built site in dist/
     pip install playwright && python -m playwright install chromium
     python tests/test-site.py            # all tests
     python tests/test-site.py reading    # only tests whose name contains "reading"
@@ -24,7 +25,10 @@ import traceback
 
 from playwright.sync_api import sync_playwright
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# The built site: run "npm run build" first.
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dist")
+if not os.path.isfile(os.path.join(ROOT, "index.html")):
+    sys.exit('No built site found. Run "npm run build" first.')
 os.chdir(ROOT)
 
 PAGES = ["index.html"] + sorted(glob.glob("pages/*.html")) + sorted(glob.glob("articles/*.html"))

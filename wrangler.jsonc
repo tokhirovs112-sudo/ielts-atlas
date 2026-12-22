@@ -7,8 +7,10 @@
   "name": "englisity",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
+  // Astro builds the pages into dist/ first; if that fails, nothing is published.
+  "build": { "command": "npm run build" },
   "assets": {
-    "directory": ".",
+    "directory": "./dist",
     "binding": "ASSETS",
     "run_worker_first": true  // every request: the Worker forwards the old workers.dev address to englisity.com (worker/move.ts)
   },

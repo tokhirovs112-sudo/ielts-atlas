@@ -44,7 +44,7 @@ const context = {
   MutationObserver: class {}
 };
 
-const source = fs.readFileSync(path.join(__dirname, "..", "js", "features.js"), "utf8");
+const source = fs.readFileSync(path.join(__dirname, "..", "public", "js", "features.js"), "utf8");
 vm.runInNewContext(source, context, { filename: "features.js" });
 
 const api = window.EnglisityProgress;

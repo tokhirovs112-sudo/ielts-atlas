@@ -16,17 +16,20 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .node-version
+          cache: npm
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Build the site
+        run: npm ci --no-fund --no-audit && npm run build
       - name: Check JavaScript syntax
         run: |
-          for file in js/*.js; do
+          for file in public/js/*.js; do
             node --check "$file"
           done
-          node --check sw.js
+          node --check public/sw.js
       - name: Test daily streak behaviour
         run: node scripts/test-streak.js
         env:
@@ -51,6 +54,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Build the site
+        run: npm ci --no-fund --no-audit && npm run build
       - name: Install browser
         run: |
           pip install playwright==1.63.0
@@ -68,5 +77,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Build the site
+        run: npm ci --no-fund --no-audit && npm run build
       - name: Check YouTube and other outside links
         run: python tests/check-external-links.py

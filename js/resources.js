@@ -16,7 +16,7 @@ window.ATLAS_RESOURCES = [
     level: "B2",
     topic: "Business & Economics",
     date: "2026-12-22",
-    description: "ESG investing means looking at environmental, social and governance issues, not only profit, when choosing where to put money. Listen to why it is facing a backlash and collect vocabulary for talking about business and finance.",
+    description: "ESG investing means looking at environmental, social and governance issues, not only profit, when choosing where to put money. Find out why it is facing a backlash and collect vocabulary for talking about business and finance.",
     url: "https://youtu.be/95jabRNJ6Ng"
   },
   {

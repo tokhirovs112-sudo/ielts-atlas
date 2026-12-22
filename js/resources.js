@@ -1,5 +1,25 @@
 window.ATLAS_RESOURCES = [
   {
+    id: 32,
+    type: "podcast",
+    title: "Too Many People Want to Travel ✈️",
+    level: "B2",
+    topic: "Travel & Environment",
+    date: "2026-12-22",
+    description: "What happens when too many tourists visit the same places? Find out how crowds of tourists can harm the environment and push up prices for local people, and note down useful vocabulary for essays about tourism.",
+    url: "https://youtu.be/GTiRajt-ZnM"
+  },
+  {
+    id: 31,
+    type: "podcast",
+    title: "The ESG Investment Backlash Is Beginning to Have an Impact 📉",
+    level: "B2",
+    topic: "Business & Economics",
+    date: "2026-12-22",
+    description: "ESG investing means looking at environmental, social and governance issues, not only profit, when choosing where to put money. Listen to why it is facing a backlash and collect vocabulary for talking about business and finance.",
+    url: "https://youtu.be/95jabRNJ6Ng"
+  },
+  {
     id: 30,
     type: "article",
     title: "The Slowest Show on the Internet 🌺",
@@ -153,9 +173,9 @@ window.ATLAS_RESOURCES = [
     id: 15,
     type: "podcast",
     title: "Is There Something Wrong With Democracy? 🗳️",
-    level: "C1",
+    level: "B2",
     topic: "Politics & Society",
-    date: "2026-11-05",
+    date: "2026-12-22",
     description: "Explore the challenges facing modern democracy, consider different perspectives on political systems, and expand your vocabulary for discussing government, society, freedom and political participation. Note down useful expressions and practise using them in discussions and essays.",
     url: "https://youtu.be/qdK5uK7B0Lo?si=kqrTDFTdUWPjiLpe"
   }

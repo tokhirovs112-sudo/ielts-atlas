@@ -711,7 +711,7 @@
     articles: { pill: "Articles", cta: ["Browse articles", "#libraryResources"], note: "Three English levels",
       stats: [[C("articles", 13), "Articles", "Interesting topics to practise reading."], ["<b>3</b>", "English levels", "A1–A2, B1–B2 and C1–C2."], ["<b>5</b>", "Quiz questions each", "Plus flashcards for the new words."]] },
     podcasts: { pill: "Podcasts", cta: ["Browse podcasts", "#libraryResources"], note: "Three English levels",
-      stats: [[C("podcasts", 14), "Podcasts and videos", "Real English to practise listening."], ["<b>3</b>", "English levels", "A1–A2, B1–B2 and C1–C2."]] },
+      stats: [[C("podcasts", 16), "Podcasts and videos", "Real English to practise listening."], ["<b>3</b>", "English levels", "A1–A2, B1–B2 and C1–C2."]] },
     "full-tests": { pill: "Full Reading tests", cta: ["Start Full Reading Test 5", "full-test-05.html"], note: "60 minutes · 40 questions", next: ["full-test-05", "full-test-04", "full-test-03", "full-test-02", "full-test-01"], nextLabel: n => "Start Full Reading Test " + n.slice(-1) },
     "passage-1": { pill: "Reading · Passage 1" }, "passage-2": { pill: "Reading · Passage 2" }, "passage-3": { pill: "Reading · Passage 3" },
     "mock-tests": { pill: "Full mock tests", cta: ["Start Full Mock Test 3", "mock-03-listening.html"], note: "About 2 h 45 min" },

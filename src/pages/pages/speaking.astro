@@ -1409,6 +1409,16 @@ html[data-theme="dark"] .mock-kicker,html[data-theme="dark"] .mock-label,html[da
         window.EnglisitySpeakingMock.show(mm[1] ? Number(mm[1]) : 0);
         return;
       }
+      // #today: the Speaking question in Today's plan (js/daily-plan.js), a different Part 2 card each time.
+      if (location.hash === "#today") {
+        const cards = questionSets[2].flatMap((topic, t) => topic.questions.map(question => [t, question]));
+        const now = new Date(), day = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+        const [topic, question] = cards[day % cards.length];
+        selectPart(2);
+        selectTopic(topic);
+        openPractice(question);
+        return;
+      }
       const m = location.hash.match(/^#part([123])(?:\/(\d+))?(?:\/(\d+))?$/);
       if (!m) { showScreen("parts"); return; }
       const part = Number(m[1]);
@@ -1723,6 +1733,13 @@ html[data-theme="dark"] .mock-kicker,html[data-theme="dark"] .mock-label,html[da
         recordingUrl = URL.createObjectURL(audioBlob);
         // For "Check my answer with AI" (js/speaking-ai.js).
         lastAnswer = { blob: audioBlob, part: currentPart, question: selectedQuestion + (currentPart === 2 && window.EnglisitySpeakingBank ? " You should say: " + window.EnglisitySpeakingBank.cuePrompts(selectedQuestion).join("; ") : ""), seconds: Math.round((Date.now() - startTime) / 1000) };
+        // Today's plan: a real answer, not a two-second test of the microphone.
+        if (lastAnswer.seconds >= 20) {
+          window.EnglisityPlan?.done("speaking");
+          window.EnglisityPlan?.strip(playbackArea);
+        } else if (location.hash === "#today") {
+          window.EnglisityPlan?.strip(playbackArea, "Speak for at least 20 seconds to tick this off in Today’s plan.");
+        }
         const aiBox = document.getElementById("practiceAi");
         if (aiBox) { const r = aiBox.querySelector(".ai-result"); r.hidden = true; r.replaceChildren(); }
         playback.src = recordingUrl;
@@ -1856,5 +1873,5 @@ html[data-theme="dark"] .mock-kicker,html[data-theme="dark"] .mock-label,html[da
   });
 })();
 </script>
-<script is:inline src={asset("../js/features.js")}></script>
+<script is:inline src={asset("../js/features.js")}></script><script is:inline src={asset("../js/daily-plan.js")}></script>
 </Page>

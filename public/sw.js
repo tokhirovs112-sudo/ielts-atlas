@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "englisity-pwa-v159";
+const CACHE_NAME = "englisity-pwa-v160";
 const APP_ROOT = new URL(self.registration.scope);
 
 const CORE_FILES = [
@@ -73,7 +73,7 @@ const CORE_FILES = [
   "assets/emoji/bad.webp",
   "assets/emoji/ok.webp",
   "assets/emoji/great.webp",
-  "js/full-test.js?v=20261223-cozy",
+  "js/full-test.js?v=20261223-why",
   "pages/about.html",
   "pages/progress.html",
   "pages/share.html",

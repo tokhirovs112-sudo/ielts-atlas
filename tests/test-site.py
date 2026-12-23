@@ -651,6 +651,46 @@ def test_show_in_passage(browser, pw):
     ctx.close()
 
 
+def test_show_me_why(browser, pw):
+    """After marking: clicking a wrong answer lights up its sentence and explains the mistake; "Next mistake" steps through all of them."""
+    phone = {k: v for k, v in pw.devices["iPhone 13"].items() if k != "default_browser_type"}
+    seen = """() => { const c = document.querySelector('.evidence-chip'), m = document.querySelector('#passageText mark.evidence-mark');
+      if (!m || c.hidden) return null;
+      const a = m.getClientRects()[0], b = c.getBoundingClientRect(), hit = document.elementFromPoint(a.left + 3, a.top + a.height / 2);
+      return {text: c.innerText, why: c.classList.contains('why'), clear: !!hit && !!hit.closest('mark.evidence-mark'), inside: b.left >= 0 && b.right <= innerWidth && b.bottom <= innerHeight}; }"""
+    for device in (DESKTOP, phone):
+        side = device is DESKTOP
+        for slug in ("full-test-06", "full-test-04", "mock-04-reading", "art", "dolls", "herding", "foot-pedal-irrigation", "halley-vi", "life-on-mars", "seeing-in-the-sea", "power-from-the-sea", "beatrix-potter", "keeping-healthy-at-work"):
+            R.current = f"show me why {slug} {'laptop' if side else 'phone'}"
+            ctx = browser.new_context(**{**device, "reduced_motion": "reduce"}, service_workers="block")
+            page, problems = open_page(ctx, f"pages/{slug}.html")
+            if slug.startswith("mock"):
+                page.evaluate("""() => { const p = {at: 1, band: 6}; localStorage.setItem('englisity-mock-results-v1', JSON.stringify({'mock-04': {listening: p, reading: p, writing: p, speaking: p}})); }""")
+                page.goto(BASE + f"pages/{slug}.html?review=1"); page.wait_for_timeout(600)
+            choose_practice_mode(page)
+            submit_answers(page)
+            page.wait_for_timeout(300)
+            if page.query_selector("#submitAnyway") and page.is_visible("#submitAnyway"):
+                page.click("#submitAnyway"); page.wait_for_timeout(300)
+            total = page.evaluate("document.querySelectorAll('.question-feedback.incorrect:not([hidden])').length")
+            page.click(".why-start")
+            for i in range(total):
+                page.wait_for_timeout(60)
+                got = page.evaluate(seen)
+                check(got and got["why"] and f"Mistake {i + 1} of {total}" in got["text"] and "Correct answer" in got["text"], f"mistake {i + 1}: no explanation ({got})")
+                check(got and got["clear"] and got["inside"], f"mistake {i + 1}: the lit-up sentence is covered or off the screen ({got})")
+                if i < total - 1: page.click(".evidence-chip .next")
+            check(page.is_disabled(".evidence-chip .next"), "'Next mistake' does not stop at the last one")
+            page.click(".evidence-chip .close")
+            check(not page.query_selector("#passageText mark.evidence-mark, #passageText mark.evidence-line"), "closing leaves the passage lit up")
+            number = page.query_selector(".question-card:visible .question-number")
+            number.click(); page.wait_for_timeout(60)
+            check((page.evaluate(seen) or {}).get("why"), "clicking a wrong answer does not explain it")
+            page.click(".evidence-chip .back")
+            no_problems(problems, slug)
+            ctx.close()
+
+
 def test_question_numbers(browser, pw):
     """Question labels show only the number, e.g. "13", never "13 QUESTION 13" or "Question 13" (owner, 20 Dec)."""
     import re as _re

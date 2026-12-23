@@ -143,7 +143,7 @@ document.getElementById("ieSize").addEventListener("click", e => { const on = ro
 setPartBar(0); setCurrent(FIRST); qnav.querySelectorAll(".qnav-part").forEach(el => el.classList.toggle("active", el.dataset.part === "0"));
 
 // ---------- Navigation ----------
-function showPart(pi, focusN) {
+function showPart(pi, focusN, still) {
   current = pi;
   if (typeof setPartBar === "function") setPartBar(pi);
   root.querySelectorAll(".ft-passage, .ft-questions").forEach(el => { el.hidden = +el.dataset.part !== pi; });
@@ -155,7 +155,7 @@ function showPart(pi, focusN) {
     const card = document.getElementById("q" + focusN);
     card?.scrollIntoView({ behavior: "smooth", block: "center" });
     card?.classList.add("flash"); setTimeout(() => card?.classList.remove("flash"), 1200);
-  } else {
+  } else if (!still) {
     passagePanel.scrollTop = 0; questionPanel.scrollTop = 0;
     if (innerWidth <= 900) root.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -164,7 +164,7 @@ root.addEventListener("click", e => {
   const go = e.target.closest("[data-go]");
   if (go) { showPart(+go.dataset.go); return; }
   const nav = e.target.closest(".qnav-btn");
-  if (nav) { const n = +nav.dataset.n; showPart(partOf(n), n); setCurrent(n); }
+  if (nav) { const n = +nav.dataset.n; showPart(partOf(n), n); setCurrent(n); if (innerWidth > 900 && nav.classList.contains("wrong")) window.EnglisityEvidence?.showQuestion(n); }
 });
 
 // ---------- Drag-and-drop gaps ----------
@@ -299,6 +299,11 @@ function submit(auto) {
     const f = document.getElementById("f" + q.n);
     f.hidden = false;
     f.className = "question-feedback " + (ok ? "correct" : "incorrect");
+    // For the "Show me why" card: the question, and answers with their words ("C · a burial ground"), not just the letter.
+    const g = T.parts[q.part].groups.find(x => x.questions.includes(q));
+    const worded = v => { const t = (q.opts || q.choices || g.box || g.pickOpts || []).find(([l]) => l === v)?.[1]; return !t || t === v ? v : t.startsWith(v) ? t : v + " · " + t; };
+    f.dataset.prompt = q.p || g.pickQ || ""; f.dataset.right = worded(q.a);
+    if (q.type !== "pick") f.dataset.yours = worded(val);
     const yours = q.type === "pick" ? "" : '<p class="ft-yours">Your answer: <b>' + (val.trim() ? esc(val) : "—") + '</b></p>';
     f.innerHTML = '<strong>Question ' + q.n + ' · ' + (ok ? "Correct" : val.trim() ? "Not quite" : "Not answered") + '</strong>' + (ok ? "" : yours) +
       '<p>Correct answer: <b>' + esc(q.a) + '</b>' + (q.alts ? " (also accepted: " + esc(q.alts.join(", ")) + ")" : "") + (q.type === "pick" ? " (in either order)" : "") + '</p>' +
@@ -342,7 +347,9 @@ document.getElementById("keepWorking").addEventListener("click", () => {
   const first = allQuestions.find(q => !answered(q));
   if (first) showPart(first.part, first.n);
 });
-root.addEventListener("click", e => { const r = e.target.closest(".ft-review"); if (r) { const n = +r.dataset.n; showPart(partOf(n), n); } });
+root.addEventListener("click", e => { const r = e.target.closest(".ft-review"); if (r) window.EnglisityEvidence?.showQuestion(+r.dataset.n); });
+// "Show me why" (js/reading-exit.js) turns to the right passage without scrolling; it scrolls to the sentence itself.
+window.EnglisityFullTest = { turnTo: n => { if (partOf(n) !== current) showPart(partOf(n), null, true); setCurrent(n); } };
 
 document.getElementById("resetTest").addEventListener("click", () => {
   document.getElementById("mockAutoNext")?.querySelector(".stay")?.click();  // trying again stops the countdown to the next section

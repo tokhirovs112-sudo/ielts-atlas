@@ -47,12 +47,12 @@ part1 = {"title": "Building a Castle", "label": "Passage 1", "range": "Questions
   pick(6, 5, "E", "7", "if the site wasn’t open to the public", "Work would be faster if the site ‘wasn’t open to the public’ (E)."),
   pick(7, 5, "F", "7", "if we had only professional workers", "It would be faster with ‘only professional workers’, so many are unskilled (F)."),
  ]},
- {"title": "Questions 8–13", "kind": "FLOW-CHART COMPLETION", "instructions": "Complete the flow chart below. Choose NO MORE THAN TWO WORDS from the passage for each answer.", "summary": "How the limestone is extracted and used", "questions": [
+ {"title": "Questions 8–13", "kind": "FLOW-CHART COMPLETION", "instructions": "Complete the flow chart below. Choose NO MORE THAN TWO WORDS from the passage for each answer.", "summary": "How the limestone is extracted and used", "flow": [[8, 9], [10], [11], "Once extracted, the limestone", {"split": [[12], [13]]}], "questions": [
   text(8, "The ______ drill rows of", "masons", "4", "masons extract the ferruginous limestone to build the thick castle walls", "The masons work in the quarry and ‘bore lines of holes into the rocks’.", "stonemasons"),
-  text(9, "______.", "holes", "4", "They bore lines of holes into the rocks", "‘Bore lines of holes’ = drill rows of holes."),
-  text(10, "↓ ______ are used.", "metal wedges", "4", "they hammer metal wedges into them", "Metal wedges are hammered into the holes.", "wedges"),
-  text(11, "↓ The result is that the rock eventually ______.", "splits", "4", "until the rock splits along the line", "The masons hammer ‘until the rock splits’."),
-  text(12, "↓ Once extracted, the limestone is made into ______", "bricks", "4", "It is then hewn into bricks", "The stone is ‘hewn into bricks’."),
+  text(9, "______", "holes", "4", "They bore lines of holes into the rocks", "‘Bore lines of holes’ = drill rows of holes."),
+  text(10, "______ are used", "metal wedges", "4", "they hammer metal wedges into them", "Metal wedges are hammered into the holes.", "wedges"),
+  text(11, "The result is that the rock eventually ______.", "splits", "4", "until the rock splits along the line", "The masons hammer ‘until the rock splits’."),
+  text(12, "is made into ______", "bricks", "4", "It is then hewn into bricks", "The stone is ‘hewn into bricks’."),
   text(13, "or, through a ______ process, can be used to make quicklime.", "heating", "4", "Quicklime is made by heating limestone to 800°C", "Quicklime is made ‘by heating limestone’."),
  ]},
 ]}

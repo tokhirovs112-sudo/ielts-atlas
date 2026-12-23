@@ -576,6 +576,28 @@ def test_drag_summary(browser, pw):
         ctx.close()
 
 
+def test_flow_chart(browser, pw):
+    """Full Mock Test 4, Q8-13: boxes joined by arrows like the printed test, with 8 and 9 in one box and 12 and 13 side by side."""
+    for label, kw in [("computer", {"viewport": {"width": 1366, "height": 900}}), ("phone", {**pw.devices["iPhone 13"]})]:
+        R.current = "flow chart on a " + label
+        ctx = browser.new_context(**kw)
+        page, problems = open_page(ctx, "pages/mock-04-reading.html")
+        choose_practice_mode(page)
+        rect = lambda n: page.evaluate("n => { const r = document.getElementById('a' + n).closest('.fc-box').getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }", n)
+        b = {n: rect(n) for n in range(8, 14)}
+        check(b[8] == b[9], "questions 8 and 9 are not in the same box")
+        check(b[8][3] < b[10][1] and b[10][3] < b[11][1] and b[11][3] < b[12][1], "the boxes are not in order from top to bottom")
+        check(abs(b[12][1] - b[13][1]) < 2 and b[12][2] < b[13][0], "the boxes of 12 and 13 are not side by side")
+        check(page.locator(".fc-arrow").count() == 3 and page.locator(".fc-fork svg").count() == 2, "arrows are missing in the flow chart")
+        out = page.evaluate("[...document.querySelectorAll('.fc-box')].filter(x => { const r = x.getBoundingClientRect(); return x.scrollWidth > x.clientWidth + 1 || [...x.querySelectorAll('input')].some(i => i.getBoundingClientRect().right > r.right); }).length")
+        check(out == 0, f"{out} flow-chart box(es) with something sticking out")
+        page.fill("#a10", "metal wedges"); page.wait_for_timeout(200)
+        page.reload(); page.wait_for_timeout(800)
+        check(page.input_value("#a10") == "metal wedges", "a flow-chart answer is not kept after a reload")
+        no_problems(problems, "mock-04-reading flow chart")
+        ctx.close()
+
+
 def test_show_in_passage(browser, pw):
     """After submitting, every 'Show in passage' button highlights the exact evidence and offers a way back."""
     ctx = browser.new_context(**DESKTOP, service_workers="block")

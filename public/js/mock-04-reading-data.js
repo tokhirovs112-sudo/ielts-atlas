@@ -221,6 +221,29 @@ window.ENGLISITY_FULL_TEST = {
      "kind": "FLOW-CHART COMPLETION",
      "instructions": "Complete the flow chart below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
      "summary": "How the limestone is extracted and used",
+     "flow": [
+      [
+       8,
+       9
+      ],
+      [
+       10
+      ],
+      [
+       11
+      ],
+      "Once extracted, the limestone",
+      {
+       "split": [
+        [
+         12
+        ],
+        [
+         13
+        ]
+       ]
+      }
+     ],
      "questions": [
       {
        "n": 8,
@@ -237,7 +260,7 @@ window.ENGLISITY_FULL_TEST = {
       {
        "n": 9,
        "type": "text",
-       "p": "______.",
+       "p": "______",
        "a": "holes",
        "para": "4",
        "e": "They bore lines of holes into the rocks",
@@ -246,7 +269,7 @@ window.ENGLISITY_FULL_TEST = {
       {
        "n": 10,
        "type": "text",
-       "p": "↓ ______ are used.",
+       "p": "______ are used",
        "a": "metal wedges",
        "para": "4",
        "e": "they hammer metal wedges into them",
@@ -258,7 +281,7 @@ window.ENGLISITY_FULL_TEST = {
       {
        "n": 11,
        "type": "text",
-       "p": "↓ The result is that the rock eventually ______.",
+       "p": "The result is that the rock eventually ______.",
        "a": "splits",
        "para": "4",
        "e": "until the rock splits along the line",
@@ -267,7 +290,7 @@ window.ENGLISITY_FULL_TEST = {
       {
        "n": 12,
        "type": "text",
-       "p": "↓ Once extracted, the limestone is made into ______",
+       "p": "is made into ______",
        "a": "bricks",
        "para": "4",
        "e": "It is then hewn into bricks",

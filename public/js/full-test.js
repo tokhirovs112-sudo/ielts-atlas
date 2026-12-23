@@ -61,7 +61,20 @@ function renderDrag(g) {
     g.box.map(([l, t]) => '<button type="button" class="dd-word" draggable="true" data-v="' + l + '">' + esc(t) + '</button>').join("") + '</div>' +
     g.questions.map(q => '<div class="question-feedback" id="f' + q.n + '" hidden></div>').join("");
 }
+// Flow chart (owner, 23 Dec): boxes joined by arrows, like the printed test. g.flow is a list of steps from top to bottom:
+// [8, 9] = one box with these questions, "text" = a line without a box, { split: [[12], [13]] } = two boxes side by side.
+function renderFlow(g) {
+  const byN = n => g.questions.find(q => q.n === n);
+  const gap = q => '<span class="fc-gap" id="q' + q.n + '" data-q="' + q.n + '">' + esc(q.p).replace("______", '<span class="fc-in"><b>' + q.n + '</b> ' + renderControl(q) + '</span>') + '</span>';
+  const box = nums => '<div class="fc-box">' + nums.map(n => gap(byN(n))).join(" ") + '</div>';
+  const arrow = '<svg class="fc-arrow" viewBox="0 0 20 34" aria-hidden="true"><path d="M10 0V32M4 25l6 7 6-7"/></svg>';
+  const fork = '<div class="fc-fork" aria-hidden="true"><svg viewBox="0 0 60 34"><path d="M56 2L6 31M15 32L6 31l4-8"/></svg><svg viewBox="0 0 60 34"><path d="M4 2l50 29M45 32l9-1-4-8"/></svg></div>';
+  return '<div class="fc">' + (g.summary ? '<div class="fc-title">' + esc(g.summary) + '</div>' : "") + g.flow.map((s, i) =>
+    Array.isArray(s.split) ? fork + '<div class="fc-split">' + s.split.map(box).join("") + '</div>' : (i ? arrow : "") + (typeof s === "string" ? '<p class="fc-text">' + esc(s) + '</p>' : box(s))).join("") + '</div>' +
+    g.questions.map(q => '<div class="question-feedback" id="f' + q.n + '" hidden></div>').join("");
+}
 function renderGroup(g, pi) {
+  if (g.flow) return '<section class="question-section fc-section"><div class="section-kicker">' + kindOf(g) + '</div><h3>' + esc(g.title) + '</h3><p class="test-instructions">' + esc(g.instructions) + '</p>' + renderFlow(g) + '</section>';
   if (g.drag) return '<section class="question-section dd-section"><div class="section-kicker">' + kindOf(g) + '</div><h3>' + esc(g.title) + '</h3><p class="test-instructions">' + esc(g.instructions) + '</p>' + renderDrag(g) + '</section>';
   const box = g.box ? '<div class="ft-box"><div class="ft-box-title">' + (g.boxTitle || (g.box.length > 6 ? "List of effects" : "List of endings")) + '</div>' + g.box.map(([l, t]) => '<div><b>' + l + '</b> ' + esc(t) + '</div>').join("") + '</div>' : "";
   const letters = !g.box && !g.pick && g.questions[0].type === "select" ? '<div class="notice">Choose a paragraph letter, ' + g.questions[0].letters[0] + '–' + g.questions[0].letters.slice(-1) + ', from Reading ' + esc(T.parts[pi].label) + '.</div>' : "";
@@ -105,8 +118,8 @@ const setCurrent = n => {
   root.querySelectorAll(".qnav-btn").forEach(b => b.classList.toggle("current", +b.dataset.n === n));
   document.getElementById("ieReview").checked = !!root.querySelector('.qnav-btn[data-n="' + n + '"].review');
 };
-root.addEventListener("focusin", e => { const c = e.target.closest(".question-card"); if (c) setCurrent(+String(c.dataset.q).split(" ")[0]); });
-root.addEventListener("click", e => { const c = e.target.closest(".question-card"); if (c && !e.target.closest(".view-in-test")) setCurrent(+String(c.dataset.q).split(" ")[0]); });
+root.addEventListener("focusin", e => { const c = e.target.closest(".question-card, .fc-gap"); if (c) setCurrent(+String(c.dataset.q).split(" ")[0]); });
+root.addEventListener("click", e => { const c = e.target.closest(".question-card, .fc-gap"); if (c && !e.target.closest(".view-in-test")) setCurrent(+String(c.dataset.q).split(" ")[0]); });
 const goTo = n => { n = Math.max(FIRST, Math.min(LAST, n)); showPart(partOf(n), n); setCurrent(n); const card = document.getElementById("q" + n); card?.querySelector("input:not([disabled]),select:not([disabled])")?.focus({ preventScroll: true }); };
 document.getElementById("iePrev").addEventListener("click", () => goTo(curN - 1));
 document.getElementById("ieNext").addEventListener("click", () => goTo(curN + 1));
@@ -285,6 +298,7 @@ function submit(auto) {
   });
   root.querySelectorAll("input,select").forEach(x => x.disabled = true);
   syncDrag();
+  if (REVEAL) root.querySelectorAll(".fc-gap").forEach(c => c.classList.add(isCorrect(byNumber(+c.dataset.q)) ? "right" : "wrong"));
   if (REVEAL) root.querySelectorAll(".dd-gap").forEach(b => { const q = byNumber(+b.dataset.n); b.classList.add(isCorrect(q) ? "right" : "wrong"); });
   document.getElementById("checkAnswers").disabled = true;
   if (timer) clearInterval(timer);
@@ -326,7 +340,7 @@ document.getElementById("resetTest").addEventListener("click", () => {
   root.querySelectorAll("input,select").forEach(x => { x.disabled = false; if (x.type === "radio" || x.type === "checkbox") x.checked = false; else x.value = ""; });
   root.querySelectorAll(".question-feedback").forEach(x => { x.hidden = true; x.innerHTML = ""; });
   root.querySelectorAll(".qnav-btn").forEach(b => b.classList.remove("right", "wrong", "done"));
-  root.querySelectorAll(".dd-gap").forEach(b => b.classList.remove("right", "wrong"));
+  root.querySelectorAll(".dd-gap, .fc-gap").forEach(b => b.classList.remove("right", "wrong"));
   syncPicks(); syncDrag();
   try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
   document.getElementById("checkAnswers").disabled = false;

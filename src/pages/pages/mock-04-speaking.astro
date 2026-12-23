@@ -1,0 +1,36 @@
+---
+import MockSpeaking from "../../layouts/MockSpeaking.astro";
+
+const part1 = [
+  {
+    topic: "Work or studies",
+    questions: [
+      "Do you work or are you a student?",
+      "What do you like about your studies?",
+      "What do you dislike about your studies?",
+    ],
+  },
+  {
+    topic: "Politeness",
+    questions: [
+      "Are you a polite person?",
+      "How do people show politeness?",
+      "Who taught you to be polite?",
+    ],
+  },
+];
+const cue = "Describe an activity you usually do that wastes your time.";
+const prompts = [
+  "what the activity is",
+  "when and how often you do it",
+  "why you still do it",
+  "and explain why you think it wastes your time.",
+];
+const part3 = [
+  "What activities do people have to do?",
+  "What activities do people usually do in their free time?",
+  "Is it necessary to have a daily routine? Why?",
+  "What activities cause stress?",
+];
+---
+<MockSpeaking number={4} part1={part1} cue={cue} prompts={prompts} part3={part3} />

@@ -1,0 +1,165 @@
+---
+import ListeningTest from "../../layouts/ListeningTest.astro";
+
+const answers = {
+  "1": ["C"],
+  "2": ["A"],
+  "3": ["B"],
+  "4": ["A"],
+  "5": ["B"],
+  "6": ["C"],
+  "7": ["C"],
+  "8": ["A"],
+  "9": ["Cotehele"],
+  "10": ["SH12 1LQ", "SH121LQ"],
+  "11": ["travelling", "traveling", "the travelling"],
+  "12": ["get good shoes", "good shoes"],
+  "13": ["wearing formal clothes", "formal clothes"],
+  "14": ["large office"],
+  "15": ["good pay", "the good pay"],
+  "16": ["live nearby"],
+  "17": ["B"],
+  "18": ["C"],
+  "19": ["B"],
+  "20": ["A"],
+  "21": ["B"],
+  "22": ["C"],
+  "23": ["C"],
+  "24": ["C"],
+  "25": ["A"],
+  "26": ["C"],
+  "27": ["C"],
+  "28": ["D"],
+  "29": ["B"],
+  "30": ["E"],
+  "31": ["ingredients"],
+  "32": ["stored"],
+  "33": ["temperature"],
+  "34": ["organic"],
+  "35": ["image"],
+  "36": ["information"],
+  "37": ["sales"],
+  "38": ["entertainment"],
+  "39": ["nutrition"],
+  "40": ["parents"],
+};
+// What the speaker says for each answer (checked against the recording).
+const evidence = {
+  "1": "We’ve got eight rooms altogether and we can sleep 38 at any one time.",
+  "2": "I’m afraid we had a flood in there last month and the floor was slightly damaged. So unfortunately, it’s out of use just now.",
+  "3": "As long as you give us enough notice, we can cater for you.",
+  "4": "Here at the centre we offer farm tours. … One of the farm managers shows people around and explains some of the principles of organic farming.",
+  "5": "It’s mainly about collecting food and water, lighting a fire without any equipment, that kind of thing.",
+  "6": "And there’s also a cycle path which starts quite near here. About 10 minutes’ walk away.",
+  "7": "Sherbourne is only 14 miles away. It’s only a small town, but it’s got a very good museum and an old abbey.",
+  "8": "We would need a deposit within five days to secure it. Then you just pay the balance when you’re here.",
+  "9": "It’s Winsham Farm, Cotehele Road. That’s C-O-T-E-H-E-L-E.",
+  "10": "Near Sherbourne. And the postcode is SH12 1LQ.",
+  "11": "The thing that students said they enjoyed most about this job was the travelling.",
+  "12": "And they said, perhaps not surprisingly, get good shoes. That’s the only way you can keep going.",
+  "13": "The downside, which many talked about, was wearing formal clothes.",
+  "14": "The advice most people gave was to select a large office.",
+  "15": "The big plus people talked about was good pay.",
+  "16": "People said that it was a good idea to live nearby, because there’s a lot of shift work.",
+  "17": "Peter Marshall had read about work opportunities on the zoo website.",
+  "18": "In previous years he’d done singularly unexciting shop work, so he was very pleased to be doing such original work.",
+  "19": "In particular, helping young kids understand about the animals in their natural environment. He said it was the most intriguing thing he’d ever done.",
+  "20": "With final exams coming up, he won’t be able to do any paid work this coming vacation.",
+  "21": "If all goes well, you’ll then have finished the final stage of your voice coach diploma.",
+  "22": "But it doesn’t matter which one I use at the beginning of a workshop. – It’s whatever you feel comfortable with.",
+  "23": "… aware of other people, but primarily concentrating on their own thoughts. – Absolutely.",
+  "24": "Get them to think about their posture, because that governs their lung capacity and, most crucially, their breathing. – Right. Will do.",
+  "25": "Ideally an enclosed space, but there’s no reason why you couldn’t go somewhere outdoors.",
+  "26": "You need to consider the different kind of emotion that each extract should present … include many more contemporary sources.",
+  "27": "Bear in mind it was written 30 years ago and it shows.",
+  "28": "It’s very narrow in its outlook, don’t you think?",
+  "29": "At the moment it’s out of print. There aren’t any second-hand copies out there, so tell them not to waste time looking for it.",
+  "30": "It exaggerates its claims on how to be successful to such an extent that I think it is positively misleading.",
+  "31": "Firstly, they have to consider the ingredients of the product.",
+  "32": "They’ve got to consider the way products are stored, for instance, in warehouses or cold stores, and distributed to retailers.",
+  "33": "Things like frozen foods being defrosted and then refrozen because the temperature fluctuated.",
+  "34": "This has led to the phenomenal expansion of the market for organic food in Australia.",
+  "35": "Low prices are the main strategy for attracting customers, while for more upscale marketers, image is more important.",
+  "36": "… the mass media, which is the most important source of information for most people.",
+  "37": "The prime motivation of the media, as with the food industry, is sales.",
+  "38": "A further problem is that news is regarded as a type of entertainment.",
+  "39": "Up till now food safety and nutrition have never been considered a really interesting topic for the public. Very few TV or radio shows address the issues.",
+  "40": "Many children who have been taught about the benefits of exercise come home and lecture their parents about it.",
+};
+---
+<ListeningTest
+  path="pages/mock-04-listening"
+  title="Full Mock Test 4 · Listening — Englisity"
+  description="Free Full Mock Test 4 · Listening: a farm education centre, student vacation jobs, voice training for drama students and food safety standards. 40 questions, 4 parts."
+  kicker="FULL MOCK TEST 4 · SECTION 1 OF 4"
+  heading="Full Mock Test 4 · Listening"
+  panelLabel="FULL MOCK TEST 4 · LISTENING"
+  resultLabel="FULL MOCK TEST 4 · LISTENING RESULTS"
+  audio="mock-04-listening.mp3"
+  store="englisity-mock-04-listening"
+  answers={answers}
+  evidence={evidence}
+  mock="mock-04"
+>
+<Fragment slot="head">
+<style is:inline>.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}.table-scroll .club-table{min-width:620px}.table-scroll .club-table th{white-space:nowrap}</style>
+</Fragment>
+<section class="panel section-panel" id="section-1"><div class="section-heading"><h2>Section 1 · Questions 1–10</h2></div><div class="question-content"><h3>Questions 1–8</h3>
+<p><em>Choose the correct letter, <strong>A, B or C</strong>.</em></p>
+<div class="part-three-mcqs">
+<p class="notes-fact">Example: The caller wishes to arrange a weekend away for <u><strong>C</strong> himself and some colleagues</u></p>
+<div class="q mcq-question" id="question-1" data-n="1"><fieldset class="mcq-fieldset"><legend><strong>1.</strong> The centre has enough accommodation for</legend><div class="mcq-options"><label class="mcq-option"><input id="a1" type="radio" name="a1" value="A"><span><b>A</b> 18 people.</span></label><label class="mcq-option"><input type="radio" name="a1" value="B"><span><b>B</b> 20 people.</span></label><label class="mcq-option"><input type="radio" name="a1" value="C"><span><b>C</b> 38 people.</span></label></div></fieldset></div>
+<div class="q mcq-question" id="question-2" data-n="2"><fieldset class="mcq-fieldset"><legend><strong>2.</strong> The meeting room is currently</legend><div class="mcq-options"><label class="mcq-option"><input id="a2" type="radio" name="a2" value="A"><span><b>A</b> unavailable.</span></label><label class="mcq-option"><input type="radio" name="a2" value="B"><span><b>B</b> flooded.</span></label><label class="mcq-option"><input type="radio" name="a2" value="C"><span><b>C</b> booked.</span></label></div></fieldset></div>
+<div class="q mcq-question" id="question-3" data-n="3"><fieldset class="mcq-fieldset"><legend><strong>3.</strong> Visitors must tell the centre in advance if they want to</legend><div class="mcq-options"><label class="mcq-option"><input id="a3" type="radio" name="a3" value="A"><span><b>A</b> use the centre’s kitchen.</span></label><label class="mcq-option"><input type="radio" name="a3" value="B"><span><b>B</b> have meals cooked for them.</span></label><label class="mcq-option"><input type="radio" name="a3" value="C"><span><b>C</b> eat at restaurants outside.</span></label></div></fieldset></div>
+<div class="q mcq-question" id="question-4" data-n="4"><fieldset class="mcq-fieldset"><legend><strong>4.</strong> All visitors on the farm can</legend><div class="mcq-options"><label class="mcq-option"><input id="a4" type="radio" name="a4" value="A"><span><b>A</b> get information about organic farming.</span></label><label class="mcq-option"><input type="radio" name="a4" value="B"><span><b>B</b> help to feed the animals.</span></label><label class="mcq-option"><input type="radio" name="a4" value="C"><span><b>C</b> watch a tractor demonstration.</span></label></div></fieldset></div>
+<div class="q mcq-question" id="question-5" data-n="5"><fieldset class="mcq-fieldset"><legend><strong>5.</strong> On the survival course, people have to</legend><div class="mcq-options"><label class="mcq-option"><input id="a5" type="radio" name="a5" value="A"><span><b>A</b> learn to use a map.</span></label><label class="mcq-option"><input type="radio" name="a5" value="B"><span><b>B</b> find their own food.</span></label><label class="mcq-option"><input type="radio" name="a5" value="C"><span><b>C</b> run through woodland.</span></label></div></fieldset></div>
+<div class="q mcq-question" id="question-6" data-n="6"><fieldset class="mcq-fieldset"><legend><strong>6.</strong> From the centre, it is easy to walk to</legend><div class="mcq-options"><label class="mcq-option"><input id="a6" type="radio" name="a6" value="A"><span><b>A</b> Exmoor National Park.</span></label><label class="mcq-option"><input type="radio" name="a6" value="B"><span><b>B</b> the beach.</span></label><label class="mcq-option"><input type="radio" name="a6" value="C"><span><b>C</b> a cycling route.</span></label></div></fieldset></div>
+<div class="q mcq-question" id="question-7" data-n="7"><fieldset class="mcq-fieldset"><legend><strong>7.</strong> If the weather is bad, visitors can go to a</legend><div class="mcq-options"><label class="mcq-option"><input id="a7" type="radio" name="a7" value="A"><span><b>A</b> cinema.</span></label><label class="mcq-option"><input type="radio" name="a7" value="B"><span><b>B</b> theatre.</span></label><label class="mcq-option"><input type="radio" name="a7" value="C"><span><b>C</b> museum.</span></label></div></fieldset></div>
+<div class="q mcq-question" id="question-8" data-n="8"><fieldset class="mcq-fieldset"><legend><strong>8.</strong> Groups who wish to stay at the centre must pay</legend><div class="mcq-options"><label class="mcq-option"><input id="a8" type="radio" name="a8" value="A"><span><b>A</b> part of the cost in advance.</span></label><label class="mcq-option"><input type="radio" name="a8" value="B"><span><b>B</b> all of the cost in advance.</span></label><label class="mcq-option"><input type="radio" name="a8" value="C"><span><b>C</b> all of the cost on arrival.</span></label></div></fieldset></div>
+</div><h3>Questions 9–10</h3><p><strong>Complete the notes below.</strong></p><p><em>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</em></p><div class="notes-list"><h4 class="notes-subhead">Address</h4><div class="q" id="question-9" data-n="9"><label for="a9">9.</label> Winsham Farm, <input id="a9" autocomplete="off" aria-label="Answer 9"> Road</div>
+<div class="q" id="question-10" data-n="10"><label for="a10">10.</label> near Sherbourne <input id="a10" autocomplete="off" aria-label="Answer 10"></div>
+</div></div></section>
+<section class="panel section-panel" id="section-2" hidden><div class="section-heading"><h2>Section 2 · Questions 11–20</h2></div><div class="question-content"><h3>Questions 11–16</h3><p><strong>Complete the table below.</strong></p><p><em>Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</em></p><div class="table-scroll"><table class="club-table"><thead><tr><th>Vacation job</th><th>Main advantage</th><th>Main disadvantage</th><th>Recommendation</th></tr></thead><tbody><tr><th>Stocktaking</th><td><div class="q" id="question-11" data-n="11"><label class="inline-answer" for="a11">11</label><input id="a11" autocomplete="off" aria-label="Answer 11"></div></td><td>tiring</td><td><div class="q" id="question-12" data-n="12"><label class="inline-answer" for="a12">12</label><input id="a12" autocomplete="off" aria-label="Answer 12"></div></td></tr><tr><th>Office work</th><td>air-conditioning</td><td><div class="q" id="question-13" data-n="13"><label class="inline-answer" for="a13">13</label><input id="a13" autocomplete="off" aria-label="Answer 13"></div></td><td>choose a <div class="q" id="question-14" data-n="14"><label class="inline-answer" for="a14">14</label><input id="a14" autocomplete="off" aria-label="Answer 14"></div></td></tr><tr><th>Theme park attendant</th><td><div class="q" id="question-15" data-n="15"><label class="inline-answer" for="a15">15</label><input id="a15" autocomplete="off" aria-label="Answer 15"></div></td><td>rude customers</td><td><div class="q" id="question-16" data-n="16"><label class="inline-answer" for="a16">16</label><input id="a16" autocomplete="off" aria-label="Answer 16"></div></td></tr></tbody></table></div>
+<h3>Questions 17–20</h3>
+<p><em>Choose the correct letter, <strong>A, B or C</strong>.</em></p>
+<div class="part-three-mcqs">
+<div class="q mcq-question" id="question-17" data-n="17"><fieldset class="mcq-fieldset"><legend><strong>17.</strong> Peter learned about the job</legend><div class="mcq-options"><label class="mcq-option"><input id="a17" type="radio" name="a17" value="A"><span><b>A</b> from a college friend.</span></label><label class="mcq-option"><input type="radio" name="a17" value="B"><span><b>B</b> on the computer.</span></label><label class="mcq-option"><input type="radio" name="a17" value="C"><span><b>C</b> from a student job centre.</span></label></div></fieldset></div>
+<div class="q mcq-question" id="question-18" data-n="18"><fieldset class="mcq-fieldset"><legend><strong>18.</strong> Peter mainly enjoyed the job because it was</legend><div class="mcq-options"><label class="mcq-option"><input id="a18" type="radio" name="a18" value="A"><span><b>A</b> easy.</span></label><label class="mcq-option"><input type="radio" name="a18" value="B"><span><b>B</b> challenging.</span></label><label class="mcq-option"><input type="radio" name="a18" value="C"><span><b>C</b> unusual.</span></label></div></fieldset></div>
+<div class="q mcq-question" id="question-19" data-n="19"><fieldset class="mcq-fieldset"><legend><strong>19.</strong> The job’s most interesting aspect was</legend><div class="mcq-options"><label class="mcq-option"><input id="a19" type="radio" name="a19" value="A"><span><b>A</b> learning about the environment.</span></label><label class="mcq-option"><input type="radio" name="a19" value="B"><span><b>B</b> working with children.</span></label><label class="mcq-option"><input type="radio" name="a19" value="C"><span><b>C</b> caring for the animals.</span></label></div></fieldset></div>
+<div class="q mcq-question" id="question-20" data-n="20"><fieldset class="mcq-fieldset"><legend><strong>20.</strong> Peter has decided that next vacation he</legend><div class="mcq-options"><label class="mcq-option"><input id="a20" type="radio" name="a20" value="A"><span><b>A</b> won’t take a job.</span></label><label class="mcq-option"><input type="radio" name="a20" value="B"><span><b>B</b> will work at the zoo.</span></label><label class="mcq-option"><input type="radio" name="a20" value="C"><span><b>C</b> will work elsewhere.</span></label></div></fieldset></div>
+</div></div></section>
+<section class="panel section-panel" id="section-3" hidden><div class="section-heading"><h2>Section 3 · Questions 21–30</h2></div><div class="question-content"><h3>Voice Training for Drama Students</h3><h3>Questions 21–26</h3>
+<p><em>Choose the correct letter, <strong>A, B or C</strong>.</em></p>
+<div class="part-three-mcqs">
+<div class="q mcq-question" id="question-21" data-n="21"><fieldset class="mcq-fieldset"><legend><strong>21.</strong> Ed is giving the voice coaching workshop in order to get</legend><div class="mcq-options"><label class="mcq-option"><input id="a21" type="radio" name="a21" value="A"><span><b>A</b> a new job.</span></label><label class="mcq-option"><input type="radio" name="a21" value="B"><span><b>B</b> a qualification.</span></label><label class="mcq-option"><input type="radio" name="a21" value="C"><span><b>C</b> a promotion.</span></label></div></fieldset></div>
+<div class="q mcq-question" id="question-22" data-n="22"><fieldset class="mcq-fieldset"><legend><strong>22.</strong> According to Fiona, the seating pattern that Ed chooses</legend><div class="mcq-options"><label class="mcq-option"><input id="a22" type="radio" name="a22" value="A"><span><b>A</b> should be illustrated visually.</span></label><label class="mcq-option"><input type="radio" name="a22" value="B"><span><b>B</b> has to be explained in detail.</span></label><label class="mcq-option"><input type="radio" name="a22" value="C"><span><b>C</b> is not particularly important.</span></label></div></fieldset></div>
+<div class="q mcq-question" id="question-23" data-n="23"><fieldset class="mcq-fieldset"><legend><strong>23.</strong> Fiona and Ed agree that in the first activity, the students</legend><div class="mcq-options"><label class="mcq-option"><input id="a23" type="radio" name="a23" value="A"><span><b>A</b> may feel uncomfortable.</span></label><label class="mcq-option"><input type="radio" name="a23" value="B"><span><b>B</b> like to make group contact.</span></label><label class="mcq-option"><input type="radio" name="a23" value="C"><span><b>C</b> must focus on themselves.</span></label></div></fieldset></div>
+<div class="q mcq-question" id="question-24" data-n="24"><fieldset class="mcq-fieldset"><legend><strong>24.</strong> Fiona and Ed agree that in the second activity, Ed should</legend><div class="mcq-options"><label class="mcq-option"><input id="a24" type="radio" name="a24" value="A"><span><b>A</b> insist which students work together.</span></label><label class="mcq-option"><input type="radio" name="a24" value="B"><span><b>B</b> tell students to prepare a speech.</span></label><label class="mcq-option"><input type="radio" name="a24" value="C"><span><b>C</b> include a focus on breath control.</span></label></div></fieldset></div>
+<div class="q mcq-question" id="question-25" data-n="25"><fieldset class="mcq-fieldset"><legend><strong>25.</strong> What does Fiona suggest about working in a big space?</legend><div class="mcq-options"><label class="mcq-option"><input id="a25" type="radio" name="a25" value="A"><span><b>A</b> It could be outside or inside.</span></label><label class="mcq-option"><input type="radio" name="a25" value="B"><span><b>B</b> It is best to go to somewhere like a park.</span></label><label class="mcq-option"><input type="radio" name="a25" value="C"><span><b>C</b> It is useful for getting actors to shout.</span></label></div></fieldset></div>
+<div class="q mcq-question" id="question-26" data-n="26"><fieldset class="mcq-fieldset"><legend><strong>26.</strong> What does Fiona think of Ed’s selection of texts?</legend><div class="mcq-options"><label class="mcq-option"><input id="a26" type="radio" name="a26" value="A"><span><b>A</b> It should include more classical texts.</span></label><label class="mcq-option"><input type="radio" name="a26" value="B"><span><b>B</b> It needs to focus on a single emotion.</span></label><label class="mcq-option"><input type="radio" name="a26" value="C"><span><b>C</b> It has to cover a wider range.</span></label></div></fieldset></div>
+</div><h3>Questions 27–30</h3><p><strong>What disadvantage do the speakers identify for each of the following textbooks?</strong></p><p>Choose <strong>FOUR</strong> answers from the box and write the correct letter, <strong>A–G</strong>, next to Questions 27–30.</p><div class="feature-options"><strong>Disadvantages</strong><div class="feature-option-grid"><span><b>A</b> too expensive</span><span><b>B</b> unavailable</span><span><b>C</b> out of date</span><span><b>D</b> too limited</span><span><b>E</b> unrealistic</span><span><b>F</b> too detailed</span><span><b>G</b> prejudiced</span></div></div><div class="matching-list"><p class="muted"><strong>Textbooks</strong></p><div class="q letter-question" id="question-27" data-n="27"><label for="a27">27. <em>Vocal Instruction</em></label><select class="qcombobox" id="a27" aria-label="Choose answer for question 27"><option value="">Choose A–G</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select></div>
+<div class="q letter-question" id="question-28" data-n="28"><label for="a28">28. <em>Improve Your Accent</em></label><select class="qcombobox" id="a28" aria-label="Choose answer for question 28"><option value="">Choose A–G</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select></div>
+<div class="q letter-question" id="question-29" data-n="29"><label for="a29">29. <em>Actors’ Handbook</em></label><select class="qcombobox" id="a29" aria-label="Choose answer for question 29"><option value="">Choose A–G</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select></div>
+<div class="q letter-question" id="question-30" data-n="30"><label for="a30">30. <em>Confident Voice Delivery</em></label><select class="qcombobox" id="a30" aria-label="Choose answer for question 30"><option value="">Choose A–G</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select></div>
+</div></div></section>
+<section class="panel section-panel" id="section-4" hidden><div class="section-heading"><h2>Section 4 · Questions 31–40</h2></div><div class="question-content part-four-content"><h3>Questions 31–40</h3><p><strong>Complete the notes below.</strong></p><p><em>Write <strong>ONE WORD ONLY</strong> for each answer.</em></p><h3>FOOD SAFETY STANDARDS</h3><div class="part-four-summary"><h4>Risk assessment</h4><p class="notes-fact">• Scientists have to consider potential problems with:</p>
+<div class="q part-four-line" id="question-31" data-n="31"><label for="a31"><strong>31.</strong> the products’</label><input id="a31" autocomplete="off" aria-label="Answer 31" placeholder="Your answer"><span>(could they attract harmful bacteria?)</span></div>
+<p class="notes-fact">• method of preparation (will it eliminate harmful micro-organisms?)</p>
+<div class="q part-four-line" id="question-32" data-n="32"><label for="a32"><strong>32.</strong> how products are</label><input id="a32" autocomplete="off" aria-label="Answer 32" placeholder="Your answer"><span>and distributed</span></div>
+<div class="q part-four-line" id="question-33" data-n="33"><label for="a33"><strong>33.</strong> supermarkets (e.g. changes in</label><input id="a33" autocomplete="off" aria-label="Answer 33" placeholder="Your answer"><span>affecting the condition of frozen food)</span></div>
+<p class="notes-fact">• end-users (how is food usually handled in the home?)</p>
+<h4>Factors affecting food consumption</h4><p class="notes-fact">• <strong>Legislation</strong></p>
+<p class="notes-fact">• <strong>Consumer attitudes</strong></p>
+<div class="q part-four-line" id="question-34" data-n="34"><label for="a34"><strong>34.</strong> e.g. dislike of additives + growth of the</label><input id="a34" autocomplete="off" aria-label="Answer 34" placeholder="Your answer"><span>food market in Australia</span></div>
+<p class="notes-fact">• <strong>The food industry</strong></p>
+<div class="q part-four-line" id="question-35" data-n="35"><label for="a35"><strong>35.</strong> supermarkets may use price or</label><input id="a35" autocomplete="off" aria-label="Answer 35" placeholder="Your answer"><span>as their selling strategy (but the main concern is profitability)</span></div>
+<p class="notes-fact">• <strong>The mass media</strong></p>
+<div class="q part-four-line" id="question-36" data-n="36"><label for="a36"><strong>36.</strong> now the main source of</label><input id="a36" autocomplete="off" aria-label="Answer 36" placeholder="Your answer"><span>for many</span></div>
+<p class="notes-fact">• negative effect because not objective:</p>
+<div class="q part-four-line" id="question-37" data-n="37"><label for="a37"><strong>37.</strong> – concern for</label><input id="a37" autocomplete="off" aria-label="Answer 37" placeholder="Your answer"></div>
+<div class="q part-four-line" id="question-38" data-n="38"><label for="a38"><strong>38.</strong> – news is now a form of</label><input id="a38" autocomplete="off" aria-label="Answer 38" placeholder="Your answer"><span>which can mislead the public</span></div>
+<div class="q part-four-line" id="question-39" data-n="39"><label for="a39"><strong>39.</strong> few programmes deal with food safety or</label><input id="a39" autocomplete="off" aria-label="Answer 39" placeholder="Your answer"></div>
+<p class="notes-fact">• <strong>Personal opinion</strong></p>
+<div class="q part-four-line" id="question-40" data-n="40"><label for="a40"><strong>40.</strong> Importance of education: as with benefits of exercise, many children can influence their</label><input id="a40" autocomplete="off" aria-label="Answer 40" placeholder="Your answer"></div>
+</div></div></section>
+</ListeningTest>

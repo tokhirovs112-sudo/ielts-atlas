@@ -367,3 +367,6 @@ When editing existing article pages or the shared learning script, preserve this
 
 ## Full Reading Test 6 (23 Dec)
 - `full-test-06` (`scripts/gen/ft6/build.py`, run from the repo root): Traditional Farming in Zambia's Luapula Province, Babies Cry in Their Mother Tongue, Ancient Rome; owner's text, questions and key. Four answers in his key contradicted the passage and were changed: Q1 need, Q4 series of ridges, Q6 A (Fish), Q11 NOT GIVEN. Text fixes (missing words, missing paragraph letter I) are listed in the build script.
+
+## Full Mock Test 4 (23 Dec)
+- `mock-04-*`: Reading data built by `scripts/gen/mock04/build.py` (Building a Castle, A Study of Western Celebrity, Some Views on the Use of Headphones; no key came with it, so the key was worked out from the passages; text fixes are listed in the build script). Listening: farm centre, student vacation jobs, voice training, food safety standards; the owner's key was checked against the recording: only Q10 changed (SH12LLQ → SH12 1LQ). Writing Task 1 is the urban residents tables (also a practice task, same picture; as printed, two 1980 rows do not add up to 100). Speaking: the "You should say" points were written for this test at the owner's request.

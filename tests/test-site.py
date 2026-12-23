@@ -32,8 +32,8 @@ if not os.path.isfile(os.path.join(ROOT, "index.html")):
 os.chdir(ROOT)
 
 PAGES = ["index.html"] + sorted(glob.glob("pages/*.html")) + sorted(glob.glob("articles/*.html"))
-READING_TESTS = ["full-test-01", "full-test-02", "full-test-03", "full-test-04", "full-test-05", "full-test-06", "mock-01-reading", "mock-02-reading", "mock-03-reading", "beatrix-potter", "dolls", "foot-pedal-irrigation", "seeing-in-the-sea", "halley-vi", "herding", "keeping-healthy-at-work", "life-on-mars", "power-from-the-sea", "redwoods", "five-senses", "science-and-filmmaking", "art"]
-LISTENING_TESTS = ["listening-test-01", "listening-test-02", "listening-test-03", "listening-test-04", "listening-test-05", "mock-01-listening", "mock-02-listening", "mock-03-listening"]
+READING_TESTS = ["full-test-01", "full-test-02", "full-test-03", "full-test-04", "full-test-05", "full-test-06", "mock-01-reading", "mock-02-reading", "mock-03-reading", "mock-04-reading", "beatrix-potter", "dolls", "foot-pedal-irrigation", "seeing-in-the-sea", "halley-vi", "herding", "keeping-healthy-at-work", "life-on-mars", "power-from-the-sea", "redwoods", "five-senses", "science-and-filmmaking", "art"]
+LISTENING_TESTS = ["listening-test-01", "listening-test-02", "listening-test-03", "listening-test-04", "listening-test-05", "mock-01-listening", "mock-02-listening", "mock-03-listening", "mock-04-listening"]
 DESKTOP = {"viewport": {"width": 1366, "height": 900}}
 IGNORED_CONSOLE = ("fonts.googleapis", "fonts.gstatic", "ERR_INTERNET_DISCONNECTED", "ERR_NAME_NOT_RESOLVED", "ERR_CONNECTION", "ERR_TUNNEL", "ERR_PROXY", "net::ERR_FAILED", "api.dictionaryapi.dev", "cloudflareinsights")
 
@@ -1745,12 +1745,12 @@ def test_full_mock_test(browser, pw):
     check(page.locator(".sb-nav a.on").inner_text().strip() == "Full mock tests", "sidebar does not highlight the current page")
     page.click(".mk-card .mk-btn.pri")
     page.wait_for_timeout(400)
-    check(page.url.endswith("mock-03-listening.html"), f"Start test on the newest mock opens {page.url}")
+    check(page.url.endswith("mock-04-listening.html"), f"Start test on the newest mock opens {page.url}")
     page.go_back()
     page.wait_for_timeout(300)
     titles = page.evaluate("[...document.querySelectorAll('.mk-card h3')].map(h => h.textContent)")
-    check(titles == ["Full Mock Test 3", "Full Mock Test 2", "Full Mock Test 1"] and "Coming soon" not in page.inner_text("main"), f"hub cards: {titles}")
-    page.click(".mk-card:nth-child(3) .mk-btn.pri")
+    check(titles == ["Full Mock Test 4", "Full Mock Test 3", "Full Mock Test 2", "Full Mock Test 1"] and "Coming soon" not in page.inner_text("main"), f"hub cards: {titles}")
+    page.click(".mk-card:nth-child(4) .mk-btn.pri")
     page.wait_for_timeout(400)
     check(page.url.endswith("mock-01-listening.html"), f"Start Full Mock Test 1 opens {page.url}")
     check(not page.is_visible(".sb") or page.evaluate("document.querySelector('.sb').getBoundingClientRect().right <= Math.min(...[...document.querySelectorAll('main, .wrap, #testArea, .test-main')].filter(e => e.offsetParent).map(e => e.getBoundingClientRect().left)) + 1"), "the sidebar covers part of an exam screen")
@@ -1764,7 +1764,7 @@ def test_full_mock_test(browser, pw):
     page.wait_for_timeout(400)
     check("Part 2" in page.inner_text(".ie-lpart") and "11–20" in page.inner_text(".ie-lpart"), "Listening test: › does not move on to Part 2")
     check(page.evaluate("getComputedStyle(document.querySelector('.audio-panel')).position") == "fixed", "Listening test: the top bar is not fixed")
-    for n in (1, 2, 3):
+    for n in (1, 2, 3, 4):
         page.goto(BASE + f"pages/mock-0{n}-speaking.html")
         page.wait_for_timeout(400)
         check(f"MOCK {n}" in page.inner_text("main").upper() and page.is_visible("#mockSection .mock-start, #mockSection button, #mockSection .mock-primary"), f"Full Mock Test {n} Speaking does not open its own speaking test")

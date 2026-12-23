@@ -699,9 +699,9 @@
   const C = (key, n) => '<b data-count="' + key + '">' + n + "</b>";
   const B = {
     reading: { pill: "Reading", cta: ["Start a full Reading test", "full-tests.html"], note: "60 minutes · 40 questions",
-      stats: [[C("reading-passages", 13), "Practice passages", "About 20 minutes each. Every answer is shown in the text."], [C("reading-full", 6), "Full Reading tests", "Three passages and 40 questions, with an estimated band."], [C("mock-tests", 3), "Full mock tests", "Reading as part of a complete exam day."]] },
+      stats: [[C("reading-passages", 13), "Practice passages", "About 20 minutes each. Every answer is shown in the text."], [C("reading-full", 6), "Full Reading tests", "Three passages and 40 questions, with an estimated band."], [C("mock-tests", 4), "Full mock tests", "Reading as part of a complete exam day."]] },
     listening: { pill: "Listening", cta: ["Start Listening Test 5", "listening-test-05.html"], note: "About 30 minutes", next: ["listening-test-05", "listening-test-04", "listening-test-03", "listening-test-02", "listening-test-01"], nextLabel: n => "Start Listening Test " + n.slice(-1),
-      stats: [[C("listening-tests", 5), "Full listening tests", "40 questions in 4 parts, marked out of 40."], ["<b>4</b>", "Parts in every test", "From everyday conversations to academic lectures."], [C("mock-tests", 3), "Full mock tests", "Listening as part of a complete exam day."]] },
+      stats: [[C("listening-tests", 5), "Full listening tests", "40 questions in 4 parts, marked out of 40."], ["<b>4</b>", "Parts in every test", "From everyday conversations to academic lectures."], [C("mock-tests", 4), "Full mock tests", "Listening as part of a complete exam day."]] },
     writing: { pill: "Writing", cta: ["Browse writing tasks", "#taskChooser"],
       stats: [[C("writing-task1", 37), "Task 1 questions", "Charts, tables, maps and processes from recent exams."], [C("writing-task2", 57), "Task 2 questions", "Recent essay questions, newest first."], ["<b>4</b>", "Marking criteria", "Task response, coherence, vocabulary and grammar."]] },
     speaking: { pill: "Speaking", cta: ["Start a speaking mock test", "#mockSection"], note: "With an examiner voice",
@@ -714,7 +714,7 @@
       stats: [[C("podcasts", 16), "Podcasts and videos", "Real English to practise listening."], ["<b>3</b>", "English levels", "A1–A2, B1–B2 and C1–C2."]] },
     "full-tests": { pill: "Full Reading tests", cta: ["Start Full Reading Test 6", "full-test-06.html"], note: "60 minutes · 40 questions", next: ["full-test-06", "full-test-05", "full-test-04", "full-test-03", "full-test-02", "full-test-01"], nextLabel: n => "Start Full Reading Test " + n.slice(-1) },
     "passage-1": { pill: "Reading · Passage 1" }, "passage-2": { pill: "Reading · Passage 2" }, "passage-3": { pill: "Reading · Passage 3" },
-    "mock-tests": { pill: "Full mock tests", cta: ["Start Full Mock Test 3", "mock-03-listening.html"], note: "About 2 h 45 min" },
+    "mock-tests": { pill: "Full mock tests", cta: ["Start Full Mock Test 4", "mock-04-listening.html"], note: "About 2 h 45 min" },
     progress: { pill: "My progress" }, about: { pill: "About Englisity" }, share: { pill: "Share your questions" }
   }[page];
   if (!B) return;

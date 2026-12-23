@@ -364,3 +364,6 @@ When editing existing article pages or the shared learning script, preserve this
 - `worker/index.ts` `keepFor`: fonts are kept 30 days; pictures and css/js with `?v=` 1 day. Pages, `sw.js` and css/js without `?v=` are checked every time. So after changing a css/js file ALWAYS change its version in `src/data/versions.ts` (`mobile.css`: in `js/app.js`; `winter.js` and `feedback.js`: in `js/features.js`), or students can see the old file for a day or more. A replaced picture needs a new file name or a `?v=`.
 - `sw.js`: `keepCopy()` saves offline copies in the background; navigation preload is on; the install re-checks files instead of downloading them all again.
 - `src/layouts/Page.astro` has speculation rules (Chrome, Edge, Android): the next page is downloaded when a student points at or touches its link. Prefetch only, never prerender: prerender would run the page's scripts and count visits that did not happen.
+
+## Full Reading Test 6 (23 Dec)
+- `full-test-06` (`scripts/gen/ft6/build.py`, run from the repo root): Traditional Farming in Zambia's Luapula Province, Babies Cry in Their Mother Tongue, Ancient Rome; owner's text, questions and key. Four answers in his key contradicted the passage and were changed: Q1 need, Q4 series of ridges, Q6 A (Fish), Q11 NOT GIVEN. Text fixes (missing words, missing paragraph letter I) are listed in the build script.

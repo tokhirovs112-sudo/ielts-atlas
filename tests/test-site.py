@@ -1714,8 +1714,9 @@ def test_home_first_screen(browser, pw):
     vh = page.evaluate("innerHeight")
     box = page.locator(".dash-banner .dash-act-pri").bounding_box()
     check(box and box["y"] + box["height"] <= vh, f"phone: the main button is below the first screen ({box}, screen {vh})")
-    skills_top = page.evaluate("document.getElementById('skills').getBoundingClientRect().top")
-    check(skills_top < vh, f"phone: the four skills start below the first screen ({skills_top}px, screen {vh})")
+    # Since Today's plan (23 Dec) the plan comes first and the skills follow it.
+    plan_top = page.evaluate("document.getElementById('plan').getBoundingClientRect().top")
+    check(plan_top < vh, f"phone: Today's plan starts below the first screen ({plan_top}px, screen {vh})")
     check(not page.is_visible("#dashNext"), "phone: a new visitor sees the 'continue' card")
     check(not page.is_visible(".dash-calgrid") and page.is_visible(".dash-cal-invite"), "phone: a new visitor sees an empty calendar instead of the invitation")
     page.evaluate("localStorage.setItem('englisity-mock-results-v1', JSON.stringify({'mock-03': {listening: {at: Date.now(), band: 6.5}}}))")
@@ -2265,6 +2266,85 @@ def test_daily_vocab_quiz(browser, pw):
     check(a == a2, "daily quiz changes when opened again on the same day")
     check(not set(a) & set(b), "daily quiz repeats questions from yesterday")
     check("Today’s quiz" in note and "every day" in note, "daily quiz does not say it is today's quiz")
+
+def test_todays_plan(browser, pw):
+    """Today's plan on the home page: three tasks tick off when they are really finished, lead to the next one,
+    feed the streak and the calendar, and start again the next day. Speaking and a short article take turns."""
+    import datetime
+    fake = pw.chromium.launch(args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"])
+    phone = {k: v for k, v in pw.devices["iPhone 13"].items() if k != "default_browser_type"}
+    at = lambda day, s=0: datetime.datetime(2026, 12, day, 10, 0, 0) + datetime.timedelta(seconds=s)
+    state = lambda page: page.inner_text("#planCount b")
+    for name, opts in (("laptop", DESKTOP), ("phone", phone)):
+        ctx = fake.new_context(**opts, service_workers="block", permissions=["microphone"])
+        page = ctx.new_page()
+        problems = watch(page)
+        page.clock.set_fixed_time(at(24))
+        page.goto(BASE + "index.html")
+        page.wait_for_timeout(500)
+        check(page.locator(".plan-task").count() == 3 and state(page) == "0 of 3 done", f"{name}: a new day does not start with three open tasks")
+        for href in page.evaluate("[...document.querySelectorAll('#plan a')].map(a => a.getAttribute('href')).filter(h => h[0] !== '#')"):
+            check(os.path.isfile(href.split("#")[0]), f"{name}: Today's plan links to a missing page: {href}")
+        # 1. Question of the day, on the same page; the answer is still there after a reload.
+        page.click("#qodOpts button[data-v='NOT GIVEN']")
+        check(state(page) == "1 of 3 done" and "1-day streak" in page.inner_text("#planCount"), f"{name}: the question of the day does not tick off: {page.inner_text('#planCount')}")
+        check(page.is_visible(".dash-calgrid") and page.inner_text("#calDays") == "1", f"{name}: the calendar does not count today")
+        check("Vocabulary quiz" in page.inner_text("#qod .plan-strip"), f"{name}: no link to the next task after the question")
+        page.reload()
+        page.wait_for_timeout(400)
+        check(state(page) == "1 of 3 done" and page.locator("#qodOpts .right").count() == 1 and page.is_visible("#qodWhy"), f"{name}: the answered question is lost after a reload")
+        # 2. The daily vocabulary quiz counts when it is finished, whatever the score.
+        page.click(".plan-task.is-next")
+        page.wait_for_timeout(500)
+        check("already passed" not in page.inner_text("#quizNote"), f"{name}: the quiz says it is passed before it was taken")
+        for _ in range(10):
+            page.locator(".vocab-option").first.click()
+            page.locator("#quizArea .vocab-btn.primary").click()
+            page.locator("#quizArea .vocab-btn.primary").click()
+        check("2 of 3" in page.inner_text(".vocab-result .plan-strip"), f"{name}: the finished quiz does not tick off")
+        # 3. The third task: speaking on one day, a short article on the next.
+        page.click(".vocab-result .plan-strip a")
+        page.wait_for_timeout(500)
+        def article():
+            page.click("#finishedReadingBtn")
+            for _ in range(5):
+                page.locator(".al-option").first.click()
+                page.click("#articleLearning .al-btn")
+                page.click("#articleLearning .al-btn")
+        def speaking(day, seconds):
+            page.click("#startRecording")
+            page.wait_for_selector("#recordDot.recording")
+            page.wait_for_timeout(500)
+            page.clock.set_fixed_time(at(day, seconds))
+            page.click("#stopRecording")
+            page.wait_for_selector("#playbackArea .plan-strip")
+        check("/articles/" in page.url, f"{name}: 24 December should have an article, got {page.url}")
+        article()
+        check("complete" in page.inner_text("#articleLearning .plan-strip"), f"{name}: the third task does not complete the plan")
+        page.goto(BASE + "index.html")
+        page.wait_for_timeout(400)
+        check(state(page) == "3 of 3 done" and page.is_visible("#plan.is-complete") and not page.is_visible("#planSwap"), f"{name}: the finished plan is not shown as finished")
+        check(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{name}: the home page is wider than the screen")
+        # The next day: three open tasks again, and the streak goes on.
+        page.clock.set_fixed_time(at(25))
+        page.reload()
+        page.wait_for_timeout(400)
+        check(state(page) == "0 of 3 done" and page.locator("#qodOpts button:disabled").count() == 0, f"{name}: yesterday's ticks are still there the next day")
+        check("1-day streak" in page.inner_text("#planCount"), f"{name}: the streak is lost the next morning")
+        page.locator(".plan-task").nth(2).click()
+        page.wait_for_selector("#startRecording")
+        check(page.url.endswith("speaking.html#today") and page.is_visible("#cueCardPrompts"), f"{name}: 25 December does not open a Speaking card: {page.url}")
+        speaking(25, 5)
+        check("20 seconds" in page.inner_text("#playbackArea .plan-strip"), f"{name}: a 5-second recording counts as an answer")
+        speaking(25, 65)
+        check("1 of 3" in page.inner_text("#playbackArea .plan-strip"), f"{name}: a finished answer does not tick off")
+        page.goto(BASE + "index.html")
+        page.wait_for_timeout(400)
+        check("2-day streak" in page.inner_text("#planCount") and page.inner_text("#calDays") == "2", f"{name}: two days of tasks do not make a 2-day streak")
+        no_problems(problems, f"today's plan {name}")
+        ctx.close()
+    fake.close()
+
 
 def test_design_polish(browser, pw):
     """Design polish (21 Dec): short banners on phones, one banner colour, Reading and Listening start screens

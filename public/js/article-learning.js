@@ -235,6 +235,8 @@
     const score=answers.reduce((s,a,i)=>s+(a===questionOrderCache["comprehension:"+i].correct?1:0),0);
     panel.innerHTML=`<div class="al-kicker">Comprehension complete</div><h2 class="al-title">${score>=4?"You understood the article well.":score>=2?"Good effort. Check the parts you missed.":"Read the article again, then try the questions."}</h2><div class="al-score">${score}/5</div><p class="al-muted">Your comprehension result is saved separately from your vocabulary result.</p><div class="al-actions">${button("Continue to vocabulary")}</div>`;
     panel.querySelector("button").addEventListener("click",()=>{stage="flashcards";renderCards();});
+    window.EnglisityPlan?.done("article",slug.replace(/\.html$/,""));
+    window.EnglisityPlan?.strip(panel);
   }
   function renderCards(){
     const v=data.vocab[cardIndex];flipped=false;

@@ -4383,3 +4383,68 @@ body:not(#_):not(#_):not(#_) #fullTest .fc .answer-input{display:inline-block!im
 body:not(#_):not(#_):not(#_) #fullTest .fc-gap.right .answer-input{border-color:#1d7a4f!important;box-shadow:inset 0 0 0 1px #1d7a4f}
 body:not(#_):not(#_):not(#_) #fullTest .fc-gap.wrong .answer-input{border-color:#d0483c!important;box-shadow:inset 0 0 0 1px #d0483c}
 @media (max-width:600px){.fc-split{gap:10px}.fc-box{padding:10px}.fc-split .fc-box{line-height:1.9}body:not(#_):not(#_):not(#_) #fullTest .fc .answer-input{width:130px!important;margin:4px 2px!important}body:not(#_):not(#_):not(#_) #fullTest .fc-gap:not(.right):not(.wrong) .answer-input{border-color:#8b93a5!important}body:not(#_):not(#_):not(#_) #fullTest .fc-split .answer-input{width:calc(100% - 28px)!important}.fc-split .fc-in{display:block}}
+/* =====================================================================
+   COZY QUESTIONS (23 Dec, owner: "make it cozier", like the printed paper). Every Reading test, laptop and phone:
+   smaller, lighter question text, tight lines, no divider or box around each question, matching questions on one
+   line, summaries as one paragraph (js/full-test.js .q-row, .sm-flow). --q is the question size; "Aa Text size" raises it.
+   ===================================================================== */
+#fullTest,main.test-main{--q:15px}
+#fullTest.ie-big,main.test-main.ie-big{--q:18px}
+.sm-title{margin:2px 0 6px;text-align:center;font-weight:700;font-size:var(--q);line-height:1.45;color:var(--c-text)}
+.sm-flow{margin:0 0 10px}
+html body:not(#_):not(#_):not(#_) .sm-flow p{margin:0!important;font-size:var(--q)!important;font-weight:400!important;line-height:2!important;color:var(--c-text)!important}
+.sm-card{white-space:nowrap;border-radius:4px;scroll-margin:80px}
+.sm-card.flash{animation:ftFlash 1.2s ease-out}
+.sm-n{margin:0 1px 0 2px;font-weight:700}
+html body:not(#_):not(#_):not(#_) .sm-card .answer-select{display:inline-block!important;width:118px!important;margin:0 3px!important;vertical-align:middle}
+html body:not(#_):not(#_):not(#_) .sm-card .answer-input{margin:0 2px!important}
+html[data-theme="dark"] .sm-title{color:#ececec}
+html[data-theme="dark"] body:not(#_):not(#_):not(#_) .sm-flow p{color:#ececec!important}
+html body:not(#_):not(#_) .sm-card.right :is(.answer-input,.answer-select){outline:2px solid #1d7a4f!important}
+html body:not(#_):not(#_) .sm-card.wrong :is(.answer-input,.answer-select){outline:2px solid #d0483c!important}
+#fullTest .fc{font-size:var(--q)}
+/* questions */
+html body:not(#_):not(#_):not(#_) main:is(#fullTest,.test-main) #questionList .question-card{margin:0!important;padding:5px 0!important;border:0!important;border-radius:4px!important;background:none!important;box-shadow:none!important}
+html body:not(#_):not(#_):not(#_) main:is(#fullTest,.test-main) #questionList .question-card>p{display:inline;margin:0!important;font-size:var(--q)!important;font-weight:400!important;line-height:1.5!important}
+html body:not(#_):not(#_):not(#_) main:is(#fullTest,.test-main) #questionList .question-card>.question-number{display:inline-flex!important;margin:0 8px 0 0!important;vertical-align:baseline}
+html body:not(#_):not(#_):not(#_) main:is(#fullTest,.test-main) #questionList .question-card .answer-options{gap:0!important;margin:3px 0 6px 30px!important}
+html body:not(#_):not(#_):not(#_) main:is(#fullTest,.test-main) #questionList :is(.answer-options label,.pick-option){font-size:var(--q)!important;line-height:1.45!important}
+html body:not(#_):not(#_):not(#_) main:is(#fullTest,.test-main) #questionList .question-card:has(>.answer-select){display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:8px}
+html body:not(#_):not(#_):not(#_) main:is(#fullTest,.test-main) #questionList .question-card.q-long:has(>.answer-select){grid-template-columns:auto auto minmax(0,1fr);column-gap:12px}
+html body:not(#_):not(#_):not(#_) main:is(#fullTest,.test-main) #questionList .question-card:has(>.answer-select)>.question-number{margin:0!important}
+html body:not(#_):not(#_):not(#_) main:is(#fullTest,.test-main) #questionList .question-card>.answer-select{width:118px!important;margin:0!important}
+html body:not(#_):not(#_):not(#_) main:is(#fullTest,.test-main) #questionList .question-card.q-long>.answer-select{width:100%!important;max-width:380px}
+html body:not(#_):not(#_):not(#_) main:is(#fullTest,.test-main) #questionList .question-card:has(>.answer-select)>.question-feedback{grid-column:1/-1}
+/* list of headings, words, people */
+html body:not(#_):not(#_):not(#_) #fullTest .ft-box{font-size:var(--q)!important;line-height:1.45!important;padding:10px 16px!important}
+html body:not(#_):not(#_):not(#_) #fullTest .ft-box>div:not(.ft-box-title){display:flex;gap:10px;padding:1px 0!important}
+html body:not(#_):not(#_):not(#_) #fullTest .ft-box b{flex:0 0 30px;width:auto;color:inherit!important}
+html body:not(#_):not(#_):not(#_) #fullTest .ft-box .ft-box-title{margin:0 0 6px;text-align:center;font-size:var(--q)!important;font-weight:700;letter-spacing:0;text-transform:none;color:inherit!important}
+@media (min-width:900px){
+  html body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) main:is(#fullTest,.test-main) #passageText p{font-size:15.5px!important;line-height:1.6!important}
+  html body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) main:is(#fullTest,.test-main).ie-big #passageText p{font-size:19px!important}
+  html body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) main:is(#fullTest,.test-main) #questionList h3{font-size:16px!important}
+  html body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) main:is(#fullTest,.test-main) #questionList .test-instructions{margin:0 0 10px!important;font-size:var(--q)!important;font-style:italic;line-height:1.5!important}
+  html body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) main:is(#fullTest,.test-main) #questionList .question-card>.question-number{min-width:22px!important;justify-content:flex-start!important;font-size:var(--q)!important}
+  html body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) main:is(#fullTest,.test-main) #questionList :is(.answer-options label,.pick-option){padding:2px 8px!important}
+  html body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) main:is(#fullTest,.test-main) #questionList .pick-option{border-color:transparent!important}
+  /* long questions wrap under their own first word, not under the number */
+  html body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) main:is(#fullTest,.test-main) #questionList .question-card:not(.pick-card):not(:has(>.answer-select)){padding-left:30px!important}
+  html body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) main:is(#fullTest,.test-main) #questionList .question-card:not(.pick-card):not(:has(>.answer-select))>.question-number{min-width:30px!important;max-width:none!important;margin:0 0 0 -30px!important}
+  html body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) main:is(#fullTest,.test-main) #questionList .question-card:not(.pick-card) .answer-options{margin-left:0!important}
+  html body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) main:is(#fullTest,.test-main) #questionList .answer-options input[type=radio]{width:16px!important;height:16px!important}
+  html body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) main:is(#fullTest,.test-main) #questionList :is(.question-card,.sm-card) .answer-input{width:140px!important;height:26px!important;min-height:26px!important;font-size:var(--q)!important}
+  html body:not(#_):not(#_):not(#_):is(.practice-mode,.exam-mode) main:is(#fullTest,.test-main) #questionList .answer-select{height:28px!important;min-height:28px!important;padding:0 24px 0 8px!important;font-size:14.5px!important}
+}
+/* phones and tablets: fields stay at 16px so iPhones do not zoom in */
+@media (max-width:899px){
+  html body:not(#_):not(#_):not(#_) main:is(#fullTest,.test-main) #questionList .answer-select{min-height:38px!important;height:38px!important;padding:0 26px 0 10px!important}
+  html body:not(#_):not(#_):not(#_) main:is(#fullTest,.test-main) #questionList :is(.question-card,.sm-card) .answer-input{width:130px!important;min-height:34px!important;height:34px!important;padding:0 8px!important}
+  /* a long statement gets the full width, with its drop-down underneath */
+  html body:not(#_):not(#_):not(#_) main:is(#fullTest,.test-main) #questionList .question-card:not(.q-long):has(>.answer-select){grid-template-columns:auto minmax(0,1fr);row-gap:5px;align-items:start}
+  html body:not(#_):not(#_):not(#_) main:is(#fullTest,.test-main) #questionList .question-card:not(.q-long)>.answer-select{grid-column:2}
+  html body:not(#_):not(#_):not(#_) .sm-flow p{line-height:2.2!important}
+  html body:not(#_):not(#_):not(#_) .sm-flow .answer-input{height:30px!important;min-height:30px!important;border-color:#8b93a5!important}
+  html body:not(#_):not(#_):not(#_) main:is(#fullTest,.test-main) #questionList :is(.answer-options label,.pick-option){padding:7px 10px!important}
+  html body:not(#_):not(#_):not(#_) main:is(#fullTest,.test-main) #questionList .question-card .answer-options{gap:4px!important;margin:6px 0 8px!important}
+}

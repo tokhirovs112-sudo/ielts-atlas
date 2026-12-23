@@ -39,7 +39,9 @@ function renderControl(q) {
 function renderQuestion(q) {
   const control = renderControl(q);
   const prompt = q.type === "text" ? esc(q.p).replace("______", control) : esc(q.p);
-  return '<section class="question-card" id="q' + q.n + '" data-q="' + q.n + '"><div class="question-number" data-n="' + q.n + '" aria-label="Question ' + q.n + '">' + q.n + '</div><p>' + prompt + '</p>' +
+  // Matching questions sit on one line, like on paper: number, text, small drop-down (wide when it lists whole headings).
+  const row = q.type === "select" ? " q-row" + (q.choices ? " q-long" : "") : "";
+  return '<section class="question-card' + row + '" id="q' + q.n + '" data-q="' + q.n + '"><div class="question-number" data-n="' + q.n + '" aria-label="Question ' + q.n + '">' + q.n + '</div><p>' + prompt + '</p>' +
     (q.type !== "text" ? control : "") + '<div class="question-feedback" id="f' + q.n + '" hidden></div></section>';
 }
 function renderPick(g) {
@@ -73,14 +75,22 @@ function renderFlow(g) {
     Array.isArray(s.split) ? fork + '<div class="fc-split">' + s.split.map(box).join("") + '</div>' : (i ? arrow : "") + (typeof s === "string" ? '<p class="fc-text">' + esc(s) + '</p>' : box(s))).join("") + '</div>' +
     g.questions.map(q => '<div class="question-feedback" id="f' + q.n + '" hidden></div>').join("");
 }
+// Summaries read as one flowing paragraph with the gaps inside it, like on paper (owner, 23 Dec). Notes, tables and flow
+// charts keep one line per question. Gap wrappers use .sm-card, not .question-card, which would break the paragraph.
+const isSummary = g => !!g.summary && !g.drag && kindOf(g) === "SUMMARY COMPLETION" && g.questions.every(q => q.p.includes("______"));
+function renderSummary(g) {
+  const gap = q => '<span class="sm-card" id="q' + q.n + '" data-q="' + q.n + '"><b class="sm-n" aria-hidden="true">' + q.n + '</b>' + renderControl(q).replace(' placeholder="' + q.n + '"', "") + '</span>';
+  return '<div class="sm-flow"><div class="sm-title">' + esc(g.summary) + '</div><p>' + g.questions.map(q => esc(q.p).replace("______", gap(q))).join(" ") + '</p></div>' +
+    g.questions.map(q => '<div class="question-feedback" id="f' + q.n + '" hidden></div>').join("");
+}
 function renderGroup(g, pi) {
   if (g.flow) return '<section class="question-section fc-section"><div class="section-kicker">' + kindOf(g) + '</div><h3>' + esc(g.title) + '</h3><p class="test-instructions">' + esc(g.instructions) + '</p>' + renderFlow(g) + '</section>';
   if (g.drag) return '<section class="question-section dd-section"><div class="section-kicker">' + kindOf(g) + '</div><h3>' + esc(g.title) + '</h3><p class="test-instructions">' + esc(g.instructions) + '</p>' + renderDrag(g) + '</section>';
   const box = g.box ? '<div class="ft-box"><div class="ft-box-title">' + (g.boxTitle || (g.box.length > 6 ? "List of effects" : "List of endings")) + '</div>' + g.box.map(([l, t]) => '<div><b>' + l + '</b> ' + esc(t) + '</div>').join("") + '</div>' : "";
   const letters = !g.box && !g.pick && g.questions[0].type === "select" ? '<div class="notice">Choose a paragraph letter, ' + g.questions[0].letters[0] + '–' + g.questions[0].letters.slice(-1) + ', from Reading ' + esc(T.parts[pi].label) + '.</div>' : "";
   return '<section class="question-section"><div class="section-kicker">' + kindOf(g) + '</div><h3>' + esc(g.title) + '</h3><p class="test-instructions">' + esc(g.instructions) + '</p>' +
-    box + letters + (g.summary ? '<div class="notice"><b>' + esc(g.summary) + '</b></div>' : "") +
-    (g.pick ? renderPick(g) : g.questions.map(renderQuestion).join("")) + '</section>';
+    box + letters + (isSummary(g) ? renderSummary(g) : (g.summary ? '<div class="sm-title">' + esc(g.summary) + '</div>' : "") +
+    (g.pick ? renderPick(g) : g.questions.map(renderQuestion).join(""))) + '</section>';
 }
 document.getElementById("questionList").innerHTML = T.parts.map((part, pi) =>
   '<section class="ft-questions" data-part="' + pi + '"' + (pi ? " hidden" : "") + '><h2>' + esc(part.label) + ' · ' + esc(part.range) + '</h2>' +
@@ -118,8 +128,8 @@ const setCurrent = n => {
   root.querySelectorAll(".qnav-btn").forEach(b => b.classList.toggle("current", +b.dataset.n === n));
   document.getElementById("ieReview").checked = !!root.querySelector('.qnav-btn[data-n="' + n + '"].review');
 };
-root.addEventListener("focusin", e => { const c = e.target.closest(".question-card, .fc-gap"); if (c) setCurrent(+String(c.dataset.q).split(" ")[0]); });
-root.addEventListener("click", e => { const c = e.target.closest(".question-card, .fc-gap"); if (c && !e.target.closest(".view-in-test")) setCurrent(+String(c.dataset.q).split(" ")[0]); });
+root.addEventListener("focusin", e => { const c = e.target.closest(".question-card, .fc-gap, .sm-card"); if (c) setCurrent(+String(c.dataset.q).split(" ")[0]); });
+root.addEventListener("click", e => { const c = e.target.closest(".question-card, .fc-gap, .sm-card"); if (c && !e.target.closest(".view-in-test")) setCurrent(+String(c.dataset.q).split(" ")[0]); });
 const goTo = n => { n = Math.max(FIRST, Math.min(LAST, n)); showPart(partOf(n), n); setCurrent(n); const card = document.getElementById("q" + n); card?.querySelector("input:not([disabled]),select:not([disabled])")?.focus({ preventScroll: true }); };
 document.getElementById("iePrev").addEventListener("click", () => goTo(curN - 1));
 document.getElementById("ieNext").addEventListener("click", () => goTo(curN + 1));
@@ -298,7 +308,7 @@ function submit(auto) {
   });
   root.querySelectorAll("input,select").forEach(x => x.disabled = true);
   syncDrag();
-  if (REVEAL) root.querySelectorAll(".fc-gap").forEach(c => c.classList.add(isCorrect(byNumber(+c.dataset.q)) ? "right" : "wrong"));
+  if (REVEAL) root.querySelectorAll(".fc-gap, .sm-card").forEach(c => c.classList.add(isCorrect(byNumber(+c.dataset.q)) ? "right" : "wrong"));
   if (REVEAL) root.querySelectorAll(".dd-gap").forEach(b => { const q = byNumber(+b.dataset.n); b.classList.add(isCorrect(q) ? "right" : "wrong"); });
   document.getElementById("checkAnswers").disabled = true;
   if (timer) clearInterval(timer);
@@ -340,7 +350,7 @@ document.getElementById("resetTest").addEventListener("click", () => {
   root.querySelectorAll("input,select").forEach(x => { x.disabled = false; if (x.type === "radio" || x.type === "checkbox") x.checked = false; else x.value = ""; });
   root.querySelectorAll(".question-feedback").forEach(x => { x.hidden = true; x.innerHTML = ""; });
   root.querySelectorAll(".qnav-btn").forEach(b => b.classList.remove("right", "wrong", "done"));
-  root.querySelectorAll(".dd-gap, .fc-gap").forEach(b => b.classList.remove("right", "wrong"));
+  root.querySelectorAll(".dd-gap, .fc-gap, .sm-card").forEach(b => b.classList.remove("right", "wrong"));
   syncPicks(); syncDrag();
   try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
   document.getElementById("checkAnswers").disabled = false;

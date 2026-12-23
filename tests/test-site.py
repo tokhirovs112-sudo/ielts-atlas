@@ -598,6 +598,27 @@ def test_flow_chart(browser, pw):
         ctx.close()
 
 
+def test_cozy_questions(browser, pw):
+    """Summaries are one paragraph with the gaps inside; matching questions sit on one line on laptops; text is 15px."""
+    R.current = "cozy questions"
+    for size in ({"width": 1366, "height": 900}, {"width": 390, "height": 844}):
+        laptop = size["width"] > 900
+        ctx = browser.new_context(viewport=size, service_workers="block")
+        page, problems = open_page(ctx, "pages/mock-04-reading.html")
+        choose_practice_mode(page)
+        page.evaluate("document.querySelector('.qnav-btn[data-n=\"24\"]').click()"); page.wait_for_timeout(300)
+        check(page.evaluate("document.querySelectorAll('#q24,#q25,#q26').length === 3 && new Set(['q24','q25','q26'].map(i => document.getElementById(i).closest('p'))).size === 1"), "the Q24-26 summary is not one paragraph")
+        check(page.evaluate("getComputedStyle(document.querySelector('#q21>p')).fontSize") == "15px", "question text is not 15px")
+        page.fill("#a25", "appearance")
+        check("done" in page.get_attribute('.qnav-btn[data-n="25"]', "class"), "a gap in a summary does not count as answered")
+        check("current" in page.get_attribute('.qnav-btn[data-n="25"]', "class"), "clicking a gap does not make it the current question")
+        for q in ("14", "21") if laptop else ("14",):
+            check(page.evaluate(f"(() => {{ const t = document.querySelector('#q{q}>p').getBoundingClientRect(), s = document.querySelector('#a{q}').getBoundingClientRect(); return s.top < t.bottom && s.left >= t.right; }})()"), f"Q{q}: the drop-down is not on the same line as the question")
+        check(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "the page scrolls sideways")
+        no_problems(problems, "cozy questions")
+        ctx.close()
+
+
 def test_show_in_passage(browser, pw):
     """After submitting, every 'Show in passage' button highlights the exact evidence and offers a way back."""
     ctx = browser.new_context(**DESKTOP, service_workers="block")

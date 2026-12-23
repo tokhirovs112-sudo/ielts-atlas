@@ -174,11 +174,52 @@ html[data-theme="dark"] .vocab-wrap .vocab-option.is-correct{background:#292c3b!
 html[data-theme="dark"] .vocab-wrap .vocab-option.is-wrong{background:#2a2e3e!important;color:#ffd0d0!important;border-color:#c46a6a!important}
 html[data-theme="dark"] .vocab-feedback.good{color:#a7e3bf}html[data-theme="dark"] .vocab-feedback.bad{color:#ffb8b8}
 html[data-theme="dark"] .vocab-item .item-meta{color:#a5b4fc!important}
+/* Matching game (js/vocab-games.js) */
+.vg-setup{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin:var(--sp-4) 0}
+.vg-field{flex:1 1 220px;min-width:0;display:grid;gap:var(--sp-1);font-size:var(--fs-sm);font-weight:700;color:var(--c-text-muted)}
+.vg-field select{width:100%;min-height:var(--tap-min);padding:0 var(--sp-3);font:inherit;font-size:var(--fs-md);font-weight:500}
+.vg-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-top:var(--sp-4)}
+.vg-actions .vocab-btn{min-height:var(--tap-min)}
+.vg-best{font-size:var(--fs-sm);font-weight:600;color:var(--c-text-muted)}
+.vg-top{display:flex;align-items:center;gap:var(--sp-3);font-size:var(--fs-sm);font-weight:600;color:var(--c-text-muted)}
+.vg-top .vocab-btn{margin-left:auto;min-height:40px}
+.vg-left{font-size:var(--fs-xl);font-weight:800;font-variant-numeric:tabular-nums;color:var(--c-text)}
+.vg-bar{height:6px;margin:var(--sp-2) 0 0;border-radius:var(--r-pill);background:var(--c-border);overflow:hidden}
+.vg-bar i{display:block;height:100%;border-radius:inherit;background:var(--c-primary);transition:width .2s linear}
+.vg-left.is-low{color:var(--c-danger)}.vg-bar.is-low i{background:var(--c-danger)}
+.vocab-panel .vg-hint{margin:var(--sp-3) 0 var(--sp-2);font-size:var(--fs-sm)}
+.vg-board{display:grid;grid-auto-flow:column;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:var(--sp-2) var(--sp-3)}
+.vg-tile{min-height:56px;padding:var(--sp-2) var(--sp-3);border:1.5px solid var(--c-border);border-radius:var(--r-md);background:var(--c-surface);color:var(--c-text);font:inherit;font-size:var(--fs-md);line-height:1.4;text-align:left;cursor:pointer;touch-action:manipulation;overflow-wrap:break-word;transition:background var(--motion-fast),border-color var(--motion-fast)}
+.vg-word{font-weight:700}
+.vg-word small{display:block;font-size:var(--fs-xs);font-weight:500;color:var(--c-text-muted)}
+@media (hover:hover){.vg-tile:not(.is-matched):hover{border-color:var(--c-primary)}}
+.vg-tile:focus-visible{outline:3px solid var(--c-focus);outline-offset:2px}
+html body:not(#_):not(#_) .vg-tile.is-picked{border-color:var(--c-primary)!important;background:var(--c-primary-soft)!important;box-shadow:inset 0 0 0 1px var(--c-primary)!important}
+html body:not(#_):not(#_) .vg-tile.is-matched{border-color:var(--c-success)!important;background:color-mix(in srgb,var(--c-success) 12%,var(--c-surface))!important;color:var(--c-success)!important;cursor:default}
+html body:not(#_):not(#_) .vg-tile.is-matched small{color:inherit!important}
+.vg-word.is-matched small::before{content:"✓ "}
+html body:not(#_):not(#_) .vg-tile.is-wrong{border-color:var(--c-danger)!important;background:color-mix(in srgb,var(--c-danger) 14%,var(--c-surface))!important;animation:vg-shake .3s}
+@keyframes vg-shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){html body:not(#_):not(#_) .vg-tile.is-wrong{animation:none}}
+#vgScore:focus{outline:none}
+.vg-missed{list-style:none;margin:var(--sp-3) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:var(--sp-2)}
+.vg-missed li{display:grid;align-content:start;gap:var(--sp-1);padding:var(--sp-3);border:1px solid var(--c-border);border-radius:var(--r-md);font-size:var(--fs-sm);line-height:1.5;color:var(--c-text)}
+.vg-missed strong{font-size:var(--fs-md)}.vg-missed em{color:var(--c-text-muted)}
+body.vg-playing .vocab-tabs{position:static}
+/* Seven tabs on a phone: a row of four and a row of three. */
+@media (max-width:760px){
+html body:not(#_):not(#_):not(#_) .vocab-tabs#vocabTabs{grid-template-columns:repeat(12,minmax(0,1fr))!important}
+html body:not(#_):not(#_):not(#_) #vocabTabs a{grid-column:span 4}
+html body:not(#_):not(#_):not(#_) #vocabTabs a:nth-child(-n+4){grid-column:span 3}
+html body #vocabGame{padding:var(--sp-4)!important}
+.vg-board{grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:6px var(--sp-2)}
+.vg-tile{padding:var(--sp-2) 10px;font-size:15px;line-height:1.35}.vg-word.is-long{padding-inline:6px;font-size:13px;letter-spacing:-.02em}.vg-meaning{font-size:var(--fs-sm)}
+}
 </style>
 </Fragment>
 <main class="vocab-wrap">
-<section class="page-hero vocab-head"><div><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">Vocabulary</span></nav><div class="eyebrow">IELTS VOCABULARY</div><h1>Vocabulary</h1><p>IELTS words by topic, with examples, common mistakes, flashcards and a daily quiz.</p></div><section class="vocab-overview" aria-label="Your vocabulary progress"><div class="vocab-stat"><strong id="knownCount">0</strong><span>Memorized</span></div><div class="vocab-stat"><strong id="savedCount">0</strong><span>Learning</span></div><div class="vocab-stat"><strong id="dueCount">0</strong><span>To review today</span></div></section></section>
-<nav class="vocab-tabs" id="vocabTabs" role="tablist" aria-label="Vocabulary sections"><a href="#today" data-tab="today" role="tab">Today</a><a href="#library" data-tab="library" role="tab">Library</a><a href="#topics" data-tab="topics" role="tab">Topics</a><a href="#flashcards" data-tab="flashcards" role="tab">Flashcards</a><a href="#quiz" data-tab="quiz" role="tab">Quiz</a><a href="#words" data-tab="words" role="tab">My words</a></nav>
+<section class="page-hero vocab-head"><div><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumb-sep" aria-hidden="true">›</span><span aria-current="page">Vocabulary</span></nav><div class="eyebrow">IELTS VOCABULARY</div><h1>Vocabulary</h1><p>IELTS words by topic, with examples, common mistakes, flashcards, a matching game and a daily quiz.</p></div><section class="vocab-overview" aria-label="Your vocabulary progress"><div class="vocab-stat"><strong id="knownCount">0</strong><span>Memorized</span></div><div class="vocab-stat"><strong id="savedCount">0</strong><span>Learning</span></div><div class="vocab-stat"><strong id="dueCount">0</strong><span>To review today</span></div></section></section>
+<nav class="vocab-tabs" id="vocabTabs" role="tablist" aria-label="Vocabulary sections"><a href="#today" data-tab="today" role="tab">Today</a><a href="#library" data-tab="library" role="tab">Library</a><a href="#topics" data-tab="topics" role="tab">Topics</a><a href="#games" data-tab="games" role="tab">Games</a><a href="#flashcards" data-tab="flashcards" role="tab">Flashcards</a><a href="#quiz" data-tab="quiz" role="tab">Quiz</a><a href="#words" data-tab="words" role="tab">My words</a></nav>
 
 <div class="vocab-view" data-view="today">
 <section class="vocab-plan" id="todayPlan"><div class="vocab-kicker">Today’s plan</div><h2 id="planTitle">Start with a topic</h2><p id="planText"></p><div class="vocab-actions"><a class="vocab-btn primary" id="planReview" href="#flashcards">Review today’s words</a><a class="vocab-btn" href="#quiz">Take the daily quiz</a><a class="vocab-btn" href="#topics">Choose a topic</a></div></section>
@@ -186,8 +227,20 @@ html[data-theme="dark"] .vocab-item .item-meta{color:#a5b4fc!important}
 </div>
 
 <div class="vocab-view" data-view="library" hidden><section class="vlib" aria-label="Word library"><div class="vlib-bar"><label class="vlib-sel"><span class="sr-only">Topic</span><select id="libTopic"><option value="all">Topic: all topics</option></select></label><label class="vlib-sel"><span class="sr-only">Skill</span><select id="libSkill"><option value="all">Skill: all</option><option value="Writing">Skill: Writing</option><option value="Speaking">Skill: Speaking</option></select></label><div class="vlib-keys" role="group" aria-label="Show words"><label class="k-known"><input type="checkbox" value="memorized" checked> Known</label><label class="k-learning"><input type="checkbox" value="learning" checked> Learning</label><label class="k-new"><input type="checkbox" value="new" checked> New</label></div><a class="vlib-start" href="#flashcards" id="libStart">Start practice session</a></div><p class="vlib-count" id="libCount" aria-live="polite"></p><div class="vlib-grid" id="libGrid"></div></section><div class="vlib-pop" id="libPop" hidden role="dialog" aria-modal="true" aria-labelledby="libPopWord"><div class="vlib-card"><button type="button" class="vlib-x" id="libPopClose" aria-label="Close">×</button><p class="vlib-pos" id="libPopPos"></p><h2 id="libPopWord"></h2><p class="vlib-mean" id="libPopMean"></p><div class="vlib-det" id="libPopDet"></div><div class="vlib-acts" id="libPopActs"></div></div></div></div><div class="vocab-view" data-view="topics" hidden>
-<section id="topicIndex"><div class="vocab-section-head"><h2>Topics</h2><p>Pick a topic to see its words, then practise just those words with flashcards or a quiz.</p></div><div class="vocab-topic-grid" id="topicGrid"></div></section>
-<section id="topicDetail" hidden><a class="topic-back" href="#topics">← All topics</a><div class="topic-detail-head"><div><div class="vocab-kicker" id="topicKicker">Topic</div><h2 id="topicTitle"></h2><p id="topicIntro"></p><div class="topic-progress"><i id="topicBar"></i></div><span class="study-status" id="topicProgressText"></span></div><div class="topic-detail-actions"><button class="vocab-btn primary" type="button" id="topicFlashcards">Flashcards for this topic</button><button class="vocab-btn" type="button" id="topicQuiz">Quiz on this topic</button></div></div><div class="vocab-list" id="topicWordList"></div></section>
+<section id="topicIndex"><div class="vocab-section-head"><h2>Topics</h2><p>Pick a topic to see its words, then practise just those words with flashcards, a matching game or a quiz.</p></div><div class="vocab-topic-grid" id="topicGrid"></div></section>
+<section id="topicDetail" hidden><a class="topic-back" href="#topics">← All topics</a><div class="topic-detail-head"><div><div class="vocab-kicker" id="topicKicker">Topic</div><h2 id="topicTitle"></h2><p id="topicIntro"></p><div class="topic-progress"><i id="topicBar"></i></div><span class="study-status" id="topicProgressText"></span></div><div class="topic-detail-actions"><button class="vocab-btn primary" type="button" id="topicFlashcards">Flashcards for this topic</button><button class="vocab-btn" type="button" id="topicQuiz">Quiz on this topic</button><button class="vocab-btn" type="button" id="topicGame">Matching game</button></div></div><div class="vocab-list" id="topicWordList"></div></section>
+</div>
+
+<div class="vocab-view" data-view="games" hidden>
+<section class="vocab-panel" id="vocabGame" aria-labelledby="vgTitle">
+<div id="vgStart"><h2 id="vgTitle">Match the words</h2><p class="deck-note">Match ten words to their meanings before the clock runs out. Words you miss come back in your next game.</p>
+<div class="vg-setup"><label class="vg-field"><span>Words</span><select id="vgDeck"></select></label><label class="vg-field"><span>Clock</span><select id="vgClock"><option value="timed">90 seconds</option><option value="free">No clock</option></select></label></div>
+<div class="vg-actions"><button class="vocab-btn primary" type="button" id="vgGo">Start the game</button><span class="vg-best" id="vgBest" hidden></span></div></div>
+<div id="vgPlay" hidden><div class="vg-top"><span id="vgCount"></span><span class="vg-left" id="vgLeft" role="timer" aria-label="Time left"></span><button class="vocab-btn" type="button" id="vgStop">Stop</button></div><div class="vg-bar" id="vgBar" aria-hidden="true"><i></i></div>
+<p class="vg-hint">Tap a word, then its meaning.</p><div class="vg-board" id="vgBoard" role="group" aria-label="Words and meanings"></div><p class="sr-only" id="vgSay" aria-live="polite"></p></div>
+<div id="vgDone" hidden><h2 id="vgScore" tabindex="-1"></h2><p id="vgResult"></p><div id="vgMissed"><h3>Words to practise</h3><p id="vgMissedNote"></p><ul class="vg-missed" id="vgMissedList"></ul></div>
+<div class="vg-actions"><button class="vocab-btn primary" type="button" id="vgAgain">Play again</button><button class="vocab-btn" type="button" id="vgCards">Review with flashcards</button><button class="vocab-btn" type="button" id="vgChange">Change words</button></div></div>
+</section>
 </div>
 
 <div class="vocab-view" data-view="flashcards" hidden>
@@ -203,5 +256,5 @@ html[data-theme="dark"] .vocab-item .item-meta{color:#a5b4fc!important}
 </div>
 </main>
 <Footer />
-<script is:inline src={asset("../js/app.js")}></script><script is:inline src={asset("../js/features.js")}></script><script is:inline src={asset("../js/vocabulary.js")}></script>
+<script is:inline src={asset("../js/app.js")}></script><script is:inline src={asset("../js/features.js")}></script><script is:inline src={asset("../js/vocabulary.js")}></script><script is:inline src={asset("../js/vocab-games.js")}></script>
 </Page>

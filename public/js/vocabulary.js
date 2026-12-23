@@ -697,7 +697,7 @@ function route(){
  let h=decodeURIComponent(location.hash.slice(1))||"today";h=OLD_LINKS[h]||h;
  let view=h,topic=null;
  if(h.startsWith("topic/")){topic=TOPICS.find(t=>topicSlug(t)===h.slice(6));view="topics";if(!topic)h="topics"}
- if(!["today","library","topics","flashcards","quiz","words"].includes(view))view="today";
+ if(!["today","library","topics","games","flashcards","quiz","words"].includes(view))view="today";
  document.querySelectorAll(".vocab-view").forEach(v=>v.hidden=v.dataset.view!==view);
  document.querySelectorAll("#vocabTabs a").forEach(a=>{const on=a.dataset.tab===view;a.classList.toggle("active",on);a.setAttribute("aria-selected",String(on))});
  const act=document.querySelector("#vocabTabs a.active");if(act){const t=$("vocabTabs");if(act.offsetLeft<t.scrollLeft||act.offsetLeft+act.offsetWidth>t.scrollLeft+t.clientWidth)t.scrollLeft=act.offsetLeft-12;fadeTabs()}
@@ -712,5 +712,13 @@ function placeTabs(){const h=document.querySelector(".topbar");const pos=h?getCo
 function fadeTabs(){const t=$("vocabTabs");t.classList.toggle("can-scroll",t.scrollWidth>t.clientWidth+2&&t.scrollLeft+t.clientWidth<t.scrollWidth-2)}
 $("vocabTabs").addEventListener("scroll",fadeTabs,{passive:true});
 addEventListener("resize",placeTabs);placeTabs();
+// For the matching game (js/vocab-games.js). A word that was due and matched first time moves on in the
+// review schedule; a wrong match goes back to Learning; a word left when time ran out only becomes due.
+function gameResult({right,wrong,unfinished}){
+ right.forEach(id=>{if(!state.saved.includes(id)||!isDue(id))return;const level=Math.min(((state.reviews[id]||{}).level||0)+1,4);state.reviews[id]={level,due:addDays([1,3,7,14,30][level-1])};state.known=[...new Set([...state.known,id])]});
+ [...wrong,...unfinished].forEach(id=>{if(!state.saved.includes(id))state.saved.push(id);const isWrong=wrong.includes(id);state.reviews[id]={level:isWrong?0:(state.reviews[id]||{}).level||0,due:today()};if(isWrong)state.known=state.known.filter(x=>x!==id)});
+ refresh();afterChange();
+}
+window.EnglisityVocab={words:WORDS,deck:deckWords,practiceDecks:()=>deckOptions(false).filter(([k])=>k!=="all"&&deckWords(k).length),gameResult,reviewDue(){$("studyDeck").value="due";startDeck("due");go("flashcards",true)}};
 afterChange();renderLibrary();route();
 })();

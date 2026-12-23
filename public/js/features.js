@@ -25,7 +25,7 @@
   try { new MutationObserver(() => { if (qnQueued) return; qnQueued = true; requestAnimationFrame(() => { qnQueued = false; tidyQNums(document); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   if (WINTER) { document.documentElement.classList.add("snowcap"); snowCap(); }
   // Winter extras on every page (snow, Snow on/off switch, New Year fireworks): js/winter.js.
-  if (WINTER && FEATURES_SRC) { const ws = document.createElement("script"); ws.src = new URL("winter.js?v=20261216-1", FEATURES_SRC).href; ws.defer = true; document.head.appendChild(ws); }
+  if (WINTER && FEATURES_SRC) { const ws = document.createElement("script"); ws.src = new URL("winter.js?v=20261223-1", FEATURES_SRC).href; ws.defer = true; document.head.appendChild(ws); }
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
   const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
   const localDateKey = (date = new Date()) => [date.getFullYear(), String(date.getMonth()+1).padStart(2,"0"), String(date.getDate()).padStart(2,"0")].join("-");
@@ -707,7 +707,7 @@
     speaking: { pill: "Speaking", cta: ["Start a speaking mock test", "#mockSection"], note: "With an examiner voice",
       stats: [[C("speaking-cue", 63), "Part 2 cue cards", "Recent topics with their “You should say” points."], [C("speaking-mocks", 16), "Speaking mock tests", "Parts 1, 2 and 3 in one go, timed like the real exam."], ["<b>3</b>", "Parts to practise", "Record your answers and get AI feedback."]] },
     vocabulary: { pill: "Vocabulary", cta: ["Take the daily quiz", "#quiz"], note: "About 2 minutes",
-      stats: [[C("vocab-words", 249), "IELTS words", "With examples, common combinations and typical mistakes."], [C("vocab-topics", 17), "Topics", "Education, environment, technology, health and more."], ["<b>5</b>", "Ways to practise", "Today, topics, flashcards, quiz and your own word list."]] },
+      stats: [[C("vocab-words", 249), "IELTS words", "With examples, common combinations and typical mistakes."], [C("vocab-topics", 17), "Topics", "Education, environment, technology, health and more."], ["<b>6</b>", "Ways to practise", "Today, topics, a matching game, flashcards, quiz and your own word list."]] },
     articles: { pill: "Articles", cta: ["Browse articles", "#libraryResources"], note: "Three English levels",
       stats: [[C("articles", 13), "Articles", "Interesting topics to practise reading."], ["<b>3</b>", "English levels", "A1–A2, B1–B2 and C1–C2."], ["<b>5</b>", "Quiz questions each", "Plus flashcards for the new words."]] },
     podcasts: { pill: "Podcasts", cta: ["Browse podcasts", "#libraryResources"], note: "Three English levels",

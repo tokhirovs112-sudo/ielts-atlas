@@ -2124,6 +2124,82 @@ def test_winter_touches(browser, pw):
     check(not snow and not goal and "New Year" not in hello, f"1 March: winter touches still showing (snow={snow}, goal={goal})")
 
 
+def test_vocab_game(browser, pw):
+    """Matching game (23 Dec): right and wrong matches, the clock, missed words come back in the next game."""
+    match = """(only) => { const t = [...document.querySelectorAll('#vgBoard .vg-word:not(.is-matched)')]; const w = only ? t.slice(0, only) : t;
+        w.forEach(b => { b.click(); document.querySelector(`#vgBoard .vg-meaning[data-id="${CSS.escape(b.dataset.id)}"]`).click(); }); return w.length; }"""
+    learned = "JSON.parse(localStorage.getItem('englisity-vocab-learning-v2') || '{}')"
+    phone = {k: v for k, v in pw.devices["iPhone 13"].items() if k != "default_browser_type"}
+    for name, kind in (("laptop", DESKTOP), ("phone", phone)):
+        ctx = browser.new_context(**kind, service_workers="block")
+        ctx.add_init_script("localStorage.setItem('englisity-snow', 'off')")  # snow frames slow the test clock down
+        page = ctx.new_page()
+        problems = watch(page)
+        page.clock.install(time="2026-12-23T10:00:00")
+        page.goto(BASE + "pages/vocabulary.html#games")
+        page.clock.run_for(600)
+        check(page.is_visible("#vgStart") and page.locator("#vgDeck option").count() > 10, f"{name}: the Games tab does not open on its start screen")
+        page.click("#vgGo")
+        check(page.locator(".vg-word").count() == 5 and page.locator(".vg-meaning").count() == 5, f"{name}: a board should have 5 words and 5 meanings")
+        wide = page.evaluate("document.documentElement.scrollWidth - innerWidth")
+        check(wide <= 1, f"{name}: the game is {wide}px wider than the screen")
+        # One wrong match, then everything right.
+        word = page.locator(".vg-word").first
+        missed = word.get_attribute("data-id")
+        word.click()
+        page.locator(f'.vg-meaning:not([data-id="{missed}"])').first.click()
+        check(page.locator(".vg-tile.is-wrong").count() == 2 and page.locator(".is-matched").count() == 0, f"{name}: a wrong match is not shown")
+        page.evaluate(match, 0)
+        page.clock.run_for(1000)
+        check(page.inner_text("#vgCount") == "5 of 10 matched" and page.locator(".is-matched").count() == 0, f"{name}: the second board does not open")
+        page.evaluate(match, 0)
+        page.clock.run_for(1000)
+        check(page.is_visible("#vgDone") and page.inner_text("#vgScore").startswith("9 of 10"), f"{name}: result is '{page.inner_text('#vgScore')}', expected 9 of 10")
+        covered = page.evaluate("(() => { const r = document.getElementById('vgScore').getBoundingClientRect(); const e = document.elementFromPoint(r.left + 5, r.top + r.height / 2); return !e || e.id !== 'vgScore'; })()")
+        check(not covered, f"{name}: the result is hidden behind the header or the tabs")
+        saved = page.evaluate(learned)
+        check(saved.get("saved") == [missed] and page.locator("#vgMissedList li").count() == 1, f"{name}: only the missed word should go to Learning: {saved.get('saved')}")
+        # The missed word comes back in the next game; matched first time, it moves on in the review schedule.
+        page.click("#vgAgain")
+        check(page.locator(f'.vg-word[data-id="{missed}"]').count() == 1, f"{name}: the missed word does not come back in the next game")
+        page.evaluate(match, 0)
+        page.clock.run_for(1000)
+        page.evaluate(match, 2)
+        page.clock.run_for(95000)
+        check("Time’s up" in page.inner_text("#vgScore") and "7 of 10" in page.inner_text("#vgScore"), f"{name}: the clock does not end the game ({page.inner_text('#vgScore')})")
+        saved = page.evaluate(learned)
+        check(saved["reviews"][missed]["due"] == "2026-12-24" and len(saved["saved"]) == 4, f"{name}: review dates after the game are wrong: {saved}")
+        check("9 of 10" in page.inner_text("#vgResult"), f"{name}: the best result is not kept")
+        # The clock waits while another tab is open; no clock when switched off.
+        page.click("#vgAgain")
+        page.click('[data-tab="topics"]')
+        before = page.inner_text("#vgLeft") or page.evaluate("document.getElementById('vgLeft').textContent")
+        page.clock.run_for(30000)
+        page.click('[data-tab="games"]')
+        page.clock.run_for(300)
+        after = page.inner_text("#vgLeft")
+        lost = [int(t[0]) * 60 + int(t[2:]) for t in (before, after)]
+        check(page.is_visible("#vgPlay") and lost[0] - lost[1] <= 3, f"{name}: the clock runs while another tab is open ({before} to {after})")
+        page.click("#vgStop")
+        page.select_option("#vgClock", "free")
+        page.click("#vgGo")
+        page.clock.run_for(100000)
+        check(page.is_visible("#vgPlay") and not page.is_visible("#vgLeft"), f"{name}: the game without a clock ends by itself or shows a clock")
+        # From a topic.
+        page.goto(BASE + "pages/vocabulary.html#topic/trends-and-change")
+        page.clock.run_for(300)
+        page.click("#topicGame")
+        page.clock.run_for(300)
+        check(page.is_visible("#vgStart") and page.input_value("#vgDeck") == "topic:trends-and-change", f"{name}: the topic's game button does not choose the topic")
+        no_problems(problems, name + " matching game")
+        ctx.close()
+    # Every word named in the "too close" list exists, so a renamed word is noticed.
+    src = open("js/vocab-games.js", encoding="utf-8").read().split("const TOO_CLOSE = [")[1].split("].map")[0]
+    ids = {i for line in re.findall(r'"([^"]+)"', src) for i in (line.split("|") if "|" in line else line.split(" "))}
+    known = set(re.findall(r'\{id:"([^"]+)"', open("js/vocabulary.js", encoding="utf-8").read()))
+    check(ids <= known, f"js/vocab-games.js names words that do not exist: {sorted(ids - known)}")
+
+
 def test_daily_vocab_quiz(browser, pw):
     """The vocabulary daily quiz is really daily: the same ten questions all day, a different set the next day."""
     import datetime

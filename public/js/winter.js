@@ -21,7 +21,7 @@
     if (/(^|\s)(ie-[a-z]+|exam-mode|ft-running|sb-open)(\s|$)/.test(b.className)) return true; // exam screens, open menu
     if (/\/pages\/writing/.test(path) && /^#task/.test(location.hash)) return true;           // a writing task is open
     if (/\/pages\/speaking/.test(path) && (/mock/i.test(location.hash) || document.querySelector(".is-recording, .recording"))) return true;
-    if (/\/pages\/vocabulary/.test(path) && /quiz/.test(location.hash)) return true;
+    if (/\/pages\/vocabulary/.test(path) && /quiz|games/.test(location.hash)) return true;
     return false;
   };
 

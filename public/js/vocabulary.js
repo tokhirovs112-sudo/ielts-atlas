@@ -614,8 +614,8 @@ function startQuiz(){
  quizMode=$("quizDeck")?.value||"daily";
  if(quizMode==="daily"){
   quizSet=dailySet(todayIndex());
-  const passedToday=(()=>{try{return (JSON.parse(localStorage.getItem("englisity-quiz-streak-v1")||"{}")||{}).lastActive===localKey(new Date())}catch(e){return false}})();
-  $("quizNote").textContent="Today’s quiz, "+new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+": ten new questions, the same for everyone today. A new quiz comes every day at midnight. Score 8 or more to pass and keep your daily streak."+(passedToday?" ✓ You have already passed today’s quiz; come back tomorrow for a new one.":"");
+  const passedToday=((read(STATS,{})||{}).days||[]).includes(today());
+  $("quizNote").textContent="Today’s quiz, "+new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+": ten new questions, the same for everyone today. A new quiz comes every day at midnight. Finish it to keep your daily streak. Score 8 or more to pass."+(passedToday?" ✓ You have already passed today’s quiz; come back tomorrow for a new one.":"");
  }else{
   const words=deckWords(quizMode);
   if(!words.length){quizSet=[];$("quizArea").innerHTML='<div class="vocab-empty">'+escapeHTML(DECK_EMPTY[quizMode]||"No words here yet.")+'</div>';$("quizProgress").textContent="";return}
@@ -642,7 +642,7 @@ function renderQuestion(){
 function showResult(){
  locked=true;const total=quizSet.length,daily=quizMode==="daily",passed=score>=Math.ceil(total*0.8);const result=document.createElement("div");result.className="vocab-result "+(passed?"is-passed":"needs-practice");
  const h=document.createElement("h3");h.textContent="You scored "+score+"/"+total;
- const p=document.createElement("p");p.textContent=daily?(passed?"Good work. You passed this practice session. Your streak has been updated for today.":"You need 8/10 to pass this session. Review the explanations and try another set. Your streak has not changed."):(passed?"Great result! Keep these words fresh with the flashcards.":"Review the explanations, practise these words with the flashcards, then try again.");
+ const p=document.createElement("p");p.textContent=daily?(passed?"Good work. You passed this practice session. Your streak has been updated for today.":"You need 8/10 to pass this session. Review the explanations and try another set. Finishing the quiz still counts for your streak today."):(passed?"Great result! Keep these words fresh with the flashcards.":"Review the explanations, practise these words with the flashcards, then try again.");
  result.append(h,p);
  const toAdd=missed.filter(w=>!state.saved.includes(w.id));
  if(missed.length){const m=document.createElement("div");m.className="quiz-missed";m.innerHTML="<p><strong>Words to review:</strong> "+missed.map(w=>escapeHTML(w.word)).join(", ")+"</p>";
@@ -657,6 +657,7 @@ function showResult(){
   // features.js owns streak storage and increments it once per local calendar day.
   window.dispatchEvent(new CustomEvent("englisity:quiz-passed",{detail:{score}}));
  }
+ if(daily){window.EnglisityPlan?.done("vocab");window.EnglisityPlan?.strip(result)}
 }
 startQuiz();
 

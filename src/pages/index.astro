@@ -32,6 +32,16 @@ import { asset } from "../data/versions";
       <a class="hm-btn hm-btn-pri dash-next-btn" id="dashNextBtn" href="pages/mock-tests.html">Start a mock test <span aria-hidden="true">→</span></a>
     </section>
 
+    <!-- Today's plan: filled in by js/daily-plan.js. -->
+    <section class="dash-card dash-plan" id="plan" aria-labelledby="planTitle">
+      <div class="plan-head">
+        <div><h2 id="planTitle">Today’s plan</h2><p id="planLead" aria-live="polite">Three short tasks, about 10 minutes.</p></div>
+        <div class="plan-state"><p id="planCount"></p><span class="plan-bar" id="planBar" aria-hidden="true"></span></div>
+      </div>
+      <ol class="plan-tasks" id="planTasks"></ol>
+      <p class="plan-swap" id="planSwap" hidden></p>
+    </section>
+
     <section class="hm-section" id="skills" aria-labelledby="skills-title">
       <div class="hm-head"><h2 id="skills-title">Choose a skill</h2><p>Every practice test is marked as soon as you finish.</p></div>
       <div class="hm-skills dash-skills">
@@ -55,7 +65,7 @@ import { asset } from "../data/versions";
     </section>
 
     <div class="dash-row">
-      <section class="dash-card dash-qod" aria-labelledby="qodTitle">
+      <section class="dash-card dash-qod" id="qod" aria-labelledby="qodTitle">
         <p class="dash-eyebrow" id="qodTitle">Question of the day · Reading</p>
         <div class="dash-qod-grid">
           <div class="dash-qod-text"><b id="qodPassage"></b><p id="qodExcerpt"></p></div>
@@ -124,22 +134,31 @@ import { asset } from "../data/versions";
       var btn=document.getElementById("dashNextBtn");btn.href="pages/"+best.t+"-"+next+".html";btn.innerHTML="Continue with "+label[next]+' <span aria-hidden="true">→</span>';
       document.getElementById("dashNext").classList.add("is-resume");document.getElementById("dashNext").hidden=false;var pri=document.querySelector(".dash-act-pri");if(pri){pri.href=btn.href;pri.innerHTML="Continue Mock Test "+n+' <span aria-hidden="true">→</span>'}
     }
-    // Practice calendar: days with a finished test or quiz, this month.
-    var hist=read("englisity-history-v1");if(Array.isArray(hist))hist.forEach(function(x){if(x&&x.at)practised[key(new Date(x.at))]=1});
+    // Practice calendar: days with a finished test, quiz or task from Today's plan, this month. Drawn again when a task is finished on this page.
+    var y=now.getFullYear(),m=now.getMonth(),streak=0,count=0,hist;
+    function drawCalendar(){
+    hist=read("englisity-history-v1");if(Array.isArray(hist))hist.forEach(function(x){if(x&&x.at)practised[key(new Date(x.at))]=1});
     var st=read("englisity-quiz-streak-v1")||{};if(st.lastActive)practised[st.lastActive]=1;
-    var streak=(window.EnglisityProgress&&EnglisityProgress.getStreak)?(EnglisityProgress.getStreak().current||0):(st.current||0);
+    if(window.EnglisityPlan)EnglisityPlan.load().days.forEach(function(k){practised[k]=1});
+    streak=(window.EnglisityProgress&&EnglisityProgress.getStreak)?(EnglisityProgress.getStreak().current||0):(st.current||0);
     // Streak = days in a row with any finished test or quiz, up to today (or yesterday if today is not done yet).
     var run=0,dd=new Date(now);if(!practised[key(dd)])dd.setDate(dd.getDate()-1);while(practised[key(dd)]){run++;dd.setDate(dd.getDate()-1)}
     streak=Math.max(streak,run);
-    var y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1),start=(first.getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),cells=[],count=0;
+    var first=new Date(y,m,1),start=(first.getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),cells=[];count=0;
     ["Mo","Tu","We","Th","Fr","Sa","Su"].forEach(function(d){cells.push('<span class="dow">'+d+'</span>')});
     for(var i=0;i<start;i++)cells.push('<span class="pad"></span>');
     for(var d=1;d<=dim;d++){var k=key(new Date(y,m,d)),on=!!practised[k];if(on)count++;cells.push('<span class="'+(d===now.getDate()?"today ":"")+(on?"done":"")+'"'+(on?' title="You practised"':'')+'>'+d+'</span>')}
     document.getElementById("calGrid").innerHTML=cells.join("");
     document.getElementById("calStreak").textContent=(streak>0?"🔥 ":"")+streak;
     document.getElementById("calDays").textContent=count;
-    if(!count&&!streak){var cal=document.querySelector(".dash-cal");cal.classList.add("dash-cal-new");cal.querySelector(".dash-stats").insertAdjacentHTML("afterend",'<p class="dash-cal-invite"><b>Start your streak today.</b> Finish any test or quiz and it shows up here, day by day.</p>')}
+    var cal=document.querySelector(".dash-cal"),isNew=!count&&!streak;cal.classList.toggle("dash-cal-new",isNew);
+    var invite=cal.querySelector(".dash-cal-invite");if(invite)invite.remove();
+    if(isNew){cal.querySelector(".dash-stats").insertAdjacentHTML("afterend",'<p class="dash-cal-invite"><b>Start your streak today.</b> Finish any test or quiz and it shows up here, day by day.</p>')}
     document.querySelector("#calDays + small").textContent=count===1?"Day practised":"Days practised";
+    }
+    drawCalendar();
+    window.EnglisityStreakToday=function(){return streak};
+    if(window.EnglisityPlan)EnglisityPlan.render();
     // New Year challenge in the banner (December): 10 finished tests or quizzes before the new year.
     if(challenge&&mo===11){
       var decStart=new Date(now.getFullYear(),11,1).getTime(),hist=read("englisity-history-v1")||[],done=0;
@@ -168,10 +187,17 @@ import { asset } from "../data/versions";
     document.getElementById("qodExcerpt").textContent=q[1];
     document.getElementById("qodQ").textContent=q[2];
     var opts=document.getElementById("qodOpts"),why=document.getElementById("qodWhy");
-    opts.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||opts.dataset.done)return;opts.dataset.done="1";
+    function showAnswer(b){opts.dataset.done="1";
       [].forEach.call(opts.children,function(x){x.disabled=true;if(x.dataset.v===q[3])x.classList.add("right");else if(x===b)x.classList.add("wrong")});
       why.hidden=false;why.innerHTML="<b>"+(b.dataset.v===q[3]?"Correct!":"The answer is "+esc(q[3])+".")+"</b> "+esc(q[4])+' <a href="pages/'+esc(q[5])+'">Try the full test →</a>';
-      window.EnglisityProgress&&EnglisityProgress.recordActivity&&EnglisityProgress.recordActivity();
+    }
+    var card=document.getElementById("qod"),given=window.EnglisityPlan&&EnglisityPlan.load().done.qod;
+    // Answered earlier today: show that answer again.
+    if(given)[].forEach.call(opts.children,function(b){if(b.dataset.v===given)showAnswer(b)});
+    opts.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||opts.dataset.done)return;showAnswer(b);
+      if(!window.EnglisityPlan)return;
+      EnglisityPlan.done("qod",b.dataset.v);drawCalendar();EnglisityPlan.render("qod");EnglisityPlan.strip(card);
+      var side=document.querySelector(".sb-streak");if(side&&streak){side.querySelector("b").textContent="🔥 "+streak+"-day streak";side.querySelector("small").textContent="You practised today"}
     });
     }
     // Skill tiles: show the last band when there is one.
@@ -185,4 +211,5 @@ import { asset } from "../data/versions";
   <script is:inline src={asset("js/resources.js")}></script>
   <script is:inline src={asset("js/mock-results.js")}></script><script is:inline src={asset("js/app.js")}></script>
   <script is:inline src={asset("js/features.js")}></script>
+  <script is:inline src={asset("js/daily-plan.js")}></script>
 </Page>

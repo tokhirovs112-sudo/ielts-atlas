@@ -218,6 +218,7 @@ document.addEventListener("DOMContentLoaded",function(){
     if(!(q?q==="1":mo===11||(mo===0&&dm<=10)))return;
     const y=mo===11?now.getFullYear():now.getFullYear()-1,k=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
     const days=new Set();(read("englisity-history-v1",[])||[]).forEach(x=>{if(x&&x.at){const d=new Date(x.at);if(d.getFullYear()===y&&d.getMonth()===11)days.add(d.getDate())}});
+    const plan=read("englisity-plan-v1",{})||{};(Array.isArray(plan.days)?plan.days:[]).forEach(k=>{if(k.startsWith(y+"-12-"))days.add(Number(k.slice(8)))});
     const st=read("englisity-quiz-streak-v1",{})||{};if(st.lastActive&&st.lastActive.startsWith(y+"-12-"))days.add(Number(st.lastActive.slice(8)));
     const n=days.size,B=[[3,"❄️","First snowflake"],[7,"🧣","Frosty week"],[14,"🌨️","Snowstorm"],[21,"⛄","Blizzard"],[31,"🏆","Winter champion"]];
     let dots="";for(let d=1;d<=31;d++)dots+='<i class="'+(days.has(d)?"on":"")+(mo===11&&d===dm?" today":"")+'" title="'+d+' December">'+(days.has(d)?"❄":d)+'</i>';

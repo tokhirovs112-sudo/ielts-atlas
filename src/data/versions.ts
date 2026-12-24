@@ -1,7 +1,7 @@
 // The version of each script and stylesheet. Change it here whenever the file changes, so students get
 // the new copy; every page picks it up. Then update the same line in public/sw.js.
 const VERSIONS: Record<string, string> = {
-  "css/design.css": "20261223-plan",
+  "css/design.css": "20261224-side",
   "css/speaking-mock.css": "20261221-grey",
   "css/style.css": "20261222-1",
   "css/tokens.css": "20261221-grey",
@@ -12,7 +12,7 @@ const VERSIONS: Record<string, string> = {
   "js/daily-plan.js": "20261223-plan",
   "js/daily-question.js": "20261211-1",
   "js/dolls.js": "20261120-1",
-  "js/features.js": "20261223-games",
+  "js/features.js": "20261224-lt6",
   "js/five-senses-data.js": "20261222-check",
   "js/foot-pedal-irrigation.js": "20261120-1",
   "js/full-test-01-data.js": "20261222-check",

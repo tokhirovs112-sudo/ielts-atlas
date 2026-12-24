@@ -1,0 +1,227 @@
+---
+import ListeningTest from "../../layouts/ListeningTest.astro";
+
+const answers = {
+  "1": ["month"],
+  "2": ["orange"],
+  "3": ["east"],
+  "4": ["trousers"],
+  "5": ["state"],
+  "6": ["general"],
+  "7": ["museum"],
+  "8": ["1 hour", "one hour", "an hour", "60 minutes", "1 hr"],
+  "9": ["5:30", "5:30 am", "05:30"],
+  "10": ["zoom"],
+  "11": ["B"],
+  "12": ["A"],
+  "13": ["C"],
+  "14": ["B"],
+  "15": ["A"],
+  "16": ["G"],
+  "17": ["A"],
+  "18": ["I"],
+  "19": ["E"],
+  "20": ["C"],
+  "21": ["A"],
+  "22": ["C"],
+  "23": ["B"],
+  "24": ["C"],
+  "25": ["H"],
+  "26": ["B"],
+  "27": ["D"],
+  "28": ["G"],
+  "29": ["E"],
+  "30": ["F"],
+  "31": ["the number of", "number of"],
+  "32": ["internal clock", "the internal clock"],
+  "33": ["light and dark", "dark and light"],
+  "34": ["unsocial hours", "the unsocial hours"],
+  "35": ["stomach"],
+  "36": ["depression"],
+  "37": ["mental abilities", "mental ability"],
+  "38": ["performance"],
+  "39": ["family life", "family"],
+  "40": ["friends", "with friends", "peer group", "the peer group"],
+};
+const evidence = {
+  "1": "They started to bloom last week and are already beautiful, but they should peak and be in full bloom at the end of the month.",
+  "2": "The hills are already covered with orange poppies.",
+  "3": "From Lakeside, you'll need to drive about an hour east.",
+  "4": "There are very few people bitten by rattlesnakes, so we do recommend wearing trousers just to be on the safe side.",
+  "5": "Unfortunately not, since it is a state park, not a national park.",
+  "6": "Starting at 7.30 a.m. is our General Tour. It's offered every hour, too.",
+  "7": "Yes, that is one of the highlights, along with a film introducing the park and the museum.",
+  "8": "We have a wonderful wildflower tour every two hours from 8 a.m. It lasts one hour.",
+  "9": "So we offer this tour only two times, 5.30 a.m. or 7 p.m.",
+  "10": "So we recommend bringing a tripod and zoom lens if you want to take pictures.",
+  "11": "A typical day in the Iron Age village begins with rising at first light. I occasionally did that when I was at home … But here I do it every day because it's so light.",
+  "12": "As it takes such a long time to cook anything, we end up eating only twice a day.",
+  "13": "Although the evening meal provides a chance for us to chat about the day, it can be quite chilly, so we go to bed pretty early.",
+  "14": "The biggest priority for the blacksmiths working the forge is to tend the fire and to get it nice and hot so they can carry out their tasks.",
+  "15": "Here, you're finding out how to do different things every day, which keeps you on your toes and keeps you interested.",
+  "16": "You mark the centre of your house with a wooden peg.",
+  "17": "People didn't have shovels or diggers like we do today, but used tools which they fashioned from animal bone.",
+  "18": "So the next thing you have to do is build around the post a timber scaffold tower, similar to the metal ones used in Britain today.",
+  "19": "Rather like weaving a basket using rods from the willow tree, hazelwood rods are linked to the beams in parallel hoops.",
+  "20": "First you take reed bundles and cut them so that each is of equal length.",
+  "21": "Customers were happier with the new methods. – Really? That's certainly not the result you'd expect.",
+  "22": "He argues there'll be plenty of jobs not suitable for machines. Like, a machine might be able to diagnose your disease, but patients will always want to talk face to face with their doctor.",
+  "23": "On the other hand, I love the idea of working from home in a time that suits.",
+  "24": "Surely workers won't accept that. – Yes, I'd be very surprised if this became common. Too many employees would refuse.",
+  "25": "But don't you think you ought to deliver it rather than me? It's mainly your work. – OK, so let's do it that way then.",
+  "26": "I reckon we should just attach that bit to the written report … – So cut it? Let's rehearse the whole presentation and see if it's necessary.",
+  "27": "I'm thinking I haven't really given equal attention to the pros and cons. I should start again. – Well, let's have a bit more of a think about it.",
+  "28": "We're only using one particular company as a case study. We need to source some other situations as supporting material.",
+  "29": "There's no point using images just for decoration. We need to think about whether they'd serve any real purpose.",
+  "30": "I just want to be sure we wrote everything down accurately … Maybe I should type up that section and send it to her so she can confirm whether or not it's correct.",
+  "31": "There has been a huge increase in the number of workers doing regular night shifts in recent years, mainly because of the number of shops and services now open 24 hours, 7 days a week.",
+  "32": "The first one is what they call the internal clock, and this is a basic sort of program in our brains.",
+  "33": "This clock is linked to, not just our behavioural habits, but to cycles of light and dark.",
+  "34": "The third cause of these problems is the unsocial hours that night workers have to keep.",
+  "35": "In addition, there seems to be a very high incidence of stomach problems, for example, ulcers, among night shift workers.",
+  "36": "And the most common problem is depression.",
+  "37": "There is a lot of evidence from accident statistics to suggest that mental abilities are badly affected.",
+  "38": "Decision-making ability and planning ability. And these are what control our performance.",
+  "39": "The first one is obviously the breakup of family life, and here we can see from the divorce statistics that this occurs more frequently in the case of night workers.",
+  "40": "There's also the breakdown of other relationships, not just within the family, but among the peer group. Night workers tend to lose touch with friends.",
+};
+
+// The words in the two answer boxes, and the questions that are drawn from lists.
+const materials = ["bone", "different", "equal", "elm", "hazel", "iron", "peg", "roof", "scaffold"];
+const issues = [
+  "at which point of the presentation it should come",
+  "whether it should be removed completely",
+  "whether it is clear enough",
+  "if it needs to be completely re-written",
+  "if visuals will help or not",
+  "if the information needs to be checked",
+  "which further examples should be included",
+  "which of them will present it",
+];
+const aspects = ["Introduction", "Researcher profiles", "Section on automation", "Section on workplace structure", "Section on tracking technology", "Interview with company manager"];
+const L = "ABCDEFGHI";
+
+// {n} in a line of text is the gap for question n: a box to type in, or a drop-down with the letters.
+const gap = (n: string) => `<span class="q nt-gap" id="question-${n}" data-n="${n}"><label for="a${n}">${n}</label><input id="a${n}" autocomplete="off" aria-label="Answer ${n}"></span>`;
+const pick = (n: string) => `<span class="q nt-gap" id="question-${n}" data-n="${n}"><label for="a${n}">${n}</label><select class="qcombobox" id="a${n}" aria-label="Choose answer for question ${n}"><option value="">A–I</option>${materials.map((w, i) => `<option value="${L[i]}">${L[i]} ${w}</option>`).join("")}</select></span>`;
+const fill = (text: string, draw = gap) => text.replace(/\{(\d+)\}/g, (_, n) => draw(n));
+
+const steps = [
+  "Mark centre of planned house with a {16}",
+  "Mark out circle for outer boundary",
+  "Dig ground using tools made from {17}",
+  "Insert wall posts (Iron Age builders preferred wood from oak trees)",
+  "Slot more stakes into upright posts",
+  "Insert centre post and build a wooden {18} around it",
+  "Add main supporting beams and ring beams",
+  "Complete roof framework using {19} wood rods",
+  "Cover roof with reed bundles of {20} lengths",
+  "Daub with mixture of clay, dung and straw",
+];
+const choices = (list: [number, string, string[]][]) => list;
+const part2 = choices([
+  [11, "Jim says that in the Iron Age village", ["he is sometimes cold at night.", "he always gets up early.", "he has time to himself."]],
+  [12, "What does Jim say about the food they eat in the village?", ["It takes time to prepare.", "It is difficult to get used to.", "It has to be eaten quickly."]],
+  [13, "Jim says that at the evening meal", ["they are sometimes too tired to eat.", "they mainly have fruit and berries.", "they talk about what they’ve done."]],
+  [14, "The most important job for the blacksmiths is", ["to mend broken tools and implements.", "to maintain a good source of heat.", "to collect sufficient firewood."]],
+  [15, "Jim likes the fact that in the village, people", ["do varied activities.", "share their knowledge.", "get a lot of exercise."]],
+]);
+const part3 = choices([
+  [21, "What do the students find surprising about the way that complaints were dealt with at the call centre?", ["the way that customers responded to it", "the employees’ lack of enthusiasm for it", "the kind of questions employees were obliged to ask"]],
+  [22, "What does Emma say about the report by Jerry Kaplan?", ["It shows how machines will respond to human needs.", "It emphasises the variety of roles that machines will have.", "It explains the limitations of machines."]],
+  [23, "What is Nick’s reaction to the article <em>The Human Cloud</em>?", ["He agrees that companies should focus on making savings.", "He supports the concept of greater flexibility for employees.", "He approves of businesses spending more on recruiting experts."]],
+  [24, "What do the students agree about the use of technology to collect information about employees?", ["Cameras are an effective means of maintaining security.", "Sometimes productivity is more important than individual privacy.", "Employees may object to certain types of monitoring."]],
+]);
+const mcq = (list: typeof part2) => list.map(([n, q, options]) => `<div class="q mcq-question" id="question-${n}" data-n="${n}"><fieldset class="mcq-fieldset"><legend><strong>${n}.</strong> ${q}</legend><div class="mcq-options">${options.map((o, i) => `<label class="mcq-option"><input${i ? "" : ` id="a${n}"`} type="radio" name="a${n}" value="${L[i]}"><span><b>${L[i]}</b> ${o}</span></label>`).join("")}</div></fieldset></div>`).join("\n");
+
+// Notes: "# " is a heading, "- " a bullet point, anything else a plain line.
+const notes = (text: string) => text.trim().split("\n").map(line => line.startsWith("# ") ? `<h4>${line.slice(2)}</h4>` : line.startsWith("- ") ? `<p class="nt-li">${fill(line.slice(2))}</p>` : `<p>${fill(line)}</p>`).join("\n");
+const reserve = notes(`
+Almond Valley Poppy Reserve is a nature reserve
+- The poppies will be at their best at the end of the {1}.
+- The poppies on the hills are {2} in colour.
+The reserve is located to the {3} of Lakeside.
+- The best time for photography is mid-afternoon.
+- Wear {4} because of rattlesnakes.
+- The reserve is a {5} park.`);
+const health = notes(`
+# Background
+- increase in number of night workers because of {31} <span style="white-space:nowrap">24-hour</span> shops/services
+- need to examine effects of changing work and sleep habits
+- US and British research found these lead to health problems
+# Main causes
+<b>A</b> {32}
+- regulates daily life
+- connected to behavioural patterns and cycles of {33}
+- programmes us to be awake and asleep at certain times
+<b>B</b> Sleep debt
+- impossible to get enough sleep during daytime
+<b>C</b> {34}
+- different working/sleeping times, ‘dislocation’
+# Effects
+<b>A</b> Physical
+- higher incidence of heart and {35} problems
+- more minor illnesses, suggesting that immunity of shift workers is affected
+<b>B</b> Psychological
+- most common: {36}
+- {37} affected, e.g. decision-making, planning, which regulate our {38}
+<b>C</b> Social
+Night shift work can lead to:
+- destruction of {39} and other relationships, e.g. {40}
+- eventually, for individuals: social isolation`);
+const tours = [
+  ["The {6} tour", "Every hour from 7:30 a.m.", "30 minutes", "Viewpoints, film and the {7}", "Panoramic pictures"],
+  ["The wildflower tour", "Every two hours from 8:00 a.m.", "{8}", "Poppy, cream cup and sage", "Close-up tips"],
+  ["The wildlife tour", "{9} a.m. or 7:00 p.m.", "1.5 hours", "Coyote, quail, roadrunners", "Bring tripod and a {10} lens"],
+];
+---
+<ListeningTest
+  path="pages/listening-test-06"
+  title="Listening Test 6 | Englisity"
+  description="Free IELTS Listening Test 6: a poppy reserve, life in an Iron Age village, jobs of the future and health on the night shift. 40 questions, 4 parts."
+  kicker="ENGLISITY · LISTENING TEST 6"
+  heading="IELTS Listening Test 6"
+  panelLabel="LISTENING MOCK TEST 06"
+  resultLabel="LISTENING TEST 6 · RESULTS"
+  audio="listening-mock-06.mp3"
+  store="englisity-listening-06"
+  answers={answers}
+  evidence={evidence}
+>
+<section class="panel section-panel" id="section-1"><div class="section-heading"><h2>Section 1 · Questions 1–10</h2></div><div class="question-content">
+<h3>Questions 1–5</h3><p><strong>Complete the notes below.</strong></p><p><em>Write <strong>ONE WORD ONLY</strong> for each answer.</em></p>
+<h3>Poppy Reserve</h3>
+<div class="nt" set:html={reserve}></div>
+<h3>Questions 6–10</h3><p><strong>Complete the table below.</strong></p><p><em>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</em></p>
+<div class="table-scroll nt-table"><table class="club-table"><thead><tr><th>Tour</th><th>Start time</th><th>Duration</th><th>Highlights</th><th>Photography</th></tr></thead><tbody>
+{tours.map(row => <tr>{row.map(cell => <td set:html={fill(cell)}></td>)}</tr>)}
+</tbody></table></div>
+</div></section>
+<section class="panel section-panel" id="section-2" hidden><div class="section-heading"><h2>Section 2 · Questions 11–20</h2></div><div class="question-content">
+<h3>Questions 11–15</h3><p><em>Choose the correct letter, <strong>A, B or C</strong>.</em></p>
+<div class="part-three-mcqs nt-mcqs" set:html={mcq(part2)}></div>
+<h3>Questions 16–20</h3><p><strong>Complete the flow-chart below.</strong></p><p><em>Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–I</strong>, next to Questions 16–20.</em></p>
+<div class="side-by-side">
+<div class="sbs-box sbs-words">{materials.map((word, i) => <span><b>{L[i]}</b> {word}</span>)}</div>
+<div class="fc sbs-main"><div class="fc-title">Making an Iron Age roundhouse</div>
+{steps.map((step, i) => <Fragment>{i > 0 && <svg class="fc-arrow" viewBox="0 0 20 34" aria-hidden="true"><path d="M10 2v28M4 24l6 6 6-6"></path></svg>}<div class="fc-box" set:html={fill(step, pick)}></div></Fragment>)}
+</div>
+</div>
+</div></section>
+<section class="panel section-panel" id="section-3" hidden><div class="section-heading"><h2>Section 3 · Questions 21–30</h2></div><div class="question-content">
+<h3>Questions 21–24</h3><p><em>Choose the correct letter, <strong>A, B or C</strong>.</em></p>
+<div class="part-three-mcqs nt-mcqs" set:html={mcq(part3)}></div>
+<h3>Questions 25–30</h3><p><strong>What issue do Emma and Nick discuss for each aspect of the presentation?</strong></p><p><em>Choose <strong>SIX</strong> answers from the box and write the correct letter, <strong>A–H</strong>, next to Questions 25–30.</em></p>
+<div class="side-by-side sbs-list">
+<div class="sbs-box"><strong>Issues</strong>{issues.map((issue, i) => <span><b>{L[i]}</b> {issue}</span>)}</div>
+<div class="sbs-main matching-list"><strong class="sbs-title">Aspects of the presentation</strong>
+{aspects.map((aspect, i) => <div class="q letter-question" id={`question-${25 + i}`} data-n={25 + i}><label for={`a${25 + i}`}><b>{25 + i}</b> {aspect}</label><select class="qcombobox" id={`a${25 + i}`} aria-label={`Choose answer for question ${25 + i}`}><option value="">A–H</option>{issues.map((_, k) => <option value={L[k]}>{L[k]}</option>)}</select></div>)}
+</div>
+</div>
+</div></section>
+<section class="panel section-panel" id="section-4" hidden><div class="section-heading"><h2>Section 4 · Questions 31–40</h2></div><div class="question-content">
+<h3>Questions 31–40</h3><p><strong>Complete the notes below.</strong></p><p><em>Write <strong>NO MORE THAN THREE WORDS</strong> for each answer.</em></p>
+<h3>Health on the night shift</h3>
+<div class="nt" set:html={health}></div>
+</div></section>
+</ListeningTest>

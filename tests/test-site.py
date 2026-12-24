@@ -33,7 +33,7 @@ os.chdir(ROOT)
 
 PAGES = ["index.html"] + sorted(glob.glob("pages/*.html")) + sorted(glob.glob("articles/*.html"))
 READING_TESTS = ["full-test-01", "full-test-02", "full-test-03", "full-test-04", "full-test-05", "full-test-06", "mock-01-reading", "mock-02-reading", "mock-03-reading", "mock-04-reading", "beatrix-potter", "dolls", "foot-pedal-irrigation", "seeing-in-the-sea", "halley-vi", "herding", "keeping-healthy-at-work", "life-on-mars", "power-from-the-sea", "redwoods", "five-senses", "science-and-filmmaking", "art"]
-LISTENING_TESTS = ["listening-test-01", "listening-test-02", "listening-test-03", "listening-test-04", "listening-test-05", "mock-01-listening", "mock-02-listening", "mock-03-listening", "mock-04-listening"]
+LISTENING_TESTS = ["listening-test-01", "listening-test-02", "listening-test-03", "listening-test-04", "listening-test-05", "listening-test-06", "mock-01-listening", "mock-02-listening", "mock-03-listening", "mock-04-listening"]
 DESKTOP = {"viewport": {"width": 1366, "height": 900}}
 IGNORED_CONSOLE = ("fonts.googleapis", "fonts.gstatic", "ERR_INTERNET_DISCONNECTED", "ERR_NAME_NOT_RESOLVED", "ERR_CONNECTION", "ERR_TUNNEL", "ERR_PROXY", "net::ERR_FAILED", "api.dictionaryapi.dev", "cloudflareinsights")
 
@@ -852,6 +852,26 @@ def test_listening_tests_full_marks(browser, pw):
         no_problems(problems, slug)
         page.close()
     ctx.close()
+
+
+def test_listening_side_by_side(browser, pw):
+    """Listening Test 6 (owner, 24 Dec): the answer box is next to Questions 16-20 and 25-30 on laptops, on top of them on phones."""
+    for name, opts in (("laptop", DESKTOP), ("phone", dict(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True))):
+        R.current = "listening side by side " + name
+        ctx = browser.new_context(**opts, service_workers="block")
+        page, problems = open_page(ctx, "pages/listening-test-06.html", 600)
+        choose_practice_mode(page)
+        for part, questions in ((1, range(16, 21)), (2, range(25, 31))):
+            page.evaluate(f"document.querySelectorAll('.section-tab')[{part}].click()")
+            page.wait_for_timeout(200)
+            r = page.evaluate("""p => { const g = document.querySelector('#section-' + (p + 1) + ' .side-by-side');
+              const m = g.querySelector('.sbs-main').getBoundingClientRect(), b = g.querySelector('.sbs-box').getBoundingClientRect();
+              return {beside: b.left >= m.right && Math.abs(b.top - m.top) < 40, above: b.bottom <= m.top, wide: document.documentElement.scrollWidth - innerWidth,
+                      ids: [...g.querySelectorAll('select')].map(s => +s.id.slice(1))}; }""", part)
+            check(r["beside"] if name == "laptop" else r["above"], f"part {part + 1}: the answer box is in the wrong place {r}")
+            check(r["ids"] == list(questions) and r["wide"] <= 0, f"part {part + 1}: questions or page width are wrong {r}")
+        no_problems(problems, R.current)
+        ctx.close()
 
 
 def test_speaking(browser, pw):

@@ -393,3 +393,8 @@ When editing existing article pages or the shared learning script, preserve this
 - Saved in `englisity-plan-v1` `{date, done, days}`; `days` also fills the home calendar and the winter badges. Every finished task counts for the streak, so finishing the vocabulary quiz below 8/10 now does too (its texts say so).
 - `ARTICLES` holds only articles of up to about 900 words: add new short ones there. `speaking.html#today` opens the Part 2 card of the day.
 - On phones the plan now comes before the four skills. Test: `test_todays_plan`.
+
+## Listening Test 6 (24 Dec)
+- `listening-test-06`: poppy reserve, Iron Age village, jobs of the future, health on the night shift. Audio `listening-mock-06.mp3` (mono 80 kbps from the owner's file). No key came with it: the answers were worked out from his transcript and checked against the recording. Doubtful: Q31 ("the number of"; the printed line had lost its first word, "increase" was restored) and Q40 (friends / peer group, both accepted).
+- Text fixes: "stage" → "sage", "employees's" → "employees’", "Close- up" → "Close-up", "24-hour shopping/services" → "24-hour shops/services", and two notes that had run together were split.
+- Side by side (owner: "yonma yon"): `.side-by-side` puts the answer box (`.sbs-box`) next to its questions (`.sbs-main`) from 700 px wide, and on top of them on phones. Notes (`.nt`), gaps inside a line (`.nt-gap`) and multiple choice without boxes on phones (`.nt-mcqs`) are in the same CSS block at the end of `design.css`. Use them for every new listening test: the page file shows how to write notes as plain lines with `{31}` for a gap. Test: `test_listening_side_by_side`.

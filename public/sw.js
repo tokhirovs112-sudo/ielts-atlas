@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "englisity-pwa-v161";
+const CACHE_NAME = "englisity-pwa-v162";
 const APP_ROOT = new URL(self.registration.scope);
 
 const CORE_FILES = [
@@ -9,10 +9,10 @@ const CORE_FILES = [
   "css/tokens.css?v=20261221-grey",
   "assets/fonts/inter-latin-wght-normal.woff2",
   "css/style.css?v=20261222-1",
-  "css/design.css?v=20261223-plan",
+  "css/design.css?v=20261224-side",
   "css/mobile.css?v=20261211-brand",
   "js/app.js?v=20261221-grey",
-  "js/features.js?v=20261223-games",
+  "js/features.js?v=20261224-lt6",
   "js/winter.js?v=20261223-1",
   "js/resources.js?v=20261222-podcasts2",
   "js/daily-plan.js?v=20261223-plan",
@@ -50,6 +50,7 @@ const CORE_FILES = [
   "pages/listening-test-03.html",
   "pages/listening-test-04.html",
   "pages/listening-test-05.html",
+  "pages/listening-test-06.html",
   "pages/full-tests.html",
   "js/speaking-mock.js?v=20261128-p1",
   "js/speaking-reports.js?v=20261214-1",

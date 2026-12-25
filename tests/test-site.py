@@ -269,7 +269,7 @@ def test_app_icon_links(browser, pw):
 def test_site_footer(browser, pw):
     """Normal pages end with the site footer (About, Share questions, Report a problem); full tests don't show it."""
     ctx = browser.new_context(**DESKTOP, service_workers="block")
-    tests = set(READING_TESTS) | set(LISTENING_TESTS)
+    tests = set(READING_TESTS) | set(LISTENING_TESTS) | {"level-test"}
     for path in PAGES:
         page, problems = open_page(ctx, path, 400)
         slug = os.path.splitext(os.path.basename(path))[0]
@@ -1732,6 +1732,13 @@ def test_home_first_screen(browser, pw):
     ctx = browser.new_context(**phone, service_workers="block")
     page, problems = open_page(ctx, "index.html", 500)
     vh = page.evaluate("innerHeight")
+    # New visitors (25 Dec): the first question of the level test, with all its answers, is on the first screen.
+    box = page.locator(".dq-opts").bounding_box()
+    check(box and box["y"] + box["height"] <= vh, f"phone: the first question is below the first screen ({box}, screen {vh})")
+    check("IELTS" in page.inner_text(".dash-banner") and "band" in page.inner_text(".dash-banner"), "new visitor: the home banner does not say what the site gives")
+    page.evaluate("localStorage.setItem('englisity-level-v1', '{}')")
+    page.reload()
+    page.wait_for_timeout(400)
     box = page.locator(".dash-banner .dash-act-pri").bounding_box()
     check(box and box["y"] + box["height"] <= vh, f"phone: the main button is below the first screen ({box}, screen {vh})")
     # Since Today's plan (23 Dec) the plan comes first and the skills follow it.
@@ -2142,6 +2149,7 @@ def test_winter_touches(browser, pw):
     import datetime
     def state(when):
         ctx = browser.new_context(**DESKTOP, service_workers="block")
+        ctx.add_init_script("localStorage.setItem('englisity-level-v1', '{}')")  # the greeting is for students who have done a test
         page = ctx.new_page()
         page.clock.set_fixed_time(when)
         page.goto(BASE + "index.html")
@@ -2156,6 +2164,7 @@ def test_winter_touches(browser, pw):
     snow, goal, hello, text = state(datetime.datetime(2027, 1, 1, 10))
     check(snow and "Happy New Year" in hello and "Start 2027" in text, f"1 January: expected the New Year greeting, got {hello!r} / {text!r}")
     ctx = browser.new_context(**DESKTOP, service_workers="block")
+    ctx.add_init_script("localStorage.setItem('englisity-level-v1', '{}')")
     page = ctx.new_page()
     page.clock.set_fixed_time(datetime.datetime(2026, 12, 20, 10))
     page.goto(BASE + "index.html")
@@ -2367,8 +2376,8 @@ def test_todays_plan(browser, pw):
 
 
 def test_level_test(browser, pw):
-    """Quick start: the home page's main button opens the 5-minute level test for a new student; the answers give the
-    right level; Back, "I'm not sure" and a reload keep the answers; the home page then offers the full mock test.
+    """Quick start: a new student answers the first question of the level test on the home page and goes on with
+    question 2; the answers give the right level; Back, "I'm not sure" and a reload keep the answers; the home page then shows its usual banner.
     Its reading questions are the same as in the Reading tests they come from."""
     phone = {k: v for k, v in pw.devices["iPhone 13"].items() if k != "default_browser_type"}
     src = open("js/level-test.js", encoding="utf-8").read()
@@ -2384,9 +2393,15 @@ def test_level_test(browser, pw):
         ctx = browser.new_context(**opts, service_workers="block")
         page, problems = open_page(ctx, "index.html")
         pri = page.locator(".dash-banner .dash-act-pri")
-        check("Find your level" in pri.inner_text(), f"{name}: a new student's main button is not the level test")
-        pri.click()
+        check(page.is_visible("#dashQuick") and not pri.is_visible(), f"{name}: a new student does not see the first question")
+        check(not page.locator("canvas.winter-snow").count(), f"{name}: snow falls over the first question")
+        words = page.locator(".dq-opts a").all_inner_texts()
+        check('o: ' + json.dumps(words) in src and 'q: "' + re.sub(r"\s+", " ", page.inner_text(".dq-q")).replace("is for", "is ______ for") + '"' in src, f"{name}: the question on the home page differs from the level test: {words}")
+        page.locator(".dq-opts a").nth(key[0]).click()
         page.wait_for_selector(".lv-opt")
+        check("Question 2 of 12" in page.inner_text(".lv-top") and "#" not in page.url, f"{name}: the answer on the home page does not lead to question 2")
+        page.click("[data-back]")
+        check(page.get_attribute(f"#levelTest [data-i='{key[0]}']", "aria-pressed") == "true", f"{name}: the answer from the home page is not kept")
         # Six right, then not sure; Back and a reload in the middle.
         for a in key[:3]:
             page.click(f"#levelTest [data-i='{a}']")
@@ -2412,7 +2427,7 @@ def test_level_test(browser, pw):
         check("Quick start" in page.inner_text("#pgRecent") and page.is_visible(".pg-start"), f"{name}: My progress does not list the level test, or counts it as a Reading result")
         page.goto(BASE + "index.html")
         page.wait_for_timeout(300)
-        check("full mock test" in pri.inner_text() and page.inner_text("#calDays") == "1", f"{name}: after the level test the home page does not offer the mock test or count the day")
+        check(not page.locator("#dashQuick").count() and "full mock test" in pri.inner_text() and page.inner_text("#calDays") == "1", f"{name}: after the level test the home page does not show its usual banner or count the day")
         if name == "laptop":
             page.goto(BASE + "pages/level-test.html")
             items = re.findall(r'src: "([\w-]+)", n: (\d+),.*?text: "(.*?)", q: "(.*?)", o: TF, a: (\d)', src)

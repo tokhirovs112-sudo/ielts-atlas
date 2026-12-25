@@ -55,7 +55,8 @@
     }
   };
   const startSnow = () => {
-    if (canvas || !calmPage || isOff() || reduced()) return;
+    // Not over the level test's first question (new students on the home page): the banner has its own snow behind it.
+    if (canvas || !calmPage || isOff() || reduced() || document.getElementById("dashQuick")) return;
     canvas = document.createElement("canvas");
     canvas.className = "winter-snow"; canvas.setAttribute("aria-hidden", "true");
     document.body.appendChild(canvas);

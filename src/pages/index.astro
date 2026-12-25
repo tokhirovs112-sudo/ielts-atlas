@@ -13,15 +13,26 @@ import { asset } from "../data/versions";
 <script is:inline defer src={asset("js/daily-question.js")}></script>
 </Fragment>
   <main class="home-main hm dash">
-    <section class="dash-banner" aria-labelledby="home-title">
+    <section class="dash-banner is-new" aria-label="Welcome">
       <span class="dash-circ dash-circ1" aria-hidden="true"></span><span class="dash-circ dash-circ2" aria-hidden="true"></span>
+      <!-- New students see only this: the first question of the 5-minute level test (js/level-test.js, same words).
+           Each answer opens the test with that answer given. The script below removes it once a test is finished. -->
+      <div class="dash-quick" id="dashQuick">
+        <div class="dq-intro"><h1>Find your IELTS level in 5 minutes</h1><p>12 quick questions, then your rough band. Free, no sign-up.</p><a class="dq-mock" href="pages/mock-tests.html">or take a full mock test</a></div>
+        <div class="dq-card">
+          <p class="dq-top"><span>Vocabulary</span><span>Question 1 of 12</span></p>
+          <span class="dq-bar" aria-hidden="true"><i></i></span>
+          <p class="dq-ins">Choose the best word for the gap.</p>
+          <p class="dq-q" id="dqQ">Water is <span class="dq-gap" role="img" aria-label="gap"></span> for all living things.</p>
+          <div class="dq-opts" role="group" aria-labelledby="dqQ"><a href="pages/level-test.html#first-0">occasional</a><a href="pages/level-test.html#first-1">essential</a><a href="pages/level-test.html#first-2">ancient</a><a href="pages/level-test.html#first-3">miserable</a></div>
+        </div>
+      </div>
       <p class="dash-date" id="dashDate">Free IELTS practice</p>
-      <h1 id="home-title"><span id="dashHello">Welcome</span></h1>
+      <div class="dash-hello" id="home-title" role="heading" aria-level="1"><span id="dashHello">Welcome</span></div>
       <p class="dash-lead">Free IELTS practice tests with instant band scores. Practice tests are marked as soon as you finish, and AI marks your Writing and Speaking. No sign-up.</p>
       <div class="dash-actions">
-        <!-- Quick start: the main button until the student has finished the level test (or has a mock test to continue). -->
-        <a class="dash-act dash-act-pri dash-act-quick" href="pages/level-test.html">Find your level in 5 minutes <span aria-hidden="true">→</span></a>
-        <a class="dash-act dash-act-sec" href="pages/mock-tests.html">Take a full mock test</a>
+        <a class="dash-act dash-act-pri" href="pages/mock-tests.html">Take a full mock test <span aria-hidden="true">→</span></a>
+        <a class="dash-act dash-act-sec" href="#skills">Practise one skill</a>
       </div>
     </section>
 
@@ -99,6 +110,8 @@ import { asset } from "../data/versions";
     function read(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
     function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
     function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+    // Any finished test, mock part or level test: the usual banner instead of the level test's first question.
+    if((read("englisity-history-v1")||[]).length||Object.keys(read("englisity-mock-results-v1")||{}).length||read("englisity-level-v1")){document.getElementById("dashQuick").remove();document.querySelector(".dash-banner").classList.remove("is-new")}
     var now=new Date(),h=now.getHours();
     document.getElementById("dashHello").textContent=h<5?"Good evening":h<12?"Good morning":h<18?"Good afternoon":"Good evening";
     document.getElementById("dashDate").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
@@ -125,9 +138,6 @@ import { asset } from "../data/versions";
       if(mo===11&&dm>=25)document.getElementById("dashHello").textContent+=", 2027 is almost here";
       if(mo===0)document.getElementById("dashHello").textContent="Happy New Year!";
     }
-    // Level test finished: the main button is the full mock test again.
-    function mainButtons(href,html){var p=document.querySelector(".dash-act-pri"),s=document.querySelector(".dash-act-sec");p.classList.remove("dash-act-quick");p.href=href;p.innerHTML=html+' <span aria-hidden="true">→</span>';s.href="#skills";s.textContent="Practise one skill"}
-    if(read("englisity-level-v1"))mainButtons("pages/mock-tests.html","Take a full mock test");
     // Continue an unfinished mock test, if there is one.
     var order=["listening","reading","writing","speaking"],label={listening:"Listening",reading:"Reading",writing:"Writing",speaking:"Speaking"};
     var mocks=read("englisity-mock-results-v1")||{},best=null,practised={};
@@ -137,7 +147,7 @@ import { asset } from "../data/versions";
       document.getElementById("dashNextTitle").textContent="Continue Full Mock Test "+n;
       document.getElementById("dashNextText").textContent=best.done.map(function(x){return label[x]}).join(", ")+" done"+(typeof b==="number"?" (band "+b.toFixed(1)+")":"")+". "+label[next]+" is next.";
       var btn=document.getElementById("dashNextBtn");btn.href="pages/"+best.t+"-"+next+".html";btn.innerHTML="Continue with "+label[next]+' <span aria-hidden="true">→</span>';
-      document.getElementById("dashNext").classList.add("is-resume");document.getElementById("dashNext").hidden=false;mainButtons(btn.href,"Continue Mock Test "+n)
+      document.getElementById("dashNext").classList.add("is-resume");document.getElementById("dashNext").hidden=false;var pri=document.querySelector(".dash-act-pri");if(pri){pri.href=btn.href;pri.innerHTML="Continue Mock Test "+n+' <span aria-hidden="true">→</span>'}
     }
     // Practice calendar: days with a finished test, quiz or task from Today's plan, this month. Drawn again when a task is finished on this page.
     var y=now.getFullYear(),m=now.getMonth(),streak=0,count=0,hist;

@@ -1,5 +1,6 @@
 // The 5-minute level test (pages/level-test.html): 6 vocabulary and 6 reading questions, easiest first in each half,
-// and a rough level at the end. The home page's main button leads here until a student has finished it.
+// and a rough level at the end. New students see the first question on the home page (src/pages/index.astro has the
+// same words); a tap there opens this page as #first-<answer> with question 1 answered.
 // Saved on this device: englisity-level-v1 = {at, answers}; -1 = "I'm not sure".
 (function () {
   "use strict";
@@ -24,10 +25,10 @@
   const TOTAL = QUESTIONS.length, HALF = TOTAL / 2;
   // Right answers needed, level, IELTS band range and one place to go next. Guessing every answer gives about 3 or 4 right.
   const LEVELS = [
-    [11, "C1", "band 7 or higher", "Advanced", "Take a full Reading test", "full-tests.html", "60 minutes, 40 questions, with an estimated band."],
-    [8, "B2", "band 5.5 to 6.5", "Upper intermediate", "Practise one Reading passage", "passage-1.html", "About 20 minutes. Every answer is shown in the text."],
-    [5, "B1", "band 4 to 5", "Intermediate", "Practise one Reading passage", "passage-1.html", "About 20 minutes. Every answer is shown in the text."],
-    [0, "A2", "below band 4", "Elementary", "Take today’s vocabulary quiz", "vocabulary.html#quiz", "Ten quick questions, new every day."]
+    [11, "C1", "band 7 or higher", "Take a full Reading test", "full-tests.html", "60 minutes, 40 questions, with an estimated band."],
+    [8, "B2", "band 5.5 to 6.5", "Practise one Reading passage", "passage-1.html", "About 20 minutes. Every answer is shown in the text."],
+    [5, "B1", "band 4 to 5", "Practise one Reading passage", "passage-1.html", "About 20 minutes. Every answer is shown in the text."],
+    [0, "A2", "below band 4", "Take today’s vocabulary quiz", "vocabulary.html#quiz", "Ten quick questions, new every day."]
   ];
   const box = document.getElementById("levelTest");
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -41,12 +42,12 @@
     const q = QUESTIONS[at], reading = at >= HALF;
     const options = q.o.map((o, i) => '<button type="button" class="lv-opt" data-i="' + i + '" aria-pressed="' + (answers[at] === i) + '">' + esc(o) + "</button>").join("");
     box.innerHTML =
-      '<div class="lv-top"><p>' + (reading ? "Reading" : "Vocabulary") + '</p><p>Question <b>' + (at + 1) + "</b> of " + TOTAL + "</p></div>" +
+      '<div class="lv-card"><div class="lv-top"><p>' + (reading ? "Reading" : "Vocabulary") + '</p><p>Question <b>' + (at + 1) + "</b> of " + TOTAL + "</p></div>" +
       '<div class="lv-bar" role="progressbar" aria-label="Level test" aria-valuemin="0" aria-valuemax="' + TOTAL + '" aria-valuenow="' + at + '"><i style="width:' + at / TOTAL * 100 + '%"></i></div>' +
       (reading ? '<div class="lv-text"><b>' + esc(q.title) + "</b>" + (q.lead ? '<p class="lv-lead">' + esc(q.lead) + "</p>" : "") + "<p>" + esc(q.text) + "</p></div>" : "") +
       '<p class="lv-ins">' + (reading ? "Does this sentence agree with the text? Choose NOT GIVEN if the text does not say." : "Choose the best word for the gap.") + "</p>" +
       '<h2 class="lv-q" tabindex="-1">' + esc(q.q).replace("______", '<span class="lv-gap" role="img" aria-label="gap"></span>') + "</h2>" +
-      '<div class="lv-opts' + (reading ? " lv-tf" : "") + '">' + options + "</div>" +
+      '<div class="lv-opts' + (reading ? " lv-tf" : "") + '">' + options + "</div></div>" +
       '<div class="lv-foot">' + (at ? '<button type="button" class="lv-link" data-back>← Back</button>' : "<span></span>") + '<button type="button" class="lv-link" data-i="-1">I’m not sure</button></div>';
     if (focus) { box.querySelector(".lv-q").focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
   }
@@ -73,17 +74,16 @@
   function result(focus) {
     const right = answers.map((a, i) => a === QUESTIONS[i].a), count = list => list.filter(Boolean).length;
     const score = count(right), level = LEVELS.find(l => score >= l[0]);
-    const part = (name, n) => '<div><span>' + name + "</span><b>" + n + " of " + HALF + '</b><i class="lv-bar"><i style="width:' + n / HALF * 100 + '%"></i></i></div>';
+    const part = (name, n) => "<p>" + name + " <b>" + n + " of " + HALF + '</b></p><span class="lv-bar"><i style="width:' + n / HALF * 100 + '%"></i></span>';
     box.innerHTML =
-      '<p class="lv-kick">Your rough level</p>' +
-      '<h2 class="lv-level" tabindex="-1"><b>' + level[1] + "</b><span>" + level[3] + "<small>About IELTS " + level[2] + "</small></span></h2>" +
-      '<div class="lv-parts">' + part("Vocabulary", count(right.slice(0, HALF))) + part("Reading", count(right.slice(HALF))) + "</div>" +
-      '<p class="lv-note">This is a quick guess from ' + TOTAL + " questions, not an IELTS score. Listening, Writing and Speaking are not included.</p>" +
-      '<div class="lv-next"><a class="lv-go" href="' + level[5] + '">' + level[4] + ' <span aria-hidden="true">→</span></a><p>' + level[6] + "</p></div>" +
+      '<div class="lv-result"><p>Your rough level</p><h2 class="lv-level" tabindex="-1"><b>' + level[1] + "</b>About IELTS " + level[2] + "</h2></div>" +
+      '<div class="lv-card"><div class="lv-parts">' + part("Vocabulary", count(right.slice(0, HALF))) + part("Reading", count(right.slice(HALF))) + "</div>" +
+      '<a class="lv-go" href="' + level[4] + '">' + level[3] + ' <span aria-hidden="true">→</span></a><p class="lv-hint">' + level[5] + "</p>" +
       '<details class="lv-review"><summary>See the answers</summary><ol>' + QUESTIONS.map((q, i) =>
         '<li class="' + (right[i] ? "is-right" : "is-wrong") + '"><p>' + esc(q.q) + "</p><p><b>" + (right[i] ? "✓ " : "") + esc(q.o[q.a]) + "</b>" +
         (right[i] ? "" : " <span>· " + (answers[i] < 0 ? "you were not sure" : "you chose " + esc(q.o[answers[i]])) + "</span>") + "</p><p>" + esc(q.why) + "</p>" +
-        (q.src && !right[i] ? '<p class="lv-quote">' + esc(q.text) + "</p>" : "") + "</li>").join("") + "</ol></details>" +
+        (q.src && !right[i] ? '<p class="lv-quote">' + esc(q.text) + "</p>" : "") + "</li>").join("") + "</ol></details></div>" +
+      '<p class="lv-note">This is a quick guess from ' + TOTAL + " questions, not an IELTS score. Listening, Writing and Speaking are not included.</p>" +
       '<div class="lv-foot"><a class="lv-link" href="../index.html">← Home page</a><button type="button" class="lv-link" data-again>Take it again</button></div>';
     if (focus) { box.querySelector(".lv-level").focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
   }
@@ -98,7 +98,17 @@
 
   // Finished before: show that result. Reloaded in the middle: go on from the same question.
   const saved = read(localStorage, KEY), draft = read(sessionStorage, DRAFT);
-  if (valid(draft) && draft.length && draft.length < TOTAL) { answers = draft; at = draft.length; question(); }
+  // From the home page: question 1 is answered there.
+  const first = location.hash.match(/^#first-([0-3])$/);
+  if (first) {
+    history.replaceState(null, "", location.pathname + location.search);
+    answers = valid(draft) && draft.length < TOTAL ? draft : [];
+    if (!answers.length) track("add", "start", { item: "Quick start: level test" });
+    answers[0] = +first[1];
+    try { sessionStorage.setItem(DRAFT, JSON.stringify(answers)); } catch (e) {}
+    at = answers.length;
+    question();
+  } else if (valid(draft) && draft.length && draft.length < TOTAL) { answers = draft; at = draft.length; question(); }
   else if (saved && valid(saved.answers, TOTAL)) { answers = saved.answers; result(); }
   else question();
 })();

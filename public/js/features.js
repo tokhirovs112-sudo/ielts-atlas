@@ -25,7 +25,7 @@
   try { new MutationObserver(() => { if (qnQueued) return; qnQueued = true; requestAnimationFrame(() => { qnQueued = false; tidyQNums(document); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   if (WINTER) { document.documentElement.classList.add("snowcap"); snowCap(); }
   // Winter extras on every page (snow, Snow on/off switch, New Year fireworks): js/winter.js.
-  if (WINTER && FEATURES_SRC) { const ws = document.createElement("script"); ws.src = new URL("winter.js?v=20261223-1", FEATURES_SRC).href; ws.defer = true; document.head.appendChild(ws); }
+  if (WINTER && FEATURES_SRC) { const ws = document.createElement("script"); ws.src = new URL("winter.js?v=20261225-1", FEATURES_SRC).href; ws.defer = true; document.head.appendChild(ws); }
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
   const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
   const localDateKey = (date = new Date()) => [date.getFullYear(), String(date.getMonth()+1).padStart(2,"0"), String(date.getDate()).padStart(2,"0")].join("-");
@@ -346,7 +346,7 @@
   const icon=n=>'<svg class="sf-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICON[n]+'</svg>';
   function addSiteFooter(){
     if(document.querySelector(".site-footer"))return;
-    const inTest=!!document.querySelector("#resizableTest, #testArea, .test-main");
+    const inTest=!!document.querySelector("#resizableTest, #testArea, .test-main, #levelTest");
     if(inTest)return;
     const inSub=/\/(pages|articles)\//.test(location.pathname);
     const root=inSub?"../":"";
@@ -541,7 +541,8 @@
 (function () {
   if (document.querySelector(".sb")) return;
   // The owner's statistics page uses the whole width (owner asked to remove the left menu there, 9 Dec).
-  if (/\/stats(\.html)?$/.test(location.pathname)) return;
+  // Nor on the 5-minute level test, which fills the whole screen.
+  if (/\/(stats|level-test)(\.html)?$/.test(location.pathname)) return;
   const nav = document.getElementById("navigation");
   const topbar = document.querySelector(".topbar");
   if (!nav || !topbar) return;

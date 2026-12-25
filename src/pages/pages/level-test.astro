@@ -1,84 +1,86 @@
 ---
 import Page from "../../layouts/Page.astro";
-import Footer from "../../components/Footer.astro";
 import { asset } from "../../data/versions";
 ---
 <Page
   path="pages/level-test"
   title="5-minute IELTS level test — Englisity"
   description="Find your rough English level and IELTS band range in about 5 minutes: 12 vocabulary and reading questions, free, no sign-up."
+  bodyClass="lv-page"
 >
 <Fragment slot="head">
 <style is:inline>
-.lv-wrap{width:min(680px,92%);margin:28px auto 56px}
-body:not(#_) .lv-wrap h1{margin:0 0 14px;color:var(--c-text)!important;font:700 var(--fs-xl)/1.25 var(--font-text)!important;letter-spacing:-.02em!important}
-.lv-card{padding:26px 30px 18px;border:1px solid var(--c-border);border-radius:22px;background:var(--c-surface);color:var(--c-text);box-shadow:var(--shadow-raised)}
+/* The test fills the whole screen, on the same night-blue sky as the home banner. */
+html,body.lv-page{background:#1b1960!important}
+.lv-page .topbar{display:none!important}
+.lv-sky{position:relative;min-height:100vh;min-height:100dvh;padding:0 16px 40px;color:#fff;background:linear-gradient(165deg,#0f1240 0%,#25226f 52%,#4338ca 100%) #1b1960}
+.lv-sky::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;background:radial-gradient(circle,#fff 1px,transparent 1.6px) 0 0/97px 83px,radial-gradient(circle,#c7d2fe 1px,transparent 1.5px) 40px 30px/139px 117px}
+html[data-theme="dark"],html[data-theme="dark"] body.lv-page{background:#0a0d26!important}
+html[data-theme="dark"] .lv-sky{background:linear-gradient(165deg,#05071a 0%,#11163f 55%,#252a6c 100%) #0a0d26}
+.lv-wrap{position:relative;width:min(640px,100%);margin:0 auto}
+.lv-head{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+body:not(#_) .lv-head h1{margin:0;color:#fff!important;font:700 var(--fs-lg)/1.2 var(--font-text)!important;letter-spacing:-.01em!important}
+.lv-card{padding:26px 28px;border-radius:22px;background:var(--c-surface);color:var(--c-text);box-shadow:0 14px 40px rgba(5,7,26,.35)}
+.lv-wrap p{margin:0}
 .lv-top{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-sm);color:var(--c-text-muted)}
-.lv-card p{margin:0}
-.lv-top b{color:var(--c-text)}
-.lv-bar{display:block;height:8px;margin:10px 0 22px;border-radius:var(--r-pill);background:var(--c-primary-soft);overflow:hidden}
+.lv-bar{display:block;height:6px;margin:10px 0 22px;border-radius:var(--r-pill);background:#e4e7f5;overflow:hidden}
 .lv-bar i{display:block;height:100%;border-radius:var(--r-pill);background:#4f46e5}
 html[data-theme="dark"] .lv-bar{background:#2a2b2f}
 html[data-theme="dark"] .lv-bar i{background:#7c79f2}
-.lv-text{margin-bottom:18px;padding:16px 18px;border-radius:var(--r-lg);background:var(--c-surface-2);border:1px solid var(--c-border)}
-.lv-text b{display:block;margin-bottom:6px;font-size:var(--fs-sm)}
+.lv-text{margin-bottom:20px;padding:2px 0 2px 16px;border-left:3px solid #c7cdfd}
+html[data-theme="dark"] .lv-text{border-color:#4b4a8f}
+.lv-text b{display:block;margin-bottom:4px;font-size:var(--fs-sm)}
 .lv-text p{font-size:var(--fs-md);line-height:1.6}
-.lv-card .lv-lead{margin-bottom:6px;font-size:var(--fs-sm);font-style:italic;color:var(--c-text-muted)}
+.lv-card .lv-lead{margin-bottom:4px;font-size:var(--fs-sm);font-style:italic;color:var(--c-text-muted)}
 .lv-ins{font-size:var(--fs-sm);line-height:1.5;color:var(--c-text-muted)}
-body:not(#_) .lv-card .lv-q{margin:8px 0 18px;color:var(--c-text)!important;font:600 19px/1.5 var(--font-text)!important;letter-spacing:-.01em!important;outline:0}
-.lv-gap{display:inline-block;width:84px;border-bottom:2px solid var(--c-text-muted)}
+body:not(#_) .lv-card .lv-q{margin:6px 0 22px;color:var(--c-text)!important;font:600 22px/1.4 var(--font-text)!important;letter-spacing:-.015em!important;outline:0}
+body:not(#_) .lv-card .lv-text~.lv-q{font-size:19px!important}
+.lv-gap{display:inline-block;width:90px;border-bottom:2px solid currentColor}
 .lv-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .lv-tf{grid-template-columns:repeat(3,1fr)}
-.lv-opt{min-height:54px;padding:10px 16px;border:1.5px solid var(--c-border);border-radius:var(--r-lg);background:var(--c-surface);color:var(--c-text);font:600 var(--fs-md)/1.3 var(--font-text);cursor:pointer}
-.lv-opt[aria-pressed="true"]{border-color:var(--c-primary);background:var(--c-primary-soft);color:var(--c-primary-strong)}
-@media (hover:hover){.lv-opt:hover{border-color:var(--c-primary)}}
-/* Stronger than the general dark-mode button colours in design.css. */
-html[data-theme="dark"] body:not(#_):not(#_):not(#_) .lv-card .lv-opt[aria-pressed="true"]{border-color:#7c79f2!important;background:#2b2b52!important;color:#fff!important}
-html[data-theme="dark"] body:not(#_):not(#_):not(#_) .lv-card .lv-link{background:none!important;border:0!important;color:var(--c-link)!important}
-.lv-card :is(button,a,summary):focus-visible{outline:3px solid var(--c-focus);outline-offset:2px}
-.lv-foot{display:flex;justify-content:space-between;margin-top:12px}
-.lv-link{display:inline-flex;align-items:center;min-height:var(--tap-min);padding:0 4px;border:0;background:none;color:var(--c-link);font:500 15px/1.2 var(--font-text);text-decoration:none;cursor:pointer}
-.lv-kick{font-size:var(--fs-sm);color:var(--c-text-muted)}
-body:not(#_) .lv-card .lv-level{display:flex;align-items:center;gap:18px;margin:8px 0 22px;color:var(--c-text)!important;font:600 var(--fs-lg)/1.3 var(--font-text)!important;letter-spacing:-.01em!important;outline:0}
-.lv-level b{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:22px;background:#4f46e5;color:#fff;font-size:34px}
-html[data-theme="dark"] .lv-level b{background:#5753e6}
-.lv-level small{display:block;margin-top:4px;font-size:var(--fs-md);font-weight:400;color:var(--c-text-muted)}
-.lv-parts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.lv-parts div{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:15px}
-.lv-parts .lv-bar{width:100%;margin:8px 0 0}
-.lv-card .lv-note{margin:20px 0;font-size:var(--fs-sm);line-height:1.55;color:var(--c-text-muted)}
-.lv-next p{margin-top:8px;font-size:var(--fs-sm);text-align:center;color:var(--c-text-muted)}
-body:not(#_):not(#_) .lv-card .lv-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 20px;border-radius:var(--r-pill);background:#4f46e5;color:#fff!important;font:700 var(--fs-md)/1.2 var(--font-text);text-decoration:none}
+body.lv-page:not(#_):not(#_):not(#_) .lv-opt{min-height:56px;padding:10px 14px;border:0!important;border-radius:var(--r-lg);background:#eef2ff!important;color:#312e81!important;font:600 var(--fs-md)/1.3 var(--font-text);cursor:pointer;transition:background-color var(--motion-fast)}
+html[data-theme="dark"] body.lv-page:not(#_):not(#_):not(#_) .lv-opt{background:#26273f!important;color:#e2e8f0!important}
+@media (hover:hover){body.lv-page:not(#_):not(#_):not(#_) .lv-opt:hover{background:#dfe4ff!important}html[data-theme="dark"] body.lv-page:not(#_):not(#_):not(#_) .lv-opt:hover{background:#34365a!important}}
+html body.lv-page:not(#_):not(#_):not(#_) .lv-opt[aria-pressed="true"]{background:#4f46e5!important;color:#fff!important}
+.lv-wrap :is(button,a,summary):focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+.lv-foot{display:flex;justify-content:space-between;margin-top:10px}
+body.lv-page:not(#_):not(#_):not(#_) .lv-link{display:inline-flex;align-items:center;min-height:var(--tap-min);padding:0 6px;border:0!important;background:none!important;color:#fff!important;font:500 var(--fs-md)/1.2 var(--font-text);text-decoration:none;cursor:pointer}
+.lv-result{padding:8px 0 24px;text-align:center}
+.lv-result>p{color:#dfe4ff}
+body:not(#_) .lv-result .lv-level{margin:2px 0 0;color:#fff!important;font:600 20px/1.3 var(--font-text)!important;letter-spacing:-.01em!important;outline:0}
+.lv-level b{display:block;font-size:104px;font-weight:750;line-height:1.1;letter-spacing:-.04em}
+.lv-parts p{display:flex;justify-content:space-between}
+.lv-parts .lv-bar{margin:8px 0 18px}
+body:not(#_):not(#_) .lv-card .lv-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;margin-top:26px;padding:0 16px;border-radius:var(--r-pill);background:#4f46e5;color:#fff!important;font:700 17px/1.2 var(--font-text);text-decoration:none}
 html[data-theme="dark"] body:not(#_):not(#_) .lv-card .lv-go{background:#5753e6}
-.lv-review{margin-top:18px;border-top:1px solid var(--c-border)}
-.lv-review summary{padding:14px 4px;font-weight:600;cursor:pointer}
-.lv-review ol{display:grid;gap:16px;margin:0 0 8px;padding:0 0 0 26px}
+.lv-card .lv-hint{margin-top:10px;text-wrap:balance;font-size:var(--fs-sm);text-align:center;color:var(--c-text-muted)}
+.lv-review summary{display:flex;align-items:center;justify-content:center;min-height:var(--tap-min);margin-top:8px;color:var(--c-link);font-weight:600;cursor:pointer;list-style:none}
+.lv-review summary::-webkit-details-marker{display:none}
+.lv-review summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lv-review[open] summary::after{margin-top:6px;transform:rotate(225deg)}
+.lv-review ol{display:grid;gap:18px;margin:8px 0 0;padding:18px 0 0 26px;border-top:1px solid var(--c-border)}
 .lv-review li{font-size:15px;line-height:1.55}
 .lv-review li p+p{margin-top:3px}
-.lv-review li b{color:var(--c-text)}
-.lv-review .is-right b{color:var(--c-success)}
+html body.lv-page:not(#_):not(#_):not(#_) .lv-review .is-right b{color:var(--c-success)!important}
 .lv-review span,.lv-review li p:nth-child(3){color:var(--c-text-muted)}
 .lv-card .lv-quote{margin-top:6px;padding-left:12px;border-left:3px solid var(--c-border);font-size:var(--fs-sm)}
+.lv-wrap .lv-note{margin:18px 0 6px;text-wrap:balance;font-size:var(--fs-sm);line-height:1.55;text-align:center;color:#dfe4ff}
+@media (min-width:900px){.lv-sky{padding-top:3vh}}
 @media (max-width:600px){
-  .lv-wrap{margin:16px auto 36px}
-  body:not(#_) .lv-wrap h1{margin-bottom:10px;font-size:18px!important}
-  .lv-card{padding:18px 16px 8px;border-radius:18px}
-  .lv-bar{margin-bottom:16px}
-  .lv-text{margin-bottom:14px;padding:12px 14px}
-  body:not(#_) .lv-card .lv-q{margin:6px 0 14px;font-size:17px!important}
-  .lv-opt{min-height:50px}
+  .lv-head{min-height:56px;padding:0 4px}
+  .lv-card{padding:20px 18px}
+  body:not(#_) .lv-card .lv-q{font-size:20px!important}
+  body:not(#_) .lv-card .lv-text~.lv-q{margin-bottom:16px;font-size:17px!important}
   .lv-tf{gap:8px}
-  .lv-tf .lv-opt{padding:8px 4px;font-size:14px}
+  body.lv-page:not(#_):not(#_):not(#_) .lv-tf .lv-opt{padding:8px 4px;font-size:14px}
 }
 </style>
 </Fragment>
-  <main class="lv-wrap">
-    <h1>5-minute level test</h1>
+  <main class="lv-sky"><div class="lv-wrap">
+    <div class="lv-head"><h1>Level test</h1><a class="lv-link" href="../index.html">Exit ✕</a></div>
     <!-- Drawn by js/level-test.js. -->
-    <section class="lv-card" id="levelTest" aria-label="Level test"><noscript>Please turn on JavaScript to take the level test.</noscript></section>
-  </main>
-
-  <Footer />
+    <section id="levelTest" aria-label="Level test"><noscript>Please turn on JavaScript to take the level test.</noscript></section>
+  </div></main>
 <script is:inline src={asset("../js/app.js")}></script>
 <script is:inline src={asset("../js/features.js")}></script>
 <script is:inline src={asset("../js/level-test.js")}></script>

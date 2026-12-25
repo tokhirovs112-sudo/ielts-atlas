@@ -474,6 +474,8 @@
   // "How was this test?" card (js/feedback.js, loaded only when needed), shortly after a result shows.
   function askFeedback(name,score,total){
     try{
+      // Not after the 5-minute level test: a new student should see the result and the next step first.
+      if(/^Quick start/.test(name||""))return;
       // Full mock tests: ask once, only after all four parts are finished (not between parts, like exam day).
       const mk=location.pathname.match(/\/mock-(\d+)-/);
       if(mk){

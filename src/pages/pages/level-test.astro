@@ -1,0 +1,85 @@
+---
+import Page from "../../layouts/Page.astro";
+import Footer from "../../components/Footer.astro";
+import { asset } from "../../data/versions";
+---
+<Page
+  path="pages/level-test"
+  title="5-minute IELTS level test — Englisity"
+  description="Find your rough English level and IELTS band range in about 5 minutes: 12 vocabulary and reading questions, free, no sign-up."
+>
+<Fragment slot="head">
+<style is:inline>
+.lv-wrap{width:min(680px,92%);margin:28px auto 56px}
+body:not(#_) .lv-wrap h1{margin:0 0 14px;color:var(--c-text)!important;font:700 var(--fs-xl)/1.25 var(--font-text)!important;letter-spacing:-.02em!important}
+.lv-card{padding:26px 30px 18px;border:1px solid var(--c-border);border-radius:22px;background:var(--c-surface);color:var(--c-text);box-shadow:var(--shadow-raised)}
+.lv-top{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-sm);color:var(--c-text-muted)}
+.lv-card p{margin:0}
+.lv-top b{color:var(--c-text)}
+.lv-bar{display:block;height:8px;margin:10px 0 22px;border-radius:var(--r-pill);background:var(--c-primary-soft);overflow:hidden}
+.lv-bar i{display:block;height:100%;border-radius:var(--r-pill);background:#4f46e5}
+html[data-theme="dark"] .lv-bar{background:#2a2b2f}
+html[data-theme="dark"] .lv-bar i{background:#7c79f2}
+.lv-text{margin-bottom:18px;padding:16px 18px;border-radius:var(--r-lg);background:var(--c-surface-2);border:1px solid var(--c-border)}
+.lv-text b{display:block;margin-bottom:6px;font-size:var(--fs-sm)}
+.lv-text p{font-size:var(--fs-md);line-height:1.6}
+.lv-card .lv-lead{margin-bottom:6px;font-size:var(--fs-sm);font-style:italic;color:var(--c-text-muted)}
+.lv-ins{font-size:var(--fs-sm);line-height:1.5;color:var(--c-text-muted)}
+body:not(#_) .lv-card .lv-q{margin:8px 0 18px;color:var(--c-text)!important;font:600 19px/1.5 var(--font-text)!important;letter-spacing:-.01em!important;outline:0}
+.lv-gap{display:inline-block;width:84px;border-bottom:2px solid var(--c-text-muted)}
+.lv-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lv-tf{grid-template-columns:repeat(3,1fr)}
+.lv-opt{min-height:54px;padding:10px 16px;border:1.5px solid var(--c-border);border-radius:var(--r-lg);background:var(--c-surface);color:var(--c-text);font:600 var(--fs-md)/1.3 var(--font-text);cursor:pointer}
+.lv-opt[aria-pressed="true"]{border-color:var(--c-primary);background:var(--c-primary-soft);color:var(--c-primary-strong)}
+@media (hover:hover){.lv-opt:hover{border-color:var(--c-primary)}}
+/* Stronger than the general dark-mode button colours in design.css. */
+html[data-theme="dark"] body:not(#_):not(#_):not(#_) .lv-card .lv-opt[aria-pressed="true"]{border-color:#7c79f2!important;background:#2b2b52!important;color:#fff!important}
+html[data-theme="dark"] body:not(#_):not(#_):not(#_) .lv-card .lv-link{background:none!important;border:0!important;color:var(--c-link)!important}
+.lv-card :is(button,a,summary):focus-visible{outline:3px solid var(--c-focus);outline-offset:2px}
+.lv-foot{display:flex;justify-content:space-between;margin-top:12px}
+.lv-link{display:inline-flex;align-items:center;min-height:var(--tap-min);padding:0 4px;border:0;background:none;color:var(--c-link);font:500 15px/1.2 var(--font-text);text-decoration:none;cursor:pointer}
+.lv-kick{font-size:var(--fs-sm);color:var(--c-text-muted)}
+body:not(#_) .lv-card .lv-level{display:flex;align-items:center;gap:18px;margin:8px 0 22px;color:var(--c-text)!important;font:600 var(--fs-lg)/1.3 var(--font-text)!important;letter-spacing:-.01em!important;outline:0}
+.lv-level b{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:22px;background:#4f46e5;color:#fff;font-size:34px}
+html[data-theme="dark"] .lv-level b{background:#5753e6}
+.lv-level small{display:block;margin-top:4px;font-size:var(--fs-md);font-weight:400;color:var(--c-text-muted)}
+.lv-parts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.lv-parts div{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:15px}
+.lv-parts .lv-bar{width:100%;margin:8px 0 0}
+.lv-card .lv-note{margin:20px 0;font-size:var(--fs-sm);line-height:1.55;color:var(--c-text-muted)}
+.lv-next p{margin-top:8px;font-size:var(--fs-sm);text-align:center;color:var(--c-text-muted)}
+body:not(#_):not(#_) .lv-card .lv-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 20px;border-radius:var(--r-pill);background:#4f46e5;color:#fff!important;font:700 var(--fs-md)/1.2 var(--font-text);text-decoration:none}
+html[data-theme="dark"] body:not(#_):not(#_) .lv-card .lv-go{background:#5753e6}
+.lv-review{margin-top:18px;border-top:1px solid var(--c-border)}
+.lv-review summary{padding:14px 4px;font-weight:600;cursor:pointer}
+.lv-review ol{display:grid;gap:16px;margin:0 0 8px;padding:0 0 0 26px}
+.lv-review li{font-size:15px;line-height:1.55}
+.lv-review li p+p{margin-top:3px}
+.lv-review li b{color:var(--c-text)}
+.lv-review .is-right b{color:var(--c-success)}
+.lv-review span,.lv-review li p:nth-child(3){color:var(--c-text-muted)}
+.lv-card .lv-quote{margin-top:6px;padding-left:12px;border-left:3px solid var(--c-border);font-size:var(--fs-sm)}
+@media (max-width:600px){
+  .lv-wrap{margin:16px auto 36px}
+  body:not(#_) .lv-wrap h1{margin-bottom:10px;font-size:18px!important}
+  .lv-card{padding:18px 16px 8px;border-radius:18px}
+  .lv-bar{margin-bottom:16px}
+  .lv-text{margin-bottom:14px;padding:12px 14px}
+  body:not(#_) .lv-card .lv-q{margin:6px 0 14px;font-size:17px!important}
+  .lv-opt{min-height:50px}
+  .lv-tf{gap:8px}
+  .lv-tf .lv-opt{padding:8px 4px;font-size:14px}
+}
+</style>
+</Fragment>
+  <main class="lv-wrap">
+    <h1>5-minute level test</h1>
+    <!-- Drawn by js/level-test.js. -->
+    <section class="lv-card" id="levelTest" aria-label="Level test"><noscript>Please turn on JavaScript to take the level test.</noscript></section>
+  </main>
+
+  <Footer />
+<script is:inline src={asset("../js/app.js")}></script>
+<script is:inline src={asset("../js/features.js")}></script>
+<script is:inline src={asset("../js/level-test.js")}></script>
+</Page>

@@ -2366,6 +2366,67 @@ def test_todays_plan(browser, pw):
     fake.close()
 
 
+def test_level_test(browser, pw):
+    """Quick start: the home page's main button opens the 5-minute level test for a new student; the answers give the
+    right level; Back, "I'm not sure" and a reload keep the answers; the home page then offers the full mock test.
+    Its reading questions are the same as in the Reading tests they come from."""
+    phone = {k: v for k, v in pw.devices["iPhone 13"].items() if k != "default_browser_type"}
+    src = open("js/level-test.js", encoding="utf-8").read()
+    key = [int(a) for a in re.findall(r"\ba: (\d), why:", src)]
+    check(len(key) == 12, f"the level test has {len(key)} questions, not 12")
+    quotes = lambda t: t.replace("’", "'")
+    def play(page, answers):
+        for a in answers:
+            page.wait_for_timeout(300)
+            page.click(f"#levelTest [data-i='{a}']")
+        page.wait_for_selector(".lv-level")
+    for name, opts in (("laptop", DESKTOP), ("phone", phone)):
+        ctx = browser.new_context(**opts, service_workers="block")
+        page, problems = open_page(ctx, "index.html")
+        pri = page.locator(".dash-banner .dash-act-pri")
+        check("Find your level" in pri.inner_text(), f"{name}: a new student's main button is not the level test")
+        pri.click()
+        page.wait_for_selector(".lv-opt")
+        # Six right, then not sure; Back and a reload in the middle.
+        for a in key[:3]:
+            page.click(f"#levelTest [data-i='{a}']")
+            page.wait_for_timeout(300)
+        page.click("[data-back]")
+        check(page.locator(".lv-opt[aria-pressed='true']").count() == 1, f"{name}: Back does not show the chosen answer")
+        page.click(f"#levelTest [data-i='{key[2]}']")
+        page.wait_for_timeout(300)
+        page.reload()
+        check("Question 4 of 12" in page.inner_text(".lv-top"), f"{name}: a reload loses the answers: {page.inner_text('.lv-top')}")
+        play(page, key[3:6] + [-1] * 6)
+        check("B1" in page.inner_text(".lv-level") and "6 of 6" in page.inner_text(".lv-parts") and "0 of 6" in page.inner_text(".lv-parts"), f"{name}: 6 right is not B1: {page.inner_text('.lv-level')}")
+        check(os.path.isfile("pages/" + page.get_attribute(".lv-go", "href").split("#")[0]), f"{name}: the next step leads to a missing page")
+        page.click(".lv-review summary")
+        check(page.locator(".lv-review .is-right").count() == 6 and page.locator(".lv-review .is-wrong").count() == 6, f"{name}: the answers are not marked")
+        for right, level in ((12, "C1"), (8, "B2"), (4, "A2")):
+            page.click("[data-again]")
+            play(page, [a if i < right else -1 for i, a in enumerate(key)])
+            check(level in page.inner_text(".lv-level"), f"{name}: {right} right is not {level}")
+        check(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{name}: the level test is wider than the screen")
+        page.goto(BASE + "pages/progress.html")
+        page.wait_for_timeout(300)
+        check("Quick start" in page.inner_text("#pgRecent") and page.is_visible(".pg-start"), f"{name}: My progress does not list the level test, or counts it as a Reading result")
+        page.goto(BASE + "index.html")
+        page.wait_for_timeout(300)
+        check("full mock test" in pri.inner_text() and page.inner_text("#calDays") == "1", f"{name}: after the level test the home page does not offer the mock test or count the day")
+        if name == "laptop":
+            page.goto(BASE + "pages/level-test.html")
+            items = re.findall(r'src: "([\w-]+)", n: (\d+),.*?text: "(.*?)", q: "(.*?)", o: TF, a: (\d)', src)
+            check(len(items) == 6, f"{len(items)} reading questions found")
+            for test, n, text, q, a in items:
+                page.evaluate("ENGLISITY_FULL_TEST = null")
+                page.add_script_tag(url=BASE + f"js/{test}-data.js")
+                real = page.evaluate("""n => { for (const p of ENGLISITY_FULL_TEST.parts) for (const g of p.groups) for (const q of g.questions)
+                    if (q.n === n) return {p: q.p, a: q.a, text: p.paras.map(x => x[1]).join("\\n")}; }""", int(n))
+                check(quotes(real["p"]) == quotes(q) and real["a"] == ["TRUE", "FALSE", "NOT GIVEN"][int(a)] and quotes(text) in quotes(real["text"]), f"{test} question {n} differs from the level test")
+        no_problems(problems, f"level test {name}")
+        ctx.close()
+
+
 def test_design_polish(browser, pw):
     """Design polish (21 Dec): short banners on phones, one banner colour, Reading and Listening start screens
     with Exam first and the same labels, Vocabulary tabs inside a phone screen, Start here on an empty My progress."""

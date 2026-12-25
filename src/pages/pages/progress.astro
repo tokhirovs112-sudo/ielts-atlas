@@ -139,6 +139,7 @@ document.addEventListener("DOMContentLoaded",function(){
     const n=String(h.item||""),p=String(h.path||"");
     if(/^AI writing/i.test(n))return "writing";
     if(/^AI speaking/i.test(n))return "speaking";
+    if(/^Quick start/i.test(n))return "level";
     if(/^Vocabulary/i.test(n))return "vocabulary";
     if(/listening/i.test(p)||/^Listening/i.test(n))return "listening";
     if(/^Article quiz/i.test(n))return "articles";

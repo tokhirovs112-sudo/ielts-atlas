@@ -4563,3 +4563,7 @@ html body:not(#_):not(#_):not(#_):not(#_) .sbs-list .letter-question select{widt
   html body:not(#_):not(#_):not(#_):not(#_) .nt-mcqs .mcq-option span b{position:absolute;left:0}
   html:not([data-theme="dark"]) body:not(#_):not(#_):not(#_) :is(.nt-gap,.sbs-list .letter-question) :is(input,select){border-color:#8b93a5!important}
 }
+
+/* ===== QUICK START (home page: the level test is the main button for new students) ===== */
+html body:not(#_):not(#_):not(#_) .dash-banner a.dash-act-quick{min-height:58px;padding:0 30px;font-size:19px}
+@media (max-width:600px){html body:not(#_):not(#_):not(#_) .dash-banner a.dash-act-quick{min-height:54px;padding:0 16px;font-size:17px}}
